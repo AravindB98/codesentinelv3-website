@@ -212,6 +212,41 @@ The data-flow check knows one framework's request object and one handler at a ti
 stored in a database, a file or a module-level variable, or values that arrive through an exception. When it cannot tell, it says nothing
 and leaves the line rule's alarm in place.
 
+## Related work
+
+CodeSentinel is a course project. None of its techniques is new, and the organisations below do each part at a scale this project does not approach. They are listed so a reader can see where each part comes from and what to compare it with. Statements about other tools come from the linked pages, were not checked here, and count as `external-source` in the terms of [`ATTESTATION.md`](../ATTESTATION.md). No figure from those pages is repeated in this repository.
+
+| Part of CodeSentinel | Who does similar work | Link |
+|---|---|---|
+| Line rules that label findings | PyCQA Bandit (a Python security linter built on the syntax tree; one of the two baselines here) | [source](https://github.com/PyCQA/bandit) |
+| Line rules that label findings | Semgrep (rule-based scanning combined with language models; the other baseline here) | [source](https://semgrep.dev/products/semgrep-code/assistant) |
+| Line rules that label findings | GitHub CodeQL, Checkmarx One, Veracode Static Analysis (commercial and platform scanners) | [source](https://docs.github.com/en/code-security/responsible-use/security-and-quality-ai-features) |
+| Data-flow check | SonarSource SonarQube (taint analysis from the point data enters to the dangerous operation, across files) | [source](https://www.sonarsource.com/blog/how-sonarqube-traces-a-sql-injection-your-ai-coding-agent-produced/) |
+| Data-flow check | Snyk Code (shows each issue's path from source to sink) | [source](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code) |
+| Data-flow check | IRIS, University of Pennsylvania and Cornell (language models infer the sources, sinks and cleaners that a static analyser needs) | [source](https://arxiv.org/abs/2405.17238) |
+| A model's second opinion on each alarm | Semgrep (reports that its AI triages a large share of new findings and that users mostly agree with it) | [source](https://semgrep.dev/blog/2025/semgrep-is-confidently-handling-60-of-all-triage-for-users-without-reducing-coverage) |
+| A model's second opinion on each alarm | Datadog (labels each finding as a likely true or false positive; evaluated on the OWASP Benchmark) | [source](https://www.datadoghq.com/blog/using-llms-to-filter-out-false-positives/) |
+| A model's second opinion on each alarm | ZeroFalse, Simon Fraser University (a language model adjudicates static-analyser output enriched with flow traces) | [source](https://arxiv.org/abs/2510.02534) |
+| A model's second opinion on each alarm | Fudan University and Tencent (an industrial study of language models reducing static-analysis false alarms) | [source](https://arxiv.org/abs/2601.18844) |
+| Model-driven review of whole codebases | Anthropic Claude Security, OpenAI Codex Security (formerly Aardvark), Google Big Sleep | [source](https://www.anthropic.com/product/security) |
+| Model-driven review of whole codebases | Endor Labs AI SAST (pattern matching, dataflow analysis and several passes of model reasoning) | [source](https://www.endorlabs.com/learn/what-is-ai-sast) |
+| Fix agent with a human approval | GitHub Copilot Autofix (fix suggestions generated from the CodeQL alert and the codebase) | [source](https://docs.github.com/en/code-security/concepts/code-scanning/copilot-autofix-for-code-scanning) |
+| Fix agent with a human approval | Google DeepMind CodeMender (patches are validated automatically before a person reviews them) | [source](https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/) |
+| Fix agent with a human approval | Veracode Fix, Sonar AI CodeFix, Pixee, Mobb (fixes proposed for a developer to review) | [source](https://www.veracode.com/products/fix) |
+| Validation on labelled test programs | OWASP Benchmark Project (the benchmark scored here, with its own scoring tools) | [source](https://owasp.org/www-project-benchmark/) |
+| Validation on labelled test programs | NIST SAMATE (the Software Assurance Reference Dataset and the Static Analysis Tool Exposition) | [source](https://www.nist.gov/itl/csd/secure-systems-and-applications/samate) |
+| Validation on labelled test programs | CASTLE, Eötvös Loránd University and partners (static analysers and language models on one hand-built CWE benchmark) | [source](https://arxiv.org/abs/2503.09433) |
+| Validation on labelled test programs | CyberGym, UC Berkeley; DARPA AI Cyber Challenge (evaluation on real vulnerabilities at scale) | [source](https://rdi.berkeley.edu/blog/cybergym/) |
+| Receipts and provenance | OpenSSF Sigstore and SLSA, in-toto attestations, GitHub Artifact Attestations | [source](https://openssf.org/?p=6127) |
+| Prompt-injection guard | OWASP GenAI Security Project (prompt injection is the first risk in its list for language-model applications) | [source](https://owasp.org/projects/genai-security) |
+
+**How this project's results sit beside that work.**
+
+- *The second opinion.* Semgrep, Datadog and the ZeroFalse paper report that a language model can filter most false alarms. This project's result is the opposite: the model it measured spotted none (above). The two are not in conflict. Those results use large hosted models; this one used a small open-weights model on a laptop processor, chosen because it needs no account. What this project adds is the check itself: the same script scores any model against an answer key before its opinion is given any weight.
+- *The benchmark score.* SonarSource's engineers wrote, after tuning their own taint analyser on the OWASP Benchmark, that a perfect score on it is not enough ([post](https://community.sonarsource.com/t/tech-story-takeaways-from-building-a-sast-product-and-why-owasp-benchmark-is-not-enough/15126)). This project reached the same conclusion from the other side, by scoring near the ceiling and then failing on a real application (above).
+- *The data-flow check.* CodeSentinel's sources, sinks and cleaners are written by hand for one framework. IRIS shows that a language model can infer them for a general-purpose analyser. That is the more scalable design and the obvious next step.
+- *What is less common.* A scanner that ships with its own measured error rates, a public account of where its best score misleads, and a rule that a model's opinion cannot remove a finding.
+
 ## Try it
 
 - **In the browser:** the [live demo](https://aravindb98.github.io/codesentinelv3-website/) runs the same rules on code you paste or upload. Nothing leaves your device.

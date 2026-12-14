@@ -57,6 +57,7 @@ It is written so that a reader can open the named record and find the same value
 | Accuracy of the three-agent model pipeline | **missing** | `reports/model/` is empty until someone runs `scripts/model_review.py` with a model available |
 | How any other model would do as a second opinion | **missing** | Only one small model was scored |
 | Accuracy on real projects; accuracy in other languages | **missing** | No labelled data was used |
+| Statements about other companies' and laboratories' tools in the "Related work" sections | external-source | The linked pages, read on 14 December 2026. Vendor claims are the vendors' own and were not tested here. No figure from them is repeated |
 | Market and pricing figures in `docs/MARKET_ANALYSIS.md` and `docs/PRICING.md` | external-source and your-input | Cited analyst reports and the author's assumptions. Not results of this project |
 
 ## 4. Every headline number traces to a record
