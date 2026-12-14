@@ -1247,7 +1247,7 @@ It is written so that a reader can open the named record and find the same value
 <pre><code class="language-text">$ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1360,7 +1360,7 @@ transfers to code written by people. Section 5 is the attempt at that.</p>
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1458,13 +1458,13 @@ $ python scripts/inventory.py
 
 === 9/10  Tests
 $ python scripts/run_tests.py
-======================== 113 passed, 1 skipped in 3.66s ========================
+======================== 113 passed, 1 skipped in 3.22s ========================
 
 === 10/10  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1486,7 +1486,7 @@ HONESTY
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 10 steps passed in 40s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 10 steps passed in 34s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
@@ -2082,13 +2082,13 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 <tbody>
 <tr>
 <td>Scan code with no network, no cost, same result every time</td>
-<td>Offline rule engine: <code>codesentinel scan PATH --mock</code></td>
+<td>Offline rule engine: <code>codesentinel scan PATH</code> (the default)</td>
 <td>Python only</td>
 </tr>
 <tr>
 <td>Scan code with AI reasoning beyond fixed patterns</td>
-<td>AI pipeline: <code>codesentinel scan PATH</code></td>
-<td>An Anthropic API key</td>
+<td>AI pipeline: <code>CODESENTINEL_MODEL_BACKEND=claude-cli codesentinel scan PATH</code></td>
+<td>Claude Code signed in to your own account, or a local Ollama model. No API key. Not yet measured</td>
 </tr>
 <tr>
 <td>Keep scanned code inside your own network but still use AI</td>
@@ -2127,7 +2127,7 @@ pip install -e &quot;.[all,dev]&quot;          # everything, plus test tools
 <p>It scans a vulnerable file, runs the six evaluation configurations on a bundled dataset with the offline mock, writes and verifies provenance, shows verification catching a forged finding, and scores the router.</p>
 <p>Check the install:</p>
 <pre><code class="language-bash">codesentinel version
-codesentinel rules | tail -1         # prints: 32 rules across 6 languages.
+codesentinel rules | tail -1         # prints the number of rules and languages
 </code></pre>
 <p>For AI review, set the key and build the knowledge base index once:</p>
 <pre><code class="language-bash">export CODESENTINEL_MODEL_BACKEND=claude-cli   # headless Claude Code, signed in to your own account; no API key
@@ -2567,7 +2567,7 @@ codesentinel verify receipts.jsonl
 <p><strong>Hosted model</strong></p>
 <pre><code class="language-bash">export CODESENTINEL_MODEL_BACKEND=claude-cli   # headless Claude Code, signed in to your own account; no API key
 python -m codesentinel.rig run --dataset study/data/dataset.jsonl \
-       --out study/results/run-001 --backend anthropic --model &lt;model id&gt; --replicates 3
+       --out study/results/run-001 --backend claude-cli --replicates 3
 </code></pre>
 <p><strong>Your own model server</strong> (anything with an OpenAI-compatible endpoint, such as vLLM)</p>
 <pre><code class="language-bash">python -m codesentinel.rig run --dataset study/data/dataset.jsonl \
@@ -3300,7 +3300,7 @@ python -m codesentinel.rig verify  study/results/run-001 --dataset study/data/da
 <p><strong>Sign statements.</strong> Wrap <code>attest</code>'s output in a signature over <code>attestation_head.json</code>. The chain design needs no change.</p>
 <hr />
 <h2 id="tm-13-testing-and-quality-gates">13. Testing and quality gates</h2>
-<pre><code class="language-bash">make test                 # 79 tests
+<pre><code class="language-bash">make test                 # the whole test suite
 make rig-test             # the v3 tests only
 ruff check codesentinel tests
 </code></pre>
@@ -3382,7 +3382,10 @@ ruff check codesentinel tests
 <td>Measured by <code>--replicates</code>; pinned open weights for the repeatable arm</td>
 </tr>
 </tbody>
-</table></div></article><article class="view doc" data-view="market-analysis" hidden><a class="back" href="#docs">← All documentation</a><h1>Market analysis</h1><p>Prepared November 2026. Figures are from the public sources listed at the end and were read in November 2026. Analyst estimates disagree by a wide margin because they define the market differently; the ranges are shown as they are rather than averaged.</p>
+</table></div></article><article class="view doc" data-view="market-analysis" hidden><a class="back" href="#docs">← All documentation</a><h1>Market analysis</h1><blockquote>
+<p><strong>Planning document.</strong> The figures here are external estimates from the cited sources and the author's own assumptions. None is a measured result of this project.</p>
+</blockquote>
+<p>Prepared November 2026. Figures are from the public sources listed at the end and were read in November 2026. Analyst estimates disagree by a wide margin because they define the market differently; the ranges are shown as they are rather than averaged.</p>
 <h2 id="ma-1-summary">1. Summary</h2>
 <ul>
 <li>Application security testing is a multi-billion dollar market growing at double-digit rates. Static analysis is its largest testing segment in one analyst's breakdown.</li>

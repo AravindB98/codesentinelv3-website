@@ -50,7 +50,7 @@ $ python scripts/reproduce.py
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -148,13 +148,13 @@ $ python scripts/inventory.py
 
 === 9/10  Tests
 $ python scripts/run_tests.py
-======================== 113 passed, 1 skipped in 3.66s ========================
+======================== 113 passed, 1 skipped in 3.22s ========================
 
 === 10/10  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -176,7 +176,7 @@ HONESTY
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 10 steps passed in 40s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 10 steps passed in 34s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 ```
 
