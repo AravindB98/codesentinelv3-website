@@ -1,5 +1,5 @@
 {
- "code_commit": "ce37784+uncommitted",
+ "code_commit": "50e298e+uncommitted",
  "rules_by_language": {
   "go": 4,
   "java": 4,
@@ -14,7 +14,10 @@
   "python_rules": 15,
   "rules_other_languages": 21,
   "cwes_covered": 15,
-  "pattern_passages": 36,
-  "agent_cases": 14
+  "pattern_passages": 42,
+  "agent_cases": 14,
+  "data_flow_rules": 11,
+  "data_flow_cwes": 11,
+  "python_cwes_covered": 17
  }
 }

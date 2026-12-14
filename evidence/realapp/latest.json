@@ -1,0 +1,114 @@
+{
+ "utc": "2026-12-14T23:27:44Z",
+ "code_commit": "50e298e+uncommitted",
+ "application": {
+  "repo": "https://github.com/we45/Vulnerable-Flask-App",
+  "commit": "b6a4f97afd466e83e1f60781494252dec1c37039",
+  "file": "app/app.py"
+ },
+ "kind": "script-output",
+ "labelled": false,
+ "line_rules_alone": [
+  {
+   "line": 63,
+   "rule": "CS-PY-SECRET",
+   "cwe": "CWE-798"
+  },
+  {
+   "line": 97,
+   "rule": "CS-PY-TLS",
+   "cwe": "CWE-295"
+  },
+  {
+   "line": 141,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328"
+  },
+  {
+   "line": 261,
+   "rule": "CS-PY-SQLI-BUILD",
+   "cwe": "CWE-89"
+  },
+  {
+   "line": 295,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330"
+  },
+  {
+   "line": 319,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330"
+  },
+  {
+   "line": 329,
+   "rule": "CS-PY-YAML",
+   "cwe": "CWE-502"
+  },
+  {
+   "line": 339,
+   "rule": "CS-PY-FLASKDEBUG",
+   "cwe": "CWE-489"
+  }
+ ],
+ "with_data_flow": [
+  {
+   "line": 63,
+   "rule": "CS-PY-SECRET",
+   "cwe": "CWE-798"
+  },
+  {
+   "line": 97,
+   "rule": "CS-PY-TLS",
+   "cwe": "CWE-295"
+  },
+  {
+   "line": 114,
+   "rule": "CS-PY-TAINT-XSS",
+   "cwe": "CWE-79"
+  },
+  {
+   "line": 141,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328"
+  },
+  {
+   "line": 261,
+   "rule": "CS-PY-SQLI-BUILD",
+   "cwe": "CWE-89"
+  },
+  {
+   "line": 265,
+   "rule": "CS-PY-TAINT-SQL",
+   "cwe": "CWE-89"
+  },
+  {
+   "line": 295,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330"
+  },
+  {
+   "line": 319,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330"
+  },
+  {
+   "line": 329,
+   "rule": "CS-PY-YAML",
+   "cwe": "CWE-502"
+  },
+  {
+   "line": 339,
+   "rule": "CS-PY-FLASKDEBUG",
+   "cwe": "CWE-489"
+  }
+ ],
+ "dismissed_by_data_flow": [],
+ "claims": {
+  "lines": 339,
+  "line_rule_findings": 8,
+  "findings": 10,
+  "data_flow_findings": 2,
+  "dismissed": 0,
+  "yaml_line": 329
+ }
+}

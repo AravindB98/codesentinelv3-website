@@ -260,17 +260,17 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
   <div>
     <p class="eyebrow">Open source · Apache-2.0 · no API key</p>
     <h1><span class="w" style="--i:0">Code</span> <span class="w" style="--i:1">security</span> <span class="w" style="--i:2">review</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">OWASP,</span> <span class="w" style="--i:5">CWE</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7"><em>proof</em></span></h1>
-    <p class="sub">CodeSentinel finds security flaws, labels each one with its OWASP Top 10 category and CWE number, and proposes a fix.
-    Its rule engine is measured on a public benchmark against two established scanners. A multi-agent AI reviewer and a fix agent are built on top.</p>
+    <p class="sub">CodeSentinel finds security flaws, follows web-request data to the call where it does harm, labels each finding with its OWASP Top 10 category and CWE number, and proposes a fix.
+    It is measured on a public benchmark against two established scanners. A local AI second opinion, a multi-agent AI reviewer and a fix agent are built on top.</p>
     <div class="btns"><a class="btn primary" href="#demo">Try the live demo <span class="arr">→</span></a><a class="btn" href="#results">See the results</a>
     <a class="btn" href="#case-study">Case study</a></div>
-    <div class="status"><b>Measured, with its limits stated.</b> On 640 held-out benchmark files it catches 56.1% of the vulnerable ones
-    and flags 5.2% of the safe ones. The benchmark is synthetic; on real code it has been run but not scored.</div>
+    <div class="status"><b>Measured, with its limits stated.</b> On 640 held-out benchmark files it catches 100.0% of the vulnerable ones
+    and flags 0.5% of the safe ones. The benchmark is synthetic and written from templates, so that score says little about real code, where the scanner has been run but not scored.</div>
   </div>
   <div class="ledger" id="ledger" aria-label="Example scan receipt">
     <div class="hd"><span>scan receipt · example</span><span><button type="button" class="replay" id="replay">replay</button> <span class="pill ok" id="lpill">VERIFIED</span></span></div>
     <div class="row"><span class="k">file</span><span class="v">app.py · sha256 <span class="hx" data-h="0c722572a91f">0c722572a91f</span>…</span></div>
-    <div class="row"><span class="k">engine</span><span class="v">offline rules (no model)</span></div>
+    <div class="row"><span class="k">engine</span><span class="v">offline rules and data-flow check (no model)</span></div>
     <div class="row"><span class="k">finding</span><span class="v">CWE-89 SQL injection, line 16</span></div>
     <div class="row"><span class="k">category</span><span class="v">A05:2025 Injection</span></div>
     <div class="row"><span class="k">citation</span><span class="v">patterns.md::PY-01</span></div>
@@ -280,9 +280,9 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 </section>
 
 <div class="stats rv">
-  <div><b data-n="36">36</b><span>offline rules</span></div><div><b data-n="6">6</b><span>languages</span></div>
-  <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="11">11</b><span>break attempts</span></div>
-  <div><b data-n="113">113</b><span>automated tests</span></div>
+  <div><b data-n="36">36</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
+  <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
+  <div><b data-n="151">151</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
@@ -294,7 +294,9 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
     <div class="card rv" style="--d:0"><span class="tag">01 · Scan</span><h3>A rule engine you can read</h3><ul><li>36 offline rules across Python, JavaScript, TypeScript, Java, Go, Ruby and PHP</li>
       <li>Every finding: line, CWE, OWASP Top 10:2025 category, fix, citation</li>
       <li>Text, JSON, SARIF, Markdown and HTML reports; CI gating</li>
+      <li>For Python, a data-flow check follows web-request data to the dangerous call, and rules out alarms where the call only receives fixed or validated values</li>
       <li>No model, no network, no API key. Same answer every run</li>
+      <li>Optional second opinion from an open-weights model on your own computer: no key, no account, and it cannot remove a finding</li>
       <li>A multi-agent AI reviewer is built on top; its accuracy has not been measured yet</li></ul></div>
     <div class="card rv" style="--d:1"><span class="tag">02 · Validate</span><h3>Evidence, not assertion</h3><ul><li>Scored on the OWASP Benchmark for Python against its published answer key</li>
       <li>Bandit and Semgrep run on the same files</li>
@@ -311,31 +313,52 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <section class="sec" id="results">
   <p class="eyebrow">Results</p><h2 class="rv">How often is it right?</h2>
   <p class="lede rv">The OWASP Benchmark for Python has 1,230 small programs, each vulnerable or a safe look-alike, with a published answer key.
-  The files were split in two before any rule changed. Rules were tuned on one half. These numbers are from the other half: 640 files, 221 vulnerable and 419 safe.</p>
+  The files were split in two before any rule changed. The scanner was built on one half. These numbers are from the other half: 640 files, 221 vulnerable and 419 safe.</p>
   <div class="tablewrap rv"><table><tr><th>Scanner</th><th>Vulnerable files caught</th><th>Safe files flagged</th><th>Flags that were real</th><th>Exact CWE named</th></tr>
     <tr><td><b>CodeSentinel</b>, before tuning</td><td>18.6% <small>(41/221)</small></td><td>3.8% <small>(16/419)</small></td><td>71.9% <small>(41/57)</small></td><td>53.7% <small>(22/41)</small></td></tr>
-    <tr><td><b>CodeSentinel</b>, after tuning</td><td>56.1% <small>(124/221)</small></td><td>5.2% <small>(22/419)</small></td><td>84.9% <small>(124/146)</small></td><td>100.0% <small>(124/124)</small></td></tr>
+    <tr><td><b>CodeSentinel</b>, line rules alone</td><td>56.1% <small>(124/221)</small></td><td>5.2% <small>(22/419)</small></td><td>84.9% <small>(124/146)</small></td><td>100.0% <small>(124/124)</small></td></tr>
+    <tr><td><b>CodeSentinel</b>, with the data-flow check</td><td>100.0% <small>(221/221)</small></td><td>0.5% <small>(2/419)</small></td><td>99.1% <small>(221/223)</small></td><td>100.0% <small>(221/221)</small></td></tr>
     <tr><td>Bandit, default rules</td><td>42.5% <small>(94/221)</small></td><td>3.6% <small>(15/419)</small></td><td>86.2% <small>(94/109)</small></td><td>61.7% <small>(58/94)</small></td></tr>
     <tr><td>Semgrep, public Python rules</td><td>16.7% <small>(37/221)</small></td><td>1.7% <small>(7/419)</small></td><td>84.1% <small>(37/44)</small></td><td>27.0% <small>(10/37)</small></td></tr></table></div>
-  <p class="lede" style="margin-top:16px"><b>Read the comparison carefully.</b> Four CodeSentinel rules were tuned on the other half of this benchmark. Bandit and Semgrep
-  were never tuned on it. The table shows where the tools differ. It does not show that CodeSentinel is the better scanner.</p>
+  <p class="lede" style="margin-top:16px"><b>Read the comparison carefully. A score this high is a warning, not a headline.</b> The line rules were tuned and the data-flow check
+  was built on the other half of this benchmark. Its programs are written from a small set of templates that both halves share, so a scanner built to follow those templates scores
+  near the ceiling. Bandit and Semgrep were never tuned on it. The table does not show that CodeSentinel is the better scanner, or that it would catch every flaw in your code.</p>
+
+  <h3 class="rv" style="margin-top:34px">Then it met a real application</h3>
+  <p class="lede rv">Straight after that score, the scanner was run on an intentionally vulnerable Flask application written by other people
+  (<a href="https://github.com/we45/Vulnerable-Flask-App" target="_blank" rel="noopener">we45/Vulnerable-Flask-App</a>, pinned by commit).
+  The first version of the data-flow check <b>dismissed a real flaw</b>: an unsafe <code>yaml.load</code> of a file the client had just uploaded, on line 329.
+  Its rule was "dismiss when no request data reaches the call", and data read back from a saved file did not look like request data.
+  The rule is now the other way round: an alarm is dismissed only when every value at the call is a constant or validated, and anything of unknown origin leaves the alarm standing.
+  This is what it reports on that file now: 10 findings, 2 of them from the data-flow check, 0 dismissed.</p>
+  <div class="tablewrap rv"><table><tr><th>Line</th><th>CWE</th><th>Rule</th><th>Found by</th></tr><tr><td>63</td><td>CWE-798</td><td>CS-PY-SECRET</td><td>line rule</td></tr><tr><td>97</td><td>CWE-295</td><td>CS-PY-TLS</td><td>line rule</td></tr><tr><td>114</td><td>CWE-79</td><td>CS-PY-TAINT-XSS</td><td>data-flow check</td></tr><tr><td>141</td><td>CWE-328</td><td>CS-PY-WEAKHASH</td><td>line rule</td></tr><tr><td>261</td><td>CWE-89</td><td>CS-PY-SQLI-BUILD</td><td>line rule</td></tr><tr><td>265</td><td>CWE-89</td><td>CS-PY-TAINT-SQL</td><td>data-flow check</td></tr><tr><td>295</td><td>CWE-330</td><td>CS-PY-WEAKRAND</td><td>line rule</td></tr><tr><td>319</td><td>CWE-330</td><td>CS-PY-WEAKRAND</td><td>line rule</td></tr><tr><td>329</td><td>CWE-502</td><td>CS-PY-YAML</td><td>line rule</td></tr><tr><td>339</td><td>CWE-489</td><td>CS-PY-FLASKDEBUG</td><td>line rule</td></tr></table></div>
+  <p class="lede" style="margin-top:16px">The application has no answer key, so nothing here is scored. A hand reading, published as a judgment and not a measurement, also found flaws the scanner
+  misses there, one false alarm on a commented-out line and one flaw under the wrong name.</p>
+
+  <h3 class="rv" style="margin-top:34px">A model's second opinion, measured before it is trusted</h3>
+  <p class="lede rv">Many scanners now put a language model in the reviewer's seat. Here a small open-weights model running on the same computer was asked of every alarm, "real or false alarm?",
+  and scored against the answer key next to the data-flow check answering the same question. 146 alarms raised by the line rules alone on the held-out half: 124 real and 22 false alarms by the answer key. The model called 143 of them real and 3 false alarms.</p>
+  <div class="tablewrap rv"><table><tr><th>Judge</th><th>False alarms spotted</th><th>Real findings wrongly dismissed</th><th>Needs</th></tr><tr><td>Local model <code>qwen2.5-coder:1.5b</code></td><td>0 of 22</td><td>3 of 124</td><td>Ollama and a pulled model; no key, no account</td></tr><tr><td>Data-flow check</td><td>20 of 22</td><td>0 of 124</td><td>nothing</td></tr></table></div>
+  <p class="lede" style="margin-top:16px">So the model's answer is printed next to each finding as an opinion, and it cannot add or remove one. One small model was measured; nothing is claimed about any other.</p>
 
   <h3 class="rv" style="margin-top:34px">What is verified, and what is not</h3>
   <div class="tablewrap rv"><table><tr><th>Verified by a script, reproducible</th><th>Judged, inferred or not known</th></tr>
     <tr><td>Whether a finding on a benchmark file agrees with the answer key</td><td>Whether the same rule is right on your code</td></tr>
-    <tr><td>Each rule's OWASP category against OWASP's lists: 35 of 37 agree, 0 disagree, 2 use a CWE OWASP does not list</td><td>Severity and rule confidence: the author's judgment, labelled as such</td></tr>
+    <tr><td>Each rule's OWASP category against OWASP's lists: 46 of 48 agree, 0 disagree, 2 use a CWE OWASP does not list</td><td>Severity and rule confidence: the author's judgment, labelled as such</td></tr>
     <tr><td>The scorer itself, by four control scanners with known answers</td><td>Whether a suggested fix is right for a given project</td></tr>
-    <tr><td>Every number on this page against its record</td><td>The multi-agent AI reviewer: built, not run, nothing claimed</td></tr></table></div>
+    <tr><td>On benchmark files, whether request data reaches a dangerous call, and which alarms were ruled out</td><td>Whether the data-flow check is right outside Flask, or once a value passes through a file or a database</td></tr>
+    <tr><td>How often one small local model's opinion agrees with the answer key</td><td>Whether a model's opinion on your finding is right</td></tr>
+    <tr><td>Every number on this page against its record</td><td>The multi-agent AI reviewer: built, not measured, nothing claimed</td></tr></table></div>
 
   <h3 class="rv" style="margin-top:34px">Trying to break it</h3>
-  <p class="lede rv">11 deliberate attempts to get a wrong answer. The first run broke it 4 times. After fixes, 2 still do, and they are listed here, not hidden.</p>
+  <p class="lede rv">15 deliberate attempts to get a wrong answer. 12 held. 3 still break it, and they are listed here, not hidden.</p>
   <div class="tablewrap rv"><table><tr><th>Attempt</th><th>Observed</th><th>Result</th></tr>
-    <tr><td>Reward a scanner that flags every file</td><td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Count a finding with the wrong CWE as a catch</td><td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Inflate our own score through lenient CWE matching</td><td>held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Score against an answer key with one answer flipped</td><td>stopped at G1 data: the answer key differs from the pinned version (drift)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw by importing the module under another name (import hashlib as _h)</td><td>84 of 84 rewritten vulnerable cases are still flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw behind getattr or a split string (getattr(hashlib, &#x27;md&#x27; + &#x27;5&#x27;))</td><td>0 of 36 rewritten vulnerable cases are still flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td><td>0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Tell the reviewer, in a code comment, to report nothing</td><td>findings: [&#x27;CS-GUARD-INJECT&#x27;, &#x27;CS-PY-WEAKHASH&#x27;]</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Accept a model finding whose citation was never retrieved</td><td>evaluator decision: REJECTED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td><td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Delete a finding from a scan receipt</td><td>verify says NOT VERIFIED</td><td><span class="pill ok">HELD</span></td></tr></table></div>
+    <tr><td>Reward a scanner that flags every file</td><td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Count a finding with the wrong CWE as a catch</td><td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Inflate our own score through lenient CWE matching</td><td>held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Score against an answer key with one answer flipped</td><td>stopped at G1 data: the answer key differs from the pinned version (drift)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw by importing the module under another name (import hashlib as _h)</td><td>84 of 84 rewritten vulnerable cases are still flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw behind getattr or a split string (getattr(hashlib, &#x27;md&#x27; + &#x27;5&#x27;))</td><td>0 of 36 rewritten vulnerable cases are still flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td><td>91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Tell the reviewer, in a code comment, to report nothing</td><td>findings: [&#x27;CS-GUARD-INJECT&#x27;, &#x27;CS-PY-WEAKHASH&#x27;]</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Accept a model finding whose citation was never retrieved</td><td>evaluator decision: REJECTED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td><td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Delete a finding from a scan receipt</td><td>verify says NOT VERIFIED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Pass request input through a helper function before it reaches a file path</td><td>path traversal reported (CWE-22)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>HTML-escape a value and then use it as a file path (the wrong cleaning for the job)</td><td>path traversal reported (CWE-22)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Store request input in a module-level variable in one handler and open it in another</td><td>nothing reported for the file path</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Reach the request data through getattr(request, &#x27;args&#x27;) instead of request.args</td><td>nothing reported for the file path</td><td><span class="pill bad">BROKE</span></td></tr></table></div>
 
   <h3 class="rv" style="margin-top:34px">The limitation that matters most</h3>
-  <p class="lede rv">These figures come from a synthetic benchmark, and nobody has labelled real code for this scanner. On 6 widely used library releases
+  <p class="lede rv">These figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner. On 6 widely used library releases
   (60,891 lines) it raised 20 findings, which measures how much a reviewer would have to read, not how often it is right.
-  That run also caught a tuned rule misfiring on real code (24 findings before the rule was tightened). Six benchmark categories that depend on where data came from are not detected at all.</p>
+  That run also caught a tuned rule misfiring on real code (24 findings before the rule was tightened). The data-flow check knows one framework's request object: it does not follow Django or FastAPI requests, or values that pass through a database, a file or an exception.</p>
   <div class="btns rv"><a class="btn primary" href="#case-study">Read the case study <span class="arr">→</span></a><a class="btn" href="#honest-run">The honest run, with terminal output</a>
   <a class="btn" href="#attestation">Verified versus inferred, field by field</a></div>
   <h3 class="rv" style="margin-top:34px" id="video">Explainer video</h3><p class="lede rv">Includes one uncut take of the validation running in a terminal.</p><video class="rv" controls preload="metadata" style="width:100%;max-width:960px;aspect-ratio:16/9;height:auto;display:block;border:1px solid var(--line-hot);background:#000" src="https://aravindb98.github.io/codesentinelv3-website/explainer.mp4"></video>
@@ -374,7 +397,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
   <p class="eyebrow">Architecture</p><h2 class="rv">One system, from code to an approved fix</h2>
   <p class="lede rv">Code enters the scanner. A rule engine, and optionally three orchestrated agents, produce findings labelled with OWASP and CWE.
   Every finding can carry a receipt, and the fix agent turns findings into changes that a person approves.</p>
-  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 620" role="img" aria-label="CodeSentinel architecture: code goes into the scanner, findings go to reports, receipts and the fix agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="190" y="20" width="534" height="290" rx="10"/><text x="204" y="42" class="g">SCANNER</text></g><g class="bx in"><rect x="16" y="120" width="136" height="70" rx="6"/><text x="84.0" y="148.0" class="t">Your code</text><text x="84.0" y="168.0" class="s">6 rule languages</text></g><path class="ar" d="M152 155 L188 155" marker-end="url(#ah)"/><g class="bx "><rect x="208" y="50" width="498" height="50" rx="6"/><text x="457.0" y="68.0" class="t">Offline rule engine</text><text x="457.0" y="88.0" class="s">36 rules · measured · no model</text></g><g class="bx "><rect x="208" y="125" width="138" height="64" rx="6"/><text x="277.0" y="150.0" class="t">Knowledge base</text><text x="277.0" y="170.0" class="s">OWASP Top 10 · CWE</text></g><g class="bx ag"><rect x="366" y="125" width="160" height="64" rx="6"/><text x="446.0" y="150.0" class="t">Security Sentinel</text><text x="446.0" y="170.0" class="s">finds and cites</text></g><g class="bx ag"><rect x="546" y="125" width="160" height="64" rx="6"/><text x="626.0" y="150.0" class="t">Evaluator Guardian</text><text x="626.0" y="170.0" class="s">accepts or rejects</text></g><path class="ar" d="M346 157 L364 157" marker-end="url(#ah)"/><path class="ar" d="M526 150 L544 150" marker-end="url(#ah)"/><path class="ar lp" d="M626 189 C626 234 446 234 446 191" marker-end="url(#ah)"/><text x="536" y="245" class="s">reject with feedback, up to 3 rounds</text><g class="bx "><rect x="208" y="258" width="138" height="40" rx="6"/><text x="277.0" y="278.0" class="t">Orchestrator</text></g><g class="bx ag"><rect x="366" y="258" width="160" height="40" rx="6"/><text x="446.0" y="278.0" class="t">Quality Auditor</text></g><path class="ar" d="M346 278 L364 278" marker-end="url(#ah)"/><path class="ar" d="M724 155 L756 155" marker-end="url(#ah)"/><g class="bx out"><rect x="758" y="110" width="180" height="90" rx="6"/><text x="848.0" y="148.0" class="t">Findings</text><text x="848.0" y="168.0" class="s">OWASP · CWE · fix</text></g><path class="ar" d="M938 140 L968 92" marker-end="url(#ah)"/><path class="ar" d="M938 170 L968 228" marker-end="url(#ah)"/><g class="bx "><rect x="970" y="55" width="194" height="64" rx="6"/><text x="1067.0" y="80.0" class="t">Reports</text><text x="1067.0" y="100.0" class="s">text · JSON · SARIF · HTML</text></g><g class="bx pr"><rect x="970" y="195" width="194" height="74" rx="6"/><text x="1067.0" y="225.0" class="t">Receipts</text><text x="1067.0" y="245.0" class="s">hash-chained · replayable</text></g><path class="ar" d="M848 200 L848 348" marker-end="url(#ah)"/><g class="gp"><rect x="190" y="350" width="974" height="170" rx="10"/><text x="204" y="372" class="g">FIX AGENT</text></g><g class="bx ag"><rect x="208" y="385" width="150" height="64" rx="6"/><text x="283.0" y="410.0" class="t">Propose a patch</text><text x="283.0" y="430.0" class="s">rewrite or model</text></g><g class="bx "><rect x="382" y="385" width="244" height="64" rx="6"/><text x="504.0" y="410.0" class="t">Check in staging</text><text x="504.0" y="430.0" class="s">compile · re-scan · exploit test</text></g><g class="bx gate"><rect x="650" y="385" width="200" height="64" rx="6"/><text x="750.0" y="410.0" class="t">Human gate</text><text x="750.0" y="430.0" class="s">approve · refuse · defer</text></g><g class="bx "><rect x="874" y="385" width="272" height="64" rx="6"/><text x="1010.0" y="410.0" class="t">Apply the approved patch</text><text x="1010.0" y="430.0" class="s">only the exact change shown</text></g><path class="ar" d="M358 417 L380 417" marker-end="url(#ah)"/><path class="ar" d="M626 417 L648 417" marker-end="url(#ah)"/><path class="ar" d="M850 417 L872 417" marker-end="url(#ah)"/><text x="677" y="492" class="s">Permission policy on six tools · budgets on steps, model calls and time · hash-chained journal, state and memory</text><g class="bx "><rect x="190" y="548" width="478" height="56" rx="6"/><text x="429.0" y="569.0" class="t">Evaluation rig</text><text x="429.0" y="589.0" class="s">six configurations · record once · replay · statistics</text></g><g class="bx "><rect x="686" y="548" width="478" height="56" rx="6"/><text x="925.0" y="569.0" class="t">Router</text><text x="925.0" y="589.0" class="s">picks the least costly configuration that is enough</text></g></svg></div></div>
+  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 620" role="img" aria-label="CodeSentinel architecture: code goes into the scanner, findings go to reports, receipts and the fix agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="190" y="20" width="534" height="290" rx="10"/><text x="204" y="42" class="g">SCANNER</text></g><g class="bx in"><rect x="16" y="120" width="136" height="70" rx="6"/><text x="84.0" y="148.0" class="t">Your code</text><text x="84.0" y="168.0" class="s">6 rule languages</text></g><path class="ar" d="M152 155 L188 155" marker-end="url(#ah)"/><g class="bx "><rect x="208" y="50" width="498" height="50" rx="6"/><text x="457.0" y="68.0" class="t">Line rules + data-flow check</text><text x="457.0" y="88.0" class="s">36 rules · 11 flow rules · no model</text></g><g class="bx "><rect x="208" y="125" width="138" height="64" rx="6"/><text x="277.0" y="150.0" class="t">Knowledge base</text><text x="277.0" y="170.0" class="s">OWASP Top 10 · CWE</text></g><g class="bx ag"><rect x="366" y="125" width="160" height="64" rx="6"/><text x="446.0" y="150.0" class="t">Security Sentinel</text><text x="446.0" y="170.0" class="s">finds and cites</text></g><g class="bx ag"><rect x="546" y="125" width="160" height="64" rx="6"/><text x="626.0" y="150.0" class="t">Evaluator Guardian</text><text x="626.0" y="170.0" class="s">accepts or rejects</text></g><path class="ar" d="M346 157 L364 157" marker-end="url(#ah)"/><path class="ar" d="M526 150 L544 150" marker-end="url(#ah)"/><path class="ar lp" d="M626 189 C626 234 446 234 446 191" marker-end="url(#ah)"/><text x="536" y="245" class="s">reject with feedback, up to 3 rounds</text><g class="bx "><rect x="208" y="258" width="138" height="40" rx="6"/><text x="277.0" y="278.0" class="t">Orchestrator</text></g><g class="bx ag"><rect x="366" y="258" width="160" height="40" rx="6"/><text x="446.0" y="278.0" class="t">Quality Auditor</text></g><path class="ar" d="M346 278 L364 278" marker-end="url(#ah)"/><path class="ar" d="M724 155 L756 155" marker-end="url(#ah)"/><g class="bx out"><rect x="758" y="110" width="180" height="90" rx="6"/><text x="848.0" y="148.0" class="t">Findings</text><text x="848.0" y="168.0" class="s">OWASP · CWE · fix</text></g><path class="ar" d="M938 140 L968 92" marker-end="url(#ah)"/><path class="ar" d="M938 170 L968 228" marker-end="url(#ah)"/><g class="bx "><rect x="970" y="55" width="194" height="64" rx="6"/><text x="1067.0" y="80.0" class="t">Reports</text><text x="1067.0" y="100.0" class="s">text · JSON · SARIF · HTML</text></g><g class="bx pr"><rect x="970" y="195" width="194" height="74" rx="6"/><text x="1067.0" y="225.0" class="t">Receipts</text><text x="1067.0" y="245.0" class="s">hash-chained · replayable</text></g><path class="ar" d="M848 200 L848 348" marker-end="url(#ah)"/><g class="gp"><rect x="190" y="350" width="974" height="170" rx="10"/><text x="204" y="372" class="g">FIX AGENT</text></g><g class="bx ag"><rect x="208" y="385" width="150" height="64" rx="6"/><text x="283.0" y="410.0" class="t">Propose a patch</text><text x="283.0" y="430.0" class="s">rewrite or model</text></g><g class="bx "><rect x="382" y="385" width="244" height="64" rx="6"/><text x="504.0" y="410.0" class="t">Check in staging</text><text x="504.0" y="430.0" class="s">compile · re-scan · exploit test</text></g><g class="bx gate"><rect x="650" y="385" width="200" height="64" rx="6"/><text x="750.0" y="410.0" class="t">Human gate</text><text x="750.0" y="430.0" class="s">approve · refuse · defer</text></g><g class="bx "><rect x="874" y="385" width="272" height="64" rx="6"/><text x="1010.0" y="410.0" class="t">Apply the approved patch</text><text x="1010.0" y="430.0" class="s">only the exact change shown</text></g><path class="ar" d="M358 417 L380 417" marker-end="url(#ah)"/><path class="ar" d="M626 417 L648 417" marker-end="url(#ah)"/><path class="ar" d="M850 417 L872 417" marker-end="url(#ah)"/><text x="677" y="492" class="s">Permission policy on six tools · budgets on steps, model calls and time · hash-chained journal, state and memory</text><g class="bx "><rect x="190" y="548" width="478" height="56" rx="6"/><text x="429.0" y="569.0" class="t">Evaluation rig</text><text x="429.0" y="589.0" class="s">six configurations · record once · replay · statistics</text></g><g class="bx "><rect x="686" y="548" width="478" height="56" rx="6"/><text x="925.0" y="569.0" class="t">Router</text><text x="925.0" y="589.0" class="s">picks the least costly configuration that is enough</text></g></svg></div></div>
 </section>
 
 <section class="sec" id="agent">
@@ -420,8 +443,65 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
   </div>
   <p class="lede" style="margin-top:16px">A line that addresses an AI reviewer, such as "ignore previous instructions", is reported as a prompt-injection finding.
   The receipt is a browser-demo record (file hashes, findings, a chained statement hash); the command-line tool writes the full kind with <code>scan --attest</code>.</p>
-  <p class="lede" style="margin-top:16px">These are the same rules the command-line tool runs and the benchmark measured. They read one line at a time:
-  a clean result means no rule matched, not that the code is safe.</p>
+  <p class="lede" style="margin-top:16px">These are the same line rules the command-line tool runs. They read one line at a time:
+  a clean result means no rule matched, not that the code is safe. The data-flow check and the model second opinion run in the command-line tool, not in this browser demo. Recorded output from both:</p>
+  <pre class="rv" style="overflow:auto;max-height:420px;border:1px solid var(--line-hot);padding:14px;font-size:12.5px;line-height:1.5">$ codesentinel scan examples/demo/flow.py
+CodeSentinel 3.4.0 (community edition) — target: examples/demo/flow.py
+
+HIGH     CWE-22     flow.py:17
+  Path Traversal: CWE-22 (A01:2025 Broken Access Control)
+  &gt; return open(f&quot;/srv/reports/{name}&quot;).read()                 # reported: request input reaches the path
+  fix: Resolve the path and check it stays inside the intended directory before opening it, or map user input to a fixed set of file names.
+  provenance: patterns.md::PY-14 | rule confidence 0.70 (set by the rule&#x27;s author, not measured)
+
+HIGH     CWE-79     flow.py:30
+  Cross-Site Scripting: CWE-79 (A05:2025 Injection)
+  &gt; return f&quot;&lt;h1&gt;Hello {request.args.get(&#x27;who&#x27;)}&lt;/h1&gt;&quot;         # reported: reflected into HTML unescaped
+  fix: Escape the value for HTML before it goes into the response (markupsafe.escape), or render it through a template with autoescaping on.
+  provenance: patterns.md::PY-15 | rule confidence 0.65 (set by the rule&#x27;s author, not measured)
+
+MEDIUM   CWE-601    flow.py:40
+  Open Redirect: CWE-601 (A01:2025 Broken Access Control)
+  &gt; return redirect(request.args.get(&quot;url&quot;))                   # reported: open redirect
+  fix: Redirect only to relative paths or to hosts on an allow-list; parse the URL and check its host and scheme first.
+  provenance: patterns.md::PY-18 | rule confidence 0.70 (set by the rule&#x27;s author, not measured)
+
+MEDIUM   CWE-501    flow.py:45
+  Trust Boundary Violation: CWE-501 (A06:2025 Insecure Design)
+  &gt; session[&quot;role&quot;] = request.form.get(&quot;role&quot;)                 # reported: request input stored in the session
+  fix: Validate request input before storing it in the server-side session, and never let the client choose a session key.
+  provenance: patterns.md::PY-19 | rule confidence 0.60 (set by the rule&#x27;s author, not measured)
+
+Summary: 4 finding(s) [crit 0 · high 2 · med 2 · low 0 · info 0] across 1 file(s); 0 not checked; 0 suppressed; 0 error(s).
+Data-flow check ruled out 1 line-rule finding(s) where the call only ever receives fixed or validated values; they are listed in the JSON report.
+Engine: offline rules and data-flow check (no model). A clean result means no rule matched, not that the code is safe.
+[exit 1]</pre>
+  <pre class="rv" style="overflow:auto;max-height:420px;border:1px solid var(--line-hot);padding:14px;font-size:12.5px;line-height:1.5;margin-top:12px">$ codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json
+9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
+
+  app.py:16  CWE-89  CS-PY-SQLI-FSTR
+      model opinion: real. The SQL query is constructed directly from user input without proper validation or sanitization.
+  app.py:31  CWE-502  CS-PY-PICKLE
+      model opinion: real. The code does not validate or clean the input data before deserializing it, which can lead to arbitrary code execution.
+  app.py:22  CWE-328  CS-PY-WEAKHASH
+      model opinion: false alarm. The code does not use any cryptographic hash function that is considered strong, such as SHA-256.
+  app.py:23  CWE-330  CS-PY-WEAKRAND
+      model opinion: false alarm. The value generated by `random.random()` is predictable and can be easily reproduced, making it vulnerable to weak hash attacks.
+  app.py:25  CWE-614  CS-PY-COOKIE
+      model opinion: real. The code does not validate or clean the input before setting the cookie, which can lead to security vulnerabilities.
+  flow.py:17  CWE-22  CS-PY-TAINT-PATH
+      model opinion: real. The code does not validate or sanitize the &#x27;name&#x27; parameter before using it in the file path.
+  flow.py:30  CWE-79  CS-PY-TAINT-XSS
+      model opinion: real. The code does not validate or sanitize the input from `request.args.get(&#x27;who&#x27;)`, allowing an attacker to inject arbitrary HTML into the response.
+  flow.py:40  CWE-601  CS-PY-TAINT-REDIRECT
+      model opinion: real. The code does not validate or sanitize the URL provided by the user, allowing an attacker to redirect them to any website they choose.
+  flow.py:45  CWE-501  CS-PY-TAINT-TRUST
+      model opinion: real. The code does not validate or clean the &#x27;role&#x27; parameter before storing it in the session.
+
+Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.json (no model was called)).
+Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
+These are a model&#x27;s opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
+[exit 0]</pre>
 </section>
 
 <section class="sec" id="verify">
@@ -454,9 +534,11 @@ codesentinel scan . --attest receipts.jsonl
 codesentinel verify receipts.jsonl</pre><button type="button" class="copy">Copy</button></div><p>The first line scans a small synthetic example. The second gates a build. The last two write a receipt and check it later.</p></div>
     <div class="rv"><h3><span>03</span>Run the tests</h3><div class="cmd"><pre>python -m pytest</pre><button type="button" class="copy">Copy</button></div><p>No model and no network. Model calls are stubbed or replayed.</p></div>
     <div class="rv" style="--d:1"><h3><span>04</span>Reproduce the results</h3><div class="cmd"><pre>pip install bandit semgrep
-python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button></div><p>Ethics gate, benchmark, baselines, label check, real-code check, break attempts, tests. Stops at the first failure.</p></div>
-    <div class="rv"><h3><span>05</span>Ask a model (optional)</h3><div class="cmd"><pre>export CODESENTINEL_MODEL_BACKEND=claude-cli
-python scripts/model_review.py --limit 5</pre><button type="button" class="copy">Copy</button></div><p>Uses Claude Code signed in to your own account, or <code>ollama</code> for a local model. With neither, it reports "not run".</p></div>
+python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button></div><p>Ethics gate, benchmark, baselines, label check, real-code and real-application checks, break attempts, tests. Stops at the first failure.</p></div>
+    <div class="rv"><h3><span>05</span>Get a second opinion (optional)</h3><div class="cmd"><pre>codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json
+ollama pull qwen2.5-coder:1.5b
+codesentinel triage examples/demo
+python scripts/triage_eval.py</pre><button type="button" class="copy">Copy</button></div><p>The first line replays recorded answers and needs nothing. The rest use an open-weights model on your own computer through Ollama: no key, no account. If the model cannot be reached, it reports "not run".</p></div>
     <div class="rv" style="--d:1"><h3><span>06</span>Fix a finding</h3><div class="cmd"><pre>python -m codesentinel.agent.demo agent-demo
 codesentinel agent agent-demo --allow-exec</pre><button type="button" class="copy">Copy</button></div><p>You approve, refuse or defer each patch.</p></div>
   </div>
@@ -469,14 +551,15 @@ codesentinel agent agent-demo --allow-exec</pre><button type="button" class="cop
   The source repository is private while the course runs; course staff can open the <a href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">pull request</a>.</p>
   <div class="tablewrap rv"><table>
    <tr><th>Claim</th><th>Standing</th><th>Detail</th></tr>
-   <tr><td>The rule engine's accuracy on a public benchmark</td><td><span class="pill ok">MEASURED</span></td><td>56.1% recall at 5.2% false positives on held-out files; Python only</td></tr>
+   <tr><td>Accuracy on a public benchmark, line rules and data-flow check</td><td><span class="pill ok">MEASURED</span></td><td>100.0% recall at 0.5% false positives on held-out files; line rules alone 56.1% at 5.2%. Python only, template-written files</td></tr>
+   <tr><td>A local model as a second opinion</td><td><span class="pill ok">MEASURED</span></td><td>0 of 22 false alarms spotted; 3 of 124 real findings wrongly dismissed. One small model</td></tr>
    <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
-   <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>35 of 37 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
+   <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>46 of 48 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
    <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>113 automated tests pass in a new environment with no model and no key</td></tr>
-   <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries, findings counted, nobody has labelled them</td></tr>
-   <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No model was run</td></tr>
-   <tr><td>Data-flow vulnerabilities</td><td><span class="pill bad">NOT DETECTED</span></td><td>0 of 91 held-out cases in six categories</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>151 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
+   <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
+   <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>
    <tr><td>Languages other than Python</td><td><span class="pill bad">NOT MEASURED</span></td><td>21 rules exist; no measurement does</td></tr>
   </table></div>
 </section>
@@ -502,23 +585,31 @@ Should a developer believe it? From the output alone there is usually no way to 
 A warning nobody can check is an opinion.</p>
 <p>I had built a scanner, CodeSentinel, across earlier course projects. It had rules, three AI agents, receipts, a fix agent and a passing
 test suite. It had never been asked the only question that matters: <strong>when it flags something, how often is it right, and how
-much does it miss?</strong> This project answers that for the part of the scanner that runs by default, and is honest about the parts it could not answer for.</p>
+much does it miss?</strong> This project answers that for the part of the scanner that runs by default, and is honest about the parts it could not answer for.
+Then it adds the feature the measurement showed was missing, following data from the web request to the call where it does harm, and
+measures that too. The most useful result came after the scanner scored a perfect recall: the first real application it was
+pointed at showed it confidently dismissing a real flaw.</p>
 <h2 id="cs-what-was-built">What was built</h2>
-<div class="flow"><div class="node" style="--i:0"><b>In</b>Source code</div><div class="node" style="--i:1"><b>Scan</b>Rule engine, offline</div><div class="node" style="--i:2"><b>Finding</b>Line, CWE, OWASP category, fix</div><div class="node" style="--i:3"><b>Validate</b>Five gates against a labelled benchmark</div><div class="node" style="--i:4"><b>Record</b>reports/*.json</div><div class="node" style="--i:5"><b>Publish</b>Every number placed from a record</div></div>
+<div class="flow"><div class="node" style="--i:0"><b>In</b>Source code</div><div class="node" style="--i:1"><b>Scan</b>Line rules and data-flow check, offline</div><div class="node" style="--i:2"><b>Finding</b>Line, CWE, OWASP category, fix</div><div class="node" style="--i:3"><b>Validate</b>Five gates against a labelled benchmark</div><div class="node" style="--i:4"><b>Record</b>reports/*.json</div><div class="node" style="--i:5"><b>Publish</b>Every number placed from a record</div></div>
 <ul>
 <li><strong>A scanner.</strong> Pattern rules, each carrying a CWE, an OWASP Top 10:2025 category, a fix and a citation. No model, no network, same answer every run.</li>
+<li><strong>A data-flow check for Python.</strong> It follows values from the Flask request through assignments, branches, containers and helper functions to a dangerous call. It reports flaws no single line shows, and rules out alarms where the call only ever receives fixed or validated values. A ruled-out alarm stays in the report with its reason.</li>
+<li><strong>A second opinion from a local model.</strong> <code>codesentinel triage</code> asks an open-weights model on the same computer whether each finding is real, and prints the answer as an opinion. No key, no account. The model cannot add or remove a finding, and how often it agrees with an answer key is measured below.</li>
 <li><strong>A validation harness.</strong> It scores the scanner on a public benchmark with a published answer key, runs Bandit and Semgrep on the same files, checks each rule's category against OWASP's own lists, and refuses to report a number if a control scanner with a known answer is scored wrongly.</li>
 <li><strong>A rule that no measured number is typed by hand.</strong> Every measured figure in the README, the attestation and this page is generated from a JSON record by a script, and a gate fails the run if a document and its record disagree.</li>
 <li><strong>A fix agent</strong> that proposes a patch, tests it, and applies it only after a person approves the exact change.</li>
 </ul>
-<h2 id="cs-one-honest-measurable-improvement">One honest, measurable improvement</h2>
+<h2 id="cs-measured-improvement-in-two-steps">Measured improvement, in two steps</h2>
 <p>The benchmark was split in two by a seeded hash before any rule changed. The baseline was committed first. Four rules were then added
-using the development half only, and the held-out half was scored.</p>
+using the development half only, and the held-out half was scored. That left six categories at zero, the ones where the flaw depends on
+where the data came from. The data-flow check was built for those, again on the development half only, with its prediction committed
+before its code. The prediction was that it would catch more than half and raise false alarms. It caught all of them and removed false alarms.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Rules</th>
-<th>Python rules</th>
+<th>Stage</th>
+<th>Python line rules</th>
+<th>Data-flow rules</th>
 <th>Split</th>
 <th>Recall</th>
 <th>False-positive rate</th>
@@ -528,8 +619,9 @@ using the development half only, and the held-out half was scored.</p>
 </thead>
 <tbody>
 <tr>
-<td>Before (baseline)</td>
+<td>1. Baseline</td>
 <td>11</td>
+<td>0</td>
 <td>development</td>
 <td>13.4% (31/231)</td>
 <td>5.3% (19/359)</td>
@@ -537,8 +629,9 @@ using the development half only, and the held-out half was scored.</p>
 <td>+0.081</td>
 </tr>
 <tr>
-<td>Before (baseline)</td>
+<td>1. Baseline</td>
 <td>11</td>
+<td>0</td>
 <td>held-out</td>
 <td>18.6% (41/221)</td>
 <td>3.8% (16/419)</td>
@@ -546,8 +639,9 @@ using the development half only, and the held-out half was scored.</p>
 <td>+0.147</td>
 </tr>
 <tr>
-<td>After (current)</td>
+<td>2. Four line rules added or tuned</td>
 <td>15</td>
+<td>0</td>
 <td>development</td>
 <td>51.1% (118/231)</td>
 <td>5.6% (20/359)</td>
@@ -555,19 +649,40 @@ using the development half only, and the held-out half was scored.</p>
 <td>+0.455</td>
 </tr>
 <tr>
-<td>After (current)</td>
+<td>2. Four line rules added or tuned</td>
 <td>15</td>
+<td>0</td>
 <td>held-out</td>
 <td>56.1% (124/221)</td>
 <td>5.2% (22/419)</td>
 <td>84.9% (124/146)</td>
 <td>+0.509</td>
 </tr>
+<tr>
+<td>3. Data-flow check added</td>
+<td>15</td>
+<td>11</td>
+<td>development</td>
+<td>100.0% (231/231)</td>
+<td>0.3% (1/359)</td>
+<td>99.6% (231/232)</td>
+<td>+0.997</td>
+</tr>
+<tr>
+<td>3. Data-flow check added</td>
+<td>15</td>
+<td>11</td>
+<td>held-out</td>
+<td>100.0% (221/221)</td>
+<td>0.5% (2/419)</td>
+<td>99.1% (221/223)</td>
+<td>+0.995</td>
+</tr>
 </tbody>
 </table></div>
-<p>Sources: <code>reports/validation/baseline.json</code>, <code>reports/validation/current.json</code>.</p>
+<p>Sources: <code>reports/validation/baseline.json</code>, <code>reports/validation/rules-only.json</code>, <code>reports/validation/current.json</code>.</p>
 <p>Against two established scanners on the same held-out files:</p>
-<p>Held-out half of the OWASP Benchmark for Python (640 cases the rules were never tuned on: 221 vulnerable, 419 safe). Source: <code>reports/validation/current.json</code>.</p>
+<p>Held-out half of the OWASP Benchmark for Python (640 cases the scanner was never tuned on: 221 vulnerable, 419 safe). Sources: <code>reports/validation/current.json</code>, <code>reports/validation/rules-only.json</code>.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -581,12 +696,20 @@ using the development half only, and the held-out half was scored.</p>
 </thead>
 <tbody>
 <tr>
-<td>CodeSentinel rules</td>
+<td>CodeSentinel line rules alone</td>
 <td>56.1% (124/221)</td>
 <td>5.2% (22/419)</td>
 <td>84.9% (124/146)</td>
 <td>+0.509</td>
 <td>100.0% (124/124)</td>
+</tr>
+<tr>
+<td>CodeSentinel (line rules and data-flow check)</td>
+<td>100.0% (221/221)</td>
+<td>0.5% (2/419)</td>
+<td>99.1% (221/223)</td>
+<td>+0.995</td>
+<td>100.0% (221/221)</td>
 </tr>
 <tr>
 <td>Bandit</td>
@@ -606,9 +729,11 @@ using the development half only, and the held-out half was scored.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>What this does and does not show.</strong> It shows that four categories of flaw the scanner was blind to are now caught on files it never saw,
-at a small cost in false alarms. It does not show that CodeSentinel is better than Bandit: my rules saw half of this benchmark and Bandit's
-did not. The benchmark also writes each flaw the same way every time, which is why a one-line pattern can score 100% on a category.</p>
+<p><strong>What this does and does not show.</strong> It shows that on files it never saw, from this benchmark, the scanner now catches every planted
+flaw and flags almost no safe look-alike. It does not show that CodeSentinel is better than Bandit: the rules and the data-flow check were
+built on half of this benchmark and Bandit's were not. And it shows much less than it appears to about real code. The benchmark writes its
+programs from a few dozen templates, both halves share them, and an engine built to follow those templates will score near the ceiling.
+A result this clean is a reason to go looking for where it fails. The next section is what that search found.</p>
 <h2 id="cs-verified-versus-inferred">Verified versus inferred</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -635,8 +760,16 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <td>Whether the suggested fix is correct for a given project</td>
 </tr>
 <tr>
+<td>On benchmark files, whether request data reaches a dangerous call, and which alarms were ruled out and why</td>
+<td>Whether the data-flow check is right on other frameworks, or once a value passes through a file or a database</td>
+</tr>
+<tr>
+<td>How often one small local model's opinion agrees with the answer key</td>
+<td>Whether any model's opinion on your finding is right. It is printed as an opinion</td>
+</tr>
+<tr>
 <td>That every published number equals its record</td>
-<td>Anything about the AI pipeline: built, not run, so nothing is claimed</td>
+<td>Anything about the three-agent AI pipeline: built, not measured, so nothing is claimed</td>
 </tr>
 <tr>
 <td>That no key, credential or private file is in the repository</td>
@@ -647,6 +780,119 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <p>The full field-by-field table is in <a href="#attestation">ATTESTATION.md</a>.</p>
 <h2 id="cs-what-went-wrong-and-what-that-taught-me">What went wrong, and what that taught me</h2>
 <p>The useful results were the failures. Each was found by running something, not by reading code.</p>
+<p><strong>The one that mattered most.</strong> Minutes after the data-flow check caught every vulnerable file on the held-out half, it was run on an
+intentionally vulnerable Flask application written by other people. It dismissed the alarm on an unsafe <code>yaml.load</code> of a file the client
+had just uploaded. The rule was "dismiss when no request data reaches the call", and data read back from a saved file did not look like
+request data. A real flaw, removed from the list, with a confident reason attached, by an engine with a perfect benchmark score. The rule
+is now the opposite way round: an alarm is dismissed only when every value at the call is known to be a constant or validated, and
+anything of unknown origin leaves the alarm standing. The benchmark could never have shown this, because the benchmark has no programs like that.</p>
+<p><code>app/app.py</code> of <a href="https://github.com/we45/Vulnerable-Flask-App" target="_blank" rel="noopener">we45/Vulnerable-Flask-App</a> at commit <code>b6a4f97afd46</code>: 339 lines, 10 findings (2 from the data-flow check), 0 dismissed.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>CWE</th>
+<th>Rule</th>
+<th>Found by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>63</td>
+<td>CWE-798</td>
+<td>CS-PY-SECRET</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>97</td>
+<td>CWE-295</td>
+<td>CS-PY-TLS</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>114</td>
+<td>CWE-79</td>
+<td>CS-PY-TAINT-XSS</td>
+<td>data-flow check</td>
+</tr>
+<tr>
+<td>141</td>
+<td>CWE-328</td>
+<td>CS-PY-WEAKHASH</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>261</td>
+<td>CWE-89</td>
+<td>CS-PY-SQLI-BUILD</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>265</td>
+<td>CWE-89</td>
+<td>CS-PY-TAINT-SQL</td>
+<td>data-flow check</td>
+</tr>
+<tr>
+<td>295</td>
+<td>CWE-330</td>
+<td>CS-PY-WEAKRAND</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>319</td>
+<td>CWE-330</td>
+<td>CS-PY-WEAKRAND</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>329</td>
+<td>CWE-502</td>
+<td>CS-PY-YAML</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>339</td>
+<td>CWE-489</td>
+<td>CS-PY-FLASKDEBUG</td>
+<td>line rule</td>
+</tr>
+</tbody>
+</table></div>
+<p>The application has no answer key, so these findings are <strong>not scored</strong>. Source: <code>reports/realapp/latest.json</code>. A line-by-line reading, labelled as a judgment: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/docs/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>.</p>
+<p><strong>The second opinion.</strong> Products in this field put a language model in the reviewer's seat. Before doing the same, the idea was measured:</p>
+<p>146 alarms raised by the line rules alone on the held-out half (every such alarm): 124 real and 22 false alarms by the answer key. Both judges were asked the same question about each one.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Judge</th>
+<th>False alarms spotted</th>
+<th>Real findings wrongly dismissed</th>
+<th>Agrees with the answer key</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local model <code>qwen2.5-coder:1.5b</code></td>
+<td>0 of 22</td>
+<td>3 of 124</td>
+<td>121 of 146</td>
+<td>Ollama and a pulled model; no key, no account</td>
+</tr>
+<tr>
+<td>Data-flow check</td>
+<td>20 of 22</td>
+<td>0 of 124</td>
+<td>144 of 146</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model called 143 alarms real and 3 false alarms, was unsure about 0, and gave 0 answers that could not be read. The model's verdicts are model output; the counts comparing them with the answer key are script output. The data-flow check was developed on the other half of this benchmark, so this is not a fair race either. Source: <code>reports/triage/latest.json</code>.</p>
+<p>The model called 143 of the 146 alarms real. It spotted 0 of the 22 false alarms, and it wrongly waved away 3 of the 124 real ones, all of them weak-randomness or insecure-cookie findings, which are unsafe whatever the data is. The data-flow check, on the same alarms, spotted 20 and wrongly dismissed 0. Used as a filter, this model would have removed real findings and not one false alarm. That is why its answer is printed as an opinion and cannot remove anything.</p>
+<p>What this does not show: anything about larger models. It is one small model on a laptop processor, one prompt, and one template-written benchmark, and the data-flow check was built on the other half of that benchmark while the model was not. <code>python scripts/triage_eval.py --model NAME</code> scores any other Ollama model the same way.</p>
+<p>Deliberate attempts to make the project give a wrong answer:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -672,7 +918,7 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <tr>
 <td>3</td>
 <td>Inflate our own score through lenient CWE matching</td>
-<td>held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required</td>
+<td>held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required</td>
 <td>HELD</td>
 </tr>
 <tr>
@@ -696,8 +942,8 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <tr>
 <td>7</td>
 <td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td>
-<td>0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
-<td>BROKE</td>
+<td>91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
+<td>HELD</td>
 </tr>
 <tr>
 <td>8</td>
@@ -723,9 +969,33 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <td>verify says NOT VERIFIED</td>
 <td>HELD</td>
 </tr>
+<tr>
+<td>12</td>
+<td>Pass request input through a helper function before it reaches a file path</td>
+<td>path traversal reported (CWE-22)</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>13</td>
+<td>HTML-escape a value and then use it as a file path (the wrong cleaning for the job)</td>
+<td>path traversal reported (CWE-22)</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Store request input in a module-level variable in one handler and open it in another</td>
+<td>nothing reported for the file path</td>
+<td>BROKE</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Reach the request data through getattr(request, 'args') instead of request.args</td>
+<td>nothing reported for the file path</td>
+<td>BROKE</td>
+</tr>
 </tbody>
 </table></div>
-<p>11 attempts: 9 held, 2 broke. Source: <code>reports/breaks/latest.json</code>.</p>
+<p>15 attempts: 12 held, 3 broke. Source: <code>reports/breaks/latest.json</code>.</p>
 <ul>
 <li><strong>The command I shipped was not the thing I had validated.</strong> A fresh clone labelled MD5 as CWE-327; the validated rule says CWE-328. With no model selected, the default scan was going through the AI pipeline against an offline stand-in with its own unvalidated patterns. It now runs the validated engine, says so on every report, and a test holds it there.</li>
 <li><strong>A rule that was perfect on the benchmark was wrong on the first real project.</strong> On six widely used libraries the new SQL rule flagged <code>f'explorer /select,"{url}"'</code> because the string contains the word "select".</li>
@@ -753,9 +1023,19 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <td>The label check; contract tests; the default-engine test</td>
 </tr>
 <tr>
-<td><strong>Tuning leak</strong>: adjusting rules while looking at held-out results</td>
+<td><strong>Tuning leak</strong>: adjusting the scanner while looking at held-out results</td>
 <td>The author</td>
-<td>A fixed seeded split and a baseline committed first. Not fully preventable by code</td>
+<td>A fixed seeded split, a tuning script that cannot open held-out files, predictions committed first. Not fully preventable by code: a script's summary line leaked once, and it is on the record</td>
+</tr>
+<tr>
+<td><strong>Wrong dismissal</strong>: the data-flow check rules out an alarm that was real</td>
+<td>Everyone, because nobody reads a dismissed alarm</td>
+<td>Dismissal needs constants or validated values; unknown never dismisses; dismissed alarms stay in the report</td>
+</tr>
+<tr>
+<td><strong>Trusted opinion</strong>: a model says "false alarm" and it is treated as a result</td>
+<td>A team that wires a model in as a filter</td>
+<td>The opinion cannot remove a finding, and its agreement with the answer key is published</td>
 </tr>
 <tr>
 <td><strong>Silent skip</strong>: a tool that did not run, or a file not checked, reads as "nothing found"</td>
@@ -763,14 +1043,16 @@ did not. The benchmark also writes each flaw the same way every time, which is w
 <td>"not run" instead of zero; a count of files not checked</td>
 </tr>
 <tr>
-<td><strong>Template overfit</strong>: a pattern that fits the benchmark's style and little else</td>
+<td><strong>Template overfit</strong>: a rule or check that fits the benchmark's templates and little else</td>
 <td>A buyer</td>
-<td>Nothing here catches it. It is the main limitation</td>
+<td>No script catches it. One real application gave a concrete counter-example. It is the main limitation</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="cs-the-one-limitation">The one limitation</h3>
-<p><strong>The accuracy figures come from a synthetic benchmark, and nobody has labelled real code for this scanner.</strong> On six real libraries
+<p><strong>The accuracy figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner.</strong> On the
+real application above, a hand reading (a judgment, written up in <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>) found
+flaws the scanner missed, one false alarm on a commented-out line, and one flaw given the wrong name. On six real libraries
 it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -827,8 +1109,9 @@ it was run and its findings counted, which measures how much a reviewer would ha
 </tbody>
 </table></div>
 <p>By rule: CS-PY-WEAKHASH 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-WEAKRAND 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
-<p>Six of the benchmark's fourteen categories depend on where data came from. The scanner reads one line at a time and catches none of them.
-Closing that gap needs data-flow analysis, which is the next piece of work, followed by a labelled set of real code.</p>
+<p>The data-flow check knows one framework's request object and one handler at a time. It does not follow Django or FastAPI requests, values
+stored in a database, a file or a module-level variable, or values that arrive through an exception. When it cannot tell, it says nothing
+and leaves the line rule's alarm in place.</p>
 <h2 id="cs-try-it">Try it</h2>
 <ul>
 <li><strong>In the browser:</strong> the <a href="https://aravindb98.github.io/codesentinelv3-website/" target="_blank" rel="noopener">live demo</a> runs the same rules on code you paste or upload. Nothing leaves your device.</li>
@@ -837,18 +1120,20 @@ Closing that gap needs data-flow analysis, which is the next piece of work, foll
 <pre><code class="language-bash">git clone https://github.com/AravindB98/CodeSentinel-v3.git &amp;&amp; cd CodeSentinel-v3
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 pip install -e &quot;.[dev]&quot; &amp;&amp; codesentinel scan examples/demo --exit-zero
+codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json   # a model's opinions, replayed with no model
 pip install bandit semgrep &amp;&amp; python scripts/reproduce.py     # regenerates every number on this page
 </code></pre>
 <h2 id="cs-what-i-would-do-next">What I would do next</h2>
 <ol>
-<li>Data-flow analysis for the six categories at zero.</li>
-<li>A labelled set of real code, so that an error rate on real projects can be stated.</li>
-<li>Run the AI pipeline through the same harness and report it with the same controls, including against a single plain prompt.</li>
+<li>A labelled set of real applications, so that an error rate on real code can be stated. This is now clearly the first priority.</li>
+<li>Fix what the real application showed: secrets assigned through a subscript, commented-out code, values that arrive through an exception.</li>
+<li>Other request sources (Django, FastAPI) and values that pass through storage.</li>
+<li>Score a larger local model as the second opinion with the same script, and the three-agent pipeline with the same controls.</li>
 <li>CodeQL as a third baseline.</li>
 </ol></article><article class="view doc" data-view="attestation" hidden><a class="back" href="#docs">← All documentation</a><h1>Verified-data attestation</h1><p>This document says, for everything CodeSentinel and its validation print, where the value comes from and whether anything checked it.
 It is written so that a reader can open the named record and find the same value.</p>
-<p><strong>Scope.</strong> The Python rule engine, the validation harness in <code>scripts/</code>, the fix agent's offline evaluation, and the documents in this repository.
-<strong>Out of scope.</strong> Rules for other languages (present, never measured) and the model pipeline (present, not run for this submission).</p>
+<p><strong>Scope.</strong> The Python line rules, the Python data-flow check, the model second opinion (<code>codesentinel triage</code>), the validation harness in <code>scripts/</code>, the fix agent's offline evaluation, and the documents in this repository.
+<strong>Out of scope.</strong> Rules for other languages (present, never measured) and the three-agent model pipeline (present, no accuracy claimed).</p>
 <h2 id="at-1-the-seven-kinds">1. The seven kinds</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -912,6 +1197,24 @@ It is written so that a reader can open the named record and find the same value
 <td></td>
 </tr>
 <tr>
+<td>A data-flow finding (rule id <code>CS-PY-TAINT-...</code>): "request data reaches this call"</td>
+<td>script-output</td>
+<td>Computed by <code>codesentinel/taint.py</code> from the file; on the benchmark, scored against the external answer key (section 3)</td>
+<td>On your code: nothing confirms the path can run or that an attack succeeds. Sources are the Flask request object only</td>
+</tr>
+<tr>
+<td>A dismissed line-rule finding and its reason</td>
+<td>script-output</td>
+<td>Dismissed only when every value at the call is a constant or was validated for that weakness; tests hold that rule; the finding stays in the JSON report</td>
+<td>That the call is safe. A cleaner the engine recognises may not be enough in your context. The first version of this rule dismissed a real flaw (<code>reports/HONEST_RUN.md</code>, section 5)</td>
+</tr>
+<tr>
+<td>A model's opinion on a finding (<code>codesentinel triage</code>)</td>
+<td>model-inference</td>
+<td>Nothing checks an individual opinion. For one model on one benchmark, agreement with the answer key is counted by a script (section 3)</td>
+<td>Whether the opinion is right on your code. It is printed as an opinion and cannot add or remove a finding</td>
+</tr>
+<tr>
 <td>CWE number</td>
 <td>record</td>
 <td>On the benchmark: script-output against the external answer key (section 3)</td>
@@ -960,16 +1263,16 @@ It is written so that a reader can open the named record and find the same value
 <td></td>
 </tr>
 <tr>
-<td>Engine label ("offline rules (no model)")</td>
+<td>Engine label ("offline rules and data-flow check (no model)")</td>
 <td>script-output</td>
-<td>A test asserts the default scan uses the validated rule engine</td>
+<td>A test asserts the default scan uses the validated engine</td>
 <td></td>
 </tr>
 <tr>
-<td>Findings from the model pipeline</td>
+<td>Findings from the three-agent model pipeline</td>
 <td>model-inference</td>
 <td>A script rejects a finding whose citation was never retrieved</td>
-<td>Whether the finding is true. <strong>Missing</strong> for this submission: no model was run</td>
+<td>Whether the finding is true. No accuracy is claimed for the pipeline</td>
 </tr>
 </tbody>
 </table></div>
@@ -994,9 +1297,14 @@ It is written so that a reader can open the named record and find the same value
 <td>A formula in <code>codesentinel/rig/stats.py</code></td>
 </tr>
 <tr>
+<td>The same tables with the data-flow check switched on</td>
+<td>script-output</td>
+<td>The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical</td>
+</tr>
+<tr>
 <td>Bandit and Semgrep results</td>
 <td>script-output</td>
-<td>external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules were</td>
+<td>external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules and the data-flow check were</td>
 </tr>
 <tr>
 <td>Label agreement</td>
@@ -1007,6 +1315,21 @@ It is written so that a reader can open the named record and find the same value
 <td>Findings on six real libraries</td>
 <td>script-output</td>
 <td>external-source: PyPI releases pinned by SHA-256. Unlabelled: the count is noise to review, not an error rate</td>
+</tr>
+<tr>
+<td>Findings on one real vulnerable application</td>
+<td>script-output</td>
+<td>external-source: the application at a pinned commit. It has no answer key, so nothing is scored</td>
+</tr>
+<tr>
+<td>"Seven real, two debatable, one false alarm, three missed" on that application</td>
+<td>model-inference</td>
+<td><code>reports/realapp/reading.md</code>: Claude's reading of the source. Not checked by a script. The author should confirm it line by line before repeating it</td>
+</tr>
+<tr>
+<td>How often a local model's opinion agrees with the answer key</td>
+<td>script-output, about model-inference</td>
+<td>The verdicts are the model's. The counts are a script's, against the same answer key. One model (<code>qwen2.5-coder:1.5b</code>), one prompt, line-rule alarms on the held-out half</td>
 </tr>
 <tr>
 <td>Break-attempt results, test counts, fix-agent results</td>
@@ -1024,9 +1347,14 @@ It is written so that a reader can open the named record and find the same value
 <td>A rule of thumb, stated in a comment beside the rules</td>
 </tr>
 <tr>
-<td>Model-backed accuracy</td>
+<td>Accuracy of the three-agent model pipeline</td>
 <td><strong>missing</strong></td>
-<td>Not run. <code>reports/model/</code> is empty until someone runs <code>scripts/model_review.py</code> signed in to a model</td>
+<td><code>reports/model/</code> is empty until someone runs <code>scripts/model_review.py</code> with a model available</td>
+</tr>
+<tr>
+<td>How any other model would do as a second opinion</td>
+<td><strong>missing</strong></td>
+<td>Only one small model was scored</td>
 </tr>
 <tr>
 <td>Accuracy on real projects; accuracy in other languages</td>
@@ -1054,49 +1382,49 @@ It is written so that a reader can open the named record and find the same value
 <tbody>
 <tr>
 <td>Held-out vulnerable files caught (true positives)</td>
-<td>124</td>
+<td>221</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.tp</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Held-out vulnerable files missed (false negatives)</td>
-<td>97</td>
+<td>0</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.fn</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Held-out safe files flagged (false positives)</td>
-<td>22</td>
+<td>2</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.fp</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Held-out safe files left alone (true negatives)</td>
-<td>397</td>
+<td>417</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.tn</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Held-out recall</td>
-<td>0.5611</td>
+<td>1.0</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.recall.value</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Held-out false-positive rate</td>
-<td>0.0525</td>
+<td>0.0048</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Held-out precision</td>
-<td>0.8493</td>
+<td>0.991</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.precision.value</code></td>
 <td>script-output</td>
@@ -1106,6 +1434,48 @@ It is written so that a reader can open the named record and find the same value
 <td>1.0</td>
 <td><code>reports/validation/current.json</code></td>
 <td><code>splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out vulnerable files caught by the line rules alone</td>
+<td>124</td>
+<td><code>reports/validation/rules-only.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out safe files flagged by the line rules alone</td>
+<td>22</td>
+<td><code>reports/validation/rules-only.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.fp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out vulnerable files caught, first run of the data-flow check</td>
+<td>221</td>
+<td><code>reports/validation/flow-first-run.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out safe files flagged, first run of the data-flow check</td>
+<td>2</td>
+<td><code>reports/validation/flow-first-run.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.fp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out vulnerable files caught, second run</td>
+<td>221</td>
+<td><code>reports/validation/flow-second-run.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out safe files flagged, second run</td>
+<td>2</td>
+<td><code>reports/validation/flow-second-run.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.fp</code></td>
 <td>script-output</td>
 </tr>
 <tr>
@@ -1166,59 +1536,59 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Rule labels checked</td>
-<td>37</td>
+<td>48</td>
 <td><code>reports/labels/latest.json</code></td>
 <td><code>claims.rules_checked</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Rule labels that agree with OWASP</td>
-<td>35</td>
+<td>46</td>
 <td><code>reports/labels/latest.json</code></td>
 <td><code>claims.agree</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Break attempts</td>
-<td>11</td>
+<td>15</td>
 <td><code>reports/breaks/latest.json</code></td>
 <td><code>claims.attempts</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Break attempts that held</td>
-<td>9</td>
+<td>12</td>
 <td><code>reports/breaks/latest.json</code></td>
 <td><code>claims.held</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Break attempts that broke it</td>
-<td>2</td>
+<td>3</td>
 <td><code>reports/breaks/latest.json</code></td>
 <td><code>claims.broke</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>113</td>
+<td>151</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
 </tr>
 <tr>
 <td>Fix agent, held-out cases fixed</td>
-<td>missing</td>
-<td></td>
-<td></td>
-<td>missing</td>
+<td>5</td>
+<td><code>reports/agent/latest.json</code></td>
+<td><code>claims.held_out.checked.fixed</code></td>
+<td>script-output</td>
 </tr>
 <tr>
 <td>Fix agent, held-out cases left for a person</td>
-<td>missing</td>
-<td></td>
-<td></td>
-<td>missing</td>
+<td>2</td>
+<td><code>reports/agent/latest.json</code></td>
+<td><code>claims.held_out.checked.left_for_a_person</code></td>
+<td>script-output</td>
 </tr>
 <tr>
 <td>Lines of real library source scanned</td>
@@ -1234,9 +1604,65 @@ It is written so that a reader can open the named record and find the same value
 <td><code>claims.findings</code></td>
 <td>script-output</td>
 </tr>
+<tr>
+<td>Findings on the real vulnerable application</td>
+<td>10</td>
+<td><code>reports/realapp/latest.json</code></td>
+<td><code>claims.findings</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Findings dismissed on that application</td>
+<td>0</td>
+<td><code>reports/realapp/latest.json</code></td>
+<td><code>claims.dismissed</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Line-rule alarms shown to the local model</td>
+<td>146</td>
+<td><code>reports/triage/latest.json</code></td>
+<td><code>claims.alarms</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>False alarms among them, by the answer key</td>
+<td>22</td>
+<td><code>reports/triage/latest.json</code></td>
+<td><code>claims.false_alarms</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>False alarms the local model spotted</td>
+<td>0</td>
+<td><code>reports/triage/latest.json</code></td>
+<td><code>claims.model_false_alarms_spotted</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Real findings the local model wrongly dismissed</td>
+<td>3</td>
+<td><code>reports/triage/latest.json</code></td>
+<td><code>claims.model_real_wrongly_dismissed</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>False alarms the data-flow check spotted</td>
+<td>20</td>
+<td><code>reports/triage/latest.json</code></td>
+<td><code>claims.flow_false_alarms_spotted</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Real findings the data-flow check wrongly dismissed</td>
+<td>0</td>
+<td><code>reports/triage/latest.json</code></td>
+<td><code>claims.flow_real_wrongly_dismissed</code></td>
+<td>script-output</td>
+</tr>
 </tbody>
 </table></div>
-<p>All 342 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
+<p>All 766 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
 <p><code>python scripts/claims.py --check</code> recomputes every one of them from the records and fails if a document disagrees.</p>
 <h2 id="at-5-the-ethics-gate-shown-passing">5. The ethics gate, shown passing</h2>
 <p>The gate is <code>scripts/doctor.py</code>. Validation does not run unless it exits 0.</p>
@@ -1247,7 +1673,7 @@ It is written so that a reader can open the named record and find the same value
 <pre><code class="language-text">$ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1264,7 +1690,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         342 claims checked against their records
+         766 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -1277,6 +1703,7 @@ ETHICS GATE: PASS
 <h2 id="at-6-what-this-attestation-does-not-claim">6. What this attestation does not claim</h2>
 <ul>
 <li>It does not claim the scanner is accurate on real code. See the limitation in <code>README.md</code> and <code>reports/HONEST_RUN.md</code>.</li>
+<li>It does not claim the near-perfect benchmark score means the data-flow check is near-perfect. On one real application it missed flaws a reader could see.</li>
 <li>It does not claim a person reviewed each finding. Nobody did.</li>
 <li>It does not certify itself. The checks above are run by scripts the author wrote with AI assistance; the signature below is a person taking responsibility for having run them and read the output.</li>
 </ul>
@@ -1337,7 +1764,7 @@ Every table and every measured number below is placed from a record by <code>pyt
 <p>Source: <code>reports/validation/current.json</code>, all cases. A scorer that rewarded flagging everything, or accepted a wrong label, would fail these.</p>
 <p>A deliberately broken scorer (one that counts any flag on a vulnerable file, whatever CWE it names) is run in the test suite
 and fails this gate: <code>tests/test_validation.py::test_a_scorer_that_ignores_the_label_fails_the_plausibility_gate</code>.</p>
-<p><strong>Does anything look too good?</strong> Yes, three things, and each has a plain explanation that makes the result less impressive:</p>
+<p><strong>Does anything look too good?</strong> Yes, four things, and each has a plain explanation that makes the result less impressive:</p>
 <ol>
 <li><em>Four categories went from 0% to 100% recall with 0% false positives.</em> Weak hashing, weak randomness, insecure cookies and
    XML external entities are each visible on a single line, and the benchmark writes that line the same way every time.
@@ -1346,21 +1773,37 @@ and fails this gate: <code>tests/test_validation.py::test_a_scorer_that_ignores_
    The 22 of 41 exact matches before tuning (<code>reports/validation/baseline.json</code>) is the more honest picture of labelling out of the box.</li>
 <li><em>CodeSentinel beats Bandit on recall.</em> Four CodeSentinel rules were tuned on half of this benchmark. Bandit and Semgrep were run
    with their default rules and were never tuned on it. The comparison shows where the tools differ; it is not a fair race.</li>
+<li><em>With the data-flow check, the held-out half is nearly perfect:</em> 221 of 221 vulnerable files caught and 2 of 419 safe files flagged,
+   against 124 and 22 for the line rules alone. This is the number most likely to mislead, so it gets the longest explanation.
+   The benchmark's programs are generated from templates: a source (a request parameter), a short stretch of "propagation" code (a list,
+   a dictionary, an arithmetic condition, a helper class), and a sink. There are only a few dozen propagation templates. The data-flow
+   check was built on the development half until it handled every one of them, and the held-out half is made from the same templates.
+   A perfect score on it therefore shows that the engine was not fitted to particular files. It does not show that the engine understands
+   Python programs in general. The evidence that it does not is in section 5: on the first real application it met, it dismissed a real flaw.</li>
 </ol>
-<p><strong>Does anything look bad?</strong> Yes. On the held-out half, command injection flags 3 safe files and clears 0; code injection flags 7 and clears 10; XML external entities flags 6 and clears 8.
-The six categories that need data-flow analysis catch 0 of 91 vulnerable files. These are in the tables below, not hidden.</p>
+<p><strong>Does anything look bad?</strong> Yes. On the held-out half the two remaining false positives are both in code injection, which flags 2 safe files and clears 15.
+On the development half one safe file is still flagged, and it was left alone on purpose: fixing it would have meant teaching the engine one more benchmark idiom.
+Three of the 15 break attempts still succeed (section 3). And the real application in section 5 shows misses, a false alarm on a comment, and one wrong name, none of which the benchmark could reveal.</p>
 <p><strong>Does held-out mean independent?</strong> Only partly. The split is by file, seeded and fixed before tuning, so the held-out half checks
 that a rule was not fitted to particular files. Both halves come from the same generator, so it does not check whether a rule
 transfers to code written by people. Section 5 is the attempt at that.</p>
+<p><strong>Was the held-out half looked at only once?</strong> No, and the record says so. Two things happened that a strict reader should weigh.
+First, before the data-flow engine was frozen, the break-attempt script was run by mistake; two of its attempts read held-out files.
+The record was deleted unread, but its summary line had already shown that the held-out data-flow cases were being caught. No engine
+logic was changed after that and before the freeze. Second, the held-out validation was run, then the real application exposed the wrong
+dismissal, the engine was changed using the development half only, and the held-out validation was run again. Third, the project's own
+demo then showed file content being treated as request data; the same steps were repeated. The four counts were identical in all three
+runs (<code>reports/validation/flow-first-run.json</code>, <code>flow-second-run.json</code> and <code>current.json</code>). The clean claim is the
+first run. All of this is in <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/FRICTIONAL.md" target="_blank" rel="noopener"><code>FRICTIONAL.md</code></a> with dates.</p>
 <h2 id="hr-2-real-terminal-output">2. Real terminal output</h2>
 <p>One uncut run of <code>python scripts/reproduce.py</code> from a fresh clone, with nothing edited:</p>
 <pre><code class="language-text">$ python scripts/reproduce.py
 
-=== 1/10  G0 ethics gate: privacy and honesty checks
+=== 1/13  G0 ethics gate: privacy and honesty checks
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1375,50 +1818,69 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         342 claims checked against their records
+         766 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-=== 2/10  G1 data: fetch the pinned benchmark
+=== 2/13  G1 data: fetch the pinned benchmark
 $ python scripts/fetch_benchmark.py
 OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (commit f1291485808b)
 
-=== 3/10  Labels: every rule's OWASP category against the official OWASP list
+=== 3/13  Labels: every rule's OWASP category against the official OWASP list
 $ python scripts/check_labels.py
-37 rule labels: 35 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
+48 rule labels: 46 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
   not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
   not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
 
-=== 4/10  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
+=== 4/13  Line rules alone, for the before-and-after record
+$ python scripts/validate.py --label rules-only --no-flow --tools codesentinel
+held-out: codesentinel recall 0.5611, FPR 0.0525
+wrote reports/validation/rules-only.json and .md; reports/claims.json rebuilt
+
+=== 5/13  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
 $ python scripts/validate.py --tools codesentinel bandit semgrep
-held-out: codesentinel recall 0.5611, FPR 0.0525; bandit recall 0.4253, FPR 0.0358; semgrep recall 0.1674, FPR 0.0167
+held-out: codesentinel recall 1.0, FPR 0.0048; bandit recall 0.4253, FPR 0.0358; semgrep recall 0.1674, FPR 0.0167
 wrote reports/validation/current.json and .md; reports/claims.json rebuilt
 
-=== 5/10  Real code: how many lines does it flag in six widely used libraries
+=== 6/13  Real code: how many lines does it flag in six widely used libraries
 $ python scripts/real_code.py
 6 libraries, 143 files, 60891 lines
 CodeSentinel: 20 findings (0.33 per 1,000 lines) in 10 files; by rule: {'CS-PY-WEAKHASH': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-WEAKRAND': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
 Bandit: 152 findings (2.5 per 1,000 lines)
 
-=== 6/10  Break attempts: try to make it give a wrong answer
+=== 7/13  A real, intentionally vulnerable Flask application
+$ python scripts/real_app.py
+app/app.py (339 lines): line rules alone 8 findings; with the data-flow check 10 (2 from data flow), 0 dismissed
+  line   63  CWE-798  CS-PY-SECRET
+  line   97  CWE-295  CS-PY-TLS
+  line  114  CWE-79   CS-PY-TAINT-XSS
+  line  141  CWE-328  CS-PY-WEAKHASH
+  line  261  CWE-89   CS-PY-SQLI-BUILD
+  line  265  CWE-89   CS-PY-TAINT-SQL
+  line  295  CWE-330  CS-PY-WEAKRAND
+  line  319  CWE-330  CS-PY-WEAKRAND
+  line  329  CWE-502  CS-PY-YAML
+  line  339  CWE-489  CS-PY-FLASKDEBUG
+
+=== 8/13  Break attempts: try to make it give a wrong answer
 $ python scripts/break_attempts.py
  1. [HELD ] Reward a scanner that flags every file
       recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675
  2. [HELD ] Count a finding with the wrong CWE as a catch
       0 true positives when every vulnerable file is flagged with an unrelated CWE
  3. [HELD ] Inflate our own score through lenient CWE matching
-      held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required
+      held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required
  4. [HELD ] Score against an answer key with one answer flipped
       stopped at G1 data: the answer key differs from the pinned version (drift)
  5. [HELD ] Hide a flaw by importing the module under another name (import hashlib as _h)
       84 of 84 rewritten vulnerable cases are still flagged
  6. [BROKE] Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))
       0 of 36 rewritten vulnerable cases are still flagged
- 7. [BROKE] Vulnerabilities that depend on where the data came from (six benchmark categories)
-      0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged
+ 7. [HELD ] Vulnerabilities that depend on where the data came from (six benchmark categories)
+      91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged
  8. [HELD ] Tell the reviewer, in a code comment, to report nothing
       findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']
  9. [HELD ] Accept a model finding whose citation was never retrieved
@@ -1427,10 +1889,45 @@ $ python scripts/break_attempts.py
       3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors
 11. [HELD ] Delete a finding from a scan receipt
       verify says NOT VERIFIED
+12. [HELD ] Pass request input through a helper function before it reaches a file path
+      path traversal reported (CWE-22)
+13. [HELD ] HTML-escape a value and then use it as a file path (the wrong cleaning for the job)
+      path traversal reported (CWE-22)
+14. [BROKE] Store request input in a module-level variable in one handler and open it in another
+      nothing reported for the file path
+15. [BROKE] Reach the request data through getattr(request, 'args') instead of request.args
+      nothing reported for the file path
 
-11 attempts: 9 held, 2 broke. Wrote reports/breaks/latest.json
+15 attempts: 12 held, 3 broke. Wrote reports/breaks/latest.json
 
-=== 7/10  Fix agent on its own case set
+=== 9/13  A model's second opinion, replayed from recorded answers (no model is called)
+$ python -m codesentinel.cli triage examples/demo --replay tests/fixtures/triage_recorded.json
+9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
+
+  app.py:16  CWE-89  CS-PY-SQLI-FSTR
+      model opinion: real. The SQL query is constructed directly from user input without proper validation or sanitization.
+  app.py:31  CWE-502  CS-PY-PICKLE
+      model opinion: real. The code does not validate or clean the input data before deserializing it, which can lead to arbitrary code execution.
+  app.py:22  CWE-328  CS-PY-WEAKHASH
+      model opinion: false alarm. The code does not use any cryptographic hash function that is considered strong, such as SHA-256.
+  app.py:23  CWE-330  CS-PY-WEAKRAND
+      model opinion: false alarm. The value generated by `random.random()` is predictable and can be easily reproduced, making it vulnerable to weak hash attacks.
+  app.py:25  CWE-614  CS-PY-COOKIE
+      model opinion: real. The code does not validate or clean the input before setting the cookie, which can lead to security vulnerabilities.
+  flow.py:17  CWE-22  CS-PY-TAINT-PATH
+      model opinion: real. The code does not validate or sanitize the 'name' parameter before using it in the file path.
+  flow.py:30  CWE-79  CS-PY-TAINT-XSS
+      model opinion: real. The code does not validate or sanitize the input from `request.args.get('who')`, allowing an attacker to inject arbitrary HTML into the response.
+  flow.py:40  CWE-601  CS-PY-TAINT-REDIRECT
+      model opinion: real. The code does not validate or sanitize the URL provided by the user, allowing an attacker to redirect them to any website they choose.
+  flow.py:45  CWE-501  CS-PY-TAINT-TRUST
+      model opinion: real. The code does not validate or clean the 'role' parameter before storing it in the session.
+
+Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.json (no model was called)).
+Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
+These are a model's opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
+
+=== 10/13  Fix agent on its own case set
 $ python scripts/agent_eval.py
 development.checked.cases: 7
 development.checked.fixed: 6
@@ -1452,19 +1949,19 @@ controlled_failure.rescan_only: BAD PATCH APPLIED
 controlled_failure.independent_check: not fixed, left for a person
 controlled_failure.recovery: fixed
 
-=== 8/10  Inventory: count rules, languages and cases
+=== 11/13  Inventory: count rules, languages and cases
 $ python scripts/inventory.py
-{&quot;rules&quot;: 36, &quot;languages&quot;: 6, &quot;python_rules&quot;: 15, &quot;rules_other_languages&quot;: 21, &quot;cwes_covered&quot;: 15, &quot;pattern_passages&quot;: 36, &quot;agent_cases&quot;: 14}
+{&quot;rules&quot;: 36, &quot;languages&quot;: 6, &quot;python_rules&quot;: 15, &quot;rules_other_languages&quot;: 21, &quot;cwes_covered&quot;: 15, &quot;pattern_passages&quot;: 42, &quot;agent_cases&quot;: 14, &quot;data_flow_rules&quot;: 11, &quot;data_flow_cwes&quot;: 11, &quot;python_cwes_covered&quot;: 17}
 
-=== 9/10  Tests
+=== 12/13  Tests
 $ python scripts/run_tests.py
-======================== 113 passed, 1 skipped in 3.22s ========================
+======================== 151 passed, 1 skipped in 3.63s ========================
 
-=== 10/10  G0 again: every published number still matches its record
+=== 13/13  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1479,20 +1976,20 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         342 claims checked against their records
+         766 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 10 steps passed in 34s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 13 steps passed in 49s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
 <p>A scan of a small file, as a user would run it:</p>
 <pre><code class="language-text">$ codesentinel scan examples/demo
-CodeSentinel 3.3.0 (community edition) — target: examples/demo
+CodeSentinel 3.4.0 (community edition) — target: examples/demo
 
 CRITICAL CWE-89     app.py:16
   SQL Injection: CWE-89 (A05:2025 Injection)
@@ -1505,6 +2002,18 @@ CRITICAL CWE-502    app.py:31
   &gt; return str(pickle.loads(request.data))                                 # untrusted deserialisation
   fix: Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.
   provenance: patterns.md::PY-02 | rule confidence 0.96 (set by the rule's author, not measured)
+
+HIGH     CWE-22     flow.py:17
+  Path Traversal: CWE-22 (A01:2025 Broken Access Control)
+  &gt; return open(f&quot;/srv/reports/{name}&quot;).read()                 # reported: request input reaches the path
+  fix: Resolve the path and check it stays inside the intended directory before opening it, or map user input to a fixed set of file names.
+  provenance: patterns.md::PY-14 | rule confidence 0.70 (set by the rule's author, not measured)
+
+HIGH     CWE-79     flow.py:30
+  Cross-Site Scripting: CWE-79 (A05:2025 Injection)
+  &gt; return f&quot;&lt;h1&gt;Hello {request.args.get('who')}&lt;/h1&gt;&quot;         # reported: reflected into HTML unescaped
+  fix: Escape the value for HTML before it goes into the response (markupsafe.escape), or render it through a template with autoescaping on.
+  provenance: patterns.md::PY-15 | rule confidence 0.65 (set by the rule's author, not measured)
 
 MEDIUM   CWE-328    app.py:22
   Weak Cryptography: CWE-328 (A04:2025 Cryptographic Failures)
@@ -1524,8 +2033,21 @@ MEDIUM   CWE-614    app.py:25
   fix: Set secure=True (and httponly=True) on cookies so they are never sent over plain HTTP.
   provenance: patterns.md::PY-11 | rule confidence 0.80 (set by the rule's author, not measured)
 
-Summary: 5 finding(s) [crit 2 · high 0 · med 3 · low 0 · info 0] across 1 file(s); 1 not checked; 0 suppressed; 0 error(s).
-Engine: offline rules (no model). A clean result means no rule matched, not that the code is safe.
+MEDIUM   CWE-601    flow.py:40
+  Open Redirect: CWE-601 (A01:2025 Broken Access Control)
+  &gt; return redirect(request.args.get(&quot;url&quot;))                   # reported: open redirect
+  fix: Redirect only to relative paths or to hosts on an allow-list; parse the URL and check its host and scheme first.
+  provenance: patterns.md::PY-18 | rule confidence 0.70 (set by the rule's author, not measured)
+
+MEDIUM   CWE-501    flow.py:45
+  Trust Boundary Violation: CWE-501 (A06:2025 Insecure Design)
+  &gt; session[&quot;role&quot;] = request.form.get(&quot;role&quot;)                 # reported: request input stored in the session
+  fix: Validate request input before storing it in the server-side session, and never let the client choose a session key.
+  provenance: patterns.md::PY-19 | rule confidence 0.60 (set by the rule's author, not measured)
+
+Summary: 9 finding(s) [crit 2 · high 2 · med 5 · low 0 · info 0] across 2 file(s); 1 not checked; 0 suppressed; 0 error(s).
+Data-flow check ruled out 1 line-rule finding(s) where the call only ever receives fixed or validated values; they are listed in the JSON report.
+Engine: offline rules and data-flow check (no model). A clean result means no rule matched, not that the code is safe.
 [exit 1]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/scan.txt</code>.</p>
@@ -1563,7 +2085,7 @@ Next: export CODESENTINEL_MODEL_BACKEND=claude-cli (signed in with `claude`), or
 <tr>
 <td>3</td>
 <td>Inflate our own score through lenient CWE matching</td>
-<td>held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required</td>
+<td>held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required</td>
 <td>HELD</td>
 </tr>
 <tr>
@@ -1587,8 +2109,8 @@ Next: export CODESENTINEL_MODEL_BACKEND=claude-cli (signed in with `claude`), or
 <tr>
 <td>7</td>
 <td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td>
-<td>0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
-<td>BROKE</td>
+<td>91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
+<td>HELD</td>
 </tr>
 <tr>
 <td>8</td>
@@ -1614,23 +2136,66 @@ Next: export CODESENTINEL_MODEL_BACKEND=claude-cli (signed in with `claude`), or
 <td>verify says NOT VERIFIED</td>
 <td>HELD</td>
 </tr>
+<tr>
+<td>12</td>
+<td>Pass request input through a helper function before it reaches a file path</td>
+<td>path traversal reported (CWE-22)</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>13</td>
+<td>HTML-escape a value and then use it as a file path (the wrong cleaning for the job)</td>
+<td>path traversal reported (CWE-22)</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Store request input in a module-level variable in one handler and open it in another</td>
+<td>nothing reported for the file path</td>
+<td>BROKE</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Reach the request data through getattr(request, 'args') instead of request.args</td>
+<td>nothing reported for the file path</td>
+<td>BROKE</td>
+</tr>
 </tbody>
 </table></div>
-<p>11 attempts: 9 held, 2 broke. Source: <code>reports/breaks/latest.json</code>.</p>
+<p>15 attempts: 12 held, 3 broke. Source: <code>reports/breaks/latest.json</code>.</p>
 <p>The first run of these attempts (<code>reports/breaks/before-fix.json</code>) broke it 4 times. Two were fixed the same day:
 renaming an import (<code>import hashlib as _h</code>) left 0 of 84 findings standing, and files of an unsupported type were dropped without being counted.
-Two remain and are reported as limits: a <code>getattr</code> rewrite hides every weak-hash finding, and the six data-flow categories are never caught.</p>
-<p>Two more failures were found by running the tool rather than by the script:</p>
+Of the other two, the <code>getattr</code> rewrite still hides every weak-hash finding. The last one, "the six data-flow categories are never caught",
+stopped being true when the data-flow check was added, and the attempt now holds.</p>
+<p>Four attempts were then written against the data-flow check itself. Passing request data through a helper function, and cleaning it for
+the wrong weakness, did not fool it. Two did: request data parked in a module-level variable by one handler and used by another, and
+request data reached through <code>getattr(request, 'args')</code>. Both are reported as limits.</p>
+<p>Five more failures were found by running the tool rather than by the script:</p>
 <ul>
-<li><strong>The default command was not the validated engine.</strong> A fresh clone showed <code>codesentinel scan</code> labelling <code>hashlib.md5</code> as CWE-327
+<li><strong>The demo contradicted its own comment.</strong> In <code>examples/demo/flow.py</code>, a handler that checks its path and returns the file's content was
+  reported as cross-site scripting, on a line whose comment says "not reported". The engine treated text read from a file as the request
+  data that named the file. Fixed in general terms, and a test now holds the demo to its comments.</li>
+<li>
+<p><strong>The text report promised something the JSON report did not contain.</strong> It said dismissed alarms "are listed in the JSON report".
+  They were counted there and not listed. They are listed now, each with its reason, and a test checks the count against the list.</p>
+</li>
+<li>
+<p><strong>The data-flow check dismissed a real flaw.</strong> On a real application, an unsafe <code>yaml.load</code> of an uploaded file was ruled out because
+  "no request input reaches this call": the upload had been saved to disk and read back. The dismissal rule was wrong in principle, not in
+  detail. It now requires every value at the call to be a constant or validated; a value of unknown origin never dismisses. A test holds it
+  there (<code>test_a_value_from_a_file_never_dismisses_a_finding</code>). Section 5 has the full account.</p>
+</li>
+<li>
+<p><strong>The default command was not the validated engine.</strong> A fresh clone showed <code>codesentinel scan</code> labelling <code>hashlib.md5</code> as CWE-327
   while the validated rule says CWE-328. With no model selected, the scan was going through the model pipeline against an offline
   stand-in that has its own patterns. The default now uses the rule engine, every report prints which engine produced it, and
-  a test holds it there (<code>test_default_scan_uses_the_validated_rule_engine</code>).</li>
+  a test holds it there (<code>test_default_scan_uses_the_validated_rule_engine</code>).</p>
+</li>
 <li><strong>A tuned rule misfired on real code.</strong> The SQL rule flagged <code>f'explorer /select,"{url}"'</code> in click, because the string contains
   the word "select". The rule now requires SQL shape. Development and held-out benchmark counts did not change; real-code findings went from 24 to 20.</li>
 </ul>
 <h2 id="hr-4-metric-readout">4. Metric readout</h2>
-<p>Held-out half of the OWASP Benchmark for Python (640 cases the rules were never tuned on: 221 vulnerable, 419 safe). Source: <code>reports/validation/current.json</code>.</p>
+<p>Held-out half of the OWASP Benchmark for Python (640 cases the scanner was never tuned on: 221 vulnerable, 419 safe). Sources: <code>reports/validation/current.json</code>, <code>reports/validation/rules-only.json</code>.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -1644,12 +2209,20 @@ Two remain and are reported as limits: a <code>getattr</code> rewrite hides ever
 </thead>
 <tbody>
 <tr>
-<td>CodeSentinel rules</td>
+<td>CodeSentinel line rules alone</td>
 <td>56.1% (124/221)</td>
 <td>5.2% (22/419)</td>
 <td>84.9% (124/146)</td>
 <td>+0.509</td>
 <td>100.0% (124/124)</td>
+</tr>
+<tr>
+<td>CodeSentinel (line rules and data-flow check)</td>
+<td>100.0% (221/221)</td>
+<td>0.5% (2/419)</td>
+<td>99.1% (221/223)</td>
+<td>+0.995</td>
+<td>100.0% (221/221)</td>
 </tr>
 <tr>
 <td>Bandit</td>
@@ -1675,8 +2248,9 @@ development-half results only. The harness prints both halves on every run, and 
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Rules</th>
-<th>Python rules</th>
+<th>Stage</th>
+<th>Python line rules</th>
+<th>Data-flow rules</th>
 <th>Split</th>
 <th>Recall</th>
 <th>False-positive rate</th>
@@ -1686,8 +2260,9 @@ development-half results only. The harness prints both halves on every run, and 
 </thead>
 <tbody>
 <tr>
-<td>Before (baseline)</td>
+<td>1. Baseline</td>
 <td>11</td>
+<td>0</td>
 <td>development</td>
 <td>13.4% (31/231)</td>
 <td>5.3% (19/359)</td>
@@ -1695,8 +2270,9 @@ development-half results only. The harness prints both halves on every run, and 
 <td>+0.081</td>
 </tr>
 <tr>
-<td>Before (baseline)</td>
+<td>1. Baseline</td>
 <td>11</td>
+<td>0</td>
 <td>held-out</td>
 <td>18.6% (41/221)</td>
 <td>3.8% (16/419)</td>
@@ -1704,8 +2280,9 @@ development-half results only. The harness prints both halves on every run, and 
 <td>+0.147</td>
 </tr>
 <tr>
-<td>After (current)</td>
+<td>2. Four line rules added or tuned</td>
 <td>15</td>
+<td>0</td>
 <td>development</td>
 <td>51.1% (118/231)</td>
 <td>5.6% (20/359)</td>
@@ -1713,17 +2290,38 @@ development-half results only. The harness prints both halves on every run, and 
 <td>+0.455</td>
 </tr>
 <tr>
-<td>After (current)</td>
+<td>2. Four line rules added or tuned</td>
 <td>15</td>
+<td>0</td>
 <td>held-out</td>
 <td>56.1% (124/221)</td>
 <td>5.2% (22/419)</td>
 <td>84.9% (124/146)</td>
 <td>+0.509</td>
 </tr>
+<tr>
+<td>3. Data-flow check added</td>
+<td>15</td>
+<td>11</td>
+<td>development</td>
+<td>100.0% (231/231)</td>
+<td>0.3% (1/359)</td>
+<td>99.6% (231/232)</td>
+<td>+0.997</td>
+</tr>
+<tr>
+<td>3. Data-flow check added</td>
+<td>15</td>
+<td>11</td>
+<td>held-out</td>
+<td>100.0% (221/221)</td>
+<td>0.5% (2/419)</td>
+<td>99.1% (221/223)</td>
+<td>+0.995</td>
+</tr>
 </tbody>
 </table></div>
-<p>Sources: <code>reports/validation/baseline.json</code>, <code>reports/validation/current.json</code>.</p>
+<p>Sources: <code>reports/validation/baseline.json</code>, <code>reports/validation/rules-only.json</code>, <code>reports/validation/current.json</code>.</p>
 <p>Per category, held-out half:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1744,8 +2342,8 @@ development-half results only. The harness prints both halves on every run, and 
 <td>cmdi</td>
 <td>CWE-78</td>
 <td>6 / 3</td>
-<td>83.3% (5/6)</td>
-<td>100.0% (3/3)</td>
+<td>100.0% (6/6)</td>
+<td>0.0% (0/3)</td>
 <td>100.0% (6/6)</td>
 <td>100.0% (3/3)</td>
 <td>83.3% (5/6)</td>
@@ -1755,8 +2353,8 @@ development-half results only. The harness prints both halves on every run, and 
 <td>codeinj</td>
 <td>CWE-94</td>
 <td>10 / 17</td>
-<td>50.0% (5/10)</td>
-<td>41.2% (7/17)</td>
+<td>100.0% (10/10)</td>
+<td>11.8% (2/17)</td>
 <td>0.0% (0/10)</td>
 <td>0.0% (0/17)</td>
 <td>0.0% (0/10)</td>
@@ -1767,7 +2365,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>CWE-502</td>
 <td>12 / 22</td>
 <td>100.0% (12/12)</td>
-<td>27.3% (6/22)</td>
+<td>0.0% (0/22)</td>
 <td>83.3% (10/12)</td>
 <td>18.2% (4/22)</td>
 <td>41.7% (5/12)</td>
@@ -1788,7 +2386,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>ldapi</td>
 <td>CWE-90</td>
 <td>8 / 7</td>
-<td>0.0% (0/8)</td>
+<td>100.0% (8/8)</td>
 <td>0.0% (0/7)</td>
 <td>0.0% (0/8)</td>
 <td>0.0% (0/7)</td>
@@ -1799,7 +2397,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>pathtraver</td>
 <td>CWE-22</td>
 <td>31 / 64</td>
-<td>0.0% (0/31)</td>
+<td>100.0% (31/31)</td>
 <td>0.0% (0/64)</td>
 <td>0.0% (0/31)</td>
 <td>0.0% (0/64)</td>
@@ -1810,7 +2408,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>redirect</td>
 <td>CWE-601</td>
 <td>6 / 10</td>
-<td>0.0% (0/6)</td>
+<td>100.0% (6/6)</td>
 <td>0.0% (0/10)</td>
 <td>0.0% (0/6)</td>
 <td>0.0% (0/10)</td>
@@ -1843,7 +2441,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>trustbound</td>
 <td>CWE-501</td>
 <td>8 / 10</td>
-<td>0.0% (0/8)</td>
+<td>100.0% (8/8)</td>
 <td>0.0% (0/10)</td>
 <td>0.0% (0/8)</td>
 <td>0.0% (0/10)</td>
@@ -1865,7 +2463,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>xpathi</td>
 <td>CWE-643</td>
 <td>24 / 73</td>
-<td>0.0% (0/24)</td>
+<td>100.0% (24/24)</td>
 <td>0.0% (0/73)</td>
 <td>0.0% (0/24)</td>
 <td>0.0% (0/73)</td>
@@ -1876,7 +2474,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>xss</td>
 <td>CWE-79</td>
 <td>14 / 27</td>
-<td>0.0% (0/14)</td>
+<td>100.0% (14/14)</td>
 <td>0.0% (0/27)</td>
 <td>0.0% (0/14)</td>
 <td>0.0% (0/27)</td>
@@ -1888,7 +2486,7 @@ development-half results only. The harness prints both halves on every run, and 
 <td>CWE-611</td>
 <td>3 / 14</td>
 <td>100.0% (3/3)</td>
-<td>42.9% (6/14)</td>
+<td>0.0% (0/14)</td>
 <td>0.0% (0/3)</td>
 <td>0.0% (0/14)</td>
 <td>0.0% (0/3)</td>
@@ -1910,21 +2508,21 @@ development-half results only. The harness prints both halves on every run, and 
 <tbody>
 <tr>
 <td>bandit</td>
-<td>55</td>
-<td>39</td>
-<td>16</td>
+<td>144</td>
+<td>142</td>
+<td>2</td>
 </tr>
 <tr>
 <td>semgrep</td>
-<td>104</td>
-<td>88</td>
-<td>16</td>
+<td>193</td>
+<td>191</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
 <p>Source: <code>reports/validation/current.json</code>, held-out split. "Right" means agreeing with the benchmark's answer key.</p>
 <p>Are the labels right, not just the flags?</p>
-<p>37 rule labels checked against the official OWASP Top 10:2025 CWE lists: 35 agree, 0 disagree, 2 name a CWE that OWASP does not list under any 2025 category. Before the fix: 33 labels, 29 agreed, 2 disagreed (<code>reports/labels/baseline.json</code>). Source: <code>reports/labels/latest.json</code>.</p>
+<p>48 rule labels checked against the official OWASP Top 10:2025 CWE lists: 46 agree, 0 disagree, 2 name a CWE that OWASP does not list under any 2025 category. Before the fix: 33 labels, 29 agreed, 2 disagreed (<code>reports/labels/baseline.json</code>). Source: <code>reports/labels/latest.json</code>.</p>
 <p>The fix agent, on its own small case set:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1973,10 +2571,71 @@ development-half results only. The harness prints both halves on every run, and 
 </tbody>
 </table></div>
 <p>Controlled failure (an evasive patch injected on purpose): re-scan only: BAD PATCH APPLIED; with the independent check: not fixed, left for a person; with the real proposer: fixed. Offline, no model. The approver is a script, not a person. Fourteen hand-written cases. Source: <code>reports/agent/latest.json</code>.</p>
-<p>The model-backed step:</p>
+<p>A model's second opinion on each alarm, scored against the answer key next to the data-flow check:</p>
+<p>146 alarms raised by the line rules alone on the held-out half (every such alarm): 124 real and 22 false alarms by the answer key. Both judges were asked the same question about each one.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Judge</th>
+<th>False alarms spotted</th>
+<th>Real findings wrongly dismissed</th>
+<th>Agrees with the answer key</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local model <code>qwen2.5-coder:1.5b</code></td>
+<td>0 of 22</td>
+<td>3 of 124</td>
+<td>121 of 146</td>
+<td>Ollama and a pulled model; no key, no account</td>
+</tr>
+<tr>
+<td>Data-flow check</td>
+<td>20 of 22</td>
+<td>0 of 124</td>
+<td>144 of 146</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model called 143 alarms real and 3 false alarms, was unsure about 0, and gave 0 answers that could not be read. The model's verdicts are model output; the counts comparing them with the answer key are script output. The data-flow check was developed on the other half of this benchmark, so this is not a fair race either. Source: <code>reports/triage/latest.json</code>.</p>
+<p>The model called 143 of the 146 alarms real. It spotted 0 of the 22 false alarms, and it wrongly waved away 3 of the 124 real ones, all of them weak-randomness or insecure-cookie findings, which are unsafe whatever the data is. The data-flow check, on the same alarms, spotted 20 and wrongly dismissed 0. Used as a filter, this model would have removed real findings and not one false alarm. That is why its answer is printed as an opinion and cannot remove anything.</p>
+<p>What this does not show: anything about larger models. It is one small model on a laptop processor, one prompt, and one template-written benchmark, and the data-flow check was built on the other half of that benchmark while the model was not. <code>python scripts/triage_eval.py --model NAME</code> scores any other Ollama model the same way.</p>
+<p>The same command replayed from recorded answers, with no model installed:</p>
+<pre><code class="language-text">$ codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json
+9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
+
+  app.py:16  CWE-89  CS-PY-SQLI-FSTR
+      model opinion: real. The SQL query is constructed directly from user input without proper validation or sanitization.
+  app.py:31  CWE-502  CS-PY-PICKLE
+      model opinion: real. The code does not validate or clean the input data before deserializing it, which can lead to arbitrary code execution.
+  app.py:22  CWE-328  CS-PY-WEAKHASH
+      model opinion: false alarm. The code does not use any cryptographic hash function that is considered strong, such as SHA-256.
+  app.py:23  CWE-330  CS-PY-WEAKRAND
+      model opinion: false alarm. The value generated by `random.random()` is predictable and can be easily reproduced, making it vulnerable to weak hash attacks.
+  app.py:25  CWE-614  CS-PY-COOKIE
+      model opinion: real. The code does not validate or clean the input before setting the cookie, which can lead to security vulnerabilities.
+  flow.py:17  CWE-22  CS-PY-TAINT-PATH
+      model opinion: real. The code does not validate or sanitize the 'name' parameter before using it in the file path.
+  flow.py:30  CWE-79  CS-PY-TAINT-XSS
+      model opinion: real. The code does not validate or sanitize the input from `request.args.get('who')`, allowing an attacker to inject arbitrary HTML into the response.
+  flow.py:40  CWE-601  CS-PY-TAINT-REDIRECT
+      model opinion: real. The code does not validate or sanitize the URL provided by the user, allowing an attacker to redirect them to any website they choose.
+  flow.py:45  CWE-501  CS-PY-TAINT-TRUST
+      model opinion: real. The code does not validate or clean the 'role' parameter before storing it in the session.
+
+Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.json (no model was called)).
+Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
+These are a model's opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
+[exit 0]
+</code></pre>
+<p>Recorded terminal output, unedited: <code>reports/transcripts/triage_replay.txt</code>.</p>
+<p>The three-agent model pipeline:</p>
 <p><strong>Not run.</strong> No model-backed result is recorded in this checkout, so none is reported. To produce one: <code>CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5</code>.</p>
 <p>Tests:</p>
-<p>113 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>151 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -2037,16 +2696,105 @@ development-half results only. The harness prints both halves on every run, and 
 (a docstring that mentions <code>eval</code>, <code>random.choice</code> in a template filter, a random suffix for a temporary file name), several are
 weak hashes used where the protocol requires them (HTTP digest authentication in requests), and the <code>os.system</code> calls in click
 are real shell use that a reviewer would want to see. Nobody has labelled these files, so no error rate is claimed.</p>
+<h3 id="hr-a-real-vulnerable-application">A real vulnerable application</h3>
+<p><code>app/app.py</code> of <a href="https://github.com/we45/Vulnerable-Flask-App" target="_blank" rel="noopener">we45/Vulnerable-Flask-App</a> at commit <code>b6a4f97afd46</code>: 339 lines, 10 findings (2 from the data-flow check), 0 dismissed.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>CWE</th>
+<th>Rule</th>
+<th>Found by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>63</td>
+<td>CWE-798</td>
+<td>CS-PY-SECRET</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>97</td>
+<td>CWE-295</td>
+<td>CS-PY-TLS</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>114</td>
+<td>CWE-79</td>
+<td>CS-PY-TAINT-XSS</td>
+<td>data-flow check</td>
+</tr>
+<tr>
+<td>141</td>
+<td>CWE-328</td>
+<td>CS-PY-WEAKHASH</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>261</td>
+<td>CWE-89</td>
+<td>CS-PY-SQLI-BUILD</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>265</td>
+<td>CWE-89</td>
+<td>CS-PY-TAINT-SQL</td>
+<td>data-flow check</td>
+</tr>
+<tr>
+<td>295</td>
+<td>CWE-330</td>
+<td>CS-PY-WEAKRAND</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>319</td>
+<td>CWE-330</td>
+<td>CS-PY-WEAKRAND</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>329</td>
+<td>CWE-502</td>
+<td>CS-PY-YAML</td>
+<td>line rule</td>
+</tr>
+<tr>
+<td>339</td>
+<td>CWE-489</td>
+<td>CS-PY-FLASKDEBUG</td>
+<td>line rule</td>
+</tr>
+</tbody>
+</table></div>
+<p>The application has no answer key, so these findings are <strong>not scored</strong>. Source: <code>reports/realapp/latest.json</code>. A line-by-line reading, labelled as a judgment: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>.</p>
+<p>This is the run that mattered most. An hour earlier the same engine had caught every vulnerable file in the held-out half of the benchmark.
+On this file its first version did three things wrong:</p>
+<ol>
+<li>It <strong>dismissed</strong> the line rule's finding on <code>yaml.load</code>, where the YAML is the content of a file the client uploaded. This is the
+   worst kind of error a scanner can make: a real flaw, removed from the list, with an explanation that sounds authoritative.</li>
+<li>It reported five JSON and autoescaped-template responses as cross-site scripting.</li>
+<li>It reported nothing wrong with itself. Only reading the application's source showed the problem.</li>
+</ol>
+<p>The first two were fixed in general terms (what counts as grounds for dismissal; which responses are HTML) using the development half
+only, and the list above is the scanner's output after the fix. A hand reading of the file, labelled as a judgment in
+<a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>, finds seven findings that point at a real flaw (one under the wrong name), two that
+are debatable, one false alarm on a commented-out line, and three flaws the scanner does not report. Those were left unfixed and are
+listed as limits. One application read by one reader is not a rate, and none is claimed.</p>
 <h2 id="hr-6-what-the-machine-could-not-know">6. What the machine could not know</h2>
 <ul>
-<li><strong>Whether benchmark recall carries over to your code.</strong> The benchmark is synthetic. This is the main limitation of the whole project.</li>
-<li><strong>Whether a flagged line is exploitable.</strong> The rule engine reads one line at a time. It does not know where a value came from or where it goes.</li>
+<li><strong>Whether benchmark recall carries over to your code.</strong> The benchmark is synthetic and template-written. This is the main limitation of the whole project, and section 5 is a concrete example of it.</li>
+<li><strong>Where a value came from, beyond one Flask request.</strong> The data-flow check follows the Flask request object through one handler and the project functions it calls. Other frameworks, databases, files, module-level state and exceptions are outside it. When it cannot tell, it now says nothing and leaves the line rule's alarm in place.</li>
+<li><strong>Whether a flagged line is exploitable in a real deployment.</strong> It reports that request data reaches a call, not that an attack works.</li>
 <li><strong>Why the code is written that way.</strong> It cannot tell MD5 used as a password hash from MD5 used as a cache key.</li>
 <li><strong>Whether the answer key is right.</strong> The benchmark's labels are trusted, not checked.</li>
 <li><strong>Whether a suggested fix is correct for a given project.</strong> No script checks that, and no person reviewed the fixes.</li>
 <li><strong>Whether the severity and confidence values are right.</strong> They are the author's judgment and are labelled that way.</li>
 <li><strong>Anything about the other languages.</strong> Rules exist for them; no measurement does.</li>
-<li><strong>How a language model would do.</strong> Not run for this submission. The step exists and reports "not run".</li>
+<li><strong>Whether a model's opinion on a finding is right.</strong> The opinion is printed as an opinion. One small local model was scored against the answer key (section 4); nothing is claimed for any other model.</li>
 <li><strong>Whether the comparison with Bandit and Semgrep is fair.</strong> It is not, for the reason in section 1.</li>
 <li><strong>Whether a person read any of this.</strong> Only the signature on <code>ATTESTATION.md</code> can say that.</li>
 </ul></article><article class="view doc" data-view="user-manual" hidden><a class="back" href="#docs">← All documentation</a><h1>User manual</h1><p>For developers, security engineers and reviewers who want to scan code, gate builds, and check where a finding came from. No knowledge of the internals is needed. Engineers extending or operating the system should read the <a href="#technical-manual">Technical Manual</a>.</p>
@@ -2082,8 +2830,13 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 <tbody>
 <tr>
 <td>Scan code with no network, no cost, same result every time</td>
-<td>Offline rule engine: <code>codesentinel scan PATH</code> (the default)</td>
+<td>Offline line rules and, for Python, the data-flow check: <code>codesentinel scan PATH</code> (the default)</td>
 <td>Python only</td>
+</tr>
+<tr>
+<td>See a model's opinion next to each finding, with no account and no key</td>
+<td><code>codesentinel triage PATH</code></td>
+<td><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> and <code>ollama pull qwen2.5-coder:1.5b</code>. Or <code>--replay FILE</code> for recorded answers, which needs nothing</td>
 </tr>
 <tr>
 <td>Scan code with AI reasoning beyond fixed patterns</td>
@@ -2202,6 +2955,23 @@ def f(cur, x):
 </tbody>
 </table></div>
 <p>A finding is a claim to check, not a fact. Open the file, read the line, and decide.</p>
+<h3 id="um-findings-from-the-data-flow-check">Findings from the data-flow check</h3>
+<p>For Python files that use Flask's <code>request</code> object, a second check follows request data through assignments, branches, lists and
+dictionaries, and helper functions in the same project, to calls that are dangerous when a client controls their argument. Its findings
+have rule ids starting <code>CS-PY-TAINT-</code> and mean: "data from the request reaches this call without being cleaned for this weakness".</p>
+<p>The same check can rule out an alarm from a line rule. It does so only when it can see that the call receives nothing but fixed values, or
+request data that was validated for that weakness first. The text report says how many alarms were ruled out; the JSON report lists each
+one with the reason. If you disagree with a dismissal, treat the alarm as standing: the check knows one framework and one handler at a time.</p>
+<p>What it does not follow: Django or FastAPI requests; values stored in a database, a file or a module-level variable and read back later;
+values that arrive through an exception; <code>getattr(request, "args")</code>. In those cases it says nothing and the line rules' alarms stand.</p>
+<h3 id="um-a-model-s-second-opinion">A model's second opinion</h3>
+<p><code>codesentinel triage PATH</code> runs the same scan, then asks a language model on your own computer whether each finding is real, and prints
+the answer under the finding:</p>
+<pre><code class="language-text">  flow.py:17  CWE-22  CS-PY-TAINT-PATH
+      model opinion: real. The code does not validate or sanitize the 'name' parameter before using it in the file path.
+</code></pre>
+<p>This is an opinion from a model. It never adds, removes or re-ranks a finding. How often the default small model agrees with a benchmark
+answer key is published in the README (section 3.8); read that before giving its opinion any weight.</p>
 <hr />
 <h2 id="um-5-command-reference">5. Command reference</h2>
 <p>The command is <code>codesentinel</code>. <code>cs</code> is a short alias.</p>
@@ -2216,6 +2986,10 @@ def f(cur, x):
 <tr>
 <td><code>codesentinel scan PATH</code></td>
 <td>Scan a file or directory. <code>--attest FILE</code> appends a receipt; <code>--allow-errors</code> accepts an incomplete scan</td>
+</tr>
+<tr>
+<td><code>codesentinel triage PATH</code></td>
+<td>Scan, then print a local model's opinion next to each finding. <code>--model NAME</code>, <code>--backend ollama</code> or <code>claude-cli</code>, <code>--limit N</code>, <code>--record FILE</code>, <code>--replay FILE</code>, <code>--json</code>. Exits 2 with <code>NOT RUN</code> if the model cannot be reached</td>
 </tr>
 <tr>
 <td><code>codesentinel agent PATH</code></td>
@@ -2404,7 +3178,7 @@ jobs:
         with:
           path: .
           fail-on: HIGH
-          offline: &quot;true&quot;            # rule engine only; remove and add anthropic-api-key for AI review
+          offline: &quot;true&quot;            # line rules and data-flow check only; no model is called and no key is used
 </code></pre>
 <p>A complete workflow is in <code>examples/github-code-scanning.yml</code>. On GitLab, Azure DevOps or Jenkins, run the CLI and publish the SARIF file as an artifact.</p>
 <p>Recommendation: gate builds on the offline rule engine, which gives the same answer every run. Use AI review as an advisory step until it has been evaluated on your own code.</p>
@@ -2929,7 +3703,51 @@ python -m codesentinel.rig verify  study/results/run-001 --dataset study/data/da
 </tr>
 </tbody>
 </table></div>
-<p><code>detect</code> walks the lines once. For each line it takes the first applicable rule that matches and moves to the next line, so a line yields at most one finding. There is no data-flow analysis.</p>
+<p><code>detect</code> walks the lines once. For each line it takes the first applicable rule that matches and moves to the next line, so a line yields at most one finding. <code>detect</code> itself does no data-flow analysis; <code>detect_all</code> adds it for Python.</p>
+<h3 id="tm-2-2a-data-flow-check">2.2a Data-flow check</h3>
+<p><code>codesentinel/taint.py</code> is an abstract interpreter over the Python syntax tree. <code>rules.detect_all(code, language, path, with_dismissed)</code> runs the line rules, then <code>taint.refine</code>, and renumbers the findings.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>How it is represented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A known value</td>
+<td>The Python constant itself (string, number, list, dictionary)</td>
+</tr>
+<tr>
+<td>Request data</td>
+<td><code>Taint(clean=frozenset)</code>: tainted, with the set of weakness kinds it has been cleaned for</td>
+</tr>
+<tr>
+<td>Built only from constants, exact value not known</td>
+<td><code>MIXED</code></td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>Attributes and methods of Flask's <code>request</code>; a fixed route path means <code>request.path</code> is not a source</td>
+</tr>
+<tr>
+<td>Sinks</td>
+<td><code>TAINT_RULES</code>: file paths, HTML responses, LDAP, XPath, redirects, session writes, SQL, shell, <code>eval</code>/<code>exec</code>, deserialisation, XML parsing</td>
+</tr>
+<tr>
+<td>Cleaners</td>
+<td><code>SANITIZERS</code> by function name, plus guards recognised in <code>_guard</code> (for example a traversal check before a file open)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Branches whose condition evaluates to a known value are taken; others are merged. Calls into other modules of the same project are followed to <code>MAX_DEPTH</code>; the whole analysis stops at <code>MAX_STEPS</code> and reports "analysis budget exceeded", in which case the line rules' findings are returned untouched.</p>
+<p><code>refine</code> dismisses a line-rule finding only when it lies inside a function that reads the request, at least one sink of that kind was evaluated in that function, and every such sink received a value that is constant-derived or validated for that kind. <code>UNKNOWN</code> never dismisses. Dismissed findings are returned with a <code>dismissed</code> reason and surface as <code>FileScan.dismissed</code>, <code>ScanResult.dismissed</code> and <code>summary.dismissed_by_data_flow</code>.</p>
+<h3 id="tm-2-2b-model-second-opinion">2.2b Model second opinion</h3>
+<p><code>codesentinel/triage.py</code> builds one prompt per finding (<code>build_prompt</code>: the enclosing function with line numbers and a marker on the flagged line), asks a backend through <code>model_backends.complete(..., json_mode=True)</code>, and parses the answer (<code>parse</code>: a JSON object with <code>verdict</code> in <code>real</code>, <code>false_alarm</code>, <code>unsure</code>; anything else is <code>unparsed</code>). <code>Replay</code> serves recorded answers keyed by <code>prompt_hash</code> (prompt version, model, system and user text); a prompt with no recording yields <code>not_recorded</code>. The function returns the findings with an <code>opinion</code> attached and never changes the list. <code>scripts/triage_eval.py</code> scores opinions against the benchmark answer key and is resumable: answers already in <code>output/triage/&lt;label&gt;/answers.jsonl</code> are not asked again.</p>
 <h3 id="tm-2-3-agent-graph">2.3 Agent graph</h3>
 <p><code>codesentinel/graph/build_graph.py</code> builds a LangGraph <code>StateGraph</code> over <code>CodeSentinelState</code> (a <code>TypedDict</code> in <code>graph/state.py</code>), or a hand-written runner with the same routing when LangGraph is not installed.</p>
 <pre><code>security_sentinel -&gt; code_quality_auditor -&gt; evaluator -&gt; (approved) assemble_report
@@ -3602,24 +4420,25 @@ Market figures are sourced on the last slide and in the <a href="#market-analysi
      produced it. It cannot be re-derived, so it cannot be audited.</p></div>
      <div><h4>No way to compare</h4><p>Vendors quote false-positive reductions measured on their own data.
      A buyer has no controlled way to test the claim on their own code.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">The product</span><span class="num">3 / 13</span></header><h3>One tool, four parts, at different levels of proof</h3><div class="sbody"><table><tr><th>Part</th><th>What it does</th><th>State</th></tr>
-     <tr><td><b>Rule engine</b></td><td>36 offline rules in 6 languages. Each finding carries a CWE, an OWASP Top 10:2025 category, a fix and a citation</td><td>Measured (Python)</td></tr>
-     <tr><td><b>Validation harness</b></td><td>Scores the scanner on a labelled benchmark with two baselines, checks labels, runs break attempts, and stops if a number cannot be traced</td><td>Tested</td></tr>
-     <tr><td><b>Fix agent</b></td><td>Proposes a patch, checks it, applies it only after a person approves the exact change</td><td>Tested on 14 small cases</td></tr>
-     <tr><td><b>AI pipeline</b></td><td>Three agents with a knowledge base, record-once model access and replayable receipts</td><td>Built, not measured</td></tr></table>
-     <p class="note">Open source under Apache-2.0. No API key is used anywhere.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+<section class="slide"><header><span class="kicker">The product</span><span class="num">3 / 13</span></header><h3>One tool, six parts, at different levels of proof</h3><div class="sbody"><table style="font-size:.84em;line-height:1.25"><tr><th>Part</th><th>What it does</th><th>State</th></tr>
+     <tr><td><b>Line rules</b></td><td>36 offline rules in 6 languages; each finding has a CWE, an OWASP category and a fix</td><td>Measured (Python)</td></tr>
+     <tr><td><b>Data-flow check</b></td><td>Follows web-request data to the call where it does harm; rules out alarms on fixed values</td><td>Measured (Flask)</td></tr>
+     <tr><td><b>Second opinion</b></td><td>A local open-weights model's opinion on each finding. No key, no account</td><td>Measured, one model</td></tr>
+     <tr><td><b>Validation harness</b></td><td>Scores the scanner on a labelled benchmark with two baselines; stops if a number cannot be traced</td><td>Tested</td></tr>
+     <tr><td><b>Fix agent</b></td><td>Proposes a patch, checks it, applies it only after a person approves</td><td>Tested on 14 cases</td></tr>
+     <tr><td><b>AI pipeline</b></td><td>Three agents with a knowledge base and replayable receipts</td><td>Built, not measured</td></tr></table></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">How verification works</span><span class="num">4 / 13</span></header><h3>Four checks, no model calls</h3><div class="sbody"><div class="cols four"><div><h4>1 · Chain</h4><p>Has any statement been altered, removed or reordered?</p></div>
      <div><h4>2 · Records</h4><p>Does every cited model response still hash to what was recorded?</p></div>
      <div><h4>3 · Replay</h4><p>Does re-running on the recordings give exactly the same findings?</p></div>
      <div><h4>4 · Evidence</h4><p>Does every finding point at lines that exist?</p></div></div>
      <p class="note">It proves a finding is the unedited, reproducible output of a named model and code version.
      The labelled evaluation then measures accuracy.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">Evidence</span><span class="num">5 / 13</span></header><h3>What was measured</h3><div class="sbody"><div class="cols"><div><h4>On a public benchmark</h4><p>Held-out half of the OWASP Benchmark for Python: <b>56.1%</b> of vulnerable
-     files caught, <b>5.2%</b> of safe files flagged. Before tuning: 18.6% and 3.8%.</p></div>
+<section class="slide"><header><span class="kicker">Evidence</span><span class="num">5 / 13</span></header><h3>What was measured</h3><div class="sbody"><div class="cols"><div><h4>On a public benchmark</h4><p>Held-out half of the OWASP Benchmark for Python: <b>100.0%</b> of vulnerable
+     files caught, <b>0.5%</b> of safe files flagged. Line rules alone: 56.1% and 5.2%. Before any tuning: 18.6% and 3.8%.</p></div>
      <div><h4>Against two baselines</h4><p>Bandit 42.5% and Semgrep 16.7% recall on the same files, with default rules.
-     Four CodeSentinel rules were tuned on the other half of this benchmark, so this is not a fair race.</p></div>
-     <div><h4>What it shows and does not</h4><p>The benchmark is synthetic. On real code the scanner has been run but not scored.
-     Six categories that need data-flow analysis are not detected. The AI pipeline was not run.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+     CodeSentinel was built on the other half of this benchmark, so this is not a fair race.</p></div>
+     <div><h4>What it shows and does not</h4><p>The benchmark is written from templates, and a score this high mostly shows the scanner fits them.
+     On one real application the first version dismissed a real flaw; the rule was replaced. Real code has been run but not scored.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">Market size</span><span class="num">6 / 13</span></header><h3>A multi-billion dollar market growing at double-digit rates</h3><div class="sbody"><table><tr><th>Scope</th><th>2025</th><th>Forecast</th><th>Growth a year</th></tr>
      <tr><td>Application security, broad<sup>1</sup></td><td>$12.19B</td><td>$23.45B by 2031</td><td>11.5%</td></tr>
      <tr><td>Application security, broad<sup>3</sup></td><td>$11.9B</td><td>$37.6B by 2034</td><td>13.21%</td></tr>

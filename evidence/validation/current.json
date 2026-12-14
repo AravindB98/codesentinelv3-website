@@ -1,7 +1,7 @@
 {
  "label": "current",
- "utc": "2026-12-14T21:05:26Z",
- "code_commit": "ce37784+uncommitted",
+ "utc": "2026-12-14T23:27:36Z",
+ "code_commit": "50e298e+uncommitted",
  "benchmark": {
   "name": "OWASP Benchmark for Python",
   "version": "0.1",
@@ -17,9 +17,13 @@
  "split_seed": "20261214",
  "tools_meta": {
   "codesentinel": {
-   "tool": "CodeSentinel offline rules",
+   "tool": "CodeSentinel line rules and data-flow check",
    "python_rules": 15,
-   "rules_sha256": "d73aae890dd7120db801a3e5acf4635e04f9774b5c7ba7dbf9bacddc058f6921"
+   "rules_sha256": "d73aae890dd7120db801a3e5acf4635e04f9774b5c7ba7dbf9bacddc058f6921",
+   "data_flow": true,
+   "data_flow_rules": 11,
+   "dismissed_by_data_flow": 39,
+   "taint_sha256": "5f77573ee735036be5859f1e520e3b6c7b5e25e8fd5af7cf66aa5b70a7471e31"
   },
   "bandit": {
    "tool": "Bandit",
@@ -111,7 +115,7 @@
   {
    "gate": "G4 report",
    "status": "pass",
-   "detail": "342 published numbers match their records"
+   "detail": "766 published numbers match their records"
   }
  ],
  "splits": {
@@ -126,44 +130,44 @@
      "family": {
       "match": "family",
       "overall": {
-       "tp": 118,
-       "fp": 20,
-       "fn": 113,
-       "tn": 339,
+       "tp": 231,
+       "fp": 1,
+       "fn": 0,
+       "tn": 358,
        "recall": {
-        "k": 118,
+        "k": 231,
         "n": 231,
-        "value": 0.5108,
+        "value": 1.0,
         "ci95": [
-         0.4467,
-         0.5746
+         0.9836,
+         1.0
         ]
        },
        "false_positive_rate": {
-        "k": 20,
+        "k": 1,
         "n": 359,
-        "value": 0.0557,
+        "value": 0.0028,
         "ci95": [
-         0.0363,
-         0.0845
+         0.0005,
+         0.0156
         ]
        },
        "precision": {
-        "k": 118,
-        "n": 138,
-        "value": 0.8551,
+        "k": 231,
+        "n": 232,
+        "value": 0.9957,
         "ci95": [
-         0.7867,
-         0.9042
+         0.976,
+         0.9992
         ]
        },
-       "youden": 0.4551,
+       "youden": 0.9972,
        "exact_cwe_among_true_positives": {
-        "k": 118,
-        "n": 118,
+        "k": 231,
+        "n": 231,
         "value": 1.0,
         "ci95": [
-         0.9685,
+         0.9836,
          1.0
         ]
        }
@@ -171,88 +175,88 @@
       "by_category": {
        "cmdi": {
         "cwe": "CWE-78",
-        "tp": 2,
-        "fp": 4,
-        "fn": 5,
-        "tn": 0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
         "recall": {
-         "k": 2,
+         "k": 7,
          "n": 7,
-         "value": 0.2857,
-         "ci95": [
-          0.0822,
-          0.6411
-         ]
-        },
-        "false_positive_rate": {
-         "k": 4,
-         "n": 4,
          "value": 1.0,
          "ci95": [
-          0.5101,
+          0.6457,
           1.0
          ]
         },
-        "precision": {
-         "k": 2,
-         "n": 6,
-         "value": 0.3333,
+        "false_positive_rate": {
+         "k": 0,
+         "n": 4,
+         "value": 0.0,
          "ci95": [
-          0.0968,
-          0.7
+          0.0,
+          0.4899
          ]
         },
-        "youden": -0.7143,
-        "exact_cwe_among_true_positives": {
-         "k": 2,
-         "n": 2,
+        "precision": {
+         "k": 7,
+         "n": 7,
          "value": 1.0,
          "ci95": [
-          0.3424,
+          0.6457,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
           1.0
          ]
         }
        },
        "codeinj": {
         "cwe": "CWE-94",
-        "tp": 5,
-        "fp": 9,
-        "fn": 5,
-        "tn": 7,
+        "tp": 10,
+        "fp": 1,
+        "fn": 0,
+        "tn": 15,
         "recall": {
-         "k": 5,
+         "k": 10,
          "n": 10,
-         "value": 0.5,
+         "value": 1.0,
          "ci95": [
-          0.2366,
-          0.7634
+          0.7225,
+          1.0
          ]
         },
         "false_positive_rate": {
-         "k": 9,
+         "k": 1,
          "n": 16,
-         "value": 0.5625,
+         "value": 0.0625,
          "ci95": [
-          0.3318,
-          0.769
+          0.0111,
+          0.2833
          ]
         },
         "precision": {
-         "k": 5,
-         "n": 14,
-         "value": 0.3571,
+         "k": 10,
+         "n": 11,
+         "value": 0.9091,
          "ci95": [
-          0.1634,
-          0.6124
+          0.6226,
+          0.9838
          ]
         },
-        "youden": -0.0625,
+        "youden": 0.9375,
         "exact_cwe_among_true_positives": {
-         "k": 5,
-         "n": 5,
+         "k": 10,
+         "n": 10,
          "value": 1.0,
          "ci95": [
-          0.5655,
+          0.7225,
           1.0
          ]
         }
@@ -260,9 +264,9 @@
        "deserialization": {
         "cwe": "CWE-502",
         "tp": 6,
-        "fp": 6,
+        "fp": 0,
         "fn": 0,
-        "tn": 8,
+        "tn": 14,
         "recall": {
          "k": 6,
          "n": 6,
@@ -273,24 +277,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 6,
+         "k": 0,
          "n": 14,
-         "value": 0.4286,
+         "value": 0.0,
          "ci95": [
-          0.2138,
-          0.6741
+          0.0,
+          0.2153
          ]
         },
         "precision": {
          "k": 6,
-         "n": 12,
-         "value": 0.5,
+         "n": 6,
+         "value": 1.0,
          "ci95": [
-          0.2538,
-          0.7462
+          0.6097,
+          1.0
          ]
         },
-        "youden": 0.5714,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 6,
          "n": 6,
@@ -347,17 +351,17 @@
        },
        "ldapi": {
         "cwe": "CWE-90",
-        "tp": 0,
+        "tp": 8,
         "fp": 0,
-        "fn": 8,
+        "fn": 0,
         "tn": 6,
         "recall": {
-         "k": 0,
+         "k": 8,
          "n": 8,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3244
+          0.6756,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -370,32 +374,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         }
        },
        "pathtraver": {
         "cwe": "CWE-22",
-        "tp": 0,
+        "tp": 34,
         "fp": 0,
-        "fn": 34,
+        "fn": 0,
         "tn": 39,
         "recall": {
-         "k": 0,
+         "k": 34,
          "n": 34,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1015
+          0.8985,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -408,32 +418,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 34,
+         "n": 34,
+         "value": 1.0,
+         "ci95": [
+          0.8985,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 34,
+         "n": 34,
+         "value": 1.0,
+         "ci95": [
+          0.8985,
+          1.0
+         ]
         }
        },
        "redirect": {
         "cwe": "CWE-601",
-        "tp": 0,
+        "tp": 7,
         "fp": 0,
-        "fn": 7,
+        "fn": 0,
         "tn": 11,
         "recall": {
-         "k": 0,
+         "k": 7,
          "n": 7,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3543
+          0.6457,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -446,17 +462,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
         }
        },
        "securecookie": {
@@ -549,17 +571,17 @@
        },
        "trustbound": {
         "cwe": "CWE-501",
-        "tp": 0,
+        "tp": 10,
         "fp": 0,
-        "fn": 10,
+        "fn": 0,
         "tn": 9,
         "recall": {
-         "k": 0,
+         "k": 10,
          "n": 10,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.2775
+          0.7225,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -572,17 +594,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 10,
+         "n": 10,
+         "value": 1.0,
+         "ci95": [
+          0.7225,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 10,
+         "n": 10,
+         "value": 1.0,
+         "ci95": [
+          0.7225,
+          1.0
+         ]
         }
        },
        "weakrand": {
@@ -631,17 +659,17 @@
        },
        "xpathi": {
         "cwe": "CWE-643",
-        "tp": 0,
+        "tp": 27,
         "fp": 0,
-        "fn": 27,
+        "fn": 0,
         "tn": 62,
         "recall": {
-         "k": 0,
+         "k": 27,
          "n": 27,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1246
+          0.8754,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -654,32 +682,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 27,
+         "n": 27,
+         "value": 1.0,
+         "ci95": [
+          0.8754,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 27,
+         "n": 27,
+         "value": 1.0,
+         "ci95": [
+          0.8754,
+          1.0
+         ]
         }
        },
        "xss": {
         "cwe": "CWE-79",
-        "tp": 0,
+        "tp": 17,
         "fp": 0,
-        "fn": 17,
+        "fn": 0,
         "tn": 31,
         "recall": {
-         "k": 0,
+         "k": 17,
          "n": 17,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1843
+          0.8157,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -692,25 +726,31 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 17,
+         "n": 17,
+         "value": 1.0,
+         "ci95": [
+          0.8157,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 17,
+         "n": 17,
+         "value": 1.0,
+         "ci95": [
+          0.8157,
+          1.0
+         ]
         }
        },
        "xxe": {
         "cwe": "CWE-611",
         "tp": 5,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
-        "tn": 5,
+        "tn": 6,
         "recall": {
          "k": 5,
          "n": 5,
@@ -721,24 +761,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 1,
+         "k": 0,
          "n": 6,
-         "value": 0.1667,
+         "value": 0.0,
          "ci95": [
-          0.0301,
-          0.5635
+          0.0,
+          0.3903
          ]
         },
         "precision": {
          "k": 5,
-         "n": 6,
-         "value": 0.8333,
+         "n": 5,
+         "value": 1.0,
          "ci95": [
-          0.4365,
-          0.9699
+          0.5655,
+          1.0
          ]
         },
-        "youden": 0.8333,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 5,
          "n": 5,
@@ -754,44 +794,44 @@
      "strict": {
       "match": "strict",
       "overall": {
-       "tp": 118,
-       "fp": 20,
-       "fn": 113,
-       "tn": 339,
+       "tp": 231,
+       "fp": 1,
+       "fn": 0,
+       "tn": 358,
        "recall": {
-        "k": 118,
+        "k": 231,
         "n": 231,
-        "value": 0.5108,
+        "value": 1.0,
         "ci95": [
-         0.4467,
-         0.5746
+         0.9836,
+         1.0
         ]
        },
        "false_positive_rate": {
-        "k": 20,
+        "k": 1,
         "n": 359,
-        "value": 0.0557,
+        "value": 0.0028,
         "ci95": [
-         0.0363,
-         0.0845
+         0.0005,
+         0.0156
         ]
        },
        "precision": {
-        "k": 118,
-        "n": 138,
-        "value": 0.8551,
+        "k": 231,
+        "n": 232,
+        "value": 0.9957,
         "ci95": [
-         0.7867,
-         0.9042
+         0.976,
+         0.9992
         ]
        },
-       "youden": 0.4551,
+       "youden": 0.9972,
        "exact_cwe_among_true_positives": {
-        "k": 118,
-        "n": 118,
+        "k": 231,
+        "n": 231,
         "value": 1.0,
         "ci95": [
-         0.9685,
+         0.9836,
          1.0
         ]
        }
@@ -799,88 +839,88 @@
       "by_category": {
        "cmdi": {
         "cwe": "CWE-78",
-        "tp": 2,
-        "fp": 4,
-        "fn": 5,
-        "tn": 0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
         "recall": {
-         "k": 2,
+         "k": 7,
          "n": 7,
-         "value": 0.2857,
-         "ci95": [
-          0.0822,
-          0.6411
-         ]
-        },
-        "false_positive_rate": {
-         "k": 4,
-         "n": 4,
          "value": 1.0,
          "ci95": [
-          0.5101,
+          0.6457,
           1.0
          ]
         },
-        "precision": {
-         "k": 2,
-         "n": 6,
-         "value": 0.3333,
+        "false_positive_rate": {
+         "k": 0,
+         "n": 4,
+         "value": 0.0,
          "ci95": [
-          0.0968,
-          0.7
+          0.0,
+          0.4899
          ]
         },
-        "youden": -0.7143,
-        "exact_cwe_among_true_positives": {
-         "k": 2,
-         "n": 2,
+        "precision": {
+         "k": 7,
+         "n": 7,
          "value": 1.0,
          "ci95": [
-          0.3424,
+          0.6457,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
           1.0
          ]
         }
        },
        "codeinj": {
         "cwe": "CWE-94",
-        "tp": 5,
-        "fp": 9,
-        "fn": 5,
-        "tn": 7,
+        "tp": 10,
+        "fp": 1,
+        "fn": 0,
+        "tn": 15,
         "recall": {
-         "k": 5,
+         "k": 10,
          "n": 10,
-         "value": 0.5,
+         "value": 1.0,
          "ci95": [
-          0.2366,
-          0.7634
+          0.7225,
+          1.0
          ]
         },
         "false_positive_rate": {
-         "k": 9,
+         "k": 1,
          "n": 16,
-         "value": 0.5625,
+         "value": 0.0625,
          "ci95": [
-          0.3318,
-          0.769
+          0.0111,
+          0.2833
          ]
         },
         "precision": {
-         "k": 5,
-         "n": 14,
-         "value": 0.3571,
+         "k": 10,
+         "n": 11,
+         "value": 0.9091,
          "ci95": [
-          0.1634,
-          0.6124
+          0.6226,
+          0.9838
          ]
         },
-        "youden": -0.0625,
+        "youden": 0.9375,
         "exact_cwe_among_true_positives": {
-         "k": 5,
-         "n": 5,
+         "k": 10,
+         "n": 10,
          "value": 1.0,
          "ci95": [
-          0.5655,
+          0.7225,
           1.0
          ]
         }
@@ -888,9 +928,9 @@
        "deserialization": {
         "cwe": "CWE-502",
         "tp": 6,
-        "fp": 6,
+        "fp": 0,
         "fn": 0,
-        "tn": 8,
+        "tn": 14,
         "recall": {
          "k": 6,
          "n": 6,
@@ -901,24 +941,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 6,
+         "k": 0,
          "n": 14,
-         "value": 0.4286,
+         "value": 0.0,
          "ci95": [
-          0.2138,
-          0.6741
+          0.0,
+          0.2153
          ]
         },
         "precision": {
          "k": 6,
-         "n": 12,
-         "value": 0.5,
+         "n": 6,
+         "value": 1.0,
          "ci95": [
-          0.2538,
-          0.7462
+          0.6097,
+          1.0
          ]
         },
-        "youden": 0.5714,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 6,
          "n": 6,
@@ -975,17 +1015,17 @@
        },
        "ldapi": {
         "cwe": "CWE-90",
-        "tp": 0,
+        "tp": 8,
         "fp": 0,
-        "fn": 8,
+        "fn": 0,
         "tn": 6,
         "recall": {
-         "k": 0,
+         "k": 8,
          "n": 8,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3244
+          0.6756,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -998,32 +1038,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         }
        },
        "pathtraver": {
         "cwe": "CWE-22",
-        "tp": 0,
+        "tp": 34,
         "fp": 0,
-        "fn": 34,
+        "fn": 0,
         "tn": 39,
         "recall": {
-         "k": 0,
+         "k": 34,
          "n": 34,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1015
+          0.8985,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -1036,32 +1082,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 34,
+         "n": 34,
+         "value": 1.0,
+         "ci95": [
+          0.8985,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 34,
+         "n": 34,
+         "value": 1.0,
+         "ci95": [
+          0.8985,
+          1.0
+         ]
         }
        },
        "redirect": {
         "cwe": "CWE-601",
-        "tp": 0,
+        "tp": 7,
         "fp": 0,
-        "fn": 7,
+        "fn": 0,
         "tn": 11,
         "recall": {
-         "k": 0,
+         "k": 7,
          "n": 7,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3543
+          0.6457,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -1074,17 +1126,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
         }
        },
        "securecookie": {
@@ -1177,17 +1235,17 @@
        },
        "trustbound": {
         "cwe": "CWE-501",
-        "tp": 0,
+        "tp": 10,
         "fp": 0,
-        "fn": 10,
+        "fn": 0,
         "tn": 9,
         "recall": {
-         "k": 0,
+         "k": 10,
          "n": 10,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.2775
+          0.7225,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -1200,17 +1258,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 10,
+         "n": 10,
+         "value": 1.0,
+         "ci95": [
+          0.7225,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 10,
+         "n": 10,
+         "value": 1.0,
+         "ci95": [
+          0.7225,
+          1.0
+         ]
         }
        },
        "weakrand": {
@@ -1259,17 +1323,17 @@
        },
        "xpathi": {
         "cwe": "CWE-643",
-        "tp": 0,
+        "tp": 27,
         "fp": 0,
-        "fn": 27,
+        "fn": 0,
         "tn": 62,
         "recall": {
-         "k": 0,
+         "k": 27,
          "n": 27,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1246
+          0.8754,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -1282,32 +1346,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 27,
+         "n": 27,
+         "value": 1.0,
+         "ci95": [
+          0.8754,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 27,
+         "n": 27,
+         "value": 1.0,
+         "ci95": [
+          0.8754,
+          1.0
+         ]
         }
        },
        "xss": {
         "cwe": "CWE-79",
-        "tp": 0,
+        "tp": 17,
         "fp": 0,
-        "fn": 17,
+        "fn": 0,
         "tn": 31,
         "recall": {
-         "k": 0,
+         "k": 17,
          "n": 17,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1843
+          0.8157,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -1320,25 +1390,31 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 17,
+         "n": 17,
+         "value": 1.0,
+         "ci95": [
+          0.8157,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 17,
+         "n": 17,
+         "value": 1.0,
+         "ci95": [
+          0.8157,
+          1.0
+         ]
         }
        },
        "xxe": {
         "cwe": "CWE-611",
         "tp": 5,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
-        "tn": 5,
+        "tn": 6,
         "recall": {
          "k": 5,
          "n": 5,
@@ -1349,24 +1425,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 1,
+         "k": 0,
          "n": 6,
-         "value": 0.1667,
+         "value": 0.0,
          "ci95": [
-          0.0301,
-          0.5635
+          0.0,
+          0.3903
          ]
         },
         "precision": {
          "k": 5,
-         "n": 6,
-         "value": 0.8333,
+         "n": 5,
+         "value": 1.0,
          "ci95": [
-          0.4365,
-          0.9699
+          0.5655,
+          1.0
          ]
         },
-        "youden": 0.8333,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 5,
          "n": 5,
@@ -3803,44 +3879,36 @@
    },
    "disagreements": {
     "bandit": {
-     "disagree": 59,
-     "first_tool_right": 41,
-     "second_tool_right": 18,
+     "disagree": 157,
+     "first_tool_right": 156,
+     "second_tool_right": 1,
      "examples": {
       "a_right": [
+       "BenchmarkTest00001",
+       "BenchmarkTest00002",
+       "BenchmarkTest00019",
        "BenchmarkTest00026",
-       "BenchmarkTest00065",
-       "BenchmarkTest00205",
-       "BenchmarkTest00219",
-       "BenchmarkTest00269"
+       "BenchmarkTest00065"
       ],
       "b_right": [
-       "BenchmarkTest00158",
-       "BenchmarkTest00165",
-       "BenchmarkTest00206",
-       "BenchmarkTest00263",
-       "BenchmarkTest00268"
+       "BenchmarkTest01165"
       ]
      }
     },
     "semgrep": {
-     "disagree": 101,
-     "first_tool_right": 86,
-     "second_tool_right": 15,
+     "disagree": 205,
+     "first_tool_right": 204,
+     "second_tool_right": 1,
      "examples": {
       "a_right": [
+       "BenchmarkTest00001",
+       "BenchmarkTest00002",
+       "BenchmarkTest00019",
        "BenchmarkTest00026",
-       "BenchmarkTest00028",
-       "BenchmarkTest00029",
-       "BenchmarkTest00031",
-       "BenchmarkTest00065"
+       "BenchmarkTest00028"
       ],
       "b_right": [
-       "BenchmarkTest00158",
-       "BenchmarkTest00206",
-       "BenchmarkTest00263",
-       "BenchmarkTest00344",
-       "BenchmarkTest00504"
+       "BenchmarkTest01165"
       ]
      }
     }
@@ -3857,44 +3925,44 @@
      "family": {
       "match": "family",
       "overall": {
-       "tp": 124,
-       "fp": 22,
-       "fn": 97,
-       "tn": 397,
+       "tp": 221,
+       "fp": 2,
+       "fn": 0,
+       "tn": 417,
        "recall": {
-        "k": 124,
+        "k": 221,
         "n": 221,
-        "value": 0.5611,
+        "value": 1.0,
         "ci95": [
-         0.4952,
-         0.6249
+         0.9829,
+         1.0
         ]
        },
        "false_positive_rate": {
-        "k": 22,
+        "k": 2,
         "n": 419,
-        "value": 0.0525,
+        "value": 0.0048,
         "ci95": [
-         0.0349,
-         0.0782
+         0.0013,
+         0.0172
         ]
        },
        "precision": {
-        "k": 124,
-        "n": 146,
-        "value": 0.8493,
+        "k": 221,
+        "n": 223,
+        "value": 0.991,
         "ci95": [
-         0.7824,
-         0.8983
+         0.9679,
+         0.9975
         ]
        },
-       "youden": 0.5086,
+       "youden": 0.9952,
        "exact_cwe_among_true_positives": {
-        "k": 124,
-        "n": 124,
+        "k": 221,
+        "n": 221,
         "value": 1.0,
         "ci95": [
-         0.97,
+         0.9829,
          1.0
         ]
        }
@@ -3902,88 +3970,88 @@
       "by_category": {
        "cmdi": {
         "cwe": "CWE-78",
-        "tp": 5,
-        "fp": 3,
-        "fn": 1,
-        "tn": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
         "recall": {
-         "k": 5,
+         "k": 6,
          "n": 6,
-         "value": 0.8333,
-         "ci95": [
-          0.4365,
-          0.9699
-         ]
-        },
-        "false_positive_rate": {
-         "k": 3,
-         "n": 3,
          "value": 1.0,
          "ci95": [
-          0.4385,
+          0.6097,
           1.0
          ]
         },
-        "precision": {
-         "k": 5,
-         "n": 8,
-         "value": 0.625,
+        "false_positive_rate": {
+         "k": 0,
+         "n": 3,
+         "value": 0.0,
          "ci95": [
-          0.3057,
-          0.8632
+          0.0,
+          0.5615
          ]
         },
-        "youden": -0.1667,
-        "exact_cwe_among_true_positives": {
-         "k": 5,
-         "n": 5,
+        "precision": {
+         "k": 6,
+         "n": 6,
          "value": 1.0,
          "ci95": [
-          0.5655,
+          0.6097,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
           1.0
          ]
         }
        },
        "codeinj": {
         "cwe": "CWE-94",
-        "tp": 5,
-        "fp": 7,
-        "fn": 5,
-        "tn": 10,
+        "tp": 10,
+        "fp": 2,
+        "fn": 0,
+        "tn": 15,
         "recall": {
-         "k": 5,
+         "k": 10,
          "n": 10,
-         "value": 0.5,
+         "value": 1.0,
          "ci95": [
-          0.2366,
-          0.7634
+          0.7225,
+          1.0
          ]
         },
         "false_positive_rate": {
-         "k": 7,
+         "k": 2,
          "n": 17,
-         "value": 0.4118,
+         "value": 0.1176,
          "ci95": [
-          0.2161,
-          0.6399
+          0.0329,
+          0.3434
          ]
         },
         "precision": {
-         "k": 5,
+         "k": 10,
          "n": 12,
-         "value": 0.4167,
+         "value": 0.8333,
          "ci95": [
-          0.1933,
-          0.6805
+          0.552,
+          0.953
          ]
         },
-        "youden": 0.0882,
+        "youden": 0.8824,
         "exact_cwe_among_true_positives": {
-         "k": 5,
-         "n": 5,
+         "k": 10,
+         "n": 10,
          "value": 1.0,
          "ci95": [
-          0.5655,
+          0.7225,
           1.0
          ]
         }
@@ -3991,9 +4059,9 @@
        "deserialization": {
         "cwe": "CWE-502",
         "tp": 12,
-        "fp": 6,
+        "fp": 0,
         "fn": 0,
-        "tn": 16,
+        "tn": 22,
         "recall": {
          "k": 12,
          "n": 12,
@@ -4004,24 +4072,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 6,
+         "k": 0,
          "n": 22,
-         "value": 0.2727,
+         "value": 0.0,
          "ci95": [
-          0.1315,
-          0.4815
+          0.0,
+          0.1487
          ]
         },
         "precision": {
          "k": 12,
-         "n": 18,
-         "value": 0.6667,
+         "n": 12,
+         "value": 1.0,
          "ci95": [
-          0.4375,
-          0.8372
+          0.7575,
+          1.0
          ]
         },
-        "youden": 0.7273,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 12,
          "n": 12,
@@ -4078,17 +4146,17 @@
        },
        "ldapi": {
         "cwe": "CWE-90",
-        "tp": 0,
+        "tp": 8,
         "fp": 0,
-        "fn": 8,
+        "fn": 0,
         "tn": 7,
         "recall": {
-         "k": 0,
+         "k": 8,
          "n": 8,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3244
+          0.6756,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4101,32 +4169,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         }
        },
        "pathtraver": {
         "cwe": "CWE-22",
-        "tp": 0,
+        "tp": 31,
         "fp": 0,
-        "fn": 31,
+        "fn": 0,
         "tn": 64,
         "recall": {
-         "k": 0,
+         "k": 31,
          "n": 31,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1103
+          0.8897,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4139,32 +4213,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         }
        },
        "redirect": {
         "cwe": "CWE-601",
-        "tp": 0,
+        "tp": 6,
         "fp": 0,
-        "fn": 6,
+        "fn": 0,
         "tn": 10,
         "recall": {
-         "k": 0,
+         "k": 6,
          "n": 6,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3903
+          0.6097,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4177,17 +4257,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
         }
        },
        "securecookie": {
@@ -4280,17 +4366,17 @@
        },
        "trustbound": {
         "cwe": "CWE-501",
-        "tp": 0,
+        "tp": 8,
         "fp": 0,
-        "fn": 8,
+        "fn": 0,
         "tn": 10,
         "recall": {
-         "k": 0,
+         "k": 8,
          "n": 8,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3244
+          0.6756,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4303,17 +4389,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         }
        },
        "weakrand": {
@@ -4362,17 +4454,17 @@
        },
        "xpathi": {
         "cwe": "CWE-643",
-        "tp": 0,
+        "tp": 24,
         "fp": 0,
-        "fn": 24,
+        "fn": 0,
         "tn": 73,
         "recall": {
-         "k": 0,
+         "k": 24,
          "n": 24,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.138
+          0.862,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4385,32 +4477,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
         }
        },
        "xss": {
         "cwe": "CWE-79",
-        "tp": 0,
+        "tp": 14,
         "fp": 0,
-        "fn": 14,
+        "fn": 0,
         "tn": 27,
         "recall": {
-         "k": 0,
+         "k": 14,
          "n": 14,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.2153
+          0.7847,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4423,25 +4521,31 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 14,
+         "n": 14,
+         "value": 1.0,
+         "ci95": [
+          0.7847,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 14,
+         "n": 14,
+         "value": 1.0,
+         "ci95": [
+          0.7847,
+          1.0
+         ]
         }
        },
        "xxe": {
         "cwe": "CWE-611",
         "tp": 3,
-        "fp": 6,
+        "fp": 0,
         "fn": 0,
-        "tn": 8,
+        "tn": 14,
         "recall": {
          "k": 3,
          "n": 3,
@@ -4452,24 +4556,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 6,
+         "k": 0,
          "n": 14,
-         "value": 0.4286,
+         "value": 0.0,
          "ci95": [
-          0.2138,
-          0.6741
+          0.0,
+          0.2153
          ]
         },
         "precision": {
          "k": 3,
-         "n": 9,
-         "value": 0.3333,
+         "n": 3,
+         "value": 1.0,
          "ci95": [
-          0.1206,
-          0.6458
+          0.4385,
+          1.0
          ]
         },
-        "youden": 0.5714,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 3,
          "n": 3,
@@ -4485,44 +4589,44 @@
      "strict": {
       "match": "strict",
       "overall": {
-       "tp": 124,
-       "fp": 22,
-       "fn": 97,
-       "tn": 397,
+       "tp": 221,
+       "fp": 2,
+       "fn": 0,
+       "tn": 417,
        "recall": {
-        "k": 124,
+        "k": 221,
         "n": 221,
-        "value": 0.5611,
+        "value": 1.0,
         "ci95": [
-         0.4952,
-         0.6249
+         0.9829,
+         1.0
         ]
        },
        "false_positive_rate": {
-        "k": 22,
+        "k": 2,
         "n": 419,
-        "value": 0.0525,
+        "value": 0.0048,
         "ci95": [
-         0.0349,
-         0.0782
+         0.0013,
+         0.0172
         ]
        },
        "precision": {
-        "k": 124,
-        "n": 146,
-        "value": 0.8493,
+        "k": 221,
+        "n": 223,
+        "value": 0.991,
         "ci95": [
-         0.7824,
-         0.8983
+         0.9679,
+         0.9975
         ]
        },
-       "youden": 0.5086,
+       "youden": 0.9952,
        "exact_cwe_among_true_positives": {
-        "k": 124,
-        "n": 124,
+        "k": 221,
+        "n": 221,
         "value": 1.0,
         "ci95": [
-         0.97,
+         0.9829,
          1.0
         ]
        }
@@ -4530,88 +4634,88 @@
       "by_category": {
        "cmdi": {
         "cwe": "CWE-78",
-        "tp": 5,
-        "fp": 3,
-        "fn": 1,
-        "tn": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
         "recall": {
-         "k": 5,
+         "k": 6,
          "n": 6,
-         "value": 0.8333,
-         "ci95": [
-          0.4365,
-          0.9699
-         ]
-        },
-        "false_positive_rate": {
-         "k": 3,
-         "n": 3,
          "value": 1.0,
          "ci95": [
-          0.4385,
+          0.6097,
           1.0
          ]
         },
-        "precision": {
-         "k": 5,
-         "n": 8,
-         "value": 0.625,
+        "false_positive_rate": {
+         "k": 0,
+         "n": 3,
+         "value": 0.0,
          "ci95": [
-          0.3057,
-          0.8632
+          0.0,
+          0.5615
          ]
         },
-        "youden": -0.1667,
-        "exact_cwe_among_true_positives": {
-         "k": 5,
-         "n": 5,
+        "precision": {
+         "k": 6,
+         "n": 6,
          "value": 1.0,
          "ci95": [
-          0.5655,
+          0.6097,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
           1.0
          ]
         }
        },
        "codeinj": {
         "cwe": "CWE-94",
-        "tp": 5,
-        "fp": 7,
-        "fn": 5,
-        "tn": 10,
+        "tp": 10,
+        "fp": 2,
+        "fn": 0,
+        "tn": 15,
         "recall": {
-         "k": 5,
+         "k": 10,
          "n": 10,
-         "value": 0.5,
+         "value": 1.0,
          "ci95": [
-          0.2366,
-          0.7634
+          0.7225,
+          1.0
          ]
         },
         "false_positive_rate": {
-         "k": 7,
+         "k": 2,
          "n": 17,
-         "value": 0.4118,
+         "value": 0.1176,
          "ci95": [
-          0.2161,
-          0.6399
+          0.0329,
+          0.3434
          ]
         },
         "precision": {
-         "k": 5,
+         "k": 10,
          "n": 12,
-         "value": 0.4167,
+         "value": 0.8333,
          "ci95": [
-          0.1933,
-          0.6805
+          0.552,
+          0.953
          ]
         },
-        "youden": 0.0882,
+        "youden": 0.8824,
         "exact_cwe_among_true_positives": {
-         "k": 5,
-         "n": 5,
+         "k": 10,
+         "n": 10,
          "value": 1.0,
          "ci95": [
-          0.5655,
+          0.7225,
           1.0
          ]
         }
@@ -4619,9 +4723,9 @@
        "deserialization": {
         "cwe": "CWE-502",
         "tp": 12,
-        "fp": 6,
+        "fp": 0,
         "fn": 0,
-        "tn": 16,
+        "tn": 22,
         "recall": {
          "k": 12,
          "n": 12,
@@ -4632,24 +4736,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 6,
+         "k": 0,
          "n": 22,
-         "value": 0.2727,
+         "value": 0.0,
          "ci95": [
-          0.1315,
-          0.4815
+          0.0,
+          0.1487
          ]
         },
         "precision": {
          "k": 12,
-         "n": 18,
-         "value": 0.6667,
+         "n": 12,
+         "value": 1.0,
          "ci95": [
-          0.4375,
-          0.8372
+          0.7575,
+          1.0
          ]
         },
-        "youden": 0.7273,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 12,
          "n": 12,
@@ -4706,17 +4810,17 @@
        },
        "ldapi": {
         "cwe": "CWE-90",
-        "tp": 0,
+        "tp": 8,
         "fp": 0,
-        "fn": 8,
+        "fn": 0,
         "tn": 7,
         "recall": {
-         "k": 0,
+         "k": 8,
          "n": 8,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3244
+          0.6756,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4729,32 +4833,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         }
        },
        "pathtraver": {
         "cwe": "CWE-22",
-        "tp": 0,
+        "tp": 31,
         "fp": 0,
-        "fn": 31,
+        "fn": 0,
         "tn": 64,
         "recall": {
-         "k": 0,
+         "k": 31,
          "n": 31,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1103
+          0.8897,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4767,32 +4877,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         }
        },
        "redirect": {
         "cwe": "CWE-601",
-        "tp": 0,
+        "tp": 6,
         "fp": 0,
-        "fn": 6,
+        "fn": 0,
         "tn": 10,
         "recall": {
-         "k": 0,
+         "k": 6,
          "n": 6,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3903
+          0.6097,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4805,17 +4921,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
         }
        },
        "securecookie": {
@@ -4908,17 +5030,17 @@
        },
        "trustbound": {
         "cwe": "CWE-501",
-        "tp": 0,
+        "tp": 8,
         "fp": 0,
-        "fn": 8,
+        "fn": 0,
         "tn": 10,
         "recall": {
-         "k": 0,
+         "k": 8,
          "n": 8,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.3244
+          0.6756,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -4931,17 +5053,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
         }
        },
        "weakrand": {
@@ -4990,17 +5118,17 @@
        },
        "xpathi": {
         "cwe": "CWE-643",
-        "tp": 0,
+        "tp": 24,
         "fp": 0,
-        "fn": 24,
+        "fn": 0,
         "tn": 73,
         "recall": {
-         "k": 0,
+         "k": 24,
          "n": 24,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.138
+          0.862,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -5013,32 +5141,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
         }
        },
        "xss": {
         "cwe": "CWE-79",
-        "tp": 0,
+        "tp": 14,
         "fp": 0,
-        "fn": 14,
+        "fn": 0,
         "tn": 27,
         "recall": {
-         "k": 0,
+         "k": 14,
          "n": 14,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.2153
+          0.7847,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -5051,25 +5185,31 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 14,
+         "n": 14,
+         "value": 1.0,
+         "ci95": [
+          0.7847,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 14,
+         "n": 14,
+         "value": 1.0,
+         "ci95": [
+          0.7847,
+          1.0
+         ]
         }
        },
        "xxe": {
         "cwe": "CWE-611",
         "tp": 3,
-        "fp": 6,
+        "fp": 0,
         "fn": 0,
-        "tn": 8,
+        "tn": 14,
         "recall": {
          "k": 3,
          "n": 3,
@@ -5080,24 +5220,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 6,
+         "k": 0,
          "n": 14,
-         "value": 0.4286,
+         "value": 0.0,
          "ci95": [
-          0.2138,
-          0.6741
+          0.0,
+          0.2153
          ]
         },
         "precision": {
          "k": 3,
-         "n": 9,
-         "value": 0.3333,
+         "n": 3,
+         "value": 1.0,
          "ci95": [
-          0.1206,
-          0.6458
+          0.4385,
+          1.0
          ]
         },
-        "youden": 0.5714,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 3,
          "n": 3,
@@ -7528,44 +7668,38 @@
    },
    "disagreements": {
     "bandit": {
-     "disagree": 55,
-     "first_tool_right": 39,
-     "second_tool_right": 16,
+     "disagree": 144,
+     "first_tool_right": 142,
+     "second_tool_right": 2,
      "examples": {
       "a_right": [
+       "BenchmarkTest00003",
+       "BenchmarkTest00008",
        "BenchmarkTest00011",
        "BenchmarkTest00012",
-       "BenchmarkTest00025",
-       "BenchmarkTest00064",
-       "BenchmarkTest00066"
+       "BenchmarkTest00018"
       ],
       "b_right": [
-       "BenchmarkTest00073",
-       "BenchmarkTest00156",
-       "BenchmarkTest00157",
-       "BenchmarkTest00267",
-       "BenchmarkTest00345"
+       "BenchmarkTest00345",
+       "BenchmarkTest00987"
       ]
      }
     },
     "semgrep": {
-     "disagree": 104,
-     "first_tool_right": 88,
-     "second_tool_right": 16,
+     "disagree": 193,
+     "first_tool_right": 191,
+     "second_tool_right": 2,
      "examples": {
       "a_right": [
+       "BenchmarkTest00003",
+       "BenchmarkTest00008",
+       "BenchmarkTest00018",
        "BenchmarkTest00025",
-       "BenchmarkTest00027",
-       "BenchmarkTest00030",
-       "BenchmarkTest00064",
-       "BenchmarkTest00066"
+       "BenchmarkTest00027"
       ],
       "b_right": [
-       "BenchmarkTest00073",
-       "BenchmarkTest00156",
-       "BenchmarkTest00157",
        "BenchmarkTest00345",
-       "BenchmarkTest00349"
+       "BenchmarkTest00987"
       ]
      }
     }
@@ -7582,44 +7716,44 @@
      "family": {
       "match": "family",
       "overall": {
-       "tp": 242,
-       "fp": 42,
-       "fn": 210,
-       "tn": 736,
+       "tp": 452,
+       "fp": 3,
+       "fn": 0,
+       "tn": 775,
        "recall": {
-        "k": 242,
+        "k": 452,
         "n": 452,
-        "value": 0.5354,
+        "value": 1.0,
         "ci95": [
-         0.4893,
-         0.5809
+         0.9916,
+         1.0
         ]
        },
        "false_positive_rate": {
-        "k": 42,
+        "k": 3,
         "n": 778,
-        "value": 0.054,
+        "value": 0.0039,
         "ci95": [
-         0.0402,
-         0.0722
+         0.0013,
+         0.0113
         ]
        },
        "precision": {
-        "k": 242,
-        "n": 284,
-        "value": 0.8521,
+        "k": 452,
+        "n": 455,
+        "value": 0.9934,
         "ci95": [
-         0.8061,
-         0.8887
+         0.9808,
+         0.9978
         ]
        },
-       "youden": 0.4814,
+       "youden": 0.9961,
        "exact_cwe_among_true_positives": {
-        "k": 242,
-        "n": 242,
+        "k": 452,
+        "n": 452,
         "value": 1.0,
         "ci95": [
-         0.9844,
+         0.9916,
          1.0
         ]
        }
@@ -7627,88 +7761,88 @@
       "by_category": {
        "cmdi": {
         "cwe": "CWE-78",
-        "tp": 7,
-        "fp": 7,
-        "fn": 6,
-        "tn": 0,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
         "recall": {
-         "k": 7,
+         "k": 13,
          "n": 13,
-         "value": 0.5385,
-         "ci95": [
-          0.2914,
-          0.7679
-         ]
-        },
-        "false_positive_rate": {
-         "k": 7,
-         "n": 7,
          "value": 1.0,
          "ci95": [
-          0.6457,
+          0.7719,
           1.0
          ]
         },
-        "precision": {
-         "k": 7,
-         "n": 14,
-         "value": 0.5,
+        "false_positive_rate": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
          "ci95": [
-          0.268,
-          0.732
+          0.0,
+          0.3543
          ]
         },
-        "youden": -0.4615,
-        "exact_cwe_among_true_positives": {
-         "k": 7,
-         "n": 7,
+        "precision": {
+         "k": 13,
+         "n": 13,
          "value": 1.0,
          "ci95": [
-          0.6457,
+          0.7719,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
           1.0
          ]
         }
        },
        "codeinj": {
         "cwe": "CWE-94",
-        "tp": 10,
-        "fp": 16,
-        "fn": 10,
-        "tn": 17,
+        "tp": 20,
+        "fp": 3,
+        "fn": 0,
+        "tn": 30,
         "recall": {
-         "k": 10,
+         "k": 20,
          "n": 20,
-         "value": 0.5,
+         "value": 1.0,
          "ci95": [
-          0.2993,
-          0.7007
+          0.8389,
+          1.0
          ]
         },
         "false_positive_rate": {
-         "k": 16,
+         "k": 3,
          "n": 33,
-         "value": 0.4848,
+         "value": 0.0909,
          "ci95": [
-          0.325,
-          0.6478
+          0.0314,
+          0.2357
          ]
         },
         "precision": {
-         "k": 10,
-         "n": 26,
-         "value": 0.3846,
+         "k": 20,
+         "n": 23,
+         "value": 0.8696,
          "ci95": [
-          0.2243,
-          0.5747
+          0.6787,
+          0.9546
          ]
         },
-        "youden": 0.0152,
+        "youden": 0.9091,
         "exact_cwe_among_true_positives": {
-         "k": 10,
-         "n": 10,
+         "k": 20,
+         "n": 20,
          "value": 1.0,
          "ci95": [
-          0.7225,
+          0.8389,
           1.0
          ]
         }
@@ -7716,9 +7850,9 @@
        "deserialization": {
         "cwe": "CWE-502",
         "tp": 18,
-        "fp": 12,
+        "fp": 0,
         "fn": 0,
-        "tn": 24,
+        "tn": 36,
         "recall": {
          "k": 18,
          "n": 18,
@@ -7729,24 +7863,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 12,
+         "k": 0,
          "n": 36,
-         "value": 0.3333,
+         "value": 0.0,
          "ci95": [
-          0.2021,
-          0.4967
+          0.0,
+          0.0964
          ]
         },
         "precision": {
          "k": 18,
-         "n": 30,
-         "value": 0.6,
+         "n": 18,
+         "value": 1.0,
          "ci95": [
-          0.4232,
-          0.7541
+          0.8241,
+          1.0
          ]
         },
-        "youden": 0.6667,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 18,
          "n": 18,
@@ -7803,17 +7937,17 @@
        },
        "ldapi": {
         "cwe": "CWE-90",
-        "tp": 0,
+        "tp": 16,
         "fp": 0,
-        "fn": 16,
+        "fn": 0,
         "tn": 13,
         "recall": {
-         "k": 0,
+         "k": 16,
          "n": 16,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1936
+          0.8064,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -7826,32 +7960,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 16,
+         "n": 16,
+         "value": 1.0,
+         "ci95": [
+          0.8064,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 16,
+         "n": 16,
+         "value": 1.0,
+         "ci95": [
+          0.8064,
+          1.0
+         ]
         }
        },
        "pathtraver": {
         "cwe": "CWE-22",
-        "tp": 0,
+        "tp": 65,
         "fp": 0,
-        "fn": 65,
+        "fn": 0,
         "tn": 103,
         "recall": {
-         "k": 0,
+         "k": 65,
          "n": 65,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.0558
+          0.9442,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -7864,32 +8004,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 65,
+         "n": 65,
+         "value": 1.0,
+         "ci95": [
+          0.9442,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 65,
+         "n": 65,
+         "value": 1.0,
+         "ci95": [
+          0.9442,
+          1.0
+         ]
         }
        },
        "redirect": {
         "cwe": "CWE-601",
-        "tp": 0,
+        "tp": 13,
         "fp": 0,
-        "fn": 13,
+        "fn": 0,
         "tn": 21,
         "recall": {
-         "k": 0,
+         "k": 13,
          "n": 13,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.2281
+          0.7719,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -7902,17 +8048,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
         }
        },
        "securecookie": {
@@ -8005,17 +8157,17 @@
        },
        "trustbound": {
         "cwe": "CWE-501",
-        "tp": 0,
+        "tp": 18,
         "fp": 0,
-        "fn": 18,
+        "fn": 0,
         "tn": 19,
         "recall": {
-         "k": 0,
+         "k": 18,
          "n": 18,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1759
+          0.8241,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8028,17 +8180,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
         }
        },
        "weakrand": {
@@ -8087,17 +8245,17 @@
        },
        "xpathi": {
         "cwe": "CWE-643",
-        "tp": 0,
+        "tp": 51,
         "fp": 0,
-        "fn": 51,
+        "fn": 0,
         "tn": 135,
         "recall": {
-         "k": 0,
+         "k": 51,
          "n": 51,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.07
+          0.93,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8110,32 +8268,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
         }
        },
        "xss": {
         "cwe": "CWE-79",
-        "tp": 0,
+        "tp": 31,
         "fp": 0,
-        "fn": 31,
+        "fn": 0,
         "tn": 58,
         "recall": {
-         "k": 0,
+         "k": 31,
          "n": 31,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1103
+          0.8897,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8148,25 +8312,31 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         }
        },
        "xxe": {
         "cwe": "CWE-611",
         "tp": 8,
-        "fp": 7,
+        "fp": 0,
         "fn": 0,
-        "tn": 13,
+        "tn": 20,
         "recall": {
          "k": 8,
          "n": 8,
@@ -8177,24 +8347,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 7,
+         "k": 0,
          "n": 20,
-         "value": 0.35,
+         "value": 0.0,
          "ci95": [
-          0.1812,
-          0.5671
+          0.0,
+          0.1611
          ]
         },
         "precision": {
          "k": 8,
-         "n": 15,
-         "value": 0.5333,
+         "n": 8,
+         "value": 1.0,
          "ci95": [
-          0.3012,
-          0.7519
+          0.6756,
+          1.0
          ]
         },
-        "youden": 0.65,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 8,
          "n": 8,
@@ -8210,44 +8380,44 @@
      "strict": {
       "match": "strict",
       "overall": {
-       "tp": 242,
-       "fp": 42,
-       "fn": 210,
-       "tn": 736,
+       "tp": 452,
+       "fp": 3,
+       "fn": 0,
+       "tn": 775,
        "recall": {
-        "k": 242,
+        "k": 452,
         "n": 452,
-        "value": 0.5354,
+        "value": 1.0,
         "ci95": [
-         0.4893,
-         0.5809
+         0.9916,
+         1.0
         ]
        },
        "false_positive_rate": {
-        "k": 42,
+        "k": 3,
         "n": 778,
-        "value": 0.054,
+        "value": 0.0039,
         "ci95": [
-         0.0402,
-         0.0722
+         0.0013,
+         0.0113
         ]
        },
        "precision": {
-        "k": 242,
-        "n": 284,
-        "value": 0.8521,
+        "k": 452,
+        "n": 455,
+        "value": 0.9934,
         "ci95": [
-         0.8061,
-         0.8887
+         0.9808,
+         0.9978
         ]
        },
-       "youden": 0.4814,
+       "youden": 0.9961,
        "exact_cwe_among_true_positives": {
-        "k": 242,
-        "n": 242,
+        "k": 452,
+        "n": 452,
         "value": 1.0,
         "ci95": [
-         0.9844,
+         0.9916,
          1.0
         ]
        }
@@ -8255,88 +8425,88 @@
       "by_category": {
        "cmdi": {
         "cwe": "CWE-78",
-        "tp": 7,
-        "fp": 7,
-        "fn": 6,
-        "tn": 0,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
         "recall": {
-         "k": 7,
+         "k": 13,
          "n": 13,
-         "value": 0.5385,
-         "ci95": [
-          0.2914,
-          0.7679
-         ]
-        },
-        "false_positive_rate": {
-         "k": 7,
-         "n": 7,
          "value": 1.0,
          "ci95": [
-          0.6457,
+          0.7719,
           1.0
          ]
         },
-        "precision": {
-         "k": 7,
-         "n": 14,
-         "value": 0.5,
+        "false_positive_rate": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
          "ci95": [
-          0.268,
-          0.732
+          0.0,
+          0.3543
          ]
         },
-        "youden": -0.4615,
-        "exact_cwe_among_true_positives": {
-         "k": 7,
-         "n": 7,
+        "precision": {
+         "k": 13,
+         "n": 13,
          "value": 1.0,
          "ci95": [
-          0.6457,
+          0.7719,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
           1.0
          ]
         }
        },
        "codeinj": {
         "cwe": "CWE-94",
-        "tp": 10,
-        "fp": 16,
-        "fn": 10,
-        "tn": 17,
+        "tp": 20,
+        "fp": 3,
+        "fn": 0,
+        "tn": 30,
         "recall": {
-         "k": 10,
+         "k": 20,
          "n": 20,
-         "value": 0.5,
+         "value": 1.0,
          "ci95": [
-          0.2993,
-          0.7007
+          0.8389,
+          1.0
          ]
         },
         "false_positive_rate": {
-         "k": 16,
+         "k": 3,
          "n": 33,
-         "value": 0.4848,
+         "value": 0.0909,
          "ci95": [
-          0.325,
-          0.6478
+          0.0314,
+          0.2357
          ]
         },
         "precision": {
-         "k": 10,
-         "n": 26,
-         "value": 0.3846,
+         "k": 20,
+         "n": 23,
+         "value": 0.8696,
          "ci95": [
-          0.2243,
-          0.5747
+          0.6787,
+          0.9546
          ]
         },
-        "youden": 0.0152,
+        "youden": 0.9091,
         "exact_cwe_among_true_positives": {
-         "k": 10,
-         "n": 10,
+         "k": 20,
+         "n": 20,
          "value": 1.0,
          "ci95": [
-          0.7225,
+          0.8389,
           1.0
          ]
         }
@@ -8344,9 +8514,9 @@
        "deserialization": {
         "cwe": "CWE-502",
         "tp": 18,
-        "fp": 12,
+        "fp": 0,
         "fn": 0,
-        "tn": 24,
+        "tn": 36,
         "recall": {
          "k": 18,
          "n": 18,
@@ -8357,24 +8527,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 12,
+         "k": 0,
          "n": 36,
-         "value": 0.3333,
+         "value": 0.0,
          "ci95": [
-          0.2021,
-          0.4967
+          0.0,
+          0.0964
          ]
         },
         "precision": {
          "k": 18,
-         "n": 30,
-         "value": 0.6,
+         "n": 18,
+         "value": 1.0,
          "ci95": [
-          0.4232,
-          0.7541
+          0.8241,
+          1.0
          ]
         },
-        "youden": 0.6667,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 18,
          "n": 18,
@@ -8431,17 +8601,17 @@
        },
        "ldapi": {
         "cwe": "CWE-90",
-        "tp": 0,
+        "tp": 16,
         "fp": 0,
-        "fn": 16,
+        "fn": 0,
         "tn": 13,
         "recall": {
-         "k": 0,
+         "k": 16,
          "n": 16,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1936
+          0.8064,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8454,32 +8624,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 16,
+         "n": 16,
+         "value": 1.0,
+         "ci95": [
+          0.8064,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 16,
+         "n": 16,
+         "value": 1.0,
+         "ci95": [
+          0.8064,
+          1.0
+         ]
         }
        },
        "pathtraver": {
         "cwe": "CWE-22",
-        "tp": 0,
+        "tp": 65,
         "fp": 0,
-        "fn": 65,
+        "fn": 0,
         "tn": 103,
         "recall": {
-         "k": 0,
+         "k": 65,
          "n": 65,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.0558
+          0.9442,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8492,32 +8668,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 65,
+         "n": 65,
+         "value": 1.0,
+         "ci95": [
+          0.9442,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 65,
+         "n": 65,
+         "value": 1.0,
+         "ci95": [
+          0.9442,
+          1.0
+         ]
         }
        },
        "redirect": {
         "cwe": "CWE-601",
-        "tp": 0,
+        "tp": 13,
         "fp": 0,
-        "fn": 13,
+        "fn": 0,
         "tn": 21,
         "recall": {
-         "k": 0,
+         "k": 13,
          "n": 13,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.2281
+          0.7719,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8530,17 +8712,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
         }
        },
        "securecookie": {
@@ -8633,17 +8821,17 @@
        },
        "trustbound": {
         "cwe": "CWE-501",
-        "tp": 0,
+        "tp": 18,
         "fp": 0,
-        "fn": 18,
+        "fn": 0,
         "tn": 19,
         "recall": {
-         "k": 0,
+         "k": 18,
          "n": 18,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1759
+          0.8241,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8656,17 +8844,23 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
         }
        },
        "weakrand": {
@@ -8715,17 +8909,17 @@
        },
        "xpathi": {
         "cwe": "CWE-643",
-        "tp": 0,
+        "tp": 51,
         "fp": 0,
-        "fn": 51,
+        "fn": 0,
         "tn": 135,
         "recall": {
-         "k": 0,
+         "k": 51,
          "n": 51,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.07
+          0.93,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8738,32 +8932,38 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
         }
        },
        "xss": {
         "cwe": "CWE-79",
-        "tp": 0,
+        "tp": 31,
         "fp": 0,
-        "fn": 31,
+        "fn": 0,
         "tn": 58,
         "recall": {
-         "k": 0,
+         "k": 31,
          "n": 31,
-         "value": 0.0,
+         "value": 1.0,
          "ci95": [
-          0.0,
-          0.1103
+          0.8897,
+          1.0
          ]
         },
         "false_positive_rate": {
@@ -8776,25 +8976,31 @@
          ]
         },
         "precision": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         },
-        "youden": 0.0,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
-         "k": 0,
-         "n": 0,
-         "value": null,
-         "ci95": null
+         "k": 31,
+         "n": 31,
+         "value": 1.0,
+         "ci95": [
+          0.8897,
+          1.0
+         ]
         }
        },
        "xxe": {
         "cwe": "CWE-611",
         "tp": 8,
-        "fp": 7,
+        "fp": 0,
         "fn": 0,
-        "tn": 13,
+        "tn": 20,
         "recall": {
          "k": 8,
          "n": 8,
@@ -8805,24 +9011,24 @@
          ]
         },
         "false_positive_rate": {
-         "k": 7,
+         "k": 0,
          "n": 20,
-         "value": 0.35,
+         "value": 0.0,
          "ci95": [
-          0.1812,
-          0.5671
+          0.0,
+          0.1611
          ]
         },
         "precision": {
          "k": 8,
-         "n": 15,
-         "value": 0.5333,
+         "n": 8,
+         "value": 1.0,
          "ci95": [
-          0.3012,
-          0.7519
+          0.6756,
+          1.0
          ]
         },
-        "youden": 0.65,
+        "youden": 1.0,
         "exact_cwe_among_true_positives": {
          "k": 8,
          "n": 8,
@@ -11259,44 +11465,40 @@
    },
    "disagreements": {
     "bandit": {
-     "disagree": 114,
-     "first_tool_right": 80,
-     "second_tool_right": 34,
+     "disagree": 301,
+     "first_tool_right": 298,
+     "second_tool_right": 3,
      "examples": {
       "a_right": [
-       "BenchmarkTest00011",
-       "BenchmarkTest00012",
-       "BenchmarkTest00025",
-       "BenchmarkTest00026",
-       "BenchmarkTest00064"
+       "BenchmarkTest00001",
+       "BenchmarkTest00002",
+       "BenchmarkTest00003",
+       "BenchmarkTest00008",
+       "BenchmarkTest00011"
       ],
       "b_right": [
-       "BenchmarkTest00073",
-       "BenchmarkTest00156",
-       "BenchmarkTest00157",
-       "BenchmarkTest00158",
-       "BenchmarkTest00165"
+       "BenchmarkTest00345",
+       "BenchmarkTest00987",
+       "BenchmarkTest01165"
       ]
      }
     },
     "semgrep": {
-     "disagree": 205,
-     "first_tool_right": 174,
-     "second_tool_right": 31,
+     "disagree": 398,
+     "first_tool_right": 395,
+     "second_tool_right": 3,
      "examples": {
       "a_right": [
-       "BenchmarkTest00025",
-       "BenchmarkTest00026",
-       "BenchmarkTest00027",
-       "BenchmarkTest00028",
-       "BenchmarkTest00029"
+       "BenchmarkTest00001",
+       "BenchmarkTest00002",
+       "BenchmarkTest00003",
+       "BenchmarkTest00008",
+       "BenchmarkTest00018"
       ],
       "b_right": [
-       "BenchmarkTest00073",
-       "BenchmarkTest00156",
-       "BenchmarkTest00157",
-       "BenchmarkTest00158",
-       "BenchmarkTest00206"
+       "BenchmarkTest00345",
+       "BenchmarkTest00987",
+       "BenchmarkTest01165"
       ]
      }
     }
@@ -11305,6 +11507,24 @@
  },
  "flagged": {
   "codesentinel": {
+   "BenchmarkTest00001": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00002": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00003": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00008": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00018": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00019": [
+    "CWE-643"
+   ],
    "BenchmarkTest00025": [
     "CWE-330"
    ],
@@ -11350,14 +11570,66 @@
    "BenchmarkTest00066": [
     "CWE-614"
    ],
-   "BenchmarkTest00073": [
+   "BenchmarkTest00067": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00068": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00072": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00074": [
     "CWE-94"
    ],
    "BenchmarkTest00078": [
     "CWE-502"
    ],
+   "BenchmarkTest00079": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00085": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00087": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00089": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00092": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00096": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00097": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00098": [
+    "CWE-79"
+   ],
    "BenchmarkTest00099": [
+    "CWE-79",
     "CWE-89"
+   ],
+   "BenchmarkTest00101": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00103": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00104": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00107": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00112": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00113": [
+    "CWE-643"
    ],
    "BenchmarkTest00114": [
     "CWE-330"
@@ -11383,17 +11655,23 @@
    "BenchmarkTest00143": [
     "CWE-328"
    ],
-   "BenchmarkTest00156": [
+   "BenchmarkTest00153": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00159": [
     "CWE-94"
    ],
-   "BenchmarkTest00157": [
+   "BenchmarkTest00160": [
     "CWE-94"
    ],
-   "BenchmarkTest00158": [
+   "BenchmarkTest00161": [
     "CWE-94"
    ],
    "BenchmarkTest00164": [
     "CWE-502"
+   ],
+   "BenchmarkTest00165": [
+    "CWE-78"
    ],
    "BenchmarkTest00166": [
     "CWE-78"
@@ -11404,11 +11682,68 @@
    "BenchmarkTest00168": [
     "CWE-78"
    ],
+   "BenchmarkTest00169": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00171": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00172": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00173": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00175": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00177": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00178": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00180": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00182": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00187": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00188": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00189": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00197": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00198": [
+    "CWE-643"
+   ],
    "BenchmarkTest00205": [
     "CWE-611"
    ],
-   "BenchmarkTest00206": [
-    "CWE-611"
+   "BenchmarkTest00207": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00209": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00210": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00211": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00212": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00217": [
+    "CWE-643"
    ],
    "BenchmarkTest00218": [
     "CWE-330"
@@ -11455,8 +11790,23 @@
    "BenchmarkTest00251": [
     "CWE-328"
    ],
-   "BenchmarkTest00263": [
-    "CWE-94"
+   "BenchmarkTest00258": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00260": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00265": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00266": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00267": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00268": [
+    "CWE-78"
    ],
    "BenchmarkTest00269": [
     "CWE-502"
@@ -11464,14 +11814,49 @@
    "BenchmarkTest00270": [
     "CWE-502"
    ],
+   "BenchmarkTest00271": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00272": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00273": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00277": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00278": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00281": [
+    "CWE-79"
+   ],
    "BenchmarkTest00283": [
+    "CWE-79",
     "CWE-89"
    ],
    "BenchmarkTest00284": [
+    "CWE-79",
     "CWE-89"
+   ],
+   "BenchmarkTest00289": [
+    "CWE-643"
    ],
    "BenchmarkTest00294": [
     "CWE-611"
+   ],
+   "BenchmarkTest00296": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00297": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00298": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00304": [
+    "CWE-643"
    ],
    "BenchmarkTest00305": [
     "CWE-330"
@@ -11518,23 +11903,56 @@
    "BenchmarkTest00336": [
     "CWE-614"
    ],
+   "BenchmarkTest00338": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00340": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00341": [
+    "CWE-501"
+   ],
    "BenchmarkTest00342": [
     "CWE-94"
    ],
    "BenchmarkTest00343": [
     "CWE-94"
    ],
-   "BenchmarkTest00344": [
-    "CWE-94"
-   ],
    "BenchmarkTest00345": [
     "CWE-94"
    ],
-   "BenchmarkTest00349": [
-    "CWE-502"
+   "BenchmarkTest00351": [
+    "CWE-22"
    ],
-   "BenchmarkTest00350": [
-    "CWE-78"
+   "BenchmarkTest00353": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00357": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00362": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00365": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00366": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00368": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00370": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00372": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00373": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00374": [
+    "CWE-643"
    ],
    "BenchmarkTest00381": [
     "CWE-330"
@@ -11560,11 +11978,23 @@
    "BenchmarkTest00412": [
     "CWE-328"
    ],
+   "BenchmarkTest00418": [
+    "CWE-601"
+   ],
    "BenchmarkTest00422": [
     "CWE-94"
    ],
-   "BenchmarkTest00423": [
+   "BenchmarkTest00425": [
     "CWE-94"
+   ],
+   "BenchmarkTest00427": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00429": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00430": [
+    "CWE-90"
    ],
    "BenchmarkTest00431": [
     "CWE-78"
@@ -11575,20 +12005,64 @@
    "BenchmarkTest00433": [
     "CWE-502"
    ],
+   "BenchmarkTest00434": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00435": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00438": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00439": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00444": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00445": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00449": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00450": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00451": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00453": [
+    "CWE-79"
+   ],
    "BenchmarkTest00454": [
+    "CWE-79",
     "CWE-89"
    ],
    "BenchmarkTest00455": [
+    "CWE-79",
     "CWE-89"
+   ],
+   "BenchmarkTest00456": [
+    "CWE-643"
    ],
    "BenchmarkTest00460": [
     "CWE-611"
    ],
-   "BenchmarkTest00461": [
-    "CWE-611"
-   ],
    "BenchmarkTest00462": [
     "CWE-611"
+   ],
+   "BenchmarkTest00463": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00464": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00466": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00472": [
+    "CWE-643"
    ],
    "BenchmarkTest00473": [
     "CWE-330"
@@ -11620,35 +12094,95 @@
    "BenchmarkTest00494": [
     "CWE-614"
    ],
+   "BenchmarkTest00495": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00496": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00497": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00499": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00501": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00502": [
+    "CWE-501"
+   ],
    "BenchmarkTest00503": [
     "CWE-94"
    ],
-   "BenchmarkTest00504": [
-    "CWE-94"
+   "BenchmarkTest00505": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00506": [
+    "CWE-90"
    ],
    "BenchmarkTest00507": [
-    "CWE-502"
-   ],
-   "BenchmarkTest00508": [
-    "CWE-502"
-   ],
-   "BenchmarkTest00509": [
     "CWE-502"
    ],
    "BenchmarkTest00510": [
     "CWE-502"
    ],
-   "BenchmarkTest00512": [
+   "BenchmarkTest00511": [
     "CWE-78"
    ],
-   "BenchmarkTest00513": [
-    "CWE-502"
+   "BenchmarkTest00515": [
+    "CWE-79"
    ],
-   "BenchmarkTest00540": [
-    "CWE-611"
+   "BenchmarkTest00516": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00517": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00523": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00526": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00529": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00531": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00532": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00533": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00534": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00535": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00536": [
+    "CWE-643"
    ],
    "BenchmarkTest00541": [
     "CWE-611"
+   ],
+   "BenchmarkTest00543": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00545": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00546": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00554": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00555": [
+    "CWE-643"
    ],
    "BenchmarkTest00556": [
     "CWE-330"
@@ -11701,14 +12235,17 @@
    "BenchmarkTest00593": [
     "CWE-614"
    ],
-   "BenchmarkTest00599": [
-    "CWE-94"
+   "BenchmarkTest00596": [
+    "CWE-601"
    ],
-   "BenchmarkTest00600": [
+   "BenchmarkTest00599": [
     "CWE-94"
    ],
    "BenchmarkTest00601": [
     "CWE-94"
+   ],
+   "BenchmarkTest00604": [
+    "CWE-90"
    ],
    "BenchmarkTest00605": [
     "CWE-502"
@@ -11719,8 +12256,26 @@
    "BenchmarkTest00607": [
     "CWE-78"
    ],
-   "BenchmarkTest00608": [
-    "CWE-502"
+   "BenchmarkTest00610": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00612": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00613": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00615": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00618": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00619": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00620": [
+    "CWE-22"
    ],
    "BenchmarkTest00621": [
     "CWE-330"
@@ -11770,14 +12325,41 @@
    "BenchmarkTest00652": [
     "CWE-614"
    ],
+   "BenchmarkTest00654": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00655": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00656": [
+    "CWE-501"
+   ],
    "BenchmarkTest00657": [
     "CWE-502"
    ],
-   "BenchmarkTest00658": [
-    "CWE-502"
+   "BenchmarkTest00662": [
+    "CWE-22"
    ],
-   "BenchmarkTest00679": [
-    "CWE-611"
+   "BenchmarkTest00665": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00667": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00669": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00673": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00674": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00681": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00682": [
+    "CWE-643"
    ],
    "BenchmarkTest00688": [
     "CWE-330"
@@ -11818,8 +12400,23 @@
    "BenchmarkTest00720": [
     "CWE-614"
    ],
+   "BenchmarkTest00725": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00727": [
+    "CWE-501"
+   ],
    "BenchmarkTest00728": [
     "CWE-94"
+   ],
+   "BenchmarkTest00729": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00731": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00733": [
+    "CWE-90"
    ],
    "BenchmarkTest00734": [
     "CWE-502"
@@ -11827,11 +12424,38 @@
    "BenchmarkTest00735": [
     "CWE-502"
    ],
-   "BenchmarkTest00736": [
-    "CWE-78"
+   "BenchmarkTest00737": [
+    "CWE-22"
    ],
-   "BenchmarkTest00759": [
-    "CWE-611"
+   "BenchmarkTest00739": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00741": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00742": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00749": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00750": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00751": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00753": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00754": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00760": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00761": [
+    "CWE-643"
    ],
    "BenchmarkTest00765": [
     "CWE-330"
@@ -11878,20 +12502,59 @@
    "BenchmarkTest00808": [
     "CWE-614"
    ],
-   "BenchmarkTest00818": [
+   "BenchmarkTest00814": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00817": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00819": [
     "CWE-94"
    ],
-   "BenchmarkTest00825": [
-    "CWE-502"
+   "BenchmarkTest00820": [
+    "CWE-94"
    ],
-   "BenchmarkTest00826": [
+   "BenchmarkTest00823": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00824": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00825": [
     "CWE-502"
    ],
    "BenchmarkTest00827": [
     "CWE-502"
    ],
-   "BenchmarkTest00851": [
-    "CWE-611"
+   "BenchmarkTest00828": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00831": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00834": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00835": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00839": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00841": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00842": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00844": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00854": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00858": [
+    "CWE-643"
    ],
    "BenchmarkTest00859": [
     "CWE-330"
@@ -11923,29 +12586,86 @@
    "BenchmarkTest00886": [
     "CWE-614"
    ],
+   "BenchmarkTest00887": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00888": [
+    "CWE-501"
+   ],
+   "BenchmarkTest00889": [
+    "CWE-501"
+   ],
    "BenchmarkTest00890": [
     "CWE-94"
    ],
    "BenchmarkTest00891": [
     "CWE-94"
    ],
-   "BenchmarkTest00892": [
+   "BenchmarkTest00894": [
     "CWE-94"
    ],
-   "BenchmarkTest00893": [
-    "CWE-94"
+   "BenchmarkTest00895": [
+    "CWE-90"
+   ],
+   "BenchmarkTest00896": [
+    "CWE-90"
    ],
    "BenchmarkTest00898": [
     "CWE-502"
    ],
-   "BenchmarkTest00900": [
+   "BenchmarkTest00899": [
     "CWE-78"
+   ],
+   "BenchmarkTest00904": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00906": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00907": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00910": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00914": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00915": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00916": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00918": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00920": [
+    "CWE-22"
+   ],
+   "BenchmarkTest00923": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00924": [
+    "CWE-79"
+   ],
+   "BenchmarkTest00925": [
+    "CWE-79"
    ],
    "BenchmarkTest00930": [
     "CWE-611"
    ],
    "BenchmarkTest00931": [
     "CWE-611"
+   ],
+   "BenchmarkTest00932": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00933": [
+    "CWE-643"
+   ],
+   "BenchmarkTest00944": [
+    "CWE-643"
    ],
    "BenchmarkTest00945": [
     "CWE-330"
@@ -11989,6 +12709,12 @@
    "BenchmarkTest00981": [
     "CWE-614"
    ],
+   "BenchmarkTest00982": [
+    "CWE-601"
+   ],
+   "BenchmarkTest00984": [
+    "CWE-501"
+   ],
    "BenchmarkTest00986": [
     "CWE-94"
    ],
@@ -12004,11 +12730,8 @@
    "BenchmarkTest00994": [
     "CWE-502"
    ],
-   "BenchmarkTest00995": [
-    "CWE-502"
-   ],
-   "BenchmarkTest01025": [
-    "CWE-611"
+   "BenchmarkTest00998": [
+    "CWE-79"
    ],
    "BenchmarkTest01040": [
     "CWE-330"
@@ -12061,18 +12784,6 @@
    "BenchmarkTest01088": [
     "CWE-614"
    ],
-   "BenchmarkTest01096": [
-    "CWE-502"
-   ],
-   "BenchmarkTest01097": [
-    "CWE-78"
-   ],
-   "BenchmarkTest01098": [
-    "CWE-78"
-   ],
-   "BenchmarkTest01099": [
-    "CWE-502"
-   ],
    "BenchmarkTest01126": [
     "CWE-330"
    ],
@@ -12106,17 +12817,8 @@
    "BenchmarkTest01149": [
     "CWE-328"
    ],
-   "BenchmarkTest01164": [
-    "CWE-94"
-   ],
    "BenchmarkTest01165": [
     "CWE-94"
-   ],
-   "BenchmarkTest01172": [
-    "CWE-502"
-   ],
-   "BenchmarkTest01173": [
-    "CWE-78"
    ],
    "BenchmarkTest01176": [
     "CWE-330"
@@ -12124,8 +12826,20 @@
    "BenchmarkTest01177": [
     "CWE-614"
    ],
+   "BenchmarkTest01178": [
+    "CWE-601"
+   ],
+   "BenchmarkTest01179": [
+    "CWE-22"
+   ],
+   "BenchmarkTest01181": [
+    "CWE-22"
+   ],
    "BenchmarkTest01182": [
     "CWE-328"
+   ],
+   "BenchmarkTest01183": [
+    "CWE-22"
    ],
    "BenchmarkTest01185": [
     "CWE-330"
@@ -12133,11 +12847,26 @@
    "BenchmarkTest01187": [
     "CWE-614"
    ],
+   "BenchmarkTest01188": [
+    "CWE-94"
+   ],
    "BenchmarkTest01190": [
     "CWE-328"
    ],
+   "BenchmarkTest01191": [
+    "CWE-78"
+   ],
+   "BenchmarkTest01192": [
+    "CWE-22"
+   ],
+   "BenchmarkTest01193": [
+    "CWE-90"
+   ],
    "BenchmarkTest01194": [
     "CWE-330"
+   ],
+   "BenchmarkTest01196": [
+    "CWE-22"
    ],
    "BenchmarkTest01197": [
     "CWE-328"
@@ -12145,17 +12874,29 @@
    "BenchmarkTest01199": [
     "CWE-330"
    ],
+   "BenchmarkTest01200": [
+    "CWE-90"
+   ],
+   "BenchmarkTest01208": [
+    "CWE-601"
+   ],
+   "BenchmarkTest01210": [
+    "CWE-79"
+   ],
    "BenchmarkTest01212": [
     "CWE-611"
+   ],
+   "BenchmarkTest01214": [
+    "CWE-22"
    ],
    "BenchmarkTest01216": [
     "CWE-502"
    ],
+   "BenchmarkTest01218": [
+    "CWE-643"
+   ],
    "BenchmarkTest01227": [
     "CWE-328"
-   ],
-   "BenchmarkTest01230": [
-    "CWE-502"
    ]
   },
   "bandit": {

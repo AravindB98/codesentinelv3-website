@@ -1,6 +1,6 @@
 {
- "utc": "2026-12-14T21:05:27Z",
- "code_commit": "ce37784+uncommitted",
+ "utc": "2026-12-14T23:27:38Z",
+ "code_commit": "50e298e+uncommitted",
  "kind": "script-output",
  "corpus": {
   "requests-2.32.3.tar.gz": {
@@ -229,6 +229,8 @@
   "findings": 20,
   "files_with_a_finding": 10,
   "findings_per_1000_lines": 0.33,
+  "dismissed_by_data_flow": 0,
+  "data_flow_findings": 0,
   "bandit_findings": 152,
   "bandit_findings_per_1000_lines": 2.5
  },

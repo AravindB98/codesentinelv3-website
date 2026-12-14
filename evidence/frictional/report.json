@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "skill_version": "0.2.0",
-  "created_at": "2026-12-14T21:03:23+00:00",
+  "created_at": "2026-12-14T23:28:02+00:00",
   "mode": "student",
   "target": {
-    "name": "final1",
+    "name": "fresh2",
     "kind": "folder",
-    "revision": "ce377845108e1405db27f3623988b353ef6edb4d",
+    "revision": "50e298e5b50156072ff8572143994b6d4a727bed",
     "snapshot": "Working directory; may differ from Git HEAD.",
-    "inventoried_files": 363,
+    "inventoried_files": 424,
     "inventory_capped": false,
     "omissions": {
-      "excluded_entries": 2,
+      "excluded_entries": 21,
       "links_or_special_files": 0,
       "unreadable_entries": 0
     }
@@ -28,7 +28,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "363 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
+          "observation": "424 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "The project may document its intended outcome outside conventional README or documentation paths."
@@ -224,7 +224,7 @@
         },
         {
           "observation": "Possible setup instructions; inspect before use.",
-          "locator": "README.md:52",
+          "locator": "README.md:67",
           "alternative_explanations": [
             "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
           ]
@@ -255,7 +255,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Found 20 test-path candidates and 5 CI configuration candidates. Naming and presence do not prove coverage or execution.",
+          "observation": "Found 23 test-path candidates and 5 CI configuration candidates. Naming and presence do not prove coverage or execution.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
@@ -284,6 +284,13 @@
         },
         {
           "observation": "Test-path candidate.",
+          "locator": "tests/fixtures/triage_recorded.json",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
           "locator": "tests/test_adversarial_failures.py",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
@@ -306,13 +313,6 @@
         {
           "observation": "Test-path candidate.",
           "locator": "tests/test_agents.py",
-          "alternative_explanations": [
-            "A named test may not exercise the main claim, and CI files do not show that a run completed."
-          ]
-        },
-        {
-          "observation": "Test-path candidate.",
-          "locator": "tests/test_api.py",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
           ]
@@ -361,14 +361,14 @@
         },
         {
           "observation": "Possible test command; inspect before use.",
-          "locator": "README.md:75",
+          "locator": "README.md:97",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
           ]
         },
         {
           "observation": "Possible test command; inspect before use.",
-          "locator": "README.md:93",
+          "locator": "README.md:115",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
           ]
@@ -414,14 +414,14 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "63 verified HEAD first-parent commit object(s); coverage: complete; 1 with multiple parents. Side branches were not traversed.",
+          "observation": "73 verified HEAD first-parent commit object(s); coverage: complete; 1 with multiple parents. Side branches were not traversed.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Squash merges, rebases, alternate branches or work outside Git can change the visible record."
           ]
         },
         {
-          "observation": "Author-date span 5731.06 h; committer-date span 5731.06 h; 2 author/committer timestamp difference(s); 11 distinct UTC author calendar day(s); 14 author-date cluster(s) separated by gaps greater than 90 minutes.",
+          "observation": "Author-date span 5733.45 h; committer-date span 5733.45 h; 2 author/committer timestamp difference(s); 11 distinct UTC author calendar day(s); 14 author-date cluster(s) separated by gaps greater than 90 minutes.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times.",
@@ -495,7 +495,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "13/160 inspected Python file basenames did not match a lowercase/underscore convention.",
+          "observation": "13/168 inspected Python file basenames did not match a lowercase/underscore convention.",
           "locator": "worktree:python-filenames",
           "alternative_explanations": [
             "Conventions may vary; generated files and externally imposed names can be exceptions."
@@ -511,7 +511,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Inspected a bounded worktree inventory (441 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 3; common generated/cache directory names skipped: 0; regular files at least 5,000,000 bytes: 0; root .gitignore observed: yes.",
+          "observation": "Inspected a bounded worktree inventory (505 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 3; common generated/cache directory names skipped: 20; regular files at least 5,000,000 bytes: 0; root .gitignore observed: yes.",
           "locator": "worktree:metadata",
           "alternative_explanations": [
             "Worktree observations do not establish a tracked file, a live secret, or a build artifact.",
@@ -536,7 +536,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "4 distinct exact author metadata value(s); largest bucket 44/63 first-parent commit object(s); coverage: complete. Files, lines and co-author trailers are not counted.",
+          "observation": "4 distinct exact author metadata value(s); largest bucket 54/73 first-parent commit object(s); coverage: complete. Files, lines and co-author trailers are not counted.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Author metadata can differ for the same person or be shared; pair work, co-authorship and offline work are not resolved.",
@@ -553,7 +553,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Bounded log present; 3 distinct valid date-heading cue(s); 6/6 distinct commit-reference cue(s) uniquely matched in the inspected first-parent history (complete). No log text retained.",
+          "observation": "Bounded log present; 3 distinct valid date-heading cue(s); 7/7 distinct commit-reference cue(s) uniquely matched in the inspected first-parent history (complete). No log text retained.",
           "locator": "worktree:FRICTIONAL.md",
           "alternative_explanations": [
             "Unmatched references may point to other branches, rebased history, abbreviation collisions or unavailable objects.",
@@ -570,7 +570,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "12 entries (12 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 12/12; Friction and response 12/12; Human and AI contributions 12/12; Learning and uncertainty 12/12; Traceable process 12/12. Entries naming what was done next: 12/12. Commit references: 6, 6 found in this folder's history. No log text retained.",
+          "observation": "18 entries (18 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 18/18; Friction and response 18/18; Human and AI contributions 18/18; Learning and uncertainty 18/18; Traceable process 18/18. Entries naming what was done next: 18/18. Commit references: 7, 7 found in this folder's history. No log text retained.",
           "locator": "FRICTIONAL.md",
           "alternative_explanations": [
             "A filled field is not necessarily a specific one; the course rubric's specific (2), vague (1), absent (0) judgment needs a reader.",
@@ -604,7 +604,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "7 prediction(s). Confidence stated in 7 (1 as a number). After-run notes filled in 7. Outcome marked (held: yes, partly, no) in 6.",
+          "observation": "10 prediction(s). Confidence stated in 10 (3 as a number). After-run notes filled in 10. Outcome marked (held: yes, partly, no) in 7.",
           "locator": "PREDICTIONS.md",
           "alternative_explanations": [
             "A few predictions are too few to measure calibration; these numbers are descriptive.",

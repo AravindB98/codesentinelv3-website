@@ -3,8 +3,8 @@
 This document says, for everything CodeSentinel and its validation print, where the value comes from and whether anything checked it.
 It is written so that a reader can open the named record and find the same value.
 
-**Scope.** The Python rule engine, the validation harness in `scripts/`, the fix agent's offline evaluation, and the documents in this repository.
-**Out of scope.** Rules for other languages (present, never measured) and the model pipeline (present, not run for this submission).
+**Scope.** The Python line rules, the Python data-flow check, the model second opinion (`codesentinel triage`), the validation harness in `scripts/`, the fix agent's offline evaluation, and the documents in this repository.
+**Out of scope.** Rules for other languages (present, never measured) and the three-agent model pipeline (present, no accuracy claimed).
 
 ## 1. The seven kinds
 
@@ -24,6 +24,9 @@ It is written so that a reader can open the named record and find the same value
 |---|---|---|---|
 | File path, line number, code snippet | local-evidence | Copied from the scanned file; receipts hash the file | Nothing confirms the line is reachable or exploitable |
 | Rule id (for example `CS-PY-WEAKHASH`) | record | `codesentinel/rules.py`; a test asserts every rule is complete | |
+| A data-flow finding (rule id `CS-PY-TAINT-...`): "request data reaches this call" | script-output | Computed by `codesentinel/taint.py` from the file; on the benchmark, scored against the external answer key (section 3) | On your code: nothing confirms the path can run or that an attack succeeds. Sources are the Flask request object only |
+| A dismissed line-rule finding and its reason | script-output | Dismissed only when every value at the call is a constant or was validated for that weakness; tests hold that rule; the finding stays in the JSON report | That the call is safe. A cleaner the engine recognises may not be enough in your context. The first version of this rule dismissed a real flaw (`reports/HONEST_RUN.md`, section 5) |
+| A model's opinion on a finding (`codesentinel triage`) | model-inference | Nothing checks an individual opinion. For one model on one benchmark, agreement with the answer key is counted by a script (section 3) | Whether the opinion is right on your code. It is printed as an opinion and cannot add or remove a finding |
 | CWE number | record | On the benchmark: script-output against the external answer key (section 3) | On your code: nothing. The CWE is the rule's, not a judgment about your line |
 | OWASP Top 10:2025 category | record, checked against external-source | `scripts/check_labels.py` compares it with OWASP's own CWE list | Two rules name CWEs that OWASP does not list; their category is **your-input** |
 | Severity (CRITICAL to INFO) | your-input | Nothing | Set per rule by the author. Not measured, not calibrated |
@@ -32,8 +35,8 @@ It is written so that a reader can open the named record and find the same value
 | Citation (document and passage id) | record | A test asserts the passage exists in the knowledge base | The passages are the author's summaries of OWASP and CWE material, not quotations |
 | Fingerprint, file hashes, receipt chain | script-output | `codesentinel verify` recomputes them; a break attempt edits a receipt and is rejected | |
 | Counts in the summary, "files not checked" | script-output | Tests; a break attempt | |
-| Engine label ("offline rules (no model)") | script-output | A test asserts the default scan uses the validated rule engine | |
-| Findings from the model pipeline | model-inference | A script rejects a finding whose citation was never retrieved | Whether the finding is true. **Missing** for this submission: no model was run |
+| Engine label ("offline rules and data-flow check (no model)") | script-output | A test asserts the default scan uses the validated engine | |
+| Findings from the three-agent model pipeline | model-inference | A script rejects a finding whose citation was never retrieved | Whether the finding is true. No accuracy is claimed for the pipeline |
 
 ## 3. Verified versus inferred: every number in the documents
 
@@ -41,13 +44,18 @@ It is written so that a reader can open the named record and find the same value
 |---|---|---|
 | Recall, false-positive rate, precision, per-category tables | script-output | external-source: the benchmark's answer key, pinned by SHA-256. The key itself is trusted, not checked |
 | Wilson 95% intervals | script-output | A formula in `codesentinel/rig/stats.py` |
-| Bandit and Semgrep results | script-output | external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules were |
+| The same tables with the data-flow check switched on | script-output | The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical |
+| Bandit and Semgrep results | script-output | external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules and the data-flow check were |
 | Label agreement | script-output | external-source: OWASP Top 10:2025 pages at a pinned commit |
 | Findings on six real libraries | script-output | external-source: PyPI releases pinned by SHA-256. Unlabelled: the count is noise to review, not an error rate |
+| Findings on one real vulnerable application | script-output | external-source: the application at a pinned commit. It has no answer key, so nothing is scored |
+| "Seven real, two debatable, one false alarm, three missed" on that application | model-inference | `reports/realapp/reading.md`: Claude's reading of the source. Not checked by a script. The author should confirm it line by line before repeating it |
+| How often a local model's opinion agrees with the answer key | script-output, about model-inference | The verdicts are the model's. The counts are a script's, against the same answer key. One model (`qwen2.5-coder:1.5b`), one prompt, line-rule alarms on the held-out half |
 | Break-attempt results, test counts, fix-agent results | script-output | The fix agent's approver is a script, not a person |
 | The split seed; the CWE families accepted as a match | your-input | Committed with the baseline (`851f002`), before any rule was tuned |
 | The 0.2 bar for shipping a rule | your-input | A rule of thumb, stated in a comment beside the rules |
-| Model-backed accuracy | **missing** | Not run. `reports/model/` is empty until someone runs `scripts/model_review.py` signed in to a model |
+| Accuracy of the three-agent model pipeline | **missing** | `reports/model/` is empty until someone runs `scripts/model_review.py` with a model available |
+| How any other model would do as a second opinion | **missing** | Only one small model was scored |
 | Accuracy on real projects; accuracy in other languages | **missing** | No labelled data was used |
 | Market and pricing figures in `docs/MARKET_ANALYSIS.md` and `docs/PRICING.md` | external-source and your-input | Cited analyst reports and the author's assumptions. Not results of this project |
 
@@ -56,14 +64,20 @@ It is written so that a reader can open the named record and find the same value
 <!-- claims:trace -->
 | Published number | Value | Record | Key in the record | Kind |
 |---|---|---|---|---|
-| Held-out vulnerable files caught (true positives) | 124 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.tp` | script-output |
-| Held-out vulnerable files missed (false negatives) | 97 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.fn` | script-output |
-| Held-out safe files flagged (false positives) | 22 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.fp` | script-output |
-| Held-out safe files left alone (true negatives) | 397 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.tn` | script-output |
-| Held-out recall | 0.5611 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.recall.value` | script-output |
-| Held-out false-positive rate | 0.0525 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value` | script-output |
-| Held-out precision | 0.8493 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.precision.value` | script-output |
+| Held-out vulnerable files caught (true positives) | 221 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.tp` | script-output |
+| Held-out vulnerable files missed (false negatives) | 0 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.fn` | script-output |
+| Held-out safe files flagged (false positives) | 2 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.fp` | script-output |
+| Held-out safe files left alone (true negatives) | 417 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.tn` | script-output |
+| Held-out recall | 1.0 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.recall.value` | script-output |
+| Held-out false-positive rate | 0.0048 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value` | script-output |
+| Held-out precision | 0.991 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.precision.value` | script-output |
 | Share of true positives naming the exact CWE | 1.0 | `reports/validation/current.json` | `splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value` | script-output |
+| Held-out vulnerable files caught by the line rules alone | 124 | `reports/validation/rules-only.json` | `splits.held_out.tools.codesentinel.family.overall.tp` | script-output |
+| Held-out safe files flagged by the line rules alone | 22 | `reports/validation/rules-only.json` | `splits.held_out.tools.codesentinel.family.overall.fp` | script-output |
+| Held-out vulnerable files caught, first run of the data-flow check | 221 | `reports/validation/flow-first-run.json` | `splits.held_out.tools.codesentinel.family.overall.tp` | script-output |
+| Held-out safe files flagged, first run of the data-flow check | 2 | `reports/validation/flow-first-run.json` | `splits.held_out.tools.codesentinel.family.overall.fp` | script-output |
+| Held-out vulnerable files caught, second run | 221 | `reports/validation/flow-second-run.json` | `splits.held_out.tools.codesentinel.family.overall.tp` | script-output |
+| Held-out safe files flagged, second run | 2 | `reports/validation/flow-second-run.json` | `splits.held_out.tools.codesentinel.family.overall.fp` | script-output |
 | Held-out recall before tuning | 0.1855 | `reports/validation/baseline.json` | `splits.held_out.tools.codesentinel.family.overall.recall.value` | script-output |
 | Held-out false-positive rate before tuning | 0.0382 | `reports/validation/baseline.json` | `splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value` | script-output |
 | Bandit held-out recall | 0.4253 | `reports/validation/current.json` | `splits.held_out.tools.bandit.family.overall.recall.value` | script-output |
@@ -72,18 +86,26 @@ It is written so that a reader can open the named record and find the same value
 | Semgrep held-out false-positive rate | 0.0167 | `reports/validation/current.json` | `splits.held_out.tools.semgrep.family.overall.false_positive_rate.value` | script-output |
 | Benchmark cases | 1230 | `reports/validation/current.json` | `benchmark.cases` | script-output |
 | Python rules | 15 | `reports/validation/current.json` | `tools_meta.codesentinel.python_rules` | script-output |
-| Rule labels checked | 37 | `reports/labels/latest.json` | `claims.rules_checked` | script-output |
-| Rule labels that agree with OWASP | 35 | `reports/labels/latest.json` | `claims.agree` | script-output |
-| Break attempts | 11 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
-| Break attempts that held | 9 | `reports/breaks/latest.json` | `claims.held` | script-output |
-| Break attempts that broke it | 2 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 113 | `reports/tests/latest.json` | `claims.passed` | script-output |
-| Fix agent, held-out cases fixed | missing | | | missing |
-| Fix agent, held-out cases left for a person | missing | | | missing |
+| Rule labels checked | 48 | `reports/labels/latest.json` | `claims.rules_checked` | script-output |
+| Rule labels that agree with OWASP | 46 | `reports/labels/latest.json` | `claims.agree` | script-output |
+| Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
+| Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
+| Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
+| Tests passed | 151 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
+| Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
 | Findings on real library source | 20 | `reports/realcode/latest.json` | `claims.findings` | script-output |
+| Findings on the real vulnerable application | 10 | `reports/realapp/latest.json` | `claims.findings` | script-output |
+| Findings dismissed on that application | 0 | `reports/realapp/latest.json` | `claims.dismissed` | script-output |
+| Line-rule alarms shown to the local model | 146 | `reports/triage/latest.json` | `claims.alarms` | script-output |
+| False alarms among them, by the answer key | 22 | `reports/triage/latest.json` | `claims.false_alarms` | script-output |
+| False alarms the local model spotted | 0 | `reports/triage/latest.json` | `claims.model_false_alarms_spotted` | script-output |
+| Real findings the local model wrongly dismissed | 3 | `reports/triage/latest.json` | `claims.model_real_wrongly_dismissed` | script-output |
+| False alarms the data-flow check spotted | 20 | `reports/triage/latest.json` | `claims.flow_false_alarms_spotted` | script-output |
+| Real findings the data-flow check wrongly dismissed | 0 | `reports/triage/latest.json` | `claims.flow_real_wrongly_dismissed` | script-output |
 
-All 342 published numbers are listed in `reports/claims.json` with the same four fields.
+All 766 published numbers are listed in `reports/claims.json` with the same four fields.
 <!-- /claims -->
 
 `python scripts/claims.py --check` recomputes every one of them from the records and fails if a document disagrees.
@@ -100,7 +122,7 @@ The gate is `scripts/doctor.py`. Validation does not run unless it exits 0.
 $ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         364 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -117,7 +139,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         342 claims checked against their records
+         766 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -133,6 +155,7 @@ Recorded terminal output, unedited: `reports/transcripts/doctor.txt`.
 ## 6. What this attestation does not claim
 
 - It does not claim the scanner is accurate on real code. See the limitation in `README.md` and `reports/HONEST_RUN.md`.
+- It does not claim the near-perfect benchmark score means the data-flow check is near-perfect. On one real application it missed flaws a reader could see.
 - It does not claim a person reviewed each finding. Nobody did.
 - It does not certify itself. The checks above are run by scripts the author wrote with AI assistance; the signature below is a person taking responsibility for having run them and read the output.
 

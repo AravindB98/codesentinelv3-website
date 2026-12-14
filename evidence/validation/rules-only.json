@@ -1,0 +1,4768 @@
+{
+ "label": "rules-only",
+ "utc": "2026-12-14T23:27:14Z",
+ "code_commit": "50e298e+uncommitted",
+ "benchmark": {
+  "name": "OWASP Benchmark for Python",
+  "version": "0.1",
+  "license": "GPL-3.0",
+  "repo": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+  "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+  "expected_file": "expectedresults-0.1.csv",
+  "expected_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+  "cases": 1230,
+  "vulnerable": 452,
+  "path": ".cache/owasp-benchmark-python"
+ },
+ "split_seed": "20261214",
+ "tools_meta": {
+  "codesentinel": {
+   "tool": "CodeSentinel line rules",
+   "python_rules": 15,
+   "rules_sha256": "d73aae890dd7120db801a3e5acf4635e04f9774b5c7ba7dbf9bacddc058f6921",
+   "data_flow": false
+  }
+ },
+ "controls": {
+  "flag_everything": {
+   "expected_recall_fpr": [
+    1.0,
+    1.0
+   ],
+   "observed_recall_fpr": [
+    1.0,
+    1.0
+   ],
+   "youden": 0.0,
+   "precision": 0.3675,
+   "ok": true
+  },
+  "flag_nothing": {
+   "expected_recall_fpr": [
+    0.0,
+    0.0
+   ],
+   "observed_recall_fpr": [
+    0.0,
+    0.0
+   ],
+   "youden": 0.0,
+   "precision": null,
+   "ok": true
+  },
+  "oracle": {
+   "expected_recall_fpr": [
+    1.0,
+    0.0
+   ],
+   "observed_recall_fpr": [
+    1.0,
+    0.0
+   ],
+   "youden": 1.0,
+   "precision": 1.0,
+   "ok": true
+  },
+  "wrong_label": {
+   "expected_recall_fpr": [
+    0.0,
+    0.0
+   ],
+   "observed_recall_fpr": [
+    0.0,
+    0.0
+   ],
+   "youden": 0.0,
+   "precision": null,
+   "ok": true
+  }
+ },
+ "gates": [
+  {
+   "gate": "G0 ethics",
+   "status": "pass"
+  },
+  {
+   "gate": "G1 data",
+   "status": "pass",
+   "detail": "1230 cases, commit f1291485808b"
+  },
+  {
+   "gate": "G2 tools",
+   "status": "pass",
+   "detail": "all tools ran"
+  },
+  {
+   "gate": "G3 plausibility",
+   "status": "pass",
+   "detail": "4 scoring controls gave their known answers"
+  },
+  {
+   "gate": "G4 report",
+   "status": "pass",
+   "detail": "766 published numbers match their records"
+  }
+ ],
+ "splits": {
+  "development": {
+   "cases": {
+    "total": 590,
+    "vulnerable": 231,
+    "safe": 359
+   },
+   "tools": {
+    "codesentinel": {
+     "family": {
+      "match": "family",
+      "overall": {
+       "tp": 118,
+       "fp": 20,
+       "fn": 113,
+       "tn": 339,
+       "recall": {
+        "k": 118,
+        "n": 231,
+        "value": 0.5108,
+        "ci95": [
+         0.4467,
+         0.5746
+        ]
+       },
+       "false_positive_rate": {
+        "k": 20,
+        "n": 359,
+        "value": 0.0557,
+        "ci95": [
+         0.0363,
+         0.0845
+        ]
+       },
+       "precision": {
+        "k": 118,
+        "n": 138,
+        "value": 0.8551,
+        "ci95": [
+         0.7867,
+         0.9042
+        ]
+       },
+       "youden": 0.4551,
+       "exact_cwe_among_true_positives": {
+        "k": 118,
+        "n": 118,
+        "value": 1.0,
+        "ci95": [
+         0.9685,
+         1.0
+        ]
+       }
+      },
+      "by_category": {
+       "cmdi": {
+        "cwe": "CWE-78",
+        "tp": 2,
+        "fp": 4,
+        "fn": 5,
+        "tn": 0,
+        "recall": {
+         "k": 2,
+         "n": 7,
+         "value": 0.2857,
+         "ci95": [
+          0.0822,
+          0.6411
+         ]
+        },
+        "false_positive_rate": {
+         "k": 4,
+         "n": 4,
+         "value": 1.0,
+         "ci95": [
+          0.5101,
+          1.0
+         ]
+        },
+        "precision": {
+         "k": 2,
+         "n": 6,
+         "value": 0.3333,
+         "ci95": [
+          0.0968,
+          0.7
+         ]
+        },
+        "youden": -0.7143,
+        "exact_cwe_among_true_positives": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        }
+       },
+       "codeinj": {
+        "cwe": "CWE-94",
+        "tp": 5,
+        "fp": 9,
+        "fn": 5,
+        "tn": 7,
+        "recall": {
+         "k": 5,
+         "n": 10,
+         "value": 0.5,
+         "ci95": [
+          0.2366,
+          0.7634
+         ]
+        },
+        "false_positive_rate": {
+         "k": 9,
+         "n": 16,
+         "value": 0.5625,
+         "ci95": [
+          0.3318,
+          0.769
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 14,
+         "value": 0.3571,
+         "ci95": [
+          0.1634,
+          0.6124
+         ]
+        },
+        "youden": -0.0625,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "deserialization": {
+        "cwe": "CWE-502",
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 6,
+         "n": 14,
+         "value": 0.4286,
+         "ci95": [
+          0.2138,
+          0.6741
+         ]
+        },
+        "precision": {
+         "k": 6,
+         "n": 12,
+         "value": 0.5,
+         "ci95": [
+          0.2538,
+          0.7462
+         ]
+        },
+        "youden": 0.5714,
+        "exact_cwe_among_true_positives": {
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
+        }
+       },
+       "hash": {
+        "cwe": "CWE-328",
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "tn": 39,
+        "recall": {
+         "k": 35,
+         "n": 35,
+         "value": 1.0,
+         "ci95": [
+          0.9011,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 39,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0897
+         ]
+        },
+        "precision": {
+         "k": 35,
+         "n": 35,
+         "value": 1.0,
+         "ci95": [
+          0.9011,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 35,
+         "n": 35,
+         "value": 1.0,
+         "ci95": [
+          0.9011,
+          1.0
+         ]
+        }
+       },
+       "ldapi": {
+        "cwe": "CWE-90",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 6,
+        "recall": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 6,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3903
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "pathtraver": {
+        "cwe": "CWE-22",
+        "tp": 0,
+        "fp": 0,
+        "fn": 34,
+        "tn": 39,
+        "recall": {
+         "k": 0,
+         "n": 34,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1015
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 39,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0897
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "redirect": {
+        "cwe": "CWE-601",
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 11,
+        "recall": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3543
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 11,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2588
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "securecookie": {
+        "cwe": "CWE-614",
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "recall": {
+         "k": 11,
+         "n": 11,
+         "value": 1.0,
+         "ci95": [
+          0.7412,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3543
+         ]
+        },
+        "precision": {
+         "k": 11,
+         "n": 11,
+         "value": 1.0,
+         "ci95": [
+          0.7412,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 11,
+         "n": 11,
+         "value": 1.0,
+         "ci95": [
+          0.7412,
+          1.0
+         ]
+        }
+       },
+       "sqli": {
+        "cwe": "CWE-89",
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "recall": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 3,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.5615
+         ]
+        },
+        "precision": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        }
+       },
+       "trustbound": {
+        "cwe": "CWE-501",
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "tn": 9,
+        "recall": {
+         "k": 0,
+         "n": 10,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2775
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 9,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2991
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "weakrand": {
+        "cwe": "CWE-330",
+        "tp": 51,
+        "fp": 0,
+        "fn": 0,
+        "tn": 112,
+        "recall": {
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 112,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0332
+         ]
+        },
+        "precision": {
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
+        }
+       },
+       "xpathi": {
+        "cwe": "CWE-643",
+        "tp": 0,
+        "fp": 0,
+        "fn": 27,
+        "tn": 62,
+        "recall": {
+         "k": 0,
+         "n": 27,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1246
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 62,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0583
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xss": {
+        "cwe": "CWE-79",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "tn": 31,
+        "recall": {
+         "k": 0,
+         "n": 17,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1843
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 31,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1103
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xxe": {
+        "cwe": "CWE-611",
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 5,
+        "recall": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 1,
+         "n": 6,
+         "value": 0.1667,
+         "ci95": [
+          0.0301,
+          0.5635
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 6,
+         "value": 0.8333,
+         "ci95": [
+          0.4365,
+          0.9699
+         ]
+        },
+        "youden": 0.8333,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "strict": {
+      "match": "strict",
+      "overall": {
+       "tp": 118,
+       "fp": 20,
+       "fn": 113,
+       "tn": 339,
+       "recall": {
+        "k": 118,
+        "n": 231,
+        "value": 0.5108,
+        "ci95": [
+         0.4467,
+         0.5746
+        ]
+       },
+       "false_positive_rate": {
+        "k": 20,
+        "n": 359,
+        "value": 0.0557,
+        "ci95": [
+         0.0363,
+         0.0845
+        ]
+       },
+       "precision": {
+        "k": 118,
+        "n": 138,
+        "value": 0.8551,
+        "ci95": [
+         0.7867,
+         0.9042
+        ]
+       },
+       "youden": 0.4551,
+       "exact_cwe_among_true_positives": {
+        "k": 118,
+        "n": 118,
+        "value": 1.0,
+        "ci95": [
+         0.9685,
+         1.0
+        ]
+       }
+      },
+      "by_category": {
+       "cmdi": {
+        "cwe": "CWE-78",
+        "tp": 2,
+        "fp": 4,
+        "fn": 5,
+        "tn": 0,
+        "recall": {
+         "k": 2,
+         "n": 7,
+         "value": 0.2857,
+         "ci95": [
+          0.0822,
+          0.6411
+         ]
+        },
+        "false_positive_rate": {
+         "k": 4,
+         "n": 4,
+         "value": 1.0,
+         "ci95": [
+          0.5101,
+          1.0
+         ]
+        },
+        "precision": {
+         "k": 2,
+         "n": 6,
+         "value": 0.3333,
+         "ci95": [
+          0.0968,
+          0.7
+         ]
+        },
+        "youden": -0.7143,
+        "exact_cwe_among_true_positives": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        }
+       },
+       "codeinj": {
+        "cwe": "CWE-94",
+        "tp": 5,
+        "fp": 9,
+        "fn": 5,
+        "tn": 7,
+        "recall": {
+         "k": 5,
+         "n": 10,
+         "value": 0.5,
+         "ci95": [
+          0.2366,
+          0.7634
+         ]
+        },
+        "false_positive_rate": {
+         "k": 9,
+         "n": 16,
+         "value": 0.5625,
+         "ci95": [
+          0.3318,
+          0.769
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 14,
+         "value": 0.3571,
+         "ci95": [
+          0.1634,
+          0.6124
+         ]
+        },
+        "youden": -0.0625,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "deserialization": {
+        "cwe": "CWE-502",
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 6,
+         "n": 14,
+         "value": 0.4286,
+         "ci95": [
+          0.2138,
+          0.6741
+         ]
+        },
+        "precision": {
+         "k": 6,
+         "n": 12,
+         "value": 0.5,
+         "ci95": [
+          0.2538,
+          0.7462
+         ]
+        },
+        "youden": 0.5714,
+        "exact_cwe_among_true_positives": {
+         "k": 6,
+         "n": 6,
+         "value": 1.0,
+         "ci95": [
+          0.6097,
+          1.0
+         ]
+        }
+       },
+       "hash": {
+        "cwe": "CWE-328",
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "tn": 39,
+        "recall": {
+         "k": 35,
+         "n": 35,
+         "value": 1.0,
+         "ci95": [
+          0.9011,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 39,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0897
+         ]
+        },
+        "precision": {
+         "k": 35,
+         "n": 35,
+         "value": 1.0,
+         "ci95": [
+          0.9011,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 35,
+         "n": 35,
+         "value": 1.0,
+         "ci95": [
+          0.9011,
+          1.0
+         ]
+        }
+       },
+       "ldapi": {
+        "cwe": "CWE-90",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 6,
+        "recall": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 6,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3903
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "pathtraver": {
+        "cwe": "CWE-22",
+        "tp": 0,
+        "fp": 0,
+        "fn": 34,
+        "tn": 39,
+        "recall": {
+         "k": 0,
+         "n": 34,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1015
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 39,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0897
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "redirect": {
+        "cwe": "CWE-601",
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 11,
+        "recall": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3543
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 11,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2588
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "securecookie": {
+        "cwe": "CWE-614",
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "recall": {
+         "k": 11,
+         "n": 11,
+         "value": 1.0,
+         "ci95": [
+          0.7412,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3543
+         ]
+        },
+        "precision": {
+         "k": 11,
+         "n": 11,
+         "value": 1.0,
+         "ci95": [
+          0.7412,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 11,
+         "n": 11,
+         "value": 1.0,
+         "ci95": [
+          0.7412,
+          1.0
+         ]
+        }
+       },
+       "sqli": {
+        "cwe": "CWE-89",
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "recall": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 3,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.5615
+         ]
+        },
+        "precision": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        }
+       },
+       "trustbound": {
+        "cwe": "CWE-501",
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "tn": 9,
+        "recall": {
+         "k": 0,
+         "n": 10,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2775
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 9,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2991
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "weakrand": {
+        "cwe": "CWE-330",
+        "tp": 51,
+        "fp": 0,
+        "fn": 0,
+        "tn": 112,
+        "recall": {
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 112,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0332
+         ]
+        },
+        "precision": {
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 51,
+         "n": 51,
+         "value": 1.0,
+         "ci95": [
+          0.93,
+          1.0
+         ]
+        }
+       },
+       "xpathi": {
+        "cwe": "CWE-643",
+        "tp": 0,
+        "fp": 0,
+        "fn": 27,
+        "tn": 62,
+        "recall": {
+         "k": 0,
+         "n": 27,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1246
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 62,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0583
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xss": {
+        "cwe": "CWE-79",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "tn": 31,
+        "recall": {
+         "k": 0,
+         "n": 17,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1843
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 31,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1103
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xxe": {
+        "cwe": "CWE-611",
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 5,
+        "recall": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 1,
+         "n": 6,
+         "value": 0.1667,
+         "ci95": [
+          0.0301,
+          0.5635
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 6,
+         "value": 0.8333,
+         "ci95": [
+          0.4365,
+          0.9699
+         ]
+        },
+        "youden": 0.8333,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "disagreements": {}
+  },
+  "held_out": {
+   "cases": {
+    "total": 640,
+    "vulnerable": 221,
+    "safe": 419
+   },
+   "tools": {
+    "codesentinel": {
+     "family": {
+      "match": "family",
+      "overall": {
+       "tp": 124,
+       "fp": 22,
+       "fn": 97,
+       "tn": 397,
+       "recall": {
+        "k": 124,
+        "n": 221,
+        "value": 0.5611,
+        "ci95": [
+         0.4952,
+         0.6249
+        ]
+       },
+       "false_positive_rate": {
+        "k": 22,
+        "n": 419,
+        "value": 0.0525,
+        "ci95": [
+         0.0349,
+         0.0782
+        ]
+       },
+       "precision": {
+        "k": 124,
+        "n": 146,
+        "value": 0.8493,
+        "ci95": [
+         0.7824,
+         0.8983
+        ]
+       },
+       "youden": 0.5086,
+       "exact_cwe_among_true_positives": {
+        "k": 124,
+        "n": 124,
+        "value": 1.0,
+        "ci95": [
+         0.97,
+         1.0
+        ]
+       }
+      },
+      "by_category": {
+       "cmdi": {
+        "cwe": "CWE-78",
+        "tp": 5,
+        "fp": 3,
+        "fn": 1,
+        "tn": 0,
+        "recall": {
+         "k": 5,
+         "n": 6,
+         "value": 0.8333,
+         "ci95": [
+          0.4365,
+          0.9699
+         ]
+        },
+        "false_positive_rate": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 8,
+         "value": 0.625,
+         "ci95": [
+          0.3057,
+          0.8632
+         ]
+        },
+        "youden": -0.1667,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "codeinj": {
+        "cwe": "CWE-94",
+        "tp": 5,
+        "fp": 7,
+        "fn": 5,
+        "tn": 10,
+        "recall": {
+         "k": 5,
+         "n": 10,
+         "value": 0.5,
+         "ci95": [
+          0.2366,
+          0.7634
+         ]
+        },
+        "false_positive_rate": {
+         "k": 7,
+         "n": 17,
+         "value": 0.4118,
+         "ci95": [
+          0.2161,
+          0.6399
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 12,
+         "value": 0.4167,
+         "ci95": [
+          0.1933,
+          0.6805
+         ]
+        },
+        "youden": 0.0882,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "deserialization": {
+        "cwe": "CWE-502",
+        "tp": 12,
+        "fp": 6,
+        "fn": 0,
+        "tn": 16,
+        "recall": {
+         "k": 12,
+         "n": 12,
+         "value": 1.0,
+         "ci95": [
+          0.7575,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 6,
+         "n": 22,
+         "value": 0.2727,
+         "ci95": [
+          0.1315,
+          0.4815
+         ]
+        },
+        "precision": {
+         "k": 12,
+         "n": 18,
+         "value": 0.6667,
+         "ci95": [
+          0.4375,
+          0.8372
+         ]
+        },
+        "youden": 0.7273,
+        "exact_cwe_among_true_positives": {
+         "k": 12,
+         "n": 12,
+         "value": 1.0,
+         "ci95": [
+          0.7575,
+          1.0
+         ]
+        }
+       },
+       "hash": {
+        "cwe": "CWE-328",
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 41,
+        "recall": {
+         "k": 36,
+         "n": 36,
+         "value": 1.0,
+         "ci95": [
+          0.9036,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 41,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0857
+         ]
+        },
+        "precision": {
+         "k": 36,
+         "n": 36,
+         "value": 1.0,
+         "ci95": [
+          0.9036,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 36,
+         "n": 36,
+         "value": 1.0,
+         "ci95": [
+          0.9036,
+          1.0
+         ]
+        }
+       },
+       "ldapi": {
+        "cwe": "CWE-90",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 7,
+        "recall": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3543
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "pathtraver": {
+        "cwe": "CWE-22",
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "tn": 64,
+        "recall": {
+         "k": 0,
+         "n": 31,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1103
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 64,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0566
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "redirect": {
+        "cwe": "CWE-601",
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "tn": 10,
+        "recall": {
+         "k": 0,
+         "n": 6,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3903
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 10,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2775
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "securecookie": {
+        "cwe": "CWE-614",
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "precision": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
+        }
+       },
+       "sqli": {
+        "cwe": "CWE-89",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "precision": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        }
+       },
+       "trustbound": {
+        "cwe": "CWE-501",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 10,
+        "recall": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 10,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2775
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "weakrand": {
+        "cwe": "CWE-330",
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 115,
+        "recall": {
+         "k": 48,
+         "n": 48,
+         "value": 1.0,
+         "ci95": [
+          0.9259,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 115,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0323
+         ]
+        },
+        "precision": {
+         "k": 48,
+         "n": 48,
+         "value": 1.0,
+         "ci95": [
+          0.9259,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 48,
+         "n": 48,
+         "value": 1.0,
+         "ci95": [
+          0.9259,
+          1.0
+         ]
+        }
+       },
+       "xpathi": {
+        "cwe": "CWE-643",
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "tn": 73,
+        "recall": {
+         "k": 0,
+         "n": 24,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.138
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 73,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.05
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xss": {
+        "cwe": "CWE-79",
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "tn": 27,
+        "recall": {
+         "k": 0,
+         "n": 14,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2153
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 27,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1246
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xxe": {
+        "cwe": "CWE-611",
+        "tp": 3,
+        "fp": 6,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 6,
+         "n": 14,
+         "value": 0.4286,
+         "ci95": [
+          0.2138,
+          0.6741
+         ]
+        },
+        "precision": {
+         "k": 3,
+         "n": 9,
+         "value": 0.3333,
+         "ci95": [
+          0.1206,
+          0.6458
+         ]
+        },
+        "youden": 0.5714,
+        "exact_cwe_among_true_positives": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "strict": {
+      "match": "strict",
+      "overall": {
+       "tp": 124,
+       "fp": 22,
+       "fn": 97,
+       "tn": 397,
+       "recall": {
+        "k": 124,
+        "n": 221,
+        "value": 0.5611,
+        "ci95": [
+         0.4952,
+         0.6249
+        ]
+       },
+       "false_positive_rate": {
+        "k": 22,
+        "n": 419,
+        "value": 0.0525,
+        "ci95": [
+         0.0349,
+         0.0782
+        ]
+       },
+       "precision": {
+        "k": 124,
+        "n": 146,
+        "value": 0.8493,
+        "ci95": [
+         0.7824,
+         0.8983
+        ]
+       },
+       "youden": 0.5086,
+       "exact_cwe_among_true_positives": {
+        "k": 124,
+        "n": 124,
+        "value": 1.0,
+        "ci95": [
+         0.97,
+         1.0
+        ]
+       }
+      },
+      "by_category": {
+       "cmdi": {
+        "cwe": "CWE-78",
+        "tp": 5,
+        "fp": 3,
+        "fn": 1,
+        "tn": 0,
+        "recall": {
+         "k": 5,
+         "n": 6,
+         "value": 0.8333,
+         "ci95": [
+          0.4365,
+          0.9699
+         ]
+        },
+        "false_positive_rate": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 8,
+         "value": 0.625,
+         "ci95": [
+          0.3057,
+          0.8632
+         ]
+        },
+        "youden": -0.1667,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "codeinj": {
+        "cwe": "CWE-94",
+        "tp": 5,
+        "fp": 7,
+        "fn": 5,
+        "tn": 10,
+        "recall": {
+         "k": 5,
+         "n": 10,
+         "value": 0.5,
+         "ci95": [
+          0.2366,
+          0.7634
+         ]
+        },
+        "false_positive_rate": {
+         "k": 7,
+         "n": 17,
+         "value": 0.4118,
+         "ci95": [
+          0.2161,
+          0.6399
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 12,
+         "value": 0.4167,
+         "ci95": [
+          0.1933,
+          0.6805
+         ]
+        },
+        "youden": 0.0882,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "deserialization": {
+        "cwe": "CWE-502",
+        "tp": 12,
+        "fp": 6,
+        "fn": 0,
+        "tn": 16,
+        "recall": {
+         "k": 12,
+         "n": 12,
+         "value": 1.0,
+         "ci95": [
+          0.7575,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 6,
+         "n": 22,
+         "value": 0.2727,
+         "ci95": [
+          0.1315,
+          0.4815
+         ]
+        },
+        "precision": {
+         "k": 12,
+         "n": 18,
+         "value": 0.6667,
+         "ci95": [
+          0.4375,
+          0.8372
+         ]
+        },
+        "youden": 0.7273,
+        "exact_cwe_among_true_positives": {
+         "k": 12,
+         "n": 12,
+         "value": 1.0,
+         "ci95": [
+          0.7575,
+          1.0
+         ]
+        }
+       },
+       "hash": {
+        "cwe": "CWE-328",
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 41,
+        "recall": {
+         "k": 36,
+         "n": 36,
+         "value": 1.0,
+         "ci95": [
+          0.9036,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 41,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0857
+         ]
+        },
+        "precision": {
+         "k": 36,
+         "n": 36,
+         "value": 1.0,
+         "ci95": [
+          0.9036,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 36,
+         "n": 36,
+         "value": 1.0,
+         "ci95": [
+          0.9036,
+          1.0
+         ]
+        }
+       },
+       "ldapi": {
+        "cwe": "CWE-90",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 7,
+        "recall": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 7,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3543
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "pathtraver": {
+        "cwe": "CWE-22",
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "tn": 64,
+        "recall": {
+         "k": 0,
+         "n": 31,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1103
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 64,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0566
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "redirect": {
+        "cwe": "CWE-601",
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "tn": 10,
+        "recall": {
+         "k": 0,
+         "n": 6,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3903
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 10,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2775
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "securecookie": {
+        "cwe": "CWE-614",
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "precision": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 13,
+         "n": 13,
+         "value": 1.0,
+         "ci95": [
+          0.7719,
+          1.0
+         ]
+        }
+       },
+       "sqli": {
+        "cwe": "CWE-89",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "precision": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 2,
+         "n": 2,
+         "value": 1.0,
+         "ci95": [
+          0.3424,
+          1.0
+         ]
+        }
+       },
+       "trustbound": {
+        "cwe": "CWE-501",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 10,
+        "recall": {
+         "k": 0,
+         "n": 8,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.3244
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 10,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2775
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "weakrand": {
+        "cwe": "CWE-330",
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 115,
+        "recall": {
+         "k": 48,
+         "n": 48,
+         "value": 1.0,
+         "ci95": [
+          0.9259,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 115,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0323
+         ]
+        },
+        "precision": {
+         "k": 48,
+         "n": 48,
+         "value": 1.0,
+         "ci95": [
+          0.9259,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 48,
+         "n": 48,
+         "value": 1.0,
+         "ci95": [
+          0.9259,
+          1.0
+         ]
+        }
+       },
+       "xpathi": {
+        "cwe": "CWE-643",
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "tn": 73,
+        "recall": {
+         "k": 0,
+         "n": 24,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.138
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 73,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.05
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xss": {
+        "cwe": "CWE-79",
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "tn": 27,
+        "recall": {
+         "k": 0,
+         "n": 14,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2153
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 27,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1246
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xxe": {
+        "cwe": "CWE-611",
+        "tp": 3,
+        "fp": 6,
+        "fn": 0,
+        "tn": 8,
+        "recall": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 6,
+         "n": 14,
+         "value": 0.4286,
+         "ci95": [
+          0.2138,
+          0.6741
+         ]
+        },
+        "precision": {
+         "k": 3,
+         "n": 9,
+         "value": 0.3333,
+         "ci95": [
+          0.1206,
+          0.6458
+         ]
+        },
+        "youden": 0.5714,
+        "exact_cwe_among_true_positives": {
+         "k": 3,
+         "n": 3,
+         "value": 1.0,
+         "ci95": [
+          0.4385,
+          1.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "disagreements": {}
+  },
+  "all": {
+   "cases": {
+    "total": 1230,
+    "vulnerable": 452,
+    "safe": 778
+   },
+   "tools": {
+    "codesentinel": {
+     "family": {
+      "match": "family",
+      "overall": {
+       "tp": 242,
+       "fp": 42,
+       "fn": 210,
+       "tn": 736,
+       "recall": {
+        "k": 242,
+        "n": 452,
+        "value": 0.5354,
+        "ci95": [
+         0.4893,
+         0.5809
+        ]
+       },
+       "false_positive_rate": {
+        "k": 42,
+        "n": 778,
+        "value": 0.054,
+        "ci95": [
+         0.0402,
+         0.0722
+        ]
+       },
+       "precision": {
+        "k": 242,
+        "n": 284,
+        "value": 0.8521,
+        "ci95": [
+         0.8061,
+         0.8887
+        ]
+       },
+       "youden": 0.4814,
+       "exact_cwe_among_true_positives": {
+        "k": 242,
+        "n": 242,
+        "value": 1.0,
+        "ci95": [
+         0.9844,
+         1.0
+        ]
+       }
+      },
+      "by_category": {
+       "cmdi": {
+        "cwe": "CWE-78",
+        "tp": 7,
+        "fp": 7,
+        "fn": 6,
+        "tn": 0,
+        "recall": {
+         "k": 7,
+         "n": 13,
+         "value": 0.5385,
+         "ci95": [
+          0.2914,
+          0.7679
+         ]
+        },
+        "false_positive_rate": {
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
+        },
+        "precision": {
+         "k": 7,
+         "n": 14,
+         "value": 0.5,
+         "ci95": [
+          0.268,
+          0.732
+         ]
+        },
+        "youden": -0.4615,
+        "exact_cwe_among_true_positives": {
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
+        }
+       },
+       "codeinj": {
+        "cwe": "CWE-94",
+        "tp": 10,
+        "fp": 16,
+        "fn": 10,
+        "tn": 17,
+        "recall": {
+         "k": 10,
+         "n": 20,
+         "value": 0.5,
+         "ci95": [
+          0.2993,
+          0.7007
+         ]
+        },
+        "false_positive_rate": {
+         "k": 16,
+         "n": 33,
+         "value": 0.4848,
+         "ci95": [
+          0.325,
+          0.6478
+         ]
+        },
+        "precision": {
+         "k": 10,
+         "n": 26,
+         "value": 0.3846,
+         "ci95": [
+          0.2243,
+          0.5747
+         ]
+        },
+        "youden": 0.0152,
+        "exact_cwe_among_true_positives": {
+         "k": 10,
+         "n": 10,
+         "value": 1.0,
+         "ci95": [
+          0.7225,
+          1.0
+         ]
+        }
+       },
+       "deserialization": {
+        "cwe": "CWE-502",
+        "tp": 18,
+        "fp": 12,
+        "fn": 0,
+        "tn": 24,
+        "recall": {
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 12,
+         "n": 36,
+         "value": 0.3333,
+         "ci95": [
+          0.2021,
+          0.4967
+         ]
+        },
+        "precision": {
+         "k": 18,
+         "n": 30,
+         "value": 0.6,
+         "ci95": [
+          0.4232,
+          0.7541
+         ]
+        },
+        "youden": 0.6667,
+        "exact_cwe_among_true_positives": {
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
+        }
+       },
+       "hash": {
+        "cwe": "CWE-328",
+        "tp": 71,
+        "fp": 0,
+        "fn": 0,
+        "tn": 80,
+        "recall": {
+         "k": 71,
+         "n": 71,
+         "value": 1.0,
+         "ci95": [
+          0.9487,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 80,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0458
+         ]
+        },
+        "precision": {
+         "k": 71,
+         "n": 71,
+         "value": 1.0,
+         "ci95": [
+          0.9487,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 71,
+         "n": 71,
+         "value": 1.0,
+         "ci95": [
+          0.9487,
+          1.0
+         ]
+        }
+       },
+       "ldapi": {
+        "cwe": "CWE-90",
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "tn": 13,
+        "recall": {
+         "k": 0,
+         "n": 16,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1936
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 13,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2281
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "pathtraver": {
+        "cwe": "CWE-22",
+        "tp": 0,
+        "fp": 0,
+        "fn": 65,
+        "tn": 103,
+        "recall": {
+         "k": 0,
+         "n": 65,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0558
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 103,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.036
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "redirect": {
+        "cwe": "CWE-601",
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "tn": 21,
+        "recall": {
+         "k": 0,
+         "n": 13,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2281
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 21,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1546
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "securecookie": {
+        "cwe": "CWE-614",
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "recall": {
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 15,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2039
+         ]
+        },
+        "precision": {
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
+        }
+       },
+       "sqli": {
+        "cwe": "CWE-89",
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 11,
+        "recall": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 11,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2588
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "trustbound": {
+        "cwe": "CWE-501",
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "tn": 19,
+        "recall": {
+         "k": 0,
+         "n": 18,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1759
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 19,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1682
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "weakrand": {
+        "cwe": "CWE-330",
+        "tp": 99,
+        "fp": 0,
+        "fn": 0,
+        "tn": 227,
+        "recall": {
+         "k": 99,
+         "n": 99,
+         "value": 1.0,
+         "ci95": [
+          0.9626,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 227,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0166
+         ]
+        },
+        "precision": {
+         "k": 99,
+         "n": 99,
+         "value": 1.0,
+         "ci95": [
+          0.9626,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 99,
+         "n": 99,
+         "value": 1.0,
+         "ci95": [
+          0.9626,
+          1.0
+         ]
+        }
+       },
+       "xpathi": {
+        "cwe": "CWE-643",
+        "tp": 0,
+        "fp": 0,
+        "fn": 51,
+        "tn": 135,
+        "recall": {
+         "k": 0,
+         "n": 51,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.07
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 135,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0277
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xss": {
+        "cwe": "CWE-79",
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "tn": 58,
+        "recall": {
+         "k": 0,
+         "n": 31,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1103
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 58,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0621
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xxe": {
+        "cwe": "CWE-611",
+        "tp": 8,
+        "fp": 7,
+        "fn": 0,
+        "tn": 13,
+        "recall": {
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 7,
+         "n": 20,
+         "value": 0.35,
+         "ci95": [
+          0.1812,
+          0.5671
+         ]
+        },
+        "precision": {
+         "k": 8,
+         "n": 15,
+         "value": 0.5333,
+         "ci95": [
+          0.3012,
+          0.7519
+         ]
+        },
+        "youden": 0.65,
+        "exact_cwe_among_true_positives": {
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "strict": {
+      "match": "strict",
+      "overall": {
+       "tp": 242,
+       "fp": 42,
+       "fn": 210,
+       "tn": 736,
+       "recall": {
+        "k": 242,
+        "n": 452,
+        "value": 0.5354,
+        "ci95": [
+         0.4893,
+         0.5809
+        ]
+       },
+       "false_positive_rate": {
+        "k": 42,
+        "n": 778,
+        "value": 0.054,
+        "ci95": [
+         0.0402,
+         0.0722
+        ]
+       },
+       "precision": {
+        "k": 242,
+        "n": 284,
+        "value": 0.8521,
+        "ci95": [
+         0.8061,
+         0.8887
+        ]
+       },
+       "youden": 0.4814,
+       "exact_cwe_among_true_positives": {
+        "k": 242,
+        "n": 242,
+        "value": 1.0,
+        "ci95": [
+         0.9844,
+         1.0
+        ]
+       }
+      },
+      "by_category": {
+       "cmdi": {
+        "cwe": "CWE-78",
+        "tp": 7,
+        "fp": 7,
+        "fn": 6,
+        "tn": 0,
+        "recall": {
+         "k": 7,
+         "n": 13,
+         "value": 0.5385,
+         "ci95": [
+          0.2914,
+          0.7679
+         ]
+        },
+        "false_positive_rate": {
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
+        },
+        "precision": {
+         "k": 7,
+         "n": 14,
+         "value": 0.5,
+         "ci95": [
+          0.268,
+          0.732
+         ]
+        },
+        "youden": -0.4615,
+        "exact_cwe_among_true_positives": {
+         "k": 7,
+         "n": 7,
+         "value": 1.0,
+         "ci95": [
+          0.6457,
+          1.0
+         ]
+        }
+       },
+       "codeinj": {
+        "cwe": "CWE-94",
+        "tp": 10,
+        "fp": 16,
+        "fn": 10,
+        "tn": 17,
+        "recall": {
+         "k": 10,
+         "n": 20,
+         "value": 0.5,
+         "ci95": [
+          0.2993,
+          0.7007
+         ]
+        },
+        "false_positive_rate": {
+         "k": 16,
+         "n": 33,
+         "value": 0.4848,
+         "ci95": [
+          0.325,
+          0.6478
+         ]
+        },
+        "precision": {
+         "k": 10,
+         "n": 26,
+         "value": 0.3846,
+         "ci95": [
+          0.2243,
+          0.5747
+         ]
+        },
+        "youden": 0.0152,
+        "exact_cwe_among_true_positives": {
+         "k": 10,
+         "n": 10,
+         "value": 1.0,
+         "ci95": [
+          0.7225,
+          1.0
+         ]
+        }
+       },
+       "deserialization": {
+        "cwe": "CWE-502",
+        "tp": 18,
+        "fp": 12,
+        "fn": 0,
+        "tn": 24,
+        "recall": {
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 12,
+         "n": 36,
+         "value": 0.3333,
+         "ci95": [
+          0.2021,
+          0.4967
+         ]
+        },
+        "precision": {
+         "k": 18,
+         "n": 30,
+         "value": 0.6,
+         "ci95": [
+          0.4232,
+          0.7541
+         ]
+        },
+        "youden": 0.6667,
+        "exact_cwe_among_true_positives": {
+         "k": 18,
+         "n": 18,
+         "value": 1.0,
+         "ci95": [
+          0.8241,
+          1.0
+         ]
+        }
+       },
+       "hash": {
+        "cwe": "CWE-328",
+        "tp": 71,
+        "fp": 0,
+        "fn": 0,
+        "tn": 80,
+        "recall": {
+         "k": 71,
+         "n": 71,
+         "value": 1.0,
+         "ci95": [
+          0.9487,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 80,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0458
+         ]
+        },
+        "precision": {
+         "k": 71,
+         "n": 71,
+         "value": 1.0,
+         "ci95": [
+          0.9487,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 71,
+         "n": 71,
+         "value": 1.0,
+         "ci95": [
+          0.9487,
+          1.0
+         ]
+        }
+       },
+       "ldapi": {
+        "cwe": "CWE-90",
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "tn": 13,
+        "recall": {
+         "k": 0,
+         "n": 16,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1936
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 13,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2281
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "pathtraver": {
+        "cwe": "CWE-22",
+        "tp": 0,
+        "fp": 0,
+        "fn": 65,
+        "tn": 103,
+        "recall": {
+         "k": 0,
+         "n": 65,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0558
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 103,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.036
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "redirect": {
+        "cwe": "CWE-601",
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "tn": 21,
+        "recall": {
+         "k": 0,
+         "n": 13,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2281
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 21,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1546
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "securecookie": {
+        "cwe": "CWE-614",
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "recall": {
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 15,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2039
+         ]
+        },
+        "precision": {
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 24,
+         "n": 24,
+         "value": 1.0,
+         "ci95": [
+          0.862,
+          1.0
+         ]
+        }
+       },
+       "sqli": {
+        "cwe": "CWE-89",
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 11,
+        "recall": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 11,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.2588
+         ]
+        },
+        "precision": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 5,
+         "n": 5,
+         "value": 1.0,
+         "ci95": [
+          0.5655,
+          1.0
+         ]
+        }
+       },
+       "trustbound": {
+        "cwe": "CWE-501",
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "tn": 19,
+        "recall": {
+         "k": 0,
+         "n": 18,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1759
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 19,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1682
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "weakrand": {
+        "cwe": "CWE-330",
+        "tp": 99,
+        "fp": 0,
+        "fn": 0,
+        "tn": 227,
+        "recall": {
+         "k": 99,
+         "n": 99,
+         "value": 1.0,
+         "ci95": [
+          0.9626,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 227,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0166
+         ]
+        },
+        "precision": {
+         "k": 99,
+         "n": 99,
+         "value": 1.0,
+         "ci95": [
+          0.9626,
+          1.0
+         ]
+        },
+        "youden": 1.0,
+        "exact_cwe_among_true_positives": {
+         "k": 99,
+         "n": 99,
+         "value": 1.0,
+         "ci95": [
+          0.9626,
+          1.0
+         ]
+        }
+       },
+       "xpathi": {
+        "cwe": "CWE-643",
+        "tp": 0,
+        "fp": 0,
+        "fn": 51,
+        "tn": 135,
+        "recall": {
+         "k": 0,
+         "n": 51,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.07
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 135,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0277
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xss": {
+        "cwe": "CWE-79",
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "tn": 58,
+        "recall": {
+         "k": 0,
+         "n": 31,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.1103
+         ]
+        },
+        "false_positive_rate": {
+         "k": 0,
+         "n": 58,
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0621
+         ]
+        },
+        "precision": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        },
+        "youden": 0.0,
+        "exact_cwe_among_true_positives": {
+         "k": 0,
+         "n": 0,
+         "value": null,
+         "ci95": null
+        }
+       },
+       "xxe": {
+        "cwe": "CWE-611",
+        "tp": 8,
+        "fp": 7,
+        "fn": 0,
+        "tn": 13,
+        "recall": {
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
+        },
+        "false_positive_rate": {
+         "k": 7,
+         "n": 20,
+         "value": 0.35,
+         "ci95": [
+          0.1812,
+          0.5671
+         ]
+        },
+        "precision": {
+         "k": 8,
+         "n": 15,
+         "value": 0.5333,
+         "ci95": [
+          0.3012,
+          0.7519
+         ]
+        },
+        "youden": 0.65,
+        "exact_cwe_among_true_positives": {
+         "k": 8,
+         "n": 8,
+         "value": 1.0,
+         "ci95": [
+          0.6756,
+          1.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "disagreements": {}
+  }
+ },
+ "flagged": {
+  "codesentinel": {
+   "BenchmarkTest00025": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00026": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00027": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00028": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00029": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00030": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00031": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00054": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00057": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00058": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00059": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00060": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00064": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00065": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00066": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00073": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00078": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00099": [
+    "CWE-89"
+   ],
+   "BenchmarkTest00114": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00115": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00116": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00117": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00140": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00141": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00142": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00143": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00156": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00157": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00158": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00164": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00166": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00167": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00168": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00205": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00206": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00218": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00219": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00220": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00221": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00222": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00223": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00224": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00225": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00226": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00227": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00244": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00248": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00249": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00250": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00251": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00263": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00269": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00270": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00283": [
+    "CWE-89"
+   ],
+   "BenchmarkTest00284": [
+    "CWE-89"
+   ],
+   "BenchmarkTest00294": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00305": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00306": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00307": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00308": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00309": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00319": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00320": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00321": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00322": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00323": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00326": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00327": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00328": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00329": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00336": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00342": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00343": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00344": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00345": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00349": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00350": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00381": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00382": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00383": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00384": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00385": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00409": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00410": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00412": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00422": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00423": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00431": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00432": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00433": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00454": [
+    "CWE-89"
+   ],
+   "BenchmarkTest00455": [
+    "CWE-89"
+   ],
+   "BenchmarkTest00460": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00461": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00462": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00473": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00474": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00475": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00476": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00482": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00483": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00484": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00485": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00489": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00494": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00503": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00504": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00507": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00508": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00509": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00510": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00512": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00513": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00540": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00541": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00556": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00557": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00558": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00559": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00560": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00561": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00562": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00563": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00564": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00580": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00581": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00582": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00583": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00585": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00586": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00592": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00593": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00599": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00600": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00601": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00605": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00606": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00607": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00608": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00621": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00622": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00623": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00624": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00625": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00626": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00627": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00628": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00641": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00642": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00643": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00646": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00647": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00650": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00651": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00652": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00657": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00658": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00679": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00688": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00689": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00690": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00707": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00708": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00709": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00713": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00714": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00715": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00716": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00718": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00719": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00720": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00728": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00734": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00735": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00736": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00759": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00765": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00766": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00767": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00768": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00769": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00770": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00771": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00772": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00773": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00774": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00775": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00796": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00805": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00806": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00808": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00818": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00825": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00826": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00827": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00851": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00859": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00860": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00861": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00862": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00863": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00873": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00874": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00877": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00885": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00886": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00890": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00891": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00892": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00893": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00898": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00900": [
+    "CWE-78"
+   ],
+   "BenchmarkTest00930": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00931": [
+    "CWE-611"
+   ],
+   "BenchmarkTest00945": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00946": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00947": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00948": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00949": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00950": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00951": [
+    "CWE-330"
+   ],
+   "BenchmarkTest00973": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00974": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00975": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00977": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00978": [
+    "CWE-328"
+   ],
+   "BenchmarkTest00980": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00981": [
+    "CWE-614"
+   ],
+   "BenchmarkTest00986": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00987": [
+    "CWE-94"
+   ],
+   "BenchmarkTest00992": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00993": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00994": [
+    "CWE-502"
+   ],
+   "BenchmarkTest00995": [
+    "CWE-502"
+   ],
+   "BenchmarkTest01025": [
+    "CWE-611"
+   ],
+   "BenchmarkTest01040": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01041": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01042": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01043": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01044": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01045": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01046": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01047": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01048": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01049": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01050": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01070": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01077": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01085": [
+    "CWE-614"
+   ],
+   "BenchmarkTest01086": [
+    "CWE-614"
+   ],
+   "BenchmarkTest01087": [
+    "CWE-614"
+   ],
+   "BenchmarkTest01088": [
+    "CWE-614"
+   ],
+   "BenchmarkTest01096": [
+    "CWE-502"
+   ],
+   "BenchmarkTest01097": [
+    "CWE-78"
+   ],
+   "BenchmarkTest01098": [
+    "CWE-78"
+   ],
+   "BenchmarkTest01099": [
+    "CWE-502"
+   ],
+   "BenchmarkTest01126": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01127": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01128": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01129": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01130": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01131": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01145": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01146": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01147": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01148": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01149": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01164": [
+    "CWE-94"
+   ],
+   "BenchmarkTest01165": [
+    "CWE-94"
+   ],
+   "BenchmarkTest01172": [
+    "CWE-502"
+   ],
+   "BenchmarkTest01173": [
+    "CWE-78"
+   ],
+   "BenchmarkTest01176": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01177": [
+    "CWE-614"
+   ],
+   "BenchmarkTest01182": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01185": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01187": [
+    "CWE-614"
+   ],
+   "BenchmarkTest01190": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01194": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01197": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01199": [
+    "CWE-330"
+   ],
+   "BenchmarkTest01212": [
+    "CWE-611"
+   ],
+   "BenchmarkTest01216": [
+    "CWE-502"
+   ],
+   "BenchmarkTest01227": [
+    "CWE-328"
+   ],
+   "BenchmarkTest01230": [
+    "CWE-502"
+   ]
+  }
+ }
+}

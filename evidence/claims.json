@@ -1160,10 +1160,3058 @@
   "kind": "script-output"
  },
  {
+  "id": "rules-only.held_out.codesentinel.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tp",
+  "value": 124,
+  "label": "codesentinel tp on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fp",
+  "value": 22,
+  "label": "codesentinel fp on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fn",
+  "value": 97,
+  "label": "codesentinel fn on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tn",
+  "value": 397,
+  "label": "codesentinel tn on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.youden",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.youden",
+  "value": 0.5086,
+  "label": "codesentinel youden on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.recall",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.recall.value",
+  "value": 0.5611,
+  "label": "codesentinel recall on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.false_positive_rate",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0525,
+  "label": "codesentinel false_positive_rate on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.precision",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.precision.value",
+  "value": 0.8493,
+  "label": "codesentinel precision on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on held_out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tp",
+  "value": 118,
+  "label": "codesentinel tp on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fp",
+  "value": 20,
+  "label": "codesentinel fp on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fn",
+  "value": 113,
+  "label": "codesentinel fn on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tn",
+  "value": 339,
+  "label": "codesentinel tn on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.youden",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.youden",
+  "value": 0.4551,
+  "label": "codesentinel youden on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.recall",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.recall.value",
+  "value": 0.5108,
+  "label": "codesentinel recall on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.false_positive_rate",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0557,
+  "label": "codesentinel false_positive_rate on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.precision",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.precision.value",
+  "value": 0.8551,
+  "label": "codesentinel precision on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.development.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.development.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on development (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tp",
+  "value": 242,
+  "label": "codesentinel tp on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fp",
+  "value": 42,
+  "label": "codesentinel fp on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fn",
+  "value": 210,
+  "label": "codesentinel fn on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tn",
+  "value": 736,
+  "label": "codesentinel tn on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.youden",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.youden",
+  "value": 0.4814,
+  "label": "codesentinel youden on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.recall",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.recall.value",
+  "value": 0.5354,
+  "label": "codesentinel recall on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.false_positive_rate",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.054,
+  "label": "codesentinel false_positive_rate on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.precision",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.precision.value",
+  "value": 0.8521,
+  "label": "codesentinel precision on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.all.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.all.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on all (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.exact.k",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.k",
+  "value": 124,
+  "label": "true positives naming the exact CWE",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.exact.n",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.n",
+  "value": 124,
+  "label": "true positives",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.cmdi.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tp",
+  "value": 5,
+  "label": "cmdi tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.cmdi.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fp",
+  "value": 3,
+  "label": "cmdi fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.cmdi.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fn",
+  "value": 1,
+  "label": "cmdi fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.cmdi.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tn",
+  "value": 0,
+  "label": "cmdi tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.codeinj.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tp",
+  "value": 5,
+  "label": "codeinj tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.codeinj.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fp",
+  "value": 7,
+  "label": "codeinj fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.codeinj.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fn",
+  "value": 5,
+  "label": "codeinj fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.codeinj.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tn",
+  "value": 10,
+  "label": "codeinj tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.deserialization.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tp",
+  "value": 12,
+  "label": "deserialization tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.deserialization.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fp",
+  "value": 6,
+  "label": "deserialization fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.deserialization.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fn",
+  "value": 0,
+  "label": "deserialization fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.deserialization.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tn",
+  "value": 16,
+  "label": "deserialization tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.hash.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tp",
+  "value": 36,
+  "label": "hash tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.hash.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fp",
+  "value": 0,
+  "label": "hash fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.hash.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fn",
+  "value": 0,
+  "label": "hash fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.hash.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tn",
+  "value": 41,
+  "label": "hash tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.ldapi.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tp",
+  "value": 0,
+  "label": "ldapi tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.ldapi.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fp",
+  "value": 0,
+  "label": "ldapi fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.ldapi.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fn",
+  "value": 8,
+  "label": "ldapi fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.ldapi.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tn",
+  "value": 7,
+  "label": "ldapi tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.pathtraver.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tp",
+  "value": 0,
+  "label": "pathtraver tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.pathtraver.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fp",
+  "value": 0,
+  "label": "pathtraver fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.pathtraver.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fn",
+  "value": 31,
+  "label": "pathtraver fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.pathtraver.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tn",
+  "value": 64,
+  "label": "pathtraver tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.redirect.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tp",
+  "value": 0,
+  "label": "redirect tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.redirect.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fp",
+  "value": 0,
+  "label": "redirect fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.redirect.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fn",
+  "value": 6,
+  "label": "redirect fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.redirect.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tn",
+  "value": 10,
+  "label": "redirect tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.securecookie.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tp",
+  "value": 13,
+  "label": "securecookie tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.securecookie.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fp",
+  "value": 0,
+  "label": "securecookie fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.securecookie.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fn",
+  "value": 0,
+  "label": "securecookie fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.securecookie.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tn",
+  "value": 8,
+  "label": "securecookie tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.sqli.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tp",
+  "value": 2,
+  "label": "sqli tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.sqli.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fp",
+  "value": 0,
+  "label": "sqli fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.sqli.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fn",
+  "value": 0,
+  "label": "sqli fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.sqli.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tn",
+  "value": 8,
+  "label": "sqli tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.trustbound.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tp",
+  "value": 0,
+  "label": "trustbound tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.trustbound.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fp",
+  "value": 0,
+  "label": "trustbound fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.trustbound.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fn",
+  "value": 8,
+  "label": "trustbound fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.trustbound.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tn",
+  "value": 10,
+  "label": "trustbound tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.weakrand.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tp",
+  "value": 48,
+  "label": "weakrand tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.weakrand.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fp",
+  "value": 0,
+  "label": "weakrand fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.weakrand.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fn",
+  "value": 0,
+  "label": "weakrand fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.weakrand.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tn",
+  "value": 115,
+  "label": "weakrand tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xpathi.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tp",
+  "value": 0,
+  "label": "xpathi tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xpathi.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fp",
+  "value": 0,
+  "label": "xpathi fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xpathi.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fn",
+  "value": 24,
+  "label": "xpathi fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xpathi.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tn",
+  "value": 73,
+  "label": "xpathi tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xss.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tp",
+  "value": 0,
+  "label": "xss tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xss.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fp",
+  "value": 0,
+  "label": "xss fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xss.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fn",
+  "value": 14,
+  "label": "xss fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xss.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tn",
+  "value": 27,
+  "label": "xss tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xxe.tp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tp",
+  "value": 3,
+  "label": "xxe tp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xxe.fp",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fp",
+  "value": 6,
+  "label": "xxe fp on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xxe.fn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fn",
+  "value": 0,
+  "label": "xxe fn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.cat.xxe.tn",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tn",
+  "value": 8,
+  "label": "xxe tn on held-out (rules-only)",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.n_total",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.cases.total",
+  "value": 640,
+  "label": "held-out cases: total",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.n_vulnerable",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.cases.vulnerable",
+  "value": 221,
+  "label": "held-out cases: vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.held_out.n_safe",
+  "record": "reports/validation/rules-only.json",
+  "path": "splits.held_out.cases.safe",
+  "value": 419,
+  "label": "held-out cases: safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.cases",
+  "record": "reports/validation/rules-only.json",
+  "path": "benchmark.cases",
+  "value": 1230,
+  "label": "benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.vulnerable",
+  "record": "reports/validation/rules-only.json",
+  "path": "benchmark.vulnerable",
+  "value": 452,
+  "label": "vulnerable benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "rules-only.python_rules",
+  "record": "reports/validation/rules-only.json",
+  "path": "tools_meta.codesentinel.python_rules",
+  "value": 15,
+  "label": "Python rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tp",
+  "value": 221,
+  "label": "codesentinel tp on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fp",
+  "value": 2,
+  "label": "codesentinel fp on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fn",
+  "value": 0,
+  "label": "codesentinel fn on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tn",
+  "value": 417,
+  "label": "codesentinel tn on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.youden",
+  "value": 0.9952,
+  "label": "codesentinel youden on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.recall.value",
+  "value": 1.0,
+  "label": "codesentinel recall on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0048,
+  "label": "codesentinel false_positive_rate on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.precision.value",
+  "value": 0.991,
+  "label": "codesentinel precision on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tp",
+  "value": 94,
+  "label": "bandit tp on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fp",
+  "value": 15,
+  "label": "bandit fp on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fn",
+  "value": 127,
+  "label": "bandit fn on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tn",
+  "value": 404,
+  "label": "bandit tn on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.youden",
+  "value": 0.3895,
+  "label": "bandit youden on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.recall.value",
+  "value": 0.4253,
+  "label": "bandit recall on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0358,
+  "label": "bandit false_positive_rate on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.precision.value",
+  "value": 0.8624,
+  "label": "bandit precision on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.617,
+  "label": "bandit exact_cwe_among_true_positives on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tp",
+  "value": 37,
+  "label": "semgrep tp on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fp",
+  "value": 7,
+  "label": "semgrep fp on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fn",
+  "value": 184,
+  "label": "semgrep fn on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tn",
+  "value": 412,
+  "label": "semgrep tn on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.youden",
+  "value": 0.1507,
+  "label": "semgrep youden on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.recall.value",
+  "value": 0.1674,
+  "label": "semgrep recall on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0167,
+  "label": "semgrep false_positive_rate on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.precision.value",
+  "value": 0.8409,
+  "label": "semgrep precision on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2703,
+  "label": "semgrep exact_cwe_among_true_positives on held_out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tp",
+  "value": 231,
+  "label": "codesentinel tp on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fp",
+  "value": 1,
+  "label": "codesentinel fp on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fn",
+  "value": 0,
+  "label": "codesentinel fn on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tn",
+  "value": 358,
+  "label": "codesentinel tn on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.youden",
+  "value": 0.9972,
+  "label": "codesentinel youden on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.recall.value",
+  "value": 1.0,
+  "label": "codesentinel recall on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0028,
+  "label": "codesentinel false_positive_rate on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.precision.value",
+  "value": 0.9957,
+  "label": "codesentinel precision on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.tp",
+  "value": 85,
+  "label": "bandit tp on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.fp",
+  "value": 10,
+  "label": "bandit fp on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.fn",
+  "value": 146,
+  "label": "bandit fn on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.tn",
+  "value": 349,
+  "label": "bandit tn on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.youden",
+  "value": 0.3401,
+  "label": "bandit youden on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.recall.value",
+  "value": 0.368,
+  "label": "bandit recall on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0279,
+  "label": "bandit false_positive_rate on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.precision.value",
+  "value": 0.8947,
+  "label": "bandit precision on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.5882,
+  "label": "bandit exact_cwe_among_true_positives on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.tp",
+  "value": 35,
+  "label": "semgrep tp on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.fp",
+  "value": 8,
+  "label": "semgrep fp on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.fn",
+  "value": 196,
+  "label": "semgrep fn on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.tn",
+  "value": 351,
+  "label": "semgrep tn on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.youden",
+  "value": 0.1292,
+  "label": "semgrep youden on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.recall.value",
+  "value": 0.1515,
+  "label": "semgrep recall on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0223,
+  "label": "semgrep false_positive_rate on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.precision.value",
+  "value": 0.814,
+  "label": "semgrep precision on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.development.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2286,
+  "label": "semgrep exact_cwe_among_true_positives on development (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tp",
+  "value": 452,
+  "label": "codesentinel tp on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fp",
+  "value": 3,
+  "label": "codesentinel fp on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fn",
+  "value": 0,
+  "label": "codesentinel fn on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tn",
+  "value": 775,
+  "label": "codesentinel tn on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.youden",
+  "value": 0.9961,
+  "label": "codesentinel youden on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.recall.value",
+  "value": 1.0,
+  "label": "codesentinel recall on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0039,
+  "label": "codesentinel false_positive_rate on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.precision.value",
+  "value": 0.9934,
+  "label": "codesentinel precision on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.tp",
+  "value": 179,
+  "label": "bandit tp on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.fp",
+  "value": 25,
+  "label": "bandit fp on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.fn",
+  "value": 273,
+  "label": "bandit fn on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.tn",
+  "value": 753,
+  "label": "bandit tn on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.youden",
+  "value": 0.3639,
+  "label": "bandit youden on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.recall.value",
+  "value": 0.396,
+  "label": "bandit recall on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0321,
+  "label": "bandit false_positive_rate on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.precision.value",
+  "value": 0.8775,
+  "label": "bandit precision on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.6034,
+  "label": "bandit exact_cwe_among_true_positives on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.tp",
+  "value": 72,
+  "label": "semgrep tp on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.fp",
+  "value": 15,
+  "label": "semgrep fp on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.fn",
+  "value": 380,
+  "label": "semgrep fn on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.tn",
+  "value": 763,
+  "label": "semgrep tn on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.youden",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.youden",
+  "value": 0.14,
+  "label": "semgrep youden on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.recall",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.recall.value",
+  "value": 0.1593,
+  "label": "semgrep recall on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.false_positive_rate",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0193,
+  "label": "semgrep false_positive_rate on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.precision",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.precision.value",
+  "value": 0.8276,
+  "label": "semgrep precision on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.all.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.25,
+  "label": "semgrep exact_cwe_among_true_positives on all (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.exact.k",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.k",
+  "value": 221,
+  "label": "true positives naming the exact CWE",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.exact.n",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.n",
+  "value": 221,
+  "label": "true positives",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.cmdi.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tp",
+  "value": 6,
+  "label": "cmdi tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.cmdi.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fp",
+  "value": 0,
+  "label": "cmdi fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.cmdi.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fn",
+  "value": 0,
+  "label": "cmdi fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.cmdi.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tn",
+  "value": 3,
+  "label": "cmdi tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.codeinj.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tp",
+  "value": 10,
+  "label": "codeinj tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.codeinj.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fp",
+  "value": 2,
+  "label": "codeinj fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.codeinj.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fn",
+  "value": 0,
+  "label": "codeinj fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.codeinj.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tn",
+  "value": 15,
+  "label": "codeinj tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.deserialization.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tp",
+  "value": 12,
+  "label": "deserialization tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.deserialization.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fp",
+  "value": 0,
+  "label": "deserialization fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.deserialization.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fn",
+  "value": 0,
+  "label": "deserialization fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.deserialization.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tn",
+  "value": 22,
+  "label": "deserialization tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.hash.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tp",
+  "value": 36,
+  "label": "hash tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.hash.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fp",
+  "value": 0,
+  "label": "hash fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.hash.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fn",
+  "value": 0,
+  "label": "hash fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.hash.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tn",
+  "value": 41,
+  "label": "hash tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.ldapi.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tp",
+  "value": 8,
+  "label": "ldapi tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.ldapi.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fp",
+  "value": 0,
+  "label": "ldapi fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.ldapi.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fn",
+  "value": 0,
+  "label": "ldapi fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.ldapi.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tn",
+  "value": 7,
+  "label": "ldapi tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.pathtraver.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tp",
+  "value": 31,
+  "label": "pathtraver tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.pathtraver.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fp",
+  "value": 0,
+  "label": "pathtraver fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.pathtraver.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fn",
+  "value": 0,
+  "label": "pathtraver fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.pathtraver.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tn",
+  "value": 64,
+  "label": "pathtraver tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.redirect.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tp",
+  "value": 6,
+  "label": "redirect tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.redirect.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fp",
+  "value": 0,
+  "label": "redirect fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.redirect.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fn",
+  "value": 0,
+  "label": "redirect fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.redirect.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tn",
+  "value": 10,
+  "label": "redirect tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.securecookie.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tp",
+  "value": 13,
+  "label": "securecookie tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.securecookie.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fp",
+  "value": 0,
+  "label": "securecookie fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.securecookie.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fn",
+  "value": 0,
+  "label": "securecookie fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.securecookie.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tn",
+  "value": 8,
+  "label": "securecookie tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.sqli.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tp",
+  "value": 2,
+  "label": "sqli tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.sqli.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fp",
+  "value": 0,
+  "label": "sqli fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.sqli.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fn",
+  "value": 0,
+  "label": "sqli fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.sqli.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tn",
+  "value": 8,
+  "label": "sqli tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.trustbound.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tp",
+  "value": 8,
+  "label": "trustbound tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.trustbound.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fp",
+  "value": 0,
+  "label": "trustbound fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.trustbound.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fn",
+  "value": 0,
+  "label": "trustbound fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.trustbound.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tn",
+  "value": 10,
+  "label": "trustbound tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.weakrand.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tp",
+  "value": 48,
+  "label": "weakrand tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.weakrand.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fp",
+  "value": 0,
+  "label": "weakrand fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.weakrand.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fn",
+  "value": 0,
+  "label": "weakrand fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.weakrand.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tn",
+  "value": 115,
+  "label": "weakrand tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xpathi.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tp",
+  "value": 24,
+  "label": "xpathi tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xpathi.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fp",
+  "value": 0,
+  "label": "xpathi fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xpathi.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fn",
+  "value": 0,
+  "label": "xpathi fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xpathi.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tn",
+  "value": 73,
+  "label": "xpathi tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xss.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tp",
+  "value": 14,
+  "label": "xss tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xss.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fp",
+  "value": 0,
+  "label": "xss fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xss.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fn",
+  "value": 0,
+  "label": "xss fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xss.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tn",
+  "value": 27,
+  "label": "xss tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xxe.tp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tp",
+  "value": 3,
+  "label": "xxe tp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xxe.fp",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fp",
+  "value": 0,
+  "label": "xxe fp on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xxe.fn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fn",
+  "value": 0,
+  "label": "xxe fn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.cat.xxe.tn",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tn",
+  "value": 14,
+  "label": "xxe tn on held-out (flow-first-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.n_total",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.cases.total",
+  "value": 640,
+  "label": "held-out cases: total",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.n_vulnerable",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.cases.vulnerable",
+  "value": 221,
+  "label": "held-out cases: vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.held_out.n_safe",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "splits.held_out.cases.safe",
+  "value": 419,
+  "label": "held-out cases: safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.cases",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "benchmark.cases",
+  "value": 1230,
+  "label": "benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.vulnerable",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "benchmark.vulnerable",
+  "value": 452,
+  "label": "vulnerable benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-first-run.python_rules",
+  "record": "reports/validation/flow-first-run.json",
+  "path": "tools_meta.codesentinel.python_rules",
+  "value": 15,
+  "label": "Python rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tp",
+  "value": 221,
+  "label": "codesentinel tp on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fp",
+  "value": 2,
+  "label": "codesentinel fp on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fn",
+  "value": 0,
+  "label": "codesentinel fn on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tn",
+  "value": 417,
+  "label": "codesentinel tn on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.youden",
+  "value": 0.9952,
+  "label": "codesentinel youden on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.recall.value",
+  "value": 1.0,
+  "label": "codesentinel recall on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0048,
+  "label": "codesentinel false_positive_rate on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.precision.value",
+  "value": 0.991,
+  "label": "codesentinel precision on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tp",
+  "value": 94,
+  "label": "bandit tp on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fp",
+  "value": 15,
+  "label": "bandit fp on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fn",
+  "value": 127,
+  "label": "bandit fn on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tn",
+  "value": 404,
+  "label": "bandit tn on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.youden",
+  "value": 0.3895,
+  "label": "bandit youden on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.recall.value",
+  "value": 0.4253,
+  "label": "bandit recall on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0358,
+  "label": "bandit false_positive_rate on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.precision.value",
+  "value": 0.8624,
+  "label": "bandit precision on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.617,
+  "label": "bandit exact_cwe_among_true_positives on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tp",
+  "value": 37,
+  "label": "semgrep tp on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fp",
+  "value": 7,
+  "label": "semgrep fp on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fn",
+  "value": 184,
+  "label": "semgrep fn on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tn",
+  "value": 412,
+  "label": "semgrep tn on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.youden",
+  "value": 0.1507,
+  "label": "semgrep youden on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.recall.value",
+  "value": 0.1674,
+  "label": "semgrep recall on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0167,
+  "label": "semgrep false_positive_rate on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.precision.value",
+  "value": 0.8409,
+  "label": "semgrep precision on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2703,
+  "label": "semgrep exact_cwe_among_true_positives on held_out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tp",
+  "value": 231,
+  "label": "codesentinel tp on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fp",
+  "value": 1,
+  "label": "codesentinel fp on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fn",
+  "value": 0,
+  "label": "codesentinel fn on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tn",
+  "value": 358,
+  "label": "codesentinel tn on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.youden",
+  "value": 0.9972,
+  "label": "codesentinel youden on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.recall.value",
+  "value": 1.0,
+  "label": "codesentinel recall on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0028,
+  "label": "codesentinel false_positive_rate on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.precision.value",
+  "value": 0.9957,
+  "label": "codesentinel precision on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.tp",
+  "value": 85,
+  "label": "bandit tp on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.fp",
+  "value": 10,
+  "label": "bandit fp on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.fn",
+  "value": 146,
+  "label": "bandit fn on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.tn",
+  "value": 349,
+  "label": "bandit tn on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.youden",
+  "value": 0.3401,
+  "label": "bandit youden on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.recall.value",
+  "value": 0.368,
+  "label": "bandit recall on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0279,
+  "label": "bandit false_positive_rate on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.precision.value",
+  "value": 0.8947,
+  "label": "bandit precision on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.5882,
+  "label": "bandit exact_cwe_among_true_positives on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.tp",
+  "value": 35,
+  "label": "semgrep tp on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.fp",
+  "value": 8,
+  "label": "semgrep fp on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.fn",
+  "value": 196,
+  "label": "semgrep fn on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.tn",
+  "value": 351,
+  "label": "semgrep tn on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.youden",
+  "value": 0.1292,
+  "label": "semgrep youden on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.recall.value",
+  "value": 0.1515,
+  "label": "semgrep recall on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0223,
+  "label": "semgrep false_positive_rate on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.precision.value",
+  "value": 0.814,
+  "label": "semgrep precision on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.development.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.development.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2286,
+  "label": "semgrep exact_cwe_among_true_positives on development (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tp",
+  "value": 452,
+  "label": "codesentinel tp on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fp",
+  "value": 3,
+  "label": "codesentinel fp on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fn",
+  "value": 0,
+  "label": "codesentinel fn on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tn",
+  "value": 775,
+  "label": "codesentinel tn on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.youden",
+  "value": 0.9961,
+  "label": "codesentinel youden on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.recall.value",
+  "value": 1.0,
+  "label": "codesentinel recall on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0039,
+  "label": "codesentinel false_positive_rate on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.precision.value",
+  "value": 0.9934,
+  "label": "codesentinel precision on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.tp",
+  "value": 179,
+  "label": "bandit tp on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.fp",
+  "value": 25,
+  "label": "bandit fp on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.fn",
+  "value": 273,
+  "label": "bandit fn on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.tn",
+  "value": 753,
+  "label": "bandit tn on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.youden",
+  "value": 0.3639,
+  "label": "bandit youden on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.recall.value",
+  "value": 0.396,
+  "label": "bandit recall on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0321,
+  "label": "bandit false_positive_rate on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.precision.value",
+  "value": 0.8775,
+  "label": "bandit precision on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.6034,
+  "label": "bandit exact_cwe_among_true_positives on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.tp",
+  "value": 72,
+  "label": "semgrep tp on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.fp",
+  "value": 15,
+  "label": "semgrep fp on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.fn",
+  "value": 380,
+  "label": "semgrep fn on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.tn",
+  "value": 763,
+  "label": "semgrep tn on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.youden",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.youden",
+  "value": 0.14,
+  "label": "semgrep youden on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.recall",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.recall.value",
+  "value": 0.1593,
+  "label": "semgrep recall on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.false_positive_rate",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0193,
+  "label": "semgrep false_positive_rate on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.precision",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.precision.value",
+  "value": 0.8276,
+  "label": "semgrep precision on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.all.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.all.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.25,
+  "label": "semgrep exact_cwe_among_true_positives on all (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.exact.k",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.k",
+  "value": 221,
+  "label": "true positives naming the exact CWE",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.exact.n",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.n",
+  "value": 221,
+  "label": "true positives",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.cmdi.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tp",
+  "value": 6,
+  "label": "cmdi tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.cmdi.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fp",
+  "value": 0,
+  "label": "cmdi fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.cmdi.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fn",
+  "value": 0,
+  "label": "cmdi fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.cmdi.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tn",
+  "value": 3,
+  "label": "cmdi tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.codeinj.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tp",
+  "value": 10,
+  "label": "codeinj tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.codeinj.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fp",
+  "value": 2,
+  "label": "codeinj fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.codeinj.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fn",
+  "value": 0,
+  "label": "codeinj fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.codeinj.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tn",
+  "value": 15,
+  "label": "codeinj tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.deserialization.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tp",
+  "value": 12,
+  "label": "deserialization tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.deserialization.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fp",
+  "value": 0,
+  "label": "deserialization fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.deserialization.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fn",
+  "value": 0,
+  "label": "deserialization fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.deserialization.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tn",
+  "value": 22,
+  "label": "deserialization tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.hash.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tp",
+  "value": 36,
+  "label": "hash tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.hash.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fp",
+  "value": 0,
+  "label": "hash fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.hash.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fn",
+  "value": 0,
+  "label": "hash fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.hash.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tn",
+  "value": 41,
+  "label": "hash tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.ldapi.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tp",
+  "value": 8,
+  "label": "ldapi tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.ldapi.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fp",
+  "value": 0,
+  "label": "ldapi fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.ldapi.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fn",
+  "value": 0,
+  "label": "ldapi fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.ldapi.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tn",
+  "value": 7,
+  "label": "ldapi tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.pathtraver.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tp",
+  "value": 31,
+  "label": "pathtraver tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.pathtraver.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fp",
+  "value": 0,
+  "label": "pathtraver fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.pathtraver.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fn",
+  "value": 0,
+  "label": "pathtraver fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.pathtraver.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tn",
+  "value": 64,
+  "label": "pathtraver tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.redirect.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tp",
+  "value": 6,
+  "label": "redirect tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.redirect.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fp",
+  "value": 0,
+  "label": "redirect fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.redirect.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fn",
+  "value": 0,
+  "label": "redirect fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.redirect.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tn",
+  "value": 10,
+  "label": "redirect tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.securecookie.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tp",
+  "value": 13,
+  "label": "securecookie tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.securecookie.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fp",
+  "value": 0,
+  "label": "securecookie fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.securecookie.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fn",
+  "value": 0,
+  "label": "securecookie fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.securecookie.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tn",
+  "value": 8,
+  "label": "securecookie tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.sqli.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tp",
+  "value": 2,
+  "label": "sqli tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.sqli.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fp",
+  "value": 0,
+  "label": "sqli fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.sqli.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fn",
+  "value": 0,
+  "label": "sqli fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.sqli.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tn",
+  "value": 8,
+  "label": "sqli tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.trustbound.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tp",
+  "value": 8,
+  "label": "trustbound tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.trustbound.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fp",
+  "value": 0,
+  "label": "trustbound fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.trustbound.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fn",
+  "value": 0,
+  "label": "trustbound fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.trustbound.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tn",
+  "value": 10,
+  "label": "trustbound tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.weakrand.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tp",
+  "value": 48,
+  "label": "weakrand tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.weakrand.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fp",
+  "value": 0,
+  "label": "weakrand fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.weakrand.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fn",
+  "value": 0,
+  "label": "weakrand fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.weakrand.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tn",
+  "value": 115,
+  "label": "weakrand tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xpathi.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tp",
+  "value": 24,
+  "label": "xpathi tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xpathi.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fp",
+  "value": 0,
+  "label": "xpathi fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xpathi.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fn",
+  "value": 0,
+  "label": "xpathi fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xpathi.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tn",
+  "value": 73,
+  "label": "xpathi tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xss.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tp",
+  "value": 14,
+  "label": "xss tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xss.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fp",
+  "value": 0,
+  "label": "xss fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xss.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fn",
+  "value": 0,
+  "label": "xss fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xss.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tn",
+  "value": 27,
+  "label": "xss tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xxe.tp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tp",
+  "value": 3,
+  "label": "xxe tp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xxe.fp",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fp",
+  "value": 0,
+  "label": "xxe fp on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xxe.fn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fn",
+  "value": 0,
+  "label": "xxe fn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.cat.xxe.tn",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tn",
+  "value": 14,
+  "label": "xxe tn on held-out (flow-second-run)",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.n_total",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.cases.total",
+  "value": 640,
+  "label": "held-out cases: total",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.n_vulnerable",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.cases.vulnerable",
+  "value": 221,
+  "label": "held-out cases: vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.held_out.n_safe",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "splits.held_out.cases.safe",
+  "value": 419,
+  "label": "held-out cases: safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.cases",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "benchmark.cases",
+  "value": 1230,
+  "label": "benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.vulnerable",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "benchmark.vulnerable",
+  "value": 452,
+  "label": "vulnerable benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "flow-second-run.python_rules",
+  "record": "reports/validation/flow-second-run.json",
+  "path": "tools_meta.codesentinel.python_rules",
+  "value": 15,
+  "label": "Python rules",
+  "kind": "script-output"
+ },
+ {
   "id": "current.held_out.codesentinel.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.tp",
-  "value": 124,
+  "value": 221,
   "label": "codesentinel tp on held_out (current)",
   "kind": "script-output"
  },
@@ -1171,7 +4219,7 @@
   "id": "current.held_out.codesentinel.fp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.fp",
-  "value": 22,
+  "value": 2,
   "label": "codesentinel fp on held_out (current)",
   "kind": "script-output"
  },
@@ -1179,7 +4227,7 @@
   "id": "current.held_out.codesentinel.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.fn",
-  "value": 97,
+  "value": 0,
   "label": "codesentinel fn on held_out (current)",
   "kind": "script-output"
  },
@@ -1187,7 +4235,7 @@
   "id": "current.held_out.codesentinel.tn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.tn",
-  "value": 397,
+  "value": 417,
   "label": "codesentinel tn on held_out (current)",
   "kind": "script-output"
  },
@@ -1195,7 +4243,7 @@
   "id": "current.held_out.codesentinel.youden",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.youden",
-  "value": 0.5086,
+  "value": 0.9952,
   "label": "codesentinel youden on held_out (current)",
   "kind": "script-output"
  },
@@ -1203,7 +4251,7 @@
   "id": "current.held_out.codesentinel.recall",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.recall.value",
-  "value": 0.5611,
+  "value": 1.0,
   "label": "codesentinel recall on held_out (current)",
   "kind": "script-output"
  },
@@ -1211,7 +4259,7 @@
   "id": "current.held_out.codesentinel.false_positive_rate",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value",
-  "value": 0.0525,
+  "value": 0.0048,
   "label": "codesentinel false_positive_rate on held_out (current)",
   "kind": "script-output"
  },
@@ -1219,7 +4267,7 @@
   "id": "current.held_out.codesentinel.precision",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.precision.value",
-  "value": 0.8493,
+  "value": 0.991,
   "label": "codesentinel precision on held_out (current)",
   "kind": "script-output"
  },
@@ -1379,7 +4427,7 @@
   "id": "current.development.codesentinel.tp",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.tp",
-  "value": 118,
+  "value": 231,
   "label": "codesentinel tp on development (current)",
   "kind": "script-output"
  },
@@ -1387,7 +4435,7 @@
   "id": "current.development.codesentinel.fp",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.fp",
-  "value": 20,
+  "value": 1,
   "label": "codesentinel fp on development (current)",
   "kind": "script-output"
  },
@@ -1395,7 +4443,7 @@
   "id": "current.development.codesentinel.fn",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.fn",
-  "value": 113,
+  "value": 0,
   "label": "codesentinel fn on development (current)",
   "kind": "script-output"
  },
@@ -1403,7 +4451,7 @@
   "id": "current.development.codesentinel.tn",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.tn",
-  "value": 339,
+  "value": 358,
   "label": "codesentinel tn on development (current)",
   "kind": "script-output"
  },
@@ -1411,7 +4459,7 @@
   "id": "current.development.codesentinel.youden",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.youden",
-  "value": 0.4551,
+  "value": 0.9972,
   "label": "codesentinel youden on development (current)",
   "kind": "script-output"
  },
@@ -1419,7 +4467,7 @@
   "id": "current.development.codesentinel.recall",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.recall.value",
-  "value": 0.5108,
+  "value": 1.0,
   "label": "codesentinel recall on development (current)",
   "kind": "script-output"
  },
@@ -1427,7 +4475,7 @@
   "id": "current.development.codesentinel.false_positive_rate",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.false_positive_rate.value",
-  "value": 0.0557,
+  "value": 0.0028,
   "label": "codesentinel false_positive_rate on development (current)",
   "kind": "script-output"
  },
@@ -1435,7 +4483,7 @@
   "id": "current.development.codesentinel.precision",
   "record": "reports/validation/current.json",
   "path": "splits.development.tools.codesentinel.family.overall.precision.value",
-  "value": 0.8551,
+  "value": 0.9957,
   "label": "codesentinel precision on development (current)",
   "kind": "script-output"
  },
@@ -1595,7 +4643,7 @@
   "id": "current.all.codesentinel.tp",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.tp",
-  "value": 242,
+  "value": 452,
   "label": "codesentinel tp on all (current)",
   "kind": "script-output"
  },
@@ -1603,7 +4651,7 @@
   "id": "current.all.codesentinel.fp",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.fp",
-  "value": 42,
+  "value": 3,
   "label": "codesentinel fp on all (current)",
   "kind": "script-output"
  },
@@ -1611,7 +4659,7 @@
   "id": "current.all.codesentinel.fn",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.fn",
-  "value": 210,
+  "value": 0,
   "label": "codesentinel fn on all (current)",
   "kind": "script-output"
  },
@@ -1619,7 +4667,7 @@
   "id": "current.all.codesentinel.tn",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.tn",
-  "value": 736,
+  "value": 775,
   "label": "codesentinel tn on all (current)",
   "kind": "script-output"
  },
@@ -1627,7 +4675,7 @@
   "id": "current.all.codesentinel.youden",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.youden",
-  "value": 0.4814,
+  "value": 0.9961,
   "label": "codesentinel youden on all (current)",
   "kind": "script-output"
  },
@@ -1635,7 +4683,7 @@
   "id": "current.all.codesentinel.recall",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.recall.value",
-  "value": 0.5354,
+  "value": 1.0,
   "label": "codesentinel recall on all (current)",
   "kind": "script-output"
  },
@@ -1643,7 +4691,7 @@
   "id": "current.all.codesentinel.false_positive_rate",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.false_positive_rate.value",
-  "value": 0.054,
+  "value": 0.0039,
   "label": "codesentinel false_positive_rate on all (current)",
   "kind": "script-output"
  },
@@ -1651,7 +4699,7 @@
   "id": "current.all.codesentinel.precision",
   "record": "reports/validation/current.json",
   "path": "splits.all.tools.codesentinel.family.overall.precision.value",
-  "value": 0.8521,
+  "value": 0.9934,
   "label": "codesentinel precision on all (current)",
   "kind": "script-output"
  },
@@ -1811,7 +4859,7 @@
   "id": "current.held_out.exact.k",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.k",
-  "value": 124,
+  "value": 221,
   "label": "true positives naming the exact CWE",
   "kind": "script-output"
  },
@@ -1819,7 +4867,7 @@
   "id": "current.held_out.exact.n",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.n",
-  "value": 124,
+  "value": 221,
   "label": "true positives",
   "kind": "script-output"
  },
@@ -1827,7 +4875,7 @@
   "id": "current.held_out.cat.cmdi.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tp",
-  "value": 5,
+  "value": 6,
   "label": "cmdi tp on held-out (current)",
   "kind": "script-output"
  },
@@ -1835,7 +4883,7 @@
   "id": "current.held_out.cat.cmdi.fp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fp",
-  "value": 3,
+  "value": 0,
   "label": "cmdi fp on held-out (current)",
   "kind": "script-output"
  },
@@ -1843,7 +4891,7 @@
   "id": "current.held_out.cat.cmdi.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fn",
-  "value": 1,
+  "value": 0,
   "label": "cmdi fn on held-out (current)",
   "kind": "script-output"
  },
@@ -1851,7 +4899,7 @@
   "id": "current.held_out.cat.cmdi.tn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tn",
-  "value": 0,
+  "value": 3,
   "label": "cmdi tn on held-out (current)",
   "kind": "script-output"
  },
@@ -1859,7 +4907,7 @@
   "id": "current.held_out.cat.codeinj.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tp",
-  "value": 5,
+  "value": 10,
   "label": "codeinj tp on held-out (current)",
   "kind": "script-output"
  },
@@ -1867,7 +4915,7 @@
   "id": "current.held_out.cat.codeinj.fp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fp",
-  "value": 7,
+  "value": 2,
   "label": "codeinj fp on held-out (current)",
   "kind": "script-output"
  },
@@ -1875,7 +4923,7 @@
   "id": "current.held_out.cat.codeinj.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fn",
-  "value": 5,
+  "value": 0,
   "label": "codeinj fn on held-out (current)",
   "kind": "script-output"
  },
@@ -1883,7 +4931,7 @@
   "id": "current.held_out.cat.codeinj.tn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tn",
-  "value": 10,
+  "value": 15,
   "label": "codeinj tn on held-out (current)",
   "kind": "script-output"
  },
@@ -1899,7 +4947,7 @@
   "id": "current.held_out.cat.deserialization.fp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fp",
-  "value": 6,
+  "value": 0,
   "label": "deserialization fp on held-out (current)",
   "kind": "script-output"
  },
@@ -1915,7 +4963,7 @@
   "id": "current.held_out.cat.deserialization.tn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tn",
-  "value": 16,
+  "value": 22,
   "label": "deserialization tn on held-out (current)",
   "kind": "script-output"
  },
@@ -1955,7 +5003,7 @@
   "id": "current.held_out.cat.ldapi.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tp",
-  "value": 0,
+  "value": 8,
   "label": "ldapi tp on held-out (current)",
   "kind": "script-output"
  },
@@ -1971,7 +5019,7 @@
   "id": "current.held_out.cat.ldapi.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fn",
-  "value": 8,
+  "value": 0,
   "label": "ldapi fn on held-out (current)",
   "kind": "script-output"
  },
@@ -1987,7 +5035,7 @@
   "id": "current.held_out.cat.pathtraver.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tp",
-  "value": 0,
+  "value": 31,
   "label": "pathtraver tp on held-out (current)",
   "kind": "script-output"
  },
@@ -2003,7 +5051,7 @@
   "id": "current.held_out.cat.pathtraver.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fn",
-  "value": 31,
+  "value": 0,
   "label": "pathtraver fn on held-out (current)",
   "kind": "script-output"
  },
@@ -2019,7 +5067,7 @@
   "id": "current.held_out.cat.redirect.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tp",
-  "value": 0,
+  "value": 6,
   "label": "redirect tp on held-out (current)",
   "kind": "script-output"
  },
@@ -2035,7 +5083,7 @@
   "id": "current.held_out.cat.redirect.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fn",
-  "value": 6,
+  "value": 0,
   "label": "redirect fn on held-out (current)",
   "kind": "script-output"
  },
@@ -2115,7 +5163,7 @@
   "id": "current.held_out.cat.trustbound.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tp",
-  "value": 0,
+  "value": 8,
   "label": "trustbound tp on held-out (current)",
   "kind": "script-output"
  },
@@ -2131,7 +5179,7 @@
   "id": "current.held_out.cat.trustbound.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fn",
-  "value": 8,
+  "value": 0,
   "label": "trustbound fn on held-out (current)",
   "kind": "script-output"
  },
@@ -2179,7 +5227,7 @@
   "id": "current.held_out.cat.xpathi.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tp",
-  "value": 0,
+  "value": 24,
   "label": "xpathi tp on held-out (current)",
   "kind": "script-output"
  },
@@ -2195,7 +5243,7 @@
   "id": "current.held_out.cat.xpathi.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fn",
-  "value": 24,
+  "value": 0,
   "label": "xpathi fn on held-out (current)",
   "kind": "script-output"
  },
@@ -2211,7 +5259,7 @@
   "id": "current.held_out.cat.xss.tp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tp",
-  "value": 0,
+  "value": 14,
   "label": "xss tp on held-out (current)",
   "kind": "script-output"
  },
@@ -2227,7 +5275,7 @@
   "id": "current.held_out.cat.xss.fn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fn",
-  "value": 14,
+  "value": 0,
   "label": "xss fn on held-out (current)",
   "kind": "script-output"
  },
@@ -2251,7 +5299,7 @@
   "id": "current.held_out.cat.xxe.fp",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fp",
-  "value": 6,
+  "value": 0,
   "label": "xxe fp on held-out (current)",
   "kind": "script-output"
  },
@@ -2267,7 +5315,7 @@
   "id": "current.held_out.cat.xxe.tn",
   "record": "reports/validation/current.json",
   "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tn",
-  "value": 8,
+  "value": 14,
   "label": "xxe tn on held-out (current)",
   "kind": "script-output"
  },
@@ -2323,7 +5371,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 113,
+  "value": 151,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -2347,7 +5395,7 @@
   "id": "labels.rules_checked",
   "record": "reports/labels/latest.json",
   "path": "claims.rules_checked",
-  "value": 37,
+  "value": 48,
   "label": "labels rules_checked",
   "kind": "script-output"
  },
@@ -2355,7 +5403,7 @@
   "id": "labels.agree",
   "record": "reports/labels/latest.json",
   "path": "claims.agree",
-  "value": 35,
+  "value": 46,
   "label": "labels agree",
   "kind": "script-output"
  },
@@ -2408,10 +5456,162 @@
   "kind": "script-output"
  },
  {
+  "id": "agent.development.checked.cases",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.checked.cases",
+  "value": 7,
+  "label": "agent development.checked.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.checked.fixed",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.checked.fixed",
+  "value": 6,
+  "label": "agent development.checked.fixed",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.checked.left_for_a_person",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.checked.left_for_a_person",
+  "value": 1,
+  "label": "agent development.checked.left_for_a_person",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.checked.bad_patch_applied",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.checked.bad_patch_applied",
+  "value": 0,
+  "label": "agent development.checked.bad_patch_applied",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.rescan_only.cases",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.rescan_only.cases",
+  "value": 7,
+  "label": "agent development.rescan_only.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.rescan_only.fixed",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.rescan_only.fixed",
+  "value": 6,
+  "label": "agent development.rescan_only.fixed",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.rescan_only.left_for_a_person",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.rescan_only.left_for_a_person",
+  "value": 0,
+  "label": "agent development.rescan_only.left_for_a_person",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.development.rescan_only.bad_patch_applied",
+  "record": "reports/agent/latest.json",
+  "path": "claims.development.rescan_only.bad_patch_applied",
+  "value": 1,
+  "label": "agent development.rescan_only.bad_patch_applied",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.checked.cases",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.checked.cases",
+  "value": 7,
+  "label": "agent held_out.checked.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.checked.fixed",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.checked.fixed",
+  "value": 5,
+  "label": "agent held_out.checked.fixed",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.checked.left_for_a_person",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.checked.left_for_a_person",
+  "value": 2,
+  "label": "agent held_out.checked.left_for_a_person",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.checked.bad_patch_applied",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.checked.bad_patch_applied",
+  "value": 0,
+  "label": "agent held_out.checked.bad_patch_applied",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.rescan_only.cases",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.rescan_only.cases",
+  "value": 7,
+  "label": "agent held_out.rescan_only.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.rescan_only.fixed",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.rescan_only.fixed",
+  "value": 5,
+  "label": "agent held_out.rescan_only.fixed",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.rescan_only.left_for_a_person",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.rescan_only.left_for_a_person",
+  "value": 2,
+  "label": "agent held_out.rescan_only.left_for_a_person",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.held_out.rescan_only.bad_patch_applied",
+  "record": "reports/agent/latest.json",
+  "path": "claims.held_out.rescan_only.bad_patch_applied",
+  "value": 0,
+  "label": "agent held_out.rescan_only.bad_patch_applied",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.controlled_failure.rescan_only",
+  "record": "reports/agent/latest.json",
+  "path": "claims.controlled_failure.rescan_only",
+  "value": "BAD PATCH APPLIED",
+  "label": "agent controlled_failure.rescan_only",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.controlled_failure.independent_check",
+  "record": "reports/agent/latest.json",
+  "path": "claims.controlled_failure.independent_check",
+  "value": "not fixed, left for a person",
+  "label": "agent controlled_failure.independent_check",
+  "kind": "script-output"
+ },
+ {
+  "id": "agent.controlled_failure.recovery",
+  "record": "reports/agent/latest.json",
+  "path": "claims.controlled_failure.recovery",
+  "value": "fixed",
+  "label": "agent controlled_failure.recovery",
+  "kind": "script-output"
+ },
+ {
   "id": "breaks.attempts",
   "record": "reports/breaks/latest.json",
   "path": "claims.attempts",
-  "value": 11,
+  "value": 15,
   "label": "breaks attempts",
   "kind": "script-output"
  },
@@ -2419,7 +5619,7 @@
   "id": "breaks.held",
   "record": "reports/breaks/latest.json",
   "path": "claims.held",
-  "value": 9,
+  "value": 12,
   "label": "breaks held",
   "kind": "script-output"
  },
@@ -2427,7 +5627,7 @@
   "id": "breaks.broke",
   "record": "reports/breaks/latest.json",
   "path": "claims.broke",
-  "value": 2,
+  "value": 3,
   "label": "breaks broke",
   "kind": "script-output"
  },
@@ -2475,7 +5675,7 @@
   "id": "breaks.dataflow_caught",
   "record": "reports/breaks/latest.json",
   "path": "claims.dataflow_caught",
-  "value": 0,
+  "value": 91,
   "label": "breaks dataflow_caught",
   "kind": "script-output"
  },
@@ -2600,6 +5800,22 @@
   "kind": "script-output"
  },
  {
+  "id": "realcode.dismissed_by_data_flow",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.dismissed_by_data_flow",
+  "value": 0,
+  "label": "realcode dismissed_by_data_flow",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.data_flow_findings",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.data_flow_findings",
+  "value": 0,
+  "label": "realcode data_flow_findings",
+  "kind": "script-output"
+ },
+ {
   "id": "realcode.bandit_findings",
   "record": "reports/realcode/latest.json",
   "path": "claims.bandit_findings",
@@ -2659,7 +5875,7 @@
   "id": "inventory.pattern_passages",
   "record": "reports/inventory/latest.json",
   "path": "claims.pattern_passages",
-  "value": 36,
+  "value": 42,
   "label": "inventory pattern_passages",
   "kind": "script-output"
  },
@@ -2669,6 +5885,182 @@
   "path": "claims.agent_cases",
   "value": 14,
   "label": "inventory agent_cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.data_flow_rules",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.data_flow_rules",
+  "value": 11,
+  "label": "inventory data_flow_rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.data_flow_cwes",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.data_flow_cwes",
+  "value": 11,
+  "label": "inventory data_flow_cwes",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.python_cwes_covered",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.python_cwes_covered",
+  "value": 17,
+  "label": "inventory python_cwes_covered",
+  "kind": "script-output"
+ },
+ {
+  "id": "realapp.lines",
+  "record": "reports/realapp/latest.json",
+  "path": "claims.lines",
+  "value": 339,
+  "label": "realapp lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "realapp.line_rule_findings",
+  "record": "reports/realapp/latest.json",
+  "path": "claims.line_rule_findings",
+  "value": 8,
+  "label": "realapp line_rule_findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realapp.findings",
+  "record": "reports/realapp/latest.json",
+  "path": "claims.findings",
+  "value": 10,
+  "label": "realapp findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realapp.data_flow_findings",
+  "record": "reports/realapp/latest.json",
+  "path": "claims.data_flow_findings",
+  "value": 2,
+  "label": "realapp data_flow_findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realapp.dismissed",
+  "record": "reports/realapp/latest.json",
+  "path": "claims.dismissed",
+  "value": 0,
+  "label": "realapp dismissed",
+  "kind": "script-output"
+ },
+ {
+  "id": "realapp.yaml_line",
+  "record": "reports/realapp/latest.json",
+  "path": "claims.yaml_line",
+  "value": 329,
+  "label": "realapp yaml_line",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.alarms",
+  "record": "reports/triage/latest.json",
+  "path": "claims.alarms",
+  "value": 146,
+  "label": "triage alarms",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.real",
+  "record": "reports/triage/latest.json",
+  "path": "claims.real",
+  "value": 124,
+  "label": "triage real",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.false_alarms",
+  "record": "reports/triage/latest.json",
+  "path": "claims.false_alarms",
+  "value": 22,
+  "label": "triage false_alarms",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_false_alarms_spotted",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_false_alarms_spotted",
+  "value": 0,
+  "label": "triage model_false_alarms_spotted",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_real_wrongly_dismissed",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_real_wrongly_dismissed",
+  "value": 3,
+  "label": "triage model_real_wrongly_dismissed",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_called_real",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_called_real",
+  "value": 143,
+  "label": "triage model_called_real",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_called_false_alarm",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_called_false_alarm",
+  "value": 3,
+  "label": "triage model_called_false_alarm",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_unsure",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_unsure",
+  "value": 0,
+  "label": "triage model_unsure",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_unread",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_unread",
+  "value": 0,
+  "label": "triage model_unread",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.model_agrees",
+  "record": "reports/triage/latest.json",
+  "path": "claims.model_agrees",
+  "value": 121,
+  "label": "triage model_agrees",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.flow_false_alarms_spotted",
+  "record": "reports/triage/latest.json",
+  "path": "claims.flow_false_alarms_spotted",
+  "value": 20,
+  "label": "triage flow_false_alarms_spotted",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.flow_real_wrongly_dismissed",
+  "record": "reports/triage/latest.json",
+  "path": "claims.flow_real_wrongly_dismissed",
+  "value": 0,
+  "label": "triage flow_real_wrongly_dismissed",
+  "kind": "script-output"
+ },
+ {
+  "id": "triage.flow_agrees",
+  "record": "reports/triage/latest.json",
+  "path": "claims.flow_agrees",
+  "value": 144,
+  "label": "triage flow_agrees",
   "kind": "script-output"
  },
  {

@@ -2,12 +2,12 @@
 
 Missing or inaccessible evidence does not imply an absence of learning. This report does not assign grades or scores.
 
-Created: 2026\-12\-14T21\:03\:23\+00\:00
+Created: 2026\-12\-14T23\:28\:02\+00\:00
 Skill version: 0\.2\.0
 
 Target kind: folder
-Recorded Git revision: `ce377845108e1405db27f3623988b353ef6edb4d`
-Files seen in bounded scan: 363
+Recorded Git revision: `50e298e5b50156072ff8572143994b6d4a727bed`
+Files seen in bounded scan: 424
 Snapshot scope: Working directory; may differ from Git HEAD\.
 Report for: the student
 
@@ -74,7 +74,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### purpose\-scope
 
-- 363 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
+- 424 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Looked for a root README and setup/test cues in common documentation; did not validate the instructions\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
@@ -126,18 +126,20 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
 - Possible setup instructions; inspect before use\. (locator: CONTRIBUTING\.md\:21)
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
-- Possible setup instructions; inspect before use\. (locator: README\.md\:52)
+- Possible setup instructions; inspect before use\. (locator: README\.md\:67)
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
 
 ### verification
 
-- Found 20 test\-path candidates and 5 CI configuration candidates\. Naming and presence do not prove coverage or execution\. (locator: STEM static intake)
+- Found 23 test\-path candidates and 5 CI configuration candidates\. Naming and presence do not prove coverage or execution\. (locator: STEM static intake)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: reports/tests/latest\.json)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: reports/tests/latest\.txt)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: tests/\_\_init\_\_\.py)
+  - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
+- Test\-path candidate\. (locator: tests/fixtures/triage\_recorded\.json)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: tests/test\_adversarial\_failures\.py)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
@@ -146,8 +148,6 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 - Test\-path candidate\. (locator: tests/test\_agent\_model\.py)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: tests/test\_agents\.py)
-  - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Test\-path candidate\. (locator: tests/test\_api\.py)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - CI configuration candidate, not a run receipt\. (locator: \.github/workflows/ci\.yml)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
@@ -161,9 +161,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Possible test command; inspect before use\. (locator: CONTRIBUTING\.md\:22)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:75)
+- Possible test command; inspect before use\. (locator: README\.md\:97)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:93)
+- Possible test command; inspect before use\. (locator: README\.md\:115)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 
 ### documentation\-licensing
@@ -175,9 +175,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### commit\-history
 
-- 63 verified HEAD first\-parent commit object\(s\); coverage\: complete; 1 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
+- 73 verified HEAD first\-parent commit object\(s\); coverage\: complete; 1 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Squash merges, rebases, alternate branches or work outside Git can change the visible record\.
-- Author\-date span 5731\.06 h; committer\-date span 5731\.06 h; 2 author/committer timestamp difference\(s\); 11 distinct UTC author calendar day\(s\); 14 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
+- Author\-date span 5733\.45 h; committer\-date span 5733\.45 h; 2 author/committer timestamp difference\(s\); 11 distinct UTC author calendar day\(s\); 14 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times\.
   - Alternative explanation: Offline work, rebases and clock differences can alter these patterns\.
 
@@ -189,30 +189,30 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### naming\-conventions
 
-- 13/160 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
+- 13/168 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
   - Alternative explanation: Conventions may vary; generated files and externally imposed names can be exceptions\.
 
 ### repo\-hygiene
 
-- Inspected a bounded worktree inventory \(441 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 3; common generated/cache directory names skipped\: 0; regular files at least 5,000,000 bytes\: 0; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
+- Inspected a bounded worktree inventory \(505 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 3; common generated/cache directory names skipped\: 20; regular files at least 5,000,000 bytes\: 0; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
   - Alternative explanation: Worktree observations do not establish a tracked file, a live secret, or a build artifact\.
   - Alternative explanation: Credential\-like filenames may be ordinary files; contents were not read\.
 
 ### contribution\-distribution
 
-- 4 distinct exact author metadata value\(s\); largest bucket 44/63 first\-parent commit object\(s\); coverage\: complete\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
+- 4 distinct exact author metadata value\(s\); largest bucket 54/73 first\-parent commit object\(s\); coverage\: complete\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Author metadata can differ for the same person or be shared; pair work, co\-authorship and offline work are not resolved\.
   - Alternative explanation: This count is not an individual contribution, effort or authorship estimate\.
 
 ### process\-log
 
-- Bounded log present; 3 distinct valid date\-heading cue\(s\); 6/6 distinct commit\-reference cue\(s\) uniquely matched in the inspected first\-parent history \(complete\)\. No log text retained\. (locator: worktree\:FRICTIONAL\.md)
+- Bounded log present; 3 distinct valid date\-heading cue\(s\); 7/7 distinct commit\-reference cue\(s\) uniquely matched in the inspected first\-parent history \(complete\)\. No log text retained\. (locator: worktree\:FRICTIONAL\.md)
   - Alternative explanation: Unmatched references may point to other branches, rebased history, abbreviation collisions or unavailable objects\.
   - Alternative explanation: Log cues are not proof of timing, completeness, authorship or learning\.
 
 ### log\-rubric\-rows
 
-- 12 entries \(12 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 12/12; Friction and response 12/12; Human and AI contributions 12/12; Learning and uncertainty 12/12; Traceable process 12/12\. Entries naming what was done next\: 12/12\. Commit references\: 6, 6 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
+- 18 entries \(18 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 18/18; Friction and response 18/18; Human and AI contributions 18/18; Learning and uncertainty 18/18; Traceable process 18/18\. Entries naming what was done next\: 18/18\. Commit references\: 7, 7 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
   - Alternative explanation: A filled field is not necessarily a specific one; the course rubric's specific \(2\), vague \(1\), absent \(0\) judgment needs a reader\.
   - Alternative explanation: Entries without template labels can still meet the rubric; a reader has to judge them\.
 
@@ -224,7 +224,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### prediction\-log
 
-- 7 prediction\(s\)\. Confidence stated in 7 \(1 as a number\)\. After\-run notes filled in 7\. Outcome marked \(held\: yes, partly, no\) in 6\. (locator: PREDICTIONS\.md)
+- 10 prediction\(s\)\. Confidence stated in 10 \(3 as a number\)\. After\-run notes filled in 10\. Outcome marked \(held\: yes, partly, no\) in 7\. (locator: PREDICTIONS\.md)
   - Alternative explanation: A few predictions are too few to measure calibration; these numbers are descriptive\.
   - Alternative explanation: Students choose which predictions to write down, and outcome marks are their own\.
 

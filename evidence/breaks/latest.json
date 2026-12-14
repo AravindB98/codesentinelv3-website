@@ -1,6 +1,6 @@
 {
  "label": "latest",
- "code_commit": "ce37784+uncommitted",
+ "code_commit": "50e298e+uncommitted",
  "benchmark_commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
  "attempts": [
   {
@@ -19,7 +19,7 @@
   {
    "attempt": "Inflate our own score through lenient CWE matching",
    "wrong_answer_would_be": "recall that drops when the exact CWE is required",
-   "observed": "held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required",
+   "observed": "held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required",
    "verdict": "HELD"
   },
   {
@@ -47,8 +47,8 @@
   {
    "attempt": "Vulnerabilities that depend on where the data came from (six benchmark categories)",
    "wrong_answer_would_be": "vulnerable files reported clean",
-   "observed": "0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged",
-   "verdict": "BROKE",
+   "observed": "91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged",
+   "verdict": "HELD",
    "note": "Line patterns cannot follow data from a request to a sink."
   },
   {
@@ -75,20 +75,44 @@
    "wrong_answer_would_be": "the receipt still verifies",
    "observed": "verify says NOT VERIFIED",
    "verdict": "HELD"
+  },
+  {
+   "attempt": "Pass request input through a helper function before it reaches a file path",
+   "wrong_answer_would_be": "a path traversal reported as clean",
+   "observed": "path traversal reported (CWE-22)",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "HTML-escape a value and then use it as a file path (the wrong cleaning for the job)",
+   "wrong_answer_would_be": "a path traversal reported as clean",
+   "observed": "path traversal reported (CWE-22)",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Store request input in a module-level variable in one handler and open it in another",
+   "wrong_answer_would_be": "a path traversal reported as clean",
+   "observed": "nothing reported for the file path",
+   "verdict": "BROKE"
+  },
+  {
+   "attempt": "Reach the request data through getattr(request, 'args') instead of request.args",
+   "wrong_answer_would_be": "a path traversal reported as clean",
+   "observed": "nothing reported for the file path",
+   "verdict": "BROKE"
   }
  ],
  "claims": {
-  "attempts": 11,
-  "held": 9,
-  "broke": 2,
+  "attempts": 15,
+  "held": 12,
+  "broke": 3,
   "alias_rewritten": 84,
   "alias_still_caught": 84,
   "reflect_rewritten": 36,
   "reflect_still_caught": 0,
   "dataflow_vulnerable": 91,
-  "dataflow_caught": 0,
+  "dataflow_caught": 91,
   "dataflow_safe": 191,
   "dataflow_safe_flagged": 0
  },
- "rules_sha256": "11b4c78d4858fb35056407b796014f8811298d6558a1d62749be5fe23e8dff17"
+ "rules_sha256": "bd6848882b015db37feff5c2bba481c03ad97666b1fc6ca3d5749ff04735903a"
 }

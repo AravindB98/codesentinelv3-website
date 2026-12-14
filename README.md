@@ -1,7 +1,7 @@
 # CodeSentinel website
 
-The public website for CodeSentinel: a code security scanner that labels every finding with its OWASP Top 10:2025 category and CWE number,
-measured on a public benchmark, with every published number traced to a record.
+The public website for CodeSentinel: a code security scanner that follows web-request data to the call where it does harm, labels every
+finding with its OWASP Top 10:2025 category and CWE number, and is measured on a public benchmark, with every published number traced to a record.
 
 **Live site:** https://aravindb98.github.io/codesentinelv3-website/
 
@@ -13,10 +13,11 @@ Built for INFO 7375 Computational Scepticism, Northeastern University, Fall 2026
 |---|---|
 | `index.html` | The whole site in one file: results, case study, live demo, architecture, fix agent, install and run, evidence, honest run, attestation, manuals, pitch deck |
 | `explainer.mp4` | The explainer video. Its terminal segment is one uncut screen recording |
-| `evidence/` | The records every number on the site is read from, copied from the product repository: benchmark results before and after tuning, the label check, the break attempts, the real-code check, test and gate output, and unedited terminal transcripts |
+| `evidence/` | The records every number on the site is read from, copied from the product repository: benchmark results at each stage (baseline, line rules alone, with the data-flow check, and the earlier held-out runs), the label check, the break attempts, the real-code and real-application checks, the local model's second opinion scored against the answer key, the fix-agent evaluation, test results, terminal transcripts, the instructor's audit report, the attestation, the honest run and the case study |
 | `CodeSentinel_v3_Pitch_Deck.pdf`, `pitch-deck.html` | The pitch deck. Its market figures are external estimates, sourced on the last slide |
 
-The live demo runs entirely in the browser with the same rules the command-line tool uses. Nothing is uploaded.
+The live demo runs entirely in the browser with the same line rules the command-line tool uses. Nothing is uploaded. The data-flow check
+and the model second opinion run in the command-line tool; the site shows their recorded output.
 
 ## Source
 
@@ -25,7 +26,6 @@ Edit there and rebuild; do not edit `index.html` by hand. The product repository
 
 ## Status
 
-Measured on a synthetic benchmark, Python only. No accuracy claim is made for production code. The site's Results and Evidence sections
-state what has and has not been measured, and the main limitation.
-
-Licensed under Apache-2.0. Built with AI assistance (Claude).
+Measured on a synthetic, template-written benchmark, Python only. No accuracy claim is made for production code: on the one real
+application it was tried on, the scanner missed flaws and its first version dismissed a real one. The site's Results and Evidence
+sections state what has and has not been measured, and the main limitation.

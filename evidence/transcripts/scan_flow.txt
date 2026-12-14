@@ -1,0 +1,31 @@
+$ codesentinel scan examples/demo/flow.py
+CodeSentinel 3.4.0 (community edition) — target: examples/demo/flow.py
+
+HIGH     CWE-22     flow.py:17
+  Path Traversal: CWE-22 (A01:2025 Broken Access Control)
+  > return open(f"/srv/reports/{name}").read()                 # reported: request input reaches the path
+  fix: Resolve the path and check it stays inside the intended directory before opening it, or map user input to a fixed set of file names.
+  provenance: patterns.md::PY-14 | rule confidence 0.70 (set by the rule's author, not measured)
+
+HIGH     CWE-79     flow.py:30
+  Cross-Site Scripting: CWE-79 (A05:2025 Injection)
+  > return f"<h1>Hello {request.args.get('who')}</h1>"         # reported: reflected into HTML unescaped
+  fix: Escape the value for HTML before it goes into the response (markupsafe.escape), or render it through a template with autoescaping on.
+  provenance: patterns.md::PY-15 | rule confidence 0.65 (set by the rule's author, not measured)
+
+MEDIUM   CWE-601    flow.py:40
+  Open Redirect: CWE-601 (A01:2025 Broken Access Control)
+  > return redirect(request.args.get("url"))                   # reported: open redirect
+  fix: Redirect only to relative paths or to hosts on an allow-list; parse the URL and check its host and scheme first.
+  provenance: patterns.md::PY-18 | rule confidence 0.70 (set by the rule's author, not measured)
+
+MEDIUM   CWE-501    flow.py:45
+  Trust Boundary Violation: CWE-501 (A06:2025 Insecure Design)
+  > session["role"] = request.form.get("role")                 # reported: request input stored in the session
+  fix: Validate request input before storing it in the server-side session, and never let the client choose a session key.
+  provenance: patterns.md::PY-19 | rule confidence 0.60 (set by the rule's author, not measured)
+
+Summary: 4 finding(s) [crit 0 · high 2 · med 2 · low 0 · info 0] across 1 file(s); 0 not checked; 0 suppressed; 0 error(s).
+Data-flow check ruled out 1 line-rule finding(s) where the call only ever receives fixed or validated values; they are listed in the JSON report.
+Engine: offline rules and data-flow check (no model). A clean result means no rule matched, not that the code is safe.
+[exit 1]

@@ -329,6 +329,105 @@
    "status": "agrees"
   },
   {
+   "rule": "CS-PY-TAINT-PATH",
+   "cwe": "CWE-22",
+   "rule_names": "A01:2025 Broken Access Control",
+   "owasp_lists_cwe_under": [
+    "A01:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-XSS",
+   "cwe": "CWE-79",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-LDAP",
+   "cwe": "CWE-90",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-XPATH",
+   "cwe": "CWE-643",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-REDIRECT",
+   "cwe": "CWE-601",
+   "rule_names": "A01:2025 Broken Access Control",
+   "owasp_lists_cwe_under": [
+    "A01:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-TRUST",
+   "cwe": "CWE-501",
+   "rule_names": "A06:2025 Insecure Design",
+   "owasp_lists_cwe_under": [
+    "A06:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-SQL",
+   "cwe": "CWE-89",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-CMD",
+   "cwe": "CWE-78",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-CODE",
+   "cwe": "CWE-94",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-DESER",
+   "cwe": "CWE-502",
+   "rule_names": "A08:2025 Software or Data Integrity Failures",
+   "owasp_lists_cwe_under": [
+    "A08:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TAINT-XXE",
+   "cwe": "CWE-611",
+   "rule_names": "A02:2025 Security Misconfiguration",
+   "owasp_lists_cwe_under": [
+    "A02:2025"
+   ],
+   "status": "agrees"
+  },
+  {
    "rule": "CS-GUARD-INJECT",
    "cwe": "CWE-1427",
    "rule_names": "LLM01:2025 Prompt Injection",
@@ -337,8 +436,8 @@
   }
  ],
  "claims": {
-  "rules_checked": 37,
-  "agree": 35,
+  "rules_checked": 48,
+  "agree": 46,
   "disagree": 0,
   "cwe_not_listed": 2
  }

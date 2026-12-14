@@ -1,0 +1,332 @@
+{
+ "label": "dev-prompt2",
+ "utc": "2026-12-14T22:10:09Z",
+ "code_commit": "101a83e+uncommitted",
+ "kind": "script-output",
+ "what_is_scored": "the model's verdicts are model output; the counts below compare them with the benchmark answer key and are script output",
+ "benchmark": {
+  "name": "OWASP Benchmark for Python",
+  "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba"
+ },
+ "split": "development",
+ "backend": "ollama",
+ "model": "qwen2.5-coder:1.5b",
+ "prompt_version": "triage-2",
+ "sample": {
+  "limit": 24,
+  "seed": 20261214,
+  "judged": 24
+ },
+ "population": {
+  "alarms": 138,
+  "real": 118,
+  "false_alarms": 20
+ },
+ "alarms_on_other_weaknesses_left_out": 0,
+ "model_tally": {
+  "false_alarms": 12,
+  "false_alarms_spotted": 0,
+  "real": 12,
+  "real_wrongly_dismissed": 0,
+  "called_real": 24,
+  "called_false_alarm": 0,
+  "unsure": 0,
+  "unread": 0,
+  "agrees_with_key": 12
+ },
+ "data_flow_tally": {
+  "false_alarms": 12,
+  "false_alarms_spotted": 12,
+  "real": 12,
+  "real_wrongly_dismissed": 0,
+  "called_real": 12,
+  "called_false_alarm": 12,
+  "unsure": 0,
+  "unread": 0,
+  "agrees_with_key": 24
+ },
+ "seconds": 488.9,
+ "new_model_calls": 24,
+ "alarms": [
+  {
+   "case": "BenchmarkTest00029",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 56,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "5e87af174f0903a299dec3b6b4b0c47fb2173ec794a35865bea2765c37e70d7e"
+  },
+  {
+   "case": "BenchmarkTest00054",
+   "category": "hash",
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "line": 64,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "59cb0597c7b34fdfb5c174c99d0947043d8c32743ddad46bf420c1d7f718c64d"
+  },
+  {
+   "case": "BenchmarkTest00114",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 47,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "d35242bdbb7b659e4db7c1ddbfabfd19aa88d753ccc08102b4f63aecdc6bbc0f"
+  },
+  {
+   "case": "BenchmarkTest00158",
+   "category": "codeinj",
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "line": 56,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "7f9ae0d5b664ebffdda1bb7f511663ed72bb7ed983c4d7e59e51369f57450b52"
+  },
+  {
+   "case": "BenchmarkTest00328",
+   "category": "hash",
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "line": 55,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "82d1fea71ce7d15e1fe35afe699d28d0ef6bde927e73e6b984a9226b2b8bad8e"
+  },
+  {
+   "case": "BenchmarkTest00350",
+   "category": "cmdi",
+   "rule": "CS-PY-CMDI",
+   "cwe": "CWE-78",
+   "line": 58,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "c1495615ed69b17cb579f00a10360f7875841c69a39dda6eb4b5da0aa391a144"
+  },
+  {
+   "case": "BenchmarkTest00382",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 48,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "f7c6a9e6325b36c2a00a08fb645603fea61b0c49e03899f5b9250bff485c9b45"
+  },
+  {
+   "case": "BenchmarkTest00383",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 45,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "4655d1e21c3bfe689a4eca70260617740221e0b0e73b893795aec92ba1752399"
+  },
+  {
+   "case": "BenchmarkTest00384",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 47,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "ccebb5b5243164a2803b29d514583beb39045f4cf0381438237c781d7c58de80"
+  },
+  {
+   "case": "BenchmarkTest00504",
+   "category": "codeinj",
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "line": 48,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "f192bd774db9059643a4665c872cc06aba6d8867294e810b20d139c256dee7b6"
+  },
+  {
+   "case": "BenchmarkTest00512",
+   "category": "cmdi",
+   "rule": "CS-PY-CMDI",
+   "cwe": "CWE-78",
+   "line": 56,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "b5fcc9272fc3805b0ff9a2aa477ad59ff9103561b12f8169bd23dc93f55c0c23"
+  },
+  {
+   "case": "BenchmarkTest00513",
+   "category": "deserialization",
+   "rule": "CS-PY-YAML",
+   "cwe": "CWE-502",
+   "line": 45,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "392891b92cc5b47c8e9354a4a6fc35f06cca6139f198088b0bb67e9776bafc24"
+  },
+  {
+   "case": "BenchmarkTest00600",
+   "category": "codeinj",
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "line": 52,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "6849bec841f1ab91959e91dfe762a9ab13dcd48daacb454b26917fbee74d1a27"
+  },
+  {
+   "case": "BenchmarkTest00627",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 57,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "3eb03bd934c86e7b7bc057bb469436b123777c960e1093641cf40edc7585317a"
+  },
+  {
+   "case": "BenchmarkTest00643",
+   "category": "hash",
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "line": 65,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "f59709297e3516ae3dacdcd240d1190d85b26acad7167bf1e07c4bb7118b1d36"
+  },
+  {
+   "case": "BenchmarkTest00892",
+   "category": "codeinj",
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "line": 52,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "b72a4d6f951a703e746267aa949d6008a97b482900c5f9d6d78cc111312b7fcd"
+  },
+  {
+   "case": "BenchmarkTest00893",
+   "category": "codeinj",
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "line": 55,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "cd7830bf792656e041dcaea3469e593700581fc73889860cc49f656b4e049113"
+  },
+  {
+   "case": "BenchmarkTest00900",
+   "category": "cmdi",
+   "rule": "CS-PY-CMDI",
+   "cwe": "CWE-78",
+   "line": 59,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "c9b32c0e50b204f3561ca0f15666bbbc7d7899bc035a3ae52a5c952487340607"
+  },
+  {
+   "case": "BenchmarkTest01096",
+   "category": "deserialization",
+   "rule": "CS-PY-PICKLE",
+   "cwe": "CWE-502",
+   "line": 47,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "628ec28018fe462f812c1bb0c1d73a9eb67234a8748b4530076e3e04c3bfc519"
+  },
+  {
+   "case": "BenchmarkTest01099",
+   "category": "deserialization",
+   "rule": "CS-PY-YAML",
+   "cwe": "CWE-502",
+   "line": 47,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "89657cb480bcf2c9e038cc3fd6ecf7da7526a883575a64467550030cb410e59d"
+  },
+  {
+   "case": "BenchmarkTest01146",
+   "category": "hash",
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "line": 56,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "d161e78e76bad53096280d8f31bad72162bb9b7204bac9495684168645b4c324"
+  },
+  {
+   "case": "BenchmarkTest01173",
+   "category": "cmdi",
+   "rule": "CS-PY-CMDI",
+   "cwe": "CWE-78",
+   "line": 51,
+   "label": "false_alarm",
+   "data_flow": "false_alarm",
+   "model": "real",
+   "prompt_sha256": "57ccab0e474a8d0e82b606542ee7509fdeaae3bde6711b12d337193a42f40303"
+  },
+  {
+   "case": "BenchmarkTest01176",
+   "category": "weakrand",
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "line": 48,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "9491ff3fb96fb40c93cb678f5fb22a655e9332d5a2c3c357a1137fd08e90a074"
+  },
+  {
+   "case": "BenchmarkTest01177",
+   "category": "securecookie",
+   "rule": "CS-PY-COOKIE",
+   "cwe": "CWE-614",
+   "line": 62,
+   "label": "real",
+   "data_flow": "real",
+   "model": "real",
+   "prompt_sha256": "583016d5e92f16a562fdbdc703d5bb2316cdf1c07e26a6c05864157e605ca229"
+  }
+ ],
+ "claims": {
+  "alarms": 24,
+  "real": 12,
+  "false_alarms": 12,
+  "model_false_alarms_spotted": 0,
+  "model_real_wrongly_dismissed": 0,
+  "model_called_real": 24,
+  "model_called_false_alarm": 0,
+  "model_unsure": 0,
+  "model_unread": 0,
+  "model_agrees": 12,
+  "flow_false_alarms_spotted": 12,
+  "flow_real_wrongly_dismissed": 0,
+  "flow_agrees": 24
+ },
+ "note": "development half, seeded sample of 24, used to choose the prompt; a longer step-by-step prompt that was tried and dropped: same result, about twice as slow"
+}

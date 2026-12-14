@@ -44,24 +44,25 @@
      produced it. It cannot be re-derived, so it cannot be audited.</p></div>
      <div><h4>No way to compare</h4><p>Vendors quote false-positive reductions measured on their own data.
      A buyer has no controlled way to test the claim on their own code.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">The product</span><span class="num">3 / 13</span></header><h3>One tool, four parts, at different levels of proof</h3><div class="sbody"><table><tr><th>Part</th><th>What it does</th><th>State</th></tr>
-     <tr><td><b>Rule engine</b></td><td>36 offline rules in 6 languages. Each finding carries a CWE, an OWASP Top 10:2025 category, a fix and a citation</td><td>Measured (Python)</td></tr>
-     <tr><td><b>Validation harness</b></td><td>Scores the scanner on a labelled benchmark with two baselines, checks labels, runs break attempts, and stops if a number cannot be traced</td><td>Tested</td></tr>
-     <tr><td><b>Fix agent</b></td><td>Proposes a patch, checks it, applies it only after a person approves the exact change</td><td>Tested on 14 small cases</td></tr>
-     <tr><td><b>AI pipeline</b></td><td>Three agents with a knowledge base, record-once model access and replayable receipts</td><td>Built, not measured</td></tr></table>
-     <p class="note">Open source under Apache-2.0. No API key is used anywhere.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+<section class="slide"><header><span class="kicker">The product</span><span class="num">3 / 13</span></header><h3>One tool, six parts, at different levels of proof</h3><div class="sbody"><table style="font-size:.84em;line-height:1.25"><tr><th>Part</th><th>What it does</th><th>State</th></tr>
+     <tr><td><b>Line rules</b></td><td>36 offline rules in 6 languages; each finding has a CWE, an OWASP category and a fix</td><td>Measured (Python)</td></tr>
+     <tr><td><b>Data-flow check</b></td><td>Follows web-request data to the call where it does harm; rules out alarms on fixed values</td><td>Measured (Flask)</td></tr>
+     <tr><td><b>Second opinion</b></td><td>A local open-weights model's opinion on each finding. No key, no account</td><td>Measured, one model</td></tr>
+     <tr><td><b>Validation harness</b></td><td>Scores the scanner on a labelled benchmark with two baselines; stops if a number cannot be traced</td><td>Tested</td></tr>
+     <tr><td><b>Fix agent</b></td><td>Proposes a patch, checks it, applies it only after a person approves</td><td>Tested on 14 cases</td></tr>
+     <tr><td><b>AI pipeline</b></td><td>Three agents with a knowledge base and replayable receipts</td><td>Built, not measured</td></tr></table></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">How verification works</span><span class="num">4 / 13</span></header><h3>Four checks, no model calls</h3><div class="sbody"><div class="cols four"><div><h4>1 · Chain</h4><p>Has any statement been altered, removed or reordered?</p></div>
      <div><h4>2 · Records</h4><p>Does every cited model response still hash to what was recorded?</p></div>
      <div><h4>3 · Replay</h4><p>Does re-running on the recordings give exactly the same findings?</p></div>
      <div><h4>4 · Evidence</h4><p>Does every finding point at lines that exist?</p></div></div>
      <p class="note">It proves a finding is the unedited, reproducible output of a named model and code version.
      The labelled evaluation then measures accuracy.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">Evidence</span><span class="num">5 / 13</span></header><h3>What was measured</h3><div class="sbody"><div class="cols"><div><h4>On a public benchmark</h4><p>Held-out half of the OWASP Benchmark for Python: <b>56.1%</b> of vulnerable
-     files caught, <b>5.2%</b> of safe files flagged. Before tuning: 18.6% and 3.8%.</p></div>
+<section class="slide"><header><span class="kicker">Evidence</span><span class="num">5 / 13</span></header><h3>What was measured</h3><div class="sbody"><div class="cols"><div><h4>On a public benchmark</h4><p>Held-out half of the OWASP Benchmark for Python: <b>100.0%</b> of vulnerable
+     files caught, <b>0.5%</b> of safe files flagged. Line rules alone: 56.1% and 5.2%. Before any tuning: 18.6% and 3.8%.</p></div>
      <div><h4>Against two baselines</h4><p>Bandit 42.5% and Semgrep 16.7% recall on the same files, with default rules.
-     Four CodeSentinel rules were tuned on the other half of this benchmark, so this is not a fair race.</p></div>
-     <div><h4>What it shows and does not</h4><p>The benchmark is synthetic. On real code the scanner has been run but not scored.
-     Six categories that need data-flow analysis are not detected. The AI pipeline was not run.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+     CodeSentinel was built on the other half of this benchmark, so this is not a fair race.</p></div>
+     <div><h4>What it shows and does not</h4><p>The benchmark is written from templates, and a score this high mostly shows the scanner fits them.
+     On one real application the first version dismissed a real flaw; the rule was replaced. Real code has been run but not scored.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">Market size</span><span class="num">6 / 13</span></header><h3>A multi-billion dollar market growing at double-digit rates</h3><div class="sbody"><table><tr><th>Scope</th><th>2025</th><th>Forecast</th><th>Growth a year</th></tr>
      <tr><td>Application security, broad<sup>1</sup></td><td>$12.19B</td><td>$23.45B by 2031</td><td>11.5%</td></tr>
      <tr><td>Application security, broad<sup>3</sup></td><td>$11.9B</td><td>$37.6B by 2034</td><td>13.21%</td></tr>

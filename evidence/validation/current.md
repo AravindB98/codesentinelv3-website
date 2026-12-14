@@ -1,6 +1,6 @@
 # Validation report: current
 
-Run 2026-12-14T21:05:26Z at code commit `ce37784+uncommitted`. Benchmark: OWASP Benchmark for Python 0.1, commit `f1291485808b`, 1230 cases. Every number below is counted by `scripts/validate.py` from tool output and the benchmark's answer key.
+Run 2026-12-14T23:27:36Z at code commit `50e298e+uncommitted`. Benchmark: OWASP Benchmark for Python 0.1, commit `f1291485808b`, 1230 cases. Every number below is counted by `scripts/validate.py` from tool output and the benchmark's answer key.
 
 ## Gates
 
@@ -11,7 +11,7 @@ Run 2026-12-14T21:05:26Z at code commit `ce37784+uncommitted`. Benchmark: OWASP 
 
 ## Tools
 
-- codesentinel: python_rules=15, rules_sha256=d73aae890dd7120db801a3e5acf4635e04f9774b5c7ba7dbf9bacddc058f6921
+- codesentinel: python_rules=15, rules_sha256=d73aae890dd7120db801a3e5acf4635e04f9774b5c7ba7dbf9bacddc058f6921, data_flow=True, data_flow_rules=11, dismissed_by_data_flow=39, taint_sha256=5f77573ee735036be5859f1e520e3b6c7b5e25e8fd5af7cf66aa5b70a7471e31
 - bandit: version=bandit 1.9.4, config=defaults, all severities, findings=533
 - semgrep: version=1.189.0, config=p/python, findings=184
 
@@ -28,43 +28,43 @@ Run 2026-12-14T21:05:26Z at code commit `ce37784+uncommitted`. Benchmark: OWASP 
 
 | Tool | Match | TP | FP | FN | TN | Recall | FPR | Precision | Recall minus FPR | Exact CWE among TP |
 |---|---|---|---|---|---|---|---|---|---|---|
-| codesentinel | family | 118 | 20 | 113 | 339 | 0.5108 | 0.0557 | 0.8551 | 0.4551 | 1.0 |
-| codesentinel | strict | 118 | 20 | 113 | 339 | 0.5108 | 0.0557 | 0.8551 | 0.4551 | 1.0 |
+| codesentinel | family | 231 | 1 | 0 | 358 | 1.0 | 0.0028 | 0.9957 | 0.9972 | 1.0 |
+| codesentinel | strict | 231 | 1 | 0 | 358 | 1.0 | 0.0028 | 0.9957 | 0.9972 | 1.0 |
 | bandit | family | 85 | 10 | 146 | 349 | 0.368 | 0.0279 | 0.8947 | 0.3401 | 0.5882 |
 | bandit | strict | 50 | 10 | 181 | 349 | 0.2165 | 0.0279 | 0.8333 | 0.1886 | 1.0 |
 | semgrep | family | 35 | 8 | 196 | 351 | 0.1515 | 0.0223 | 0.814 | 0.1292 | 0.2286 |
 | semgrep | strict | 8 | 8 | 223 | 351 | 0.0346 | 0.0223 | 0.5 | 0.0123 | 1.0 |
 
-CodeSentinel vs bandit: disagree on 59 cases; CodeSentinel right on 41, bandit right on 18.
+CodeSentinel vs bandit: disagree on 157 cases; CodeSentinel right on 156, bandit right on 1.
 
-CodeSentinel vs semgrep: disagree on 101 cases; CodeSentinel right on 86, semgrep right on 15.
+CodeSentinel vs semgrep: disagree on 205 cases; CodeSentinel right on 204, semgrep right on 1.
 
 ## held_out: 640 cases (221 vulnerable, 419 safe)
 
 | Tool | Match | TP | FP | FN | TN | Recall | FPR | Precision | Recall minus FPR | Exact CWE among TP |
 |---|---|---|---|---|---|---|---|---|---|---|
-| codesentinel | family | 124 | 22 | 97 | 397 | 0.5611 | 0.0525 | 0.8493 | 0.5086 | 1.0 |
-| codesentinel | strict | 124 | 22 | 97 | 397 | 0.5611 | 0.0525 | 0.8493 | 0.5086 | 1.0 |
+| codesentinel | family | 221 | 2 | 0 | 417 | 1.0 | 0.0048 | 0.991 | 0.9952 | 1.0 |
+| codesentinel | strict | 221 | 2 | 0 | 417 | 1.0 | 0.0048 | 0.991 | 0.9952 | 1.0 |
 | bandit | family | 94 | 15 | 127 | 404 | 0.4253 | 0.0358 | 0.8624 | 0.3895 | 0.617 |
 | bandit | strict | 58 | 15 | 163 | 404 | 0.2624 | 0.0358 | 0.7945 | 0.2266 | 1.0 |
 | semgrep | family | 37 | 7 | 184 | 412 | 0.1674 | 0.0167 | 0.8409 | 0.1507 | 0.2703 |
 | semgrep | strict | 10 | 7 | 211 | 412 | 0.0452 | 0.0167 | 0.5882 | 0.0285 | 1.0 |
 
-CodeSentinel vs bandit: disagree on 55 cases; CodeSentinel right on 39, bandit right on 16.
+CodeSentinel vs bandit: disagree on 144 cases; CodeSentinel right on 142, bandit right on 2.
 
-CodeSentinel vs semgrep: disagree on 104 cases; CodeSentinel right on 88, semgrep right on 16.
+CodeSentinel vs semgrep: disagree on 193 cases; CodeSentinel right on 191, semgrep right on 2.
 
 ## all: 1230 cases (452 vulnerable, 778 safe)
 
 | Tool | Match | TP | FP | FN | TN | Recall | FPR | Precision | Recall minus FPR | Exact CWE among TP |
 |---|---|---|---|---|---|---|---|---|---|---|
-| codesentinel | family | 242 | 42 | 210 | 736 | 0.5354 | 0.054 | 0.8521 | 0.4814 | 1.0 |
-| codesentinel | strict | 242 | 42 | 210 | 736 | 0.5354 | 0.054 | 0.8521 | 0.4814 | 1.0 |
+| codesentinel | family | 452 | 3 | 0 | 775 | 1.0 | 0.0039 | 0.9934 | 0.9961 | 1.0 |
+| codesentinel | strict | 452 | 3 | 0 | 775 | 1.0 | 0.0039 | 0.9934 | 0.9961 | 1.0 |
 | bandit | family | 179 | 25 | 273 | 753 | 0.396 | 0.0321 | 0.8775 | 0.3639 | 0.6034 |
 | bandit | strict | 108 | 25 | 344 | 753 | 0.2389 | 0.0321 | 0.812 | 0.2068 | 1.0 |
 | semgrep | family | 72 | 15 | 380 | 763 | 0.1593 | 0.0193 | 0.8276 | 0.14 | 0.25 |
 | semgrep | strict | 18 | 15 | 434 | 763 | 0.0398 | 0.0193 | 0.5455 | 0.0205 | 1.0 |
 
-CodeSentinel vs bandit: disagree on 114 cases; CodeSentinel right on 80, bandit right on 34.
+CodeSentinel vs bandit: disagree on 301 cases; CodeSentinel right on 298, bandit right on 3.
 
-CodeSentinel vs semgrep: disagree on 205 cases; CodeSentinel right on 174, semgrep right on 31.
+CodeSentinel vs semgrep: disagree on 398 cases; CodeSentinel right on 395, semgrep right on 3.
