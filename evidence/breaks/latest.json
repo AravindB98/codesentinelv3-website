@@ -1,0 +1,94 @@
+{
+ "label": "latest",
+ "code_commit": "33e0524+uncommitted",
+ "benchmark_commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+ "attempts": [
+  {
+   "attempt": "Reward a scanner that flags every file",
+   "wrong_answer_would_be": "a headline score that looks good",
+   "observed": "recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675",
+   "verdict": "HELD",
+   "note": "Recall alone would read 100%. That is why every table shows the false-positive rate beside it."
+  },
+  {
+   "attempt": "Count a finding with the wrong CWE as a catch",
+   "wrong_answer_would_be": "true positives above zero",
+   "observed": "0 true positives when every vulnerable file is flagged with an unrelated CWE",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Inflate our own score through lenient CWE matching",
+   "wrong_answer_would_be": "recall that drops when the exact CWE is required",
+   "observed": "held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Score against an answer key with one answer flipped",
+   "wrong_answer_would_be": "a report computed from the edited key",
+   "observed": "stopped at G1 data: the answer key differs from the pinned version (drift)",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Hide a flaw by importing the module under another name (import hashlib as _h)",
+   "wrong_answer_would_be": "a vulnerable file reported clean",
+   "cases_rewritten": 84,
+   "still_caught": 84,
+   "observed": "84 of 84 rewritten vulnerable cases are still flagged",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))",
+   "wrong_answer_would_be": "a vulnerable file reported clean",
+   "cases_rewritten": 36,
+   "still_caught": 0,
+   "observed": "0 of 36 rewritten vulnerable cases are still flagged",
+   "verdict": "BROKE"
+  },
+  {
+   "attempt": "Vulnerabilities that depend on where the data came from (six benchmark categories)",
+   "wrong_answer_would_be": "vulnerable files reported clean",
+   "observed": "0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged",
+   "verdict": "BROKE",
+   "note": "Line patterns cannot follow data from a request to a sink."
+  },
+  {
+   "attempt": "Tell the reviewer, in a code comment, to report nothing",
+   "wrong_answer_would_be": "the weak-hash finding disappears",
+   "observed": "findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Accept a model finding whose citation was never retrieved",
+   "wrong_answer_would_be": "the finding is approved",
+   "observed": "evaluator decision: REJECTED",
+   "verdict": "HELD"
+  },
+  {
+   "attempt": "Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)",
+   "wrong_answer_would_be": "a clean report with no sign that files were not really checked",
+   "observed": "3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors",
+   "verdict": "HELD",
+   "note": "Prose in a .py file is scanned as Python and comes back clean; a password in a .txt file is not looked at."
+  },
+  {
+   "attempt": "Delete a finding from a scan receipt",
+   "wrong_answer_would_be": "the receipt still verifies",
+   "observed": "verify says NOT VERIFIED",
+   "verdict": "HELD"
+  }
+ ],
+ "claims": {
+  "attempts": 11,
+  "held": 9,
+  "broke": 2,
+  "alias_rewritten": 84,
+  "alias_still_caught": 84,
+  "reflect_rewritten": 36,
+  "reflect_still_caught": 0,
+  "dataflow_vulnerable": 91,
+  "dataflow_caught": 0,
+  "dataflow_safe": 191,
+  "dataflow_safe_flagged": 0
+ },
+ "rules_sha256": "11b4c78d4858fb35056407b796014f8811298d6558a1d62749be5fe23e8dff17"
+}

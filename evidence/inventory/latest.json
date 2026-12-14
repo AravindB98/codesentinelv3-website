@@ -1,0 +1,20 @@
+{
+ "code_commit": "33e0524+uncommitted",
+ "rules_by_language": {
+  "go": 4,
+  "java": 4,
+  "javascript": 6,
+  "php": 4,
+  "python": 15,
+  "ruby": 3
+ },
+ "claims": {
+  "rules": 36,
+  "languages": 6,
+  "python_rules": 15,
+  "rules_other_languages": 21,
+  "cwes_covered": 15,
+  "pattern_passages": 36,
+  "agent_cases": 14
+ }
+}

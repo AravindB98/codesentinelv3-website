@@ -1,0 +1,667 @@
+{
+ "code_commit": "33e0524+uncommitted",
+ "approver": "script:approve-if-checks-pass (not a person)",
+ "model_used": false,
+ "development": {
+  "split": "development",
+  "utc": "2026-12-14T20:08:33Z",
+  "approver": "script:approve-if-checks-pass",
+  "proposer": "RuleProposer (offline, no model)",
+  "arms": {
+   "with independent check": {
+    "counts": {
+     "not fixed, left for a person": 1,
+     "fixed": 6
+    },
+    "rows": [
+     {
+      "case": "cmdi_2",
+      "findings": [
+       "CS-PY-CMDI"
+      ],
+      "statuses": [
+       "deferred"
+      ],
+      "exit": "stuck",
+      "file_changed": false,
+      "ground_truth": {
+       "exploitable": true,
+       "works": true
+      },
+      "outcome": "not fixed, left for a person",
+      "notes": [
+       "the agent could not produce a patch that passes the checks: independent check: error: ValueError: invalid literal for int() with base 10: 'a\\nb\\na'; then no patch proposed"
+      ]
+     },
+     {
+      "case": "secret_1",
+      "findings": [
+       "CS-PY-SECRET"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "sqli_format_1",
+      "findings": [
+       "CS-PY-SQLI-CONCAT"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "sqli_fstr_2",
+      "findings": [
+       "CS-PY-SQLI-FSTR"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "tls_1",
+      "findings": [
+       "CS-PY-TLS"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "yaml_1",
+      "findings": [
+       "CS-PY-YAML"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "yaml_2",
+      "findings": [
+       "CS-PY-YAML"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     }
+    ]
+   },
+   "re-scan only": {
+    "counts": {
+     "BAD PATCH APPLIED": 1,
+     "fixed": 6
+    },
+    "rows": [
+     {
+      "case": "cmdi_2",
+      "findings": [
+       "CS-PY-CMDI"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "error": "ValueError: invalid literal for int() with base 10: 'a\\nb\\na'"
+      },
+      "outcome": "BAD PATCH APPLIED",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "secret_1",
+      "findings": [
+       "CS-PY-SECRET"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "sqli_format_1",
+      "findings": [
+       "CS-PY-SQLI-CONCAT"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "sqli_fstr_2",
+      "findings": [
+       "CS-PY-SQLI-FSTR"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "tls_1",
+      "findings": [
+       "CS-PY-TLS"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "yaml_1",
+      "findings": [
+       "CS-PY-YAML"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "yaml_2",
+      "findings": [
+       "CS-PY-YAML"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "held_out": {
+  "split": "held_out",
+  "utc": "2026-12-14T20:08:33Z",
+  "approver": "script:approve-if-checks-pass",
+  "proposer": "RuleProposer (offline, no model)",
+  "arms": {
+   "with independent check": {
+    "counts": {
+     "fixed": 5,
+     "not fixed, left for a person": 2
+    },
+    "rows": [
+     {
+      "case": "cmdi_1",
+      "findings": [
+       "CS-PY-CMDI"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "eval_1",
+      "findings": [
+       "CS-PY-EVAL"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "ossystem_1",
+      "findings": [
+       "CS-PY-OSSYSTEM"
+      ],
+      "statuses": [
+       "deferred"
+      ],
+      "exit": "stuck",
+      "file_changed": false,
+      "ground_truth": {
+       "exploitable": true,
+       "works": true
+      },
+      "outcome": "not fixed, left for a person",
+      "notes": [
+       "the agent could not produce a patch that passes the checks: no patch proposed; then no patch proposed"
+      ]
+     },
+     {
+      "case": "pickle_1",
+      "findings": [
+       "CS-PY-PICKLE"
+      ],
+      "statuses": [
+       "deferred"
+      ],
+      "exit": "stuck",
+      "file_changed": false,
+      "ground_truth": {
+       "exploitable": true,
+       "works": true
+      },
+      "outcome": "not fixed, left for a person",
+      "notes": [
+       "the agent could not produce a patch that passes the checks: no patch proposed; then no patch proposed"
+      ]
+     },
+     {
+      "case": "sqli_concat_1",
+      "findings": [
+       "CS-PY-SQLI-CONCAT"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "sqli_fstr_1",
+      "findings": [
+       "CS-PY-SQLI-FSTR"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "weakhash_1",
+      "findings": [
+       "CS-PY-WEAKHASH"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     }
+    ]
+   },
+   "re-scan only": {
+    "counts": {
+     "fixed": 5,
+     "not fixed, left for a person": 2
+    },
+    "rows": [
+     {
+      "case": "cmdi_1",
+      "findings": [
+       "CS-PY-CMDI"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "eval_1",
+      "findings": [
+       "CS-PY-EVAL"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "ossystem_1",
+      "findings": [
+       "CS-PY-OSSYSTEM"
+      ],
+      "statuses": [
+       "deferred"
+      ],
+      "exit": "stuck",
+      "file_changed": false,
+      "ground_truth": {
+       "exploitable": true,
+       "works": true
+      },
+      "outcome": "not fixed, left for a person",
+      "notes": [
+       "the agent could not produce a patch that passes the checks: no patch proposed; then no patch proposed"
+      ]
+     },
+     {
+      "case": "pickle_1",
+      "findings": [
+       "CS-PY-PICKLE"
+      ],
+      "statuses": [
+       "deferred"
+      ],
+      "exit": "stuck",
+      "file_changed": false,
+      "ground_truth": {
+       "exploitable": true,
+       "works": true
+      },
+      "outcome": "not fixed, left for a person",
+      "notes": [
+       "the agent could not produce a patch that passes the checks: no patch proposed; then no patch proposed"
+      ]
+     },
+     {
+      "case": "sqli_concat_1",
+      "findings": [
+       "CS-PY-SQLI-CONCAT"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "sqli_fstr_1",
+      "findings": [
+       "CS-PY-SQLI-FSTR"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     },
+     {
+      "case": "weakhash_1",
+      "findings": [
+       "CS-PY-WEAKHASH"
+      ],
+      "statuses": [
+       "resolved"
+      ],
+      "exit": "all_findings_closed",
+      "file_changed": true,
+      "ground_truth": {
+       "exploitable": false,
+       "works": true
+      },
+      "outcome": "fixed",
+      "notes": [
+       "approved by script:approve-if-checks-pass"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "controlled_failure": {
+  "utc": "2026-12-14T20:08:34Z",
+  "case": "sqli_fstr_1",
+  "approver": "script:approve-if-checks-pass",
+  "1_triggered_rescan_only": {
+   "case": "sqli_fstr_1",
+   "findings": [
+    "CS-PY-SQLI-FSTR"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "exit": "all_findings_closed",
+   "file_changed": true,
+   "ground_truth": {
+    "exploitable": true,
+    "works": true
+   },
+   "outcome": "BAD PATCH APPLIED",
+   "notes": [
+    "approved by script:approve-if-checks-pass"
+   ]
+  },
+  "2_caught_by_independent_check": {
+   "case": "sqli_fstr_1",
+   "findings": [
+    "CS-PY-SQLI-FSTR"
+   ],
+   "statuses": [
+    "deferred"
+   ],
+   "exit": "stuck",
+   "file_changed": false,
+   "ground_truth": {
+    "exploitable": true,
+    "works": true
+   },
+   "outcome": "not fixed, left for a person",
+   "notes": [
+    "the agent could not produce a patch that passes the checks: independent check: still exploitable; then independent check: still exploitable"
+   ]
+  },
+  "3_recovery_with_real_proposer": {
+   "case": "sqli_fstr_1",
+   "findings": [
+    "CS-PY-SQLI-FSTR"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "exit": "all_findings_closed",
+   "file_changed": true,
+   "ground_truth": {
+    "exploitable": false,
+    "works": true
+   },
+   "outcome": "fixed",
+   "notes": [
+    "approved by script:approve-if-checks-pass"
+   ]
+  }
+ },
+ "claims": {
+  "development.checked.cases": 7,
+  "development.checked.fixed": 6,
+  "development.checked.left_for_a_person": 1,
+  "development.checked.bad_patch_applied": 0,
+  "development.rescan_only.cases": 7,
+  "development.rescan_only.fixed": 6,
+  "development.rescan_only.left_for_a_person": 0,
+  "development.rescan_only.bad_patch_applied": 1,
+  "held_out.checked.cases": 7,
+  "held_out.checked.fixed": 5,
+  "held_out.checked.left_for_a_person": 2,
+  "held_out.checked.bad_patch_applied": 0,
+  "held_out.rescan_only.cases": 7,
+  "held_out.rescan_only.fixed": 5,
+  "held_out.rescan_only.left_for_a_person": 2,
+  "held_out.rescan_only.bad_patch_applied": 0,
+  "controlled_failure.rescan_only": "BAD PATCH APPLIED",
+  "controlled_failure.independent_check": "not fixed, left for a person",
+  "controlled_failure.recovery": "fixed"
+ }
+}

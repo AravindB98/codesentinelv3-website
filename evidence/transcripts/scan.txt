@@ -1,0 +1,36 @@
+$ codesentinel scan examples/demo
+CodeSentinel 3.3.0 (community edition) — target: examples/demo
+
+CRITICAL CWE-89     app.py:16
+  SQL Injection: CWE-89 (A05:2025 Injection)
+  > cur.execute(f"SELECT name FROM users WHERE id = {uid}")        # SQL built from request input
+  fix: Use parameterized queries with placeholders instead of f-strings. Example: cursor.execute("SELECT * FROM users WHERE id = ?", (uid,)).
+  provenance: patterns.md::PY-01 | rule confidence 0.94 (set by the rule's author, not measured)
+
+CRITICAL CWE-502    app.py:31
+  Insecure Deserialization: CWE-502 (A08:2025 Software or Data Integrity Failures)
+  > return str(pickle.loads(request.data))                                 # untrusted deserialisation
+  fix: Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.
+  provenance: patterns.md::PY-02 | rule confidence 0.96 (set by the rule's author, not measured)
+
+MEDIUM   CWE-328    app.py:22
+  Weak Cryptography: CWE-328 (A04:2025 Cryptographic Failures)
+  > digest = hashlib.md5(request.form["password"].encode()).hexdigest()   # weak hash for a password
+  fix: Use sha256+ for integrity; bcrypt/argon2 (passlib) for passwords.
+  provenance: patterns.md::PY-08 | rule confidence 0.75 (set by the rule's author, not measured)
+
+MEDIUM   CWE-330    app.py:23
+  Weak Randomness: CWE-330 (A04:2025 Cryptographic Failures)
+  > token = str(random.random())                                           # predictable session token
+  fix: Use the secrets module or random.SystemRandom() for tokens, session ids and anything an attacker must not guess.
+  provenance: patterns.md::PY-10 | rule confidence 0.60 (set by the rule's author, not measured)
+
+MEDIUM   CWE-614    app.py:25
+  Security Misconfiguration: CWE-614 (A02:2025 Security Misconfiguration)
+  > resp.set_cookie("session", token, secure=False)                        # cookie sent over plain HTTP
+  fix: Set secure=True (and httponly=True) on cookies so they are never sent over plain HTTP.
+  provenance: patterns.md::PY-11 | rule confidence 0.80 (set by the rule's author, not measured)
+
+Summary: 5 finding(s) [crit 2 · high 0 · med 3 · low 0 · info 0] across 1 file(s); 1 not checked; 0 suppressed; 0 error(s).
+Engine: offline rules (no model). A clean result means no rule matched, not that the code is safe.
+[exit 1]

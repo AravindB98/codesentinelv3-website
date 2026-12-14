@@ -1,0 +1,4 @@
+$ python scripts/model_review.py --limit 5
+STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one
+Next: export CODESENTINEL_MODEL_BACKEND=claude-cli (signed in with `claude`), or ollama
+[exit 2]

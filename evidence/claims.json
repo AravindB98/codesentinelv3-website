@@ -1,0 +1,2738 @@
+[
+ {
+  "id": "baseline.held_out.codesentinel.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tp",
+  "value": 41,
+  "label": "codesentinel tp on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fp",
+  "value": 16,
+  "label": "codesentinel fp on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fn",
+  "value": 180,
+  "label": "codesentinel fn on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tn",
+  "value": 403,
+  "label": "codesentinel tn on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.youden",
+  "value": 0.1473,
+  "label": "codesentinel youden on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.recall.value",
+  "value": 0.1855,
+  "label": "codesentinel recall on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0382,
+  "label": "codesentinel false_positive_rate on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.precision.value",
+  "value": 0.7193,
+  "label": "codesentinel precision on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.5366,
+  "label": "codesentinel exact_cwe_among_true_positives on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tp",
+  "value": 94,
+  "label": "bandit tp on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fp",
+  "value": 15,
+  "label": "bandit fp on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fn",
+  "value": 127,
+  "label": "bandit fn on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tn",
+  "value": 404,
+  "label": "bandit tn on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.youden",
+  "value": 0.3895,
+  "label": "bandit youden on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.recall.value",
+  "value": 0.4253,
+  "label": "bandit recall on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0358,
+  "label": "bandit false_positive_rate on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.precision.value",
+  "value": 0.8624,
+  "label": "bandit precision on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.617,
+  "label": "bandit exact_cwe_among_true_positives on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tp",
+  "value": 37,
+  "label": "semgrep tp on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fp",
+  "value": 7,
+  "label": "semgrep fp on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fn",
+  "value": 184,
+  "label": "semgrep fn on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tn",
+  "value": 412,
+  "label": "semgrep tn on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.youden",
+  "value": 0.1507,
+  "label": "semgrep youden on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.recall.value",
+  "value": 0.1674,
+  "label": "semgrep recall on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0167,
+  "label": "semgrep false_positive_rate on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.precision.value",
+  "value": 0.8409,
+  "label": "semgrep precision on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2703,
+  "label": "semgrep exact_cwe_among_true_positives on held_out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tp",
+  "value": 31,
+  "label": "codesentinel tp on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fp",
+  "value": 19,
+  "label": "codesentinel fp on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fn",
+  "value": 200,
+  "label": "codesentinel fn on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tn",
+  "value": 340,
+  "label": "codesentinel tn on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.youden",
+  "value": 0.0813,
+  "label": "codesentinel youden on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.recall.value",
+  "value": 0.1342,
+  "label": "codesentinel recall on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0529,
+  "label": "codesentinel false_positive_rate on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.precision.value",
+  "value": 0.62,
+  "label": "codesentinel precision on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.4194,
+  "label": "codesentinel exact_cwe_among_true_positives on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.tp",
+  "value": 85,
+  "label": "bandit tp on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.fp",
+  "value": 10,
+  "label": "bandit fp on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.fn",
+  "value": 146,
+  "label": "bandit fn on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.tn",
+  "value": 349,
+  "label": "bandit tn on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.youden",
+  "value": 0.3401,
+  "label": "bandit youden on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.recall.value",
+  "value": 0.368,
+  "label": "bandit recall on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0279,
+  "label": "bandit false_positive_rate on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.precision.value",
+  "value": 0.8947,
+  "label": "bandit precision on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.5882,
+  "label": "bandit exact_cwe_among_true_positives on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.tp",
+  "value": 35,
+  "label": "semgrep tp on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.fp",
+  "value": 8,
+  "label": "semgrep fp on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.fn",
+  "value": 196,
+  "label": "semgrep fn on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.tn",
+  "value": 351,
+  "label": "semgrep tn on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.youden",
+  "value": 0.1292,
+  "label": "semgrep youden on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.recall.value",
+  "value": 0.1515,
+  "label": "semgrep recall on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0223,
+  "label": "semgrep false_positive_rate on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.precision.value",
+  "value": 0.814,
+  "label": "semgrep precision on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.development.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.development.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2286,
+  "label": "semgrep exact_cwe_among_true_positives on development (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tp",
+  "value": 72,
+  "label": "codesentinel tp on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fp",
+  "value": 35,
+  "label": "codesentinel fp on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fn",
+  "value": 380,
+  "label": "codesentinel fn on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tn",
+  "value": 743,
+  "label": "codesentinel tn on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.youden",
+  "value": 0.1143,
+  "label": "codesentinel youden on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.recall.value",
+  "value": 0.1593,
+  "label": "codesentinel recall on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.045,
+  "label": "codesentinel false_positive_rate on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.precision.value",
+  "value": 0.6729,
+  "label": "codesentinel precision on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.4861,
+  "label": "codesentinel exact_cwe_among_true_positives on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.tp",
+  "value": 179,
+  "label": "bandit tp on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.fp",
+  "value": 25,
+  "label": "bandit fp on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.fn",
+  "value": 273,
+  "label": "bandit fn on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.tn",
+  "value": 753,
+  "label": "bandit tn on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.youden",
+  "value": 0.3639,
+  "label": "bandit youden on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.recall.value",
+  "value": 0.396,
+  "label": "bandit recall on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0321,
+  "label": "bandit false_positive_rate on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.precision.value",
+  "value": 0.8775,
+  "label": "bandit precision on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.6034,
+  "label": "bandit exact_cwe_among_true_positives on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.tp",
+  "value": 72,
+  "label": "semgrep tp on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.fp",
+  "value": 15,
+  "label": "semgrep fp on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.fn",
+  "value": 380,
+  "label": "semgrep fn on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.tn",
+  "value": 763,
+  "label": "semgrep tn on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.youden",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.youden",
+  "value": 0.14,
+  "label": "semgrep youden on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.recall",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.recall.value",
+  "value": 0.1593,
+  "label": "semgrep recall on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.false_positive_rate",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0193,
+  "label": "semgrep false_positive_rate on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.precision",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.precision.value",
+  "value": 0.8276,
+  "label": "semgrep precision on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.all.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.all.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.25,
+  "label": "semgrep exact_cwe_among_true_positives on all (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.exact.k",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.k",
+  "value": 22,
+  "label": "true positives naming the exact CWE",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.exact.n",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.n",
+  "value": 41,
+  "label": "true positives",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.cmdi.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tp",
+  "value": 5,
+  "label": "cmdi tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.cmdi.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fp",
+  "value": 3,
+  "label": "cmdi fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.cmdi.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fn",
+  "value": 1,
+  "label": "cmdi fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.cmdi.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tn",
+  "value": 0,
+  "label": "cmdi tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.codeinj.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tp",
+  "value": 5,
+  "label": "codeinj tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.codeinj.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fp",
+  "value": 7,
+  "label": "codeinj fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.codeinj.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fn",
+  "value": 5,
+  "label": "codeinj fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.codeinj.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tn",
+  "value": 10,
+  "label": "codeinj tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.deserialization.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tp",
+  "value": 12,
+  "label": "deserialization tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.deserialization.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fp",
+  "value": 6,
+  "label": "deserialization fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.deserialization.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fn",
+  "value": 0,
+  "label": "deserialization fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.deserialization.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tn",
+  "value": 16,
+  "label": "deserialization tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.hash.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tp",
+  "value": 19,
+  "label": "hash tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.hash.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fp",
+  "value": 0,
+  "label": "hash fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.hash.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fn",
+  "value": 17,
+  "label": "hash fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.hash.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tn",
+  "value": 41,
+  "label": "hash tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.ldapi.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tp",
+  "value": 0,
+  "label": "ldapi tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.ldapi.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fp",
+  "value": 0,
+  "label": "ldapi fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.ldapi.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fn",
+  "value": 8,
+  "label": "ldapi fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.ldapi.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tn",
+  "value": 7,
+  "label": "ldapi tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.pathtraver.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tp",
+  "value": 0,
+  "label": "pathtraver tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.pathtraver.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fp",
+  "value": 0,
+  "label": "pathtraver fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.pathtraver.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fn",
+  "value": 31,
+  "label": "pathtraver fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.pathtraver.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tn",
+  "value": 64,
+  "label": "pathtraver tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.redirect.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tp",
+  "value": 0,
+  "label": "redirect tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.redirect.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fp",
+  "value": 0,
+  "label": "redirect fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.redirect.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fn",
+  "value": 6,
+  "label": "redirect fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.redirect.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tn",
+  "value": 10,
+  "label": "redirect tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.securecookie.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tp",
+  "value": 0,
+  "label": "securecookie tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.securecookie.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fp",
+  "value": 0,
+  "label": "securecookie fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.securecookie.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fn",
+  "value": 13,
+  "label": "securecookie fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.securecookie.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tn",
+  "value": 8,
+  "label": "securecookie tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.sqli.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tp",
+  "value": 0,
+  "label": "sqli tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.sqli.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fp",
+  "value": 0,
+  "label": "sqli fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.sqli.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fn",
+  "value": 2,
+  "label": "sqli fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.sqli.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tn",
+  "value": 8,
+  "label": "sqli tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.trustbound.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tp",
+  "value": 0,
+  "label": "trustbound tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.trustbound.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fp",
+  "value": 0,
+  "label": "trustbound fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.trustbound.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fn",
+  "value": 8,
+  "label": "trustbound fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.trustbound.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tn",
+  "value": 10,
+  "label": "trustbound tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.weakrand.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tp",
+  "value": 0,
+  "label": "weakrand tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.weakrand.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fp",
+  "value": 0,
+  "label": "weakrand fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.weakrand.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fn",
+  "value": 48,
+  "label": "weakrand fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.weakrand.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tn",
+  "value": 115,
+  "label": "weakrand tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xpathi.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tp",
+  "value": 0,
+  "label": "xpathi tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xpathi.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fp",
+  "value": 0,
+  "label": "xpathi fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xpathi.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fn",
+  "value": 24,
+  "label": "xpathi fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xpathi.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tn",
+  "value": 73,
+  "label": "xpathi tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xss.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tp",
+  "value": 0,
+  "label": "xss tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xss.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fp",
+  "value": 0,
+  "label": "xss fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xss.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fn",
+  "value": 14,
+  "label": "xss fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xss.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tn",
+  "value": 27,
+  "label": "xss tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xxe.tp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tp",
+  "value": 0,
+  "label": "xxe tp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xxe.fp",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fp",
+  "value": 0,
+  "label": "xxe fp on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xxe.fn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fn",
+  "value": 3,
+  "label": "xxe fn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.cat.xxe.tn",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tn",
+  "value": 14,
+  "label": "xxe tn on held-out (baseline)",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.n_total",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.cases.total",
+  "value": 640,
+  "label": "held-out cases: total",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.n_vulnerable",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.cases.vulnerable",
+  "value": 221,
+  "label": "held-out cases: vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.held_out.n_safe",
+  "record": "reports/validation/baseline.json",
+  "path": "splits.held_out.cases.safe",
+  "value": 419,
+  "label": "held-out cases: safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.cases",
+  "record": "reports/validation/baseline.json",
+  "path": "benchmark.cases",
+  "value": 1230,
+  "label": "benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.vulnerable",
+  "record": "reports/validation/baseline.json",
+  "path": "benchmark.vulnerable",
+  "value": 452,
+  "label": "vulnerable benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "baseline.python_rules",
+  "record": "reports/validation/baseline.json",
+  "path": "tools_meta.codesentinel.python_rules",
+  "value": 11,
+  "label": "Python rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tp",
+  "value": 124,
+  "label": "codesentinel tp on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fp",
+  "value": 22,
+  "label": "codesentinel fp on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.fn",
+  "value": 97,
+  "label": "codesentinel fn on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.tn",
+  "value": 397,
+  "label": "codesentinel tn on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.youden",
+  "value": 0.5086,
+  "label": "codesentinel youden on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.recall.value",
+  "value": 0.5611,
+  "label": "codesentinel recall on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0525,
+  "label": "codesentinel false_positive_rate on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.precision.value",
+  "value": 0.8493,
+  "label": "codesentinel precision on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tp",
+  "value": 94,
+  "label": "bandit tp on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fp",
+  "value": 15,
+  "label": "bandit fp on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.fn",
+  "value": 127,
+  "label": "bandit fn on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.tn",
+  "value": 404,
+  "label": "bandit tn on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.youden",
+  "value": 0.3895,
+  "label": "bandit youden on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.recall.value",
+  "value": 0.4253,
+  "label": "bandit recall on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0358,
+  "label": "bandit false_positive_rate on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.precision.value",
+  "value": 0.8624,
+  "label": "bandit precision on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.617,
+  "label": "bandit exact_cwe_among_true_positives on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tp",
+  "value": 37,
+  "label": "semgrep tp on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fp",
+  "value": 7,
+  "label": "semgrep fp on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.fn",
+  "value": 184,
+  "label": "semgrep fn on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.tn",
+  "value": 412,
+  "label": "semgrep tn on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.youden",
+  "value": 0.1507,
+  "label": "semgrep youden on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.recall.value",
+  "value": 0.1674,
+  "label": "semgrep recall on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0167,
+  "label": "semgrep false_positive_rate on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.precision.value",
+  "value": 0.8409,
+  "label": "semgrep precision on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2703,
+  "label": "semgrep exact_cwe_among_true_positives on held_out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tp",
+  "value": 118,
+  "label": "codesentinel tp on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fp",
+  "value": 20,
+  "label": "codesentinel fp on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.fn",
+  "value": 113,
+  "label": "codesentinel fn on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.tn",
+  "value": 339,
+  "label": "codesentinel tn on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.youden",
+  "value": 0.4551,
+  "label": "codesentinel youden on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.recall.value",
+  "value": 0.5108,
+  "label": "codesentinel recall on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.0557,
+  "label": "codesentinel false_positive_rate on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.precision.value",
+  "value": 0.8551,
+  "label": "codesentinel precision on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.tp",
+  "value": 85,
+  "label": "bandit tp on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.fp",
+  "value": 10,
+  "label": "bandit fp on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.fn",
+  "value": 146,
+  "label": "bandit fn on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.tn",
+  "value": 349,
+  "label": "bandit tn on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.youden",
+  "value": 0.3401,
+  "label": "bandit youden on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.recall.value",
+  "value": 0.368,
+  "label": "bandit recall on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0279,
+  "label": "bandit false_positive_rate on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.precision.value",
+  "value": 0.8947,
+  "label": "bandit precision on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.5882,
+  "label": "bandit exact_cwe_among_true_positives on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.tp",
+  "value": 35,
+  "label": "semgrep tp on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.fp",
+  "value": 8,
+  "label": "semgrep fp on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.fn",
+  "value": 196,
+  "label": "semgrep fn on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.tn",
+  "value": 351,
+  "label": "semgrep tn on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.youden",
+  "value": 0.1292,
+  "label": "semgrep youden on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.recall.value",
+  "value": 0.1515,
+  "label": "semgrep recall on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0223,
+  "label": "semgrep false_positive_rate on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.precision.value",
+  "value": 0.814,
+  "label": "semgrep precision on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.development.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.development.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.2286,
+  "label": "semgrep exact_cwe_among_true_positives on development (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tp",
+  "value": 242,
+  "label": "codesentinel tp on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fp",
+  "value": 42,
+  "label": "codesentinel fp on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.fn",
+  "value": 210,
+  "label": "codesentinel fn on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.tn",
+  "value": 736,
+  "label": "codesentinel tn on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.youden",
+  "value": 0.4814,
+  "label": "codesentinel youden on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.recall.value",
+  "value": 0.5354,
+  "label": "codesentinel recall on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.false_positive_rate.value",
+  "value": 0.054,
+  "label": "codesentinel false_positive_rate on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.precision.value",
+  "value": 0.8521,
+  "label": "codesentinel precision on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.codesentinel.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value",
+  "value": 1.0,
+  "label": "codesentinel exact_cwe_among_true_positives on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.tp",
+  "value": 179,
+  "label": "bandit tp on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.fp",
+  "value": 25,
+  "label": "bandit fp on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.fn",
+  "value": 273,
+  "label": "bandit fn on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.tn",
+  "value": 753,
+  "label": "bandit tn on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.youden",
+  "value": 0.3639,
+  "label": "bandit youden on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.recall.value",
+  "value": 0.396,
+  "label": "bandit recall on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.false_positive_rate.value",
+  "value": 0.0321,
+  "label": "bandit false_positive_rate on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.precision.value",
+  "value": 0.8775,
+  "label": "bandit precision on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.bandit.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.bandit.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.6034,
+  "label": "bandit exact_cwe_among_true_positives on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.tp",
+  "value": 72,
+  "label": "semgrep tp on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.fp",
+  "value": 15,
+  "label": "semgrep fp on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.fn",
+  "value": 380,
+  "label": "semgrep fn on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.tn",
+  "value": 763,
+  "label": "semgrep tn on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.youden",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.youden",
+  "value": 0.14,
+  "label": "semgrep youden on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.recall",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.recall.value",
+  "value": 0.1593,
+  "label": "semgrep recall on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.false_positive_rate",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.false_positive_rate.value",
+  "value": 0.0193,
+  "label": "semgrep false_positive_rate on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.precision",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.precision.value",
+  "value": 0.8276,
+  "label": "semgrep precision on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.all.semgrep.exact_cwe_among_true_positives",
+  "record": "reports/validation/current.json",
+  "path": "splits.all.tools.semgrep.family.overall.exact_cwe_among_true_positives.value",
+  "value": 0.25,
+  "label": "semgrep exact_cwe_among_true_positives on all (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.exact.k",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.k",
+  "value": 124,
+  "label": "true positives naming the exact CWE",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.exact.n",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.n",
+  "value": 124,
+  "label": "true positives",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.cmdi.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tp",
+  "value": 5,
+  "label": "cmdi tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.cmdi.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fp",
+  "value": 3,
+  "label": "cmdi fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.cmdi.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.fn",
+  "value": 1,
+  "label": "cmdi fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.cmdi.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.cmdi.tn",
+  "value": 0,
+  "label": "cmdi tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.codeinj.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tp",
+  "value": 5,
+  "label": "codeinj tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.codeinj.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fp",
+  "value": 7,
+  "label": "codeinj fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.codeinj.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.fn",
+  "value": 5,
+  "label": "codeinj fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.codeinj.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.codeinj.tn",
+  "value": 10,
+  "label": "codeinj tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.deserialization.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tp",
+  "value": 12,
+  "label": "deserialization tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.deserialization.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fp",
+  "value": 6,
+  "label": "deserialization fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.deserialization.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.fn",
+  "value": 0,
+  "label": "deserialization fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.deserialization.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.deserialization.tn",
+  "value": 16,
+  "label": "deserialization tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.hash.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tp",
+  "value": 36,
+  "label": "hash tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.hash.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fp",
+  "value": 0,
+  "label": "hash fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.hash.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.fn",
+  "value": 0,
+  "label": "hash fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.hash.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.hash.tn",
+  "value": 41,
+  "label": "hash tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.ldapi.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tp",
+  "value": 0,
+  "label": "ldapi tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.ldapi.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fp",
+  "value": 0,
+  "label": "ldapi fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.ldapi.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.fn",
+  "value": 8,
+  "label": "ldapi fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.ldapi.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.ldapi.tn",
+  "value": 7,
+  "label": "ldapi tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.pathtraver.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tp",
+  "value": 0,
+  "label": "pathtraver tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.pathtraver.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fp",
+  "value": 0,
+  "label": "pathtraver fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.pathtraver.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.fn",
+  "value": 31,
+  "label": "pathtraver fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.pathtraver.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.pathtraver.tn",
+  "value": 64,
+  "label": "pathtraver tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.redirect.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tp",
+  "value": 0,
+  "label": "redirect tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.redirect.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fp",
+  "value": 0,
+  "label": "redirect fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.redirect.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.fn",
+  "value": 6,
+  "label": "redirect fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.redirect.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.redirect.tn",
+  "value": 10,
+  "label": "redirect tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.securecookie.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tp",
+  "value": 13,
+  "label": "securecookie tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.securecookie.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fp",
+  "value": 0,
+  "label": "securecookie fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.securecookie.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.fn",
+  "value": 0,
+  "label": "securecookie fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.securecookie.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.securecookie.tn",
+  "value": 8,
+  "label": "securecookie tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.sqli.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tp",
+  "value": 2,
+  "label": "sqli tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.sqli.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fp",
+  "value": 0,
+  "label": "sqli fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.sqli.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.fn",
+  "value": 0,
+  "label": "sqli fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.sqli.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.sqli.tn",
+  "value": 8,
+  "label": "sqli tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.trustbound.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tp",
+  "value": 0,
+  "label": "trustbound tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.trustbound.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fp",
+  "value": 0,
+  "label": "trustbound fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.trustbound.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.fn",
+  "value": 8,
+  "label": "trustbound fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.trustbound.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.trustbound.tn",
+  "value": 10,
+  "label": "trustbound tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.weakrand.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tp",
+  "value": 48,
+  "label": "weakrand tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.weakrand.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fp",
+  "value": 0,
+  "label": "weakrand fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.weakrand.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.fn",
+  "value": 0,
+  "label": "weakrand fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.weakrand.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.weakrand.tn",
+  "value": 115,
+  "label": "weakrand tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xpathi.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tp",
+  "value": 0,
+  "label": "xpathi tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xpathi.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fp",
+  "value": 0,
+  "label": "xpathi fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xpathi.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.fn",
+  "value": 24,
+  "label": "xpathi fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xpathi.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xpathi.tn",
+  "value": 73,
+  "label": "xpathi tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xss.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tp",
+  "value": 0,
+  "label": "xss tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xss.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fp",
+  "value": 0,
+  "label": "xss fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xss.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.fn",
+  "value": 14,
+  "label": "xss fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xss.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xss.tn",
+  "value": 27,
+  "label": "xss tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xxe.tp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tp",
+  "value": 3,
+  "label": "xxe tp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xxe.fp",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fp",
+  "value": 6,
+  "label": "xxe fp on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xxe.fn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.fn",
+  "value": 0,
+  "label": "xxe fn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.cat.xxe.tn",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.tools.codesentinel.family.by_category.xxe.tn",
+  "value": 8,
+  "label": "xxe tn on held-out (current)",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.n_total",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.cases.total",
+  "value": 640,
+  "label": "held-out cases: total",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.n_vulnerable",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.cases.vulnerable",
+  "value": 221,
+  "label": "held-out cases: vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.held_out.n_safe",
+  "record": "reports/validation/current.json",
+  "path": "splits.held_out.cases.safe",
+  "value": 419,
+  "label": "held-out cases: safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.cases",
+  "record": "reports/validation/current.json",
+  "path": "benchmark.cases",
+  "value": 1230,
+  "label": "benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.vulnerable",
+  "record": "reports/validation/current.json",
+  "path": "benchmark.vulnerable",
+  "value": 452,
+  "label": "vulnerable benchmark cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "current.python_rules",
+  "record": "reports/validation/current.json",
+  "path": "tools_meta.codesentinel.python_rules",
+  "value": 15,
+  "label": "Python rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "tests.passed",
+  "record": "reports/tests/latest.json",
+  "path": "claims.passed",
+  "value": 113,
+  "label": "tests passed",
+  "kind": "script-output"
+ },
+ {
+  "id": "tests.failed",
+  "record": "reports/tests/latest.json",
+  "path": "claims.failed",
+  "value": 0,
+  "label": "tests failed",
+  "kind": "script-output"
+ },
+ {
+  "id": "tests.skipped",
+  "record": "reports/tests/latest.json",
+  "path": "claims.skipped",
+  "value": 1,
+  "label": "tests skipped",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels.rules_checked",
+  "record": "reports/labels/latest.json",
+  "path": "claims.rules_checked",
+  "value": 37,
+  "label": "labels rules_checked",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels.agree",
+  "record": "reports/labels/latest.json",
+  "path": "claims.agree",
+  "value": 35,
+  "label": "labels agree",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels.disagree",
+  "record": "reports/labels/latest.json",
+  "path": "claims.disagree",
+  "value": 0,
+  "label": "labels disagree",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels.cwe_not_listed",
+  "record": "reports/labels/latest.json",
+  "path": "claims.cwe_not_listed",
+  "value": 2,
+  "label": "labels cwe_not_listed",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels_baseline.rules_checked",
+  "record": "reports/labels/baseline.json",
+  "path": "claims.rules_checked",
+  "value": 33,
+  "label": "labels_baseline rules_checked",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels_baseline.agree",
+  "record": "reports/labels/baseline.json",
+  "path": "claims.agree",
+  "value": 29,
+  "label": "labels_baseline agree",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels_baseline.disagree",
+  "record": "reports/labels/baseline.json",
+  "path": "claims.disagree",
+  "value": 2,
+  "label": "labels_baseline disagree",
+  "kind": "script-output"
+ },
+ {
+  "id": "labels_baseline.cwe_not_listed",
+  "record": "reports/labels/baseline.json",
+  "path": "claims.cwe_not_listed",
+  "value": 2,
+  "label": "labels_baseline cwe_not_listed",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.attempts",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.attempts",
+  "value": 11,
+  "label": "breaks attempts",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.held",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.held",
+  "value": 9,
+  "label": "breaks held",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.broke",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.broke",
+  "value": 2,
+  "label": "breaks broke",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.alias_rewritten",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.alias_rewritten",
+  "value": 84,
+  "label": "breaks alias_rewritten",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.alias_still_caught",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.alias_still_caught",
+  "value": 84,
+  "label": "breaks alias_still_caught",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.reflect_rewritten",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.reflect_rewritten",
+  "value": 36,
+  "label": "breaks reflect_rewritten",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.reflect_still_caught",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.reflect_still_caught",
+  "value": 0,
+  "label": "breaks reflect_still_caught",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.dataflow_vulnerable",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.dataflow_vulnerable",
+  "value": 91,
+  "label": "breaks dataflow_vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.dataflow_caught",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.dataflow_caught",
+  "value": 0,
+  "label": "breaks dataflow_caught",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.dataflow_safe",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.dataflow_safe",
+  "value": 191,
+  "label": "breaks dataflow_safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks.dataflow_safe_flagged",
+  "record": "reports/breaks/latest.json",
+  "path": "claims.dataflow_safe_flagged",
+  "value": 0,
+  "label": "breaks dataflow_safe_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.attempts",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.attempts",
+  "value": 11,
+  "label": "breaks_before attempts",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.held",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.held",
+  "value": 7,
+  "label": "breaks_before held",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.broke",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.broke",
+  "value": 4,
+  "label": "breaks_before broke",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.alias_rewritten",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.alias_rewritten",
+  "value": 84,
+  "label": "breaks_before alias_rewritten",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.alias_still_caught",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.alias_still_caught",
+  "value": 0,
+  "label": "breaks_before alias_still_caught",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.reflect_rewritten",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.reflect_rewritten",
+  "value": 36,
+  "label": "breaks_before reflect_rewritten",
+  "kind": "script-output"
+ },
+ {
+  "id": "breaks_before.reflect_still_caught",
+  "record": "reports/breaks/before-fix.json",
+  "path": "claims.reflect_still_caught",
+  "value": 0,
+  "label": "breaks_before reflect_still_caught",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.libraries",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.libraries",
+  "value": 6,
+  "label": "realcode libraries",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.files",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.files",
+  "value": 143,
+  "label": "realcode files",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.lines",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.lines",
+  "value": 60891,
+  "label": "realcode lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.findings",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.findings",
+  "value": 20,
+  "label": "realcode findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.files_with_a_finding",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.files_with_a_finding",
+  "value": 10,
+  "label": "realcode files_with_a_finding",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.findings_per_1000_lines",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.findings_per_1000_lines",
+  "value": 0.33,
+  "label": "realcode findings_per_1000_lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.bandit_findings",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.bandit_findings",
+  "value": 152,
+  "label": "realcode bandit_findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode.bandit_findings_per_1000_lines",
+  "record": "reports/realcode/latest.json",
+  "path": "claims.bandit_findings_per_1000_lines",
+  "value": 2.5,
+  "label": "realcode bandit_findings_per_1000_lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.rules",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.rules",
+  "value": 36,
+  "label": "inventory rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.languages",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.languages",
+  "value": 6,
+  "label": "inventory languages",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.python_rules",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.python_rules",
+  "value": 15,
+  "label": "inventory python_rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.rules_other_languages",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.rules_other_languages",
+  "value": 21,
+  "label": "inventory rules_other_languages",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.cwes_covered",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.cwes_covered",
+  "value": 15,
+  "label": "inventory cwes_covered",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.pattern_passages",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.pattern_passages",
+  "value": 36,
+  "label": "inventory pattern_passages",
+  "kind": "script-output"
+ },
+ {
+  "id": "inventory.agent_cases",
+  "record": "reports/inventory/latest.json",
+  "path": "claims.agent_cases",
+  "value": 14,
+  "label": "inventory agent_cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.libraries",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.libraries",
+  "value": 6,
+  "label": "realcode_before libraries",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.files",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.files",
+  "value": 143,
+  "label": "realcode_before files",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.lines",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.lines",
+  "value": 60891,
+  "label": "realcode_before lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.findings",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.findings",
+  "value": 24,
+  "label": "realcode_before findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.files_with_a_finding",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.files_with_a_finding",
+  "value": 10,
+  "label": "realcode_before files_with_a_finding",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.findings_per_1000_lines",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.findings_per_1000_lines",
+  "value": 0.39,
+  "label": "realcode_before findings_per_1000_lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.bandit_findings",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.bandit_findings",
+  "value": 152,
+  "label": "realcode_before bandit_findings",
+  "kind": "script-output"
+ },
+ {
+  "id": "realcode_before.bandit_findings_per_1000_lines",
+  "record": "reports/realcode/before-tightening.json",
+  "path": "claims.bandit_findings_per_1000_lines",
+  "value": 2.5,
+  "label": "realcode_before bandit_findings_per_1000_lines",
+  "kind": "script-output"
+ }
+]

@@ -1,0 +1,247 @@
+{
+ "utc": "2026-12-14T20:08:26Z",
+ "code_commit": "33e0524+uncommitted",
+ "kind": "script-output",
+ "corpus": {
+  "requests-2.32.3.tar.gz": {
+   "sha256": "55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760",
+   "scanned_path": "src/requests"
+  },
+  "flask-3.0.3.tar.gz": {
+   "sha256": "ceb27b0af3823ea2737928a4d99d125a06175b8512c445cbd9a9ce200ef76842",
+   "scanned_path": "src/flask"
+  },
+  "jinja2-3.1.4.tar.gz": {
+   "sha256": "4a3aee7acbbe7303aede8e9648d13b8bf88a429282aa6122a993f0ac800cb369",
+   "scanned_path": "src/jinja2"
+  },
+  "click-8.1.7.tar.gz": {
+   "sha256": "ca9853ad459e787e2192211578cc907e7594e294c7ccc834310722b41b9ca6de",
+   "scanned_path": "src/click"
+  },
+  "werkzeug-3.0.3.tar.gz": {
+   "sha256": "097e5bfda9f0aba8da6b8545146def481d06aa7d3266e7448e2cccf67dd8bd18",
+   "scanned_path": "src/werkzeug"
+  },
+  "itsdangerous-2.2.0.tar.gz": {
+   "sha256": "e0050c0b7da1eea53ffaf149c0cfbb5c6e2e2b69c4bef22c81fa6eb73e5f6173",
+   "scanned_path": "src/itsdangerous"
+  }
+ },
+ "libraries": {
+  "requests-2.32.3": {
+   "files": 18,
+   "lines": 5642,
+   "codesentinel_findings": 3
+  },
+  "flask-3.0.3": {
+   "files": 24,
+   "lines": 9024,
+   "codesentinel_findings": 2
+  },
+  "jinja2-3.1.4": {
+   "files": 25,
+   "lines": 14310,
+   "codesentinel_findings": 3
+  },
+  "click-8.1.7": {
+   "files": 16,
+   "lines": 10124,
+   "codesentinel_findings": 9
+  },
+  "werkzeug-3.0.3": {
+   "files": 52,
+   "lines": 20592,
+   "codesentinel_findings": 2
+  },
+  "itsdangerous-2.2.0": {
+   "files": 8,
+   "lines": 1199,
+   "codesentinel_findings": 1
+  }
+ },
+ "findings": [
+  {
+   "library": "requests-2.32.3",
+   "file": "requests/auth.py",
+   "line": 148,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return hashlib.md5(x).hexdigest()"
+  },
+  {
+   "library": "requests-2.32.3",
+   "file": "requests/auth.py",
+   "line": 156,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return hashlib.sha1(x).hexdigest()"
+  },
+  {
+   "library": "requests-2.32.3",
+   "file": "requests/auth.py",
+   "line": 205,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "cnonce = hashlib.sha1(s).hexdigest()[:16]"
+  },
+  {
+   "library": "flask-3.0.3",
+   "file": "flask/cli.py",
+   "line": 1005,
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "snippet": "eval(compile(f.read(), startup, \"exec\"), ctx)"
+  },
+  {
+   "library": "flask-3.0.3",
+   "file": "flask/sessions.py",
+   "line": 285,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return hashlib.sha1(string)"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/bccache.py",
+   "line": 73,
+   "rule": "CS-PY-PICKLE",
+   "cwe": "CWE-502",
+   "snippet": "checksum = pickle.load(f)"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/filters.py",
+   "line": 686,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "return random.choice(seq)"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/nodes.py",
+   "line": 581,
+   "rule": "CS-PY-EVAL",
+   "cwe": "CWE-94",
+   "snippet": "representation (objects where ``eval(repr(x)) == x`` is true)."
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_compat.py",
+   "line": 431,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "f\".__atomic-write{random.randrange(1 << 32):08x}\","
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 380,
+   "rule": "CS-PY-OSSYSTEM",
+   "cwe": "CWE-78",
+   "snippet": "if hasattr(os, \"system\") and os.system(\"(less) 2>/dev/null\") == 0:"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 388,
+   "rule": "CS-PY-OSSYSTEM",
+   "cwe": "CWE-78",
+   "snippet": "if hasattr(os, \"system\") and os.system(f'more \"{filename}\"') == 0:"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 414,
+   "rule": "CS-PY-CMDI",
+   "cwe": "CWE-78",
+   "snippet": "c = subprocess.Popen(cmd, shell=True, stdin=subprocess.PIPE, env=env)"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 460,
+   "rule": "CS-PY-OSSYSTEM",
+   "cwe": "CWE-78",
+   "snippet": "os.system(f'{cmd} \"{filename}\"')"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 499,
+   "rule": "CS-PY-OSSYSTEM",
+   "cwe": "CWE-78",
+   "snippet": "if os.system(f\"which {editor} >/dev/null 2>&1\") == 0:"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 514,
+   "rule": "CS-PY-CMDI",
+   "cwe": "CWE-78",
+   "snippet": "c = subprocess.Popen(f'{editor} \"{filename}\"', env=environ, shell=True)"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 604,
+   "rule": "CS-PY-OSSYSTEM",
+   "cwe": "CWE-78",
+   "snippet": "return os.system(args)"
+  },
+  {
+   "library": "click-8.1.7",
+   "file": "click/_termui_impl.py",
+   "line": 613,
+   "rule": "CS-PY-OSSYSTEM",
+   "cwe": "CWE-78",
+   "snippet": "return os.system(args)"
+  },
+  {
+   "library": "werkzeug-3.0.3",
+   "file": "werkzeug/debug/__init__.py",
+   "line": 44,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return hashlib.sha1(f\"{pin} added salt\".encode(\"utf-8\", \"replace\")).hexdigest()[:12]"
+  },
+  {
+   "library": "werkzeug-3.0.3",
+   "file": "werkzeug/debug/__init__.py",
+   "line": 194,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "h = hashlib.sha1()"
+  },
+  {
+   "library": "itsdangerous-2.2.0",
+   "file": "itsdangerous/signer.py",
+   "line": 45,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return hashlib.sha1(string)"
+  }
+ ],
+ "claims": {
+  "libraries": 6,
+  "files": 143,
+  "lines": 60891,
+  "findings": 20,
+  "files_with_a_finding": 10,
+  "findings_per_1000_lines": 0.33,
+  "bandit_findings": 152,
+  "bandit_findings_per_1000_lines": 2.5
+ },
+ "by_rule": {
+  "CS-PY-WEAKHASH": 7,
+  "CS-PY-OSSYSTEM": 6,
+  "CS-PY-EVAL": 2,
+  "CS-PY-WEAKRAND": 2,
+  "CS-PY-CMDI": 2,
+  "CS-PY-PICKLE": 1
+ },
+ "bandit": {
+  "findings": 152,
+  "status": "ran with defaults"
+ }
+}

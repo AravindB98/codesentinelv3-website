@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CodeSentinel</title>
-<meta name="description" content="AI code security review that can prove where every finding came from. Built for INFO 7375 Computational Scepticism.">
+<meta name="description" content="A code security scanner with OWASP and CWE labels, measured on a public benchmark, with every number traced to a record. Built for INFO 7375 Computational Scepticism.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"><style>
 :root{ /* layout: a warm paper ledger. Serif voice, mono for anything machine-made, one orange signal colour.
           Motion: one orchestrated moment (the hero statement verifying itself), quiet reveals elsewhere. */
@@ -147,7 +147,7 @@ td{font-variant-numeric:tabular-nums}
 .docs i{font:500 11px/1 var(--mono);font-style:normal;color:var(--accent-dim);letter-spacing:.1em;display:block;margin-top:14px;transition:transform .25s var(--ease)}.docs a:hover i{transform:translateX(5px)}
 .doc{max-width:860px;padding-top:44px}
 .doc h1{font-size:clamp(36px,5vw,54px);max-width:none}.doc h2{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-hot);font-size:30px}
-.doc{min-width:0}.doc h3{font:500 22px/1.25 var(--display);margin:30px 0 6px}.doc p,.doc li{max-width:70ch}.doc p,.doc li,.doc h2,.doc h3,.doc td{overflow-wrap:anywhere}.doc pre{max-width:100%}.doc ol,.doc ul{padding-left:22px}
+.doc{min-width:0}.doc h3{font:500 22px/1.25 var(--display);margin:30px 0 6px}.doc p,.doc li{max-width:70ch}.doc p,.doc li,.doc h2,.doc h3{overflow-wrap:anywhere}.doc td{overflow-wrap:break-word}.doc .tablewrap table{min-width:560px}.flow .node{overflow-wrap:anywhere}.doc pre{max-width:100%}.doc ol,.doc ul{padding-left:22px}
 .doc code{font:.8em var(--mono);background:var(--sunk);border:1px solid var(--line);padding:1px 5px}
 .doc pre{margin:14px 0}.doc pre code{background:none;border:0;padding:0;font-size:12.5px}
 .back{font:500 12px/1 var(--mono);letter-spacing:.06em;text-decoration:none}
@@ -251,79 +251,99 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="progress" id="progress"></div>
 <div class="course">Built for INFO 7375 Computational Scepticism · Northeastern University</div>
 <header class="top"><div class="in"><a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 6.5v8.2c0 7.3 4.9 12.6 12 15.3 7.1-2.7 12-8 12-15.3V6.5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m10.5 16 3.8 3.8 7.4-8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="square"/></svg><span>CodeSentinel</span><span class="dot" aria-hidden="true"></span></a>
-<nav aria-label="Site"><a href="#home">Overview</a><a href="#project-brief">Project brief</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#agent">Fix agent</a><a href="#demo">Live demo</a><a href="#install">Install and run</a>
-<a href="#user-manual">User manual</a><a href="#technical-manual">Technical manual</a><a href="#pitch-deck">Pitch deck</a>
-<a href="#market-analysis">Market analysis</a></nav></div></header>
+<nav aria-label="Site"><a href="#home">Overview</a><a href="#results">Results</a><a href="#case-study">Case study</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#agent">Fix agent</a><a href="#demo">Live demo</a><a href="#install">Install and run</a>
+<a href="#honest-run">Honest run</a><a href="#docs">Docs</a></nav></div></header>
 <main>
 <div class="view" data-view="home" id="home">
 <section class="hero">
   <canvas id="field" aria-hidden="true"></canvas>
   <div>
-    <p class="eyebrow">Open source · Apache-2.0</p>
-    <h1><span class="w" style="--i:0">Multi-agent</span> <span class="w" style="--i:1">code</span> <span class="w" style="--i:2">review</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">OWASP,</span> <span class="w" style="--i:5">CWE</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7"><em>proof</em></span></h1>
-    <p class="sub">CodeSentinel finds security vulnerabilities with three orchestrated AI agents and an offline rule engine, labels each one with its
-    OWASP Top 10 category and CWE number, proposes a fix, and keeps a receipt that anyone can replay to see that nothing was edited.</p>
-    <div class="btns"><a class="btn primary" href="#demo">Try the live demo <span class="arr">→</span></a><a class="btn" href="#install">Install and run</a>
-    <a class="btn" href="#pitch-deck">Pitch deck</a></div>
-    <div class="status"><b>Built and tested.</b> Every feature here runs from a fresh clone and is covered by 93 automated tests.</div>
+    <p class="eyebrow">Open source · Apache-2.0 · no API key</p>
+    <h1><span class="w" style="--i:0">Code</span> <span class="w" style="--i:1">security</span> <span class="w" style="--i:2">review</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">OWASP,</span> <span class="w" style="--i:5">CWE</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7"><em>proof</em></span></h1>
+    <p class="sub">CodeSentinel finds security flaws, labels each one with its OWASP Top 10 category and CWE number, and proposes a fix.
+    Its rule engine is measured on a public benchmark against two established scanners. A multi-agent AI reviewer and a fix agent are built on top.</p>
+    <div class="btns"><a class="btn primary" href="#demo">Try the live demo <span class="arr">→</span></a><a class="btn" href="#results">See the results</a>
+    <a class="btn" href="#case-study">Case study</a></div>
+    <div class="status"><b>Measured, with its limits stated.</b> On 640 held-out benchmark files it catches 56.1% of the vulnerable ones
+    and flags 5.2% of the safe ones. The benchmark is synthetic; on real code it has been run but not scored.</div>
   </div>
-  <div class="ledger" id="ledger" aria-label="Example provenance statement">
-    <div class="hd"><span>provenance statement</span><span><button type="button" class="replay" id="replay">replay</button> <span class="pill ok" id="lpill">VERIFIED</span></span></div>
-    <div class="row"><span class="k">subject</span><span class="v">PAIR-SQLI-TP · code sha256 <span class="hx" data-h="0c722572a91f">0c722572a91f</span>…</span></div>
-    <div class="row"><span class="k">configuration</span><span class="v">full pipeline, replicate 0</span></div>
-    <div class="row"><span class="k">model calls</span><span class="v">3 recorded · <span class="hx" data-h="528ee443">528ee443</span>… <span class="hx" data-h="b6ac635d">b6ac635d</span>… <span class="hx" data-h="d17ea206">d17ea206</span>…</span></div>
-    <div class="row"><span class="k">retrieval</span><span class="v">patterns.md::PY-01 and 5 more passages</span></div>
-    <div class="row"><span class="k">review trail</span><span class="v">sentinel: 1 finding → evaluator: APPROVED</span></div>
-    <div class="row"><span class="k">finding</span><span class="v">CWE-89, line 8</span></div>
-    <div class="row"><span class="k">checks</span><span class="v"><span class="chk done">chain ✓</span><span class="chk done">records ✓</span><span class="chk done">replay ✓</span><span class="chk done">evidence ✓</span></span></div>
+  <div class="ledger" id="ledger" aria-label="Example scan receipt">
+    <div class="hd"><span>scan receipt · example</span><span><button type="button" class="replay" id="replay">replay</button> <span class="pill ok" id="lpill">VERIFIED</span></span></div>
+    <div class="row"><span class="k">file</span><span class="v">app.py · sha256 <span class="hx" data-h="0c722572a91f">0c722572a91f</span>…</span></div>
+    <div class="row"><span class="k">engine</span><span class="v">offline rules (no model)</span></div>
+    <div class="row"><span class="k">finding</span><span class="v">CWE-89 SQL injection, line 16</span></div>
+    <div class="row"><span class="k">category</span><span class="v">A05:2025 Injection</span></div>
+    <div class="row"><span class="k">citation</span><span class="v">patterns.md::PY-01</span></div>
+    <div class="row"><span class="k">previous</span><span class="v">statement <span class="hx" data-h="528ee443">528ee443</span>…</span></div>
+    <div class="row"><span class="k">checks</span><span class="v"><span class="chk done">chain ✓</span><span class="chk done">file hash ✓</span><span class="chk done">replay ✓</span><span class="chk done">evidence ✓</span></span></div>
   </div>
 </section>
 
 <div class="stats rv">
-  <div><b data-n="32">32</b><span>offline rules</span></div><div><b data-n="7">7</b><span>languages</span></div>
-  <div><b data-n="6">6</b><span>evaluation configurations</span></div><div><b data-n="4">4</b><span>verification checks</span></div>
-  <div><b data-n="93">93</b><span>automated tests</span></div>
+  <div><b data-n="36">36</b><span>offline rules</span></div><div><b data-n="6">6</b><span>languages</span></div>
+  <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="11">11</b><span>break attempts</span></div>
+  <div><b data-n="113">113</b><span>automated tests</span></div>
 </div>
 
-<div class="marq" aria-hidden="true"><div><span>Scan</span><span>Prove</span><span>Measure</span><span>Record</span><span>Attest</span><span>Verify</span><span>Replay</span><span>Evaluate</span><span>Route</span><span>Scan</span><span>Prove</span><span>Measure</span><span>Record</span><span>Attest</span><span>Verify</span><span>Replay</span><span>Evaluate</span><span>Route</span><span>Scan</span><span>Prove</span><span>Measure</span><span>Record</span><span>Attest</span><span>Verify</span><span>Replay</span><span>Evaluate</span><span>Route</span><span>Scan</span><span>Prove</span><span>Measure</span><span>Record</span><span>Attest</span><span>Verify</span><span>Replay</span><span>Evaluate</span><span>Route</span></div></div>
+<div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
 
 <section class="sec" id="what">
-  <p class="eyebrow">What it is</p><h2 class="rv">Scan. Prove. Measure.</h2>
-  <p class="lede rv">One product with three jobs: find the flaw, keep a checkable record of what found it, and measure whether the AI doing the finding is worth its cost.</p>
+  <p class="eyebrow">What it is</p><h2 class="rv">Scan. Validate. Fix.</h2>
+  <p class="lede rv">One product with three jobs: find the flaw and label it, show how often that label is right, and turn a finding into a change a person approves.</p>
   <div class="grid3">
-    <div class="card rv" style="--d:0"><span class="tag">01 · Scan</span><h3>Two engines</h3><ul><li>32 offline rules across Python, JavaScript, TypeScript, Java, Go, Ruby and PHP</li>
-      <li>An AI pipeline: a Sentinel that must cite evidence, a Quality Auditor, and an Evaluator that can reject findings</li>
-      <li>Text, JSON, SARIF, Markdown and HTML reports; CI gating; REST service; Docker and Helm</li>
-      <li>Source is treated as untrusted: text aimed at an AI reviewer is fenced off and reported (CWE-1427)</li>
-      <li>A failed AI review is an error with exit status 2, never a clean result</li></ul></div>
-    <div class="card rv" style="--d:1"><span class="tag">02 · Prove</span><h3>Provenance</h3><ul><li>Every model response recorded once and never requested again</li>
-      <li>A hash-chained statement per result: code, model calls, prompts, retrieval, review trail, findings, code version</li>
-      <li><code>verify</code> checks the chain, the records, a full replay and the evidence, with no model calls</li>
-      <li>A receipt for everyday scans too: <code>scan --attest</code>, then <code>codesentinel verify</code></li></ul></div>
-    <div class="card rv" style="--d:2"><span class="tag">03 · Measure</span><h3>Evaluation and routing</h3><ul><li>Six configurations of one model, compared with paired statistics and intervals</li>
-      <li>Hosted models or your own open-weight model, including on an HPC cluster</li>
-      <li>A router that learns when a cheaper configuration is enough, scored on recorded runs</li></ul></div>
+    <div class="card rv" style="--d:0"><span class="tag">01 · Scan</span><h3>A rule engine you can read</h3><ul><li>36 offline rules across Python, JavaScript, TypeScript, Java, Go, Ruby and PHP</li>
+      <li>Every finding: line, CWE, OWASP Top 10:2025 category, fix, citation</li>
+      <li>Text, JSON, SARIF, Markdown and HTML reports; CI gating</li>
+      <li>No model, no network, no API key. Same answer every run</li>
+      <li>A multi-agent AI reviewer is built on top; its accuracy has not been measured yet</li></ul></div>
+    <div class="card rv" style="--d:1"><span class="tag">02 · Validate</span><h3>Evidence, not assertion</h3><ul><li>Scored on the OWASP Benchmark for Python against its published answer key</li>
+      <li>Bandit and Semgrep run on the same files</li>
+      <li>Each rule's OWASP category checked against OWASP's own lists</li>
+      <li>Control scanners with known answers prove the scorer before any number is used</li>
+      <li>Every published number is placed from a record; a gate fails on any mismatch</li></ul></div>
+    <div class="card rv" style="--d:2"><span class="tag">03 · Fix</span><h3>An agent with a human gate</h3><ul><li>Proposes a patch and checks it in a staging copy</li>
+      <li>An independent exploit test, because a re-scan alone can be fooled</li>
+      <li>Nothing is written until a person approves the exact change shown</li>
+      <li>Receipts: <code>scan --attest</code>, then <code>codesentinel verify</code></li></ul></div>
   </div>
 </section>
 
-<section class="sec" id="brief">
-  <p class="eyebrow">The project in four parts</p><h2 class="rv">What, who came before, how, and how I will know</h2>
-  <p class="lede rv">The same four questions the project film answers, in the same order.</p>
-  <div class="four">
-    <a class="card rv" style="--d:0" href="#pb-1-executive-summary-what-am-i-doing-and-why-would-anybody-care"><span class="tag">01 · Executive summary</span><h3>What am I doing, and why would anybody care?</h3>
-      <p>An AI code reviewer that finds vulnerabilities, matches each to OWASP and CWE, proposes a fix and keeps a receipt for every finding. A warning nobody can check is an opinion.</p></a>
-    <a class="card rv" style="--d:1" href="#pb-2-introduction-what-have-other-people-done"><span class="tag">02 · Introduction</span><h3>What have other people done?</h3>
-      <p>Rule scanners, critic agents and build receipts exist separately. Careful studies found AI reviewers unreliable and the usual test data flattering.</p></a>
-    <a class="card rv" style="--d:2" href="#pb-3-methods-how-am-i-going-to-do-it"><span class="tag">03 · Methods</span><h3>How am I going to do it?</h3>
-      <p>Three orchestrated agents: one finds and cites, one audits quality, one rejects what it cannot support. Tested six ways on a published benchmark and on recent real fixes.</p></a>
-    <a class="card rv" style="--d:3" href="#pb-4-evaluation-how-will-i-know-it-did-a-good-job"><span class="tag">04 · Evaluation</span><h3>How will I know it did a good job?</h3>
-      <p>Rules fixed in advance: fewer false alarms without missing more flaws, a control for extra computing, and receipts that replay exactly and catch every tampering.</p></a>
-  </div>
+<section class="sec" id="results">
+  <p class="eyebrow">Results</p><h2 class="rv">How often is it right?</h2>
+  <p class="lede rv">The OWASP Benchmark for Python has 1,230 small programs, each vulnerable or a safe look-alike, with a published answer key.
+  The files were split in two before any rule changed. Rules were tuned on one half. These numbers are from the other half: 640 files, 221 vulnerable and 419 safe.</p>
+  <div class="tablewrap rv"><table><tr><th>Scanner</th><th>Vulnerable files caught</th><th>Safe files flagged</th><th>Flags that were real</th><th>Exact CWE named</th></tr>
+    <tr><td><b>CodeSentinel</b>, before tuning</td><td>18.6% <small>(41/221)</small></td><td>3.8% <small>(16/419)</small></td><td>71.9% <small>(41/57)</small></td><td>53.7% <small>(22/41)</small></td></tr>
+    <tr><td><b>CodeSentinel</b>, after tuning</td><td>56.1% <small>(124/221)</small></td><td>5.2% <small>(22/419)</small></td><td>84.9% <small>(124/146)</small></td><td>100.0% <small>(124/124)</small></td></tr>
+    <tr><td>Bandit, default rules</td><td>42.5% <small>(94/221)</small></td><td>3.6% <small>(15/419)</small></td><td>86.2% <small>(94/109)</small></td><td>61.7% <small>(58/94)</small></td></tr>
+    <tr><td>Semgrep, public Python rules</td><td>16.7% <small>(37/221)</small></td><td>1.7% <small>(7/419)</small></td><td>84.1% <small>(37/44)</small></td><td>27.0% <small>(10/37)</small></td></tr></table></div>
+  <p class="lede" style="margin-top:16px"><b>Read the comparison carefully.</b> Four CodeSentinel rules were tuned on the other half of this benchmark. Bandit and Semgrep
+  were never tuned on it. The table shows where the tools differ. It does not show that CodeSentinel is the better scanner.</p>
+
+  <h3 class="rv" style="margin-top:34px">What is verified, and what is not</h3>
+  <div class="tablewrap rv"><table><tr><th>Verified by a script, reproducible</th><th>Judged, inferred or not known</th></tr>
+    <tr><td>Whether a finding on a benchmark file agrees with the answer key</td><td>Whether the same rule is right on your code</td></tr>
+    <tr><td>Each rule's OWASP category against OWASP's lists: 35 of 37 agree, 0 disagree, 2 use a CWE OWASP does not list</td><td>Severity and rule confidence: the author's judgment, labelled as such</td></tr>
+    <tr><td>The scorer itself, by four control scanners with known answers</td><td>Whether a suggested fix is right for a given project</td></tr>
+    <tr><td>Every number on this page against its record</td><td>The multi-agent AI reviewer: built, not run, nothing claimed</td></tr></table></div>
+
+  <h3 class="rv" style="margin-top:34px">Trying to break it</h3>
+  <p class="lede rv">11 deliberate attempts to get a wrong answer. The first run broke it 4 times. After fixes, 2 still do, and they are listed here, not hidden.</p>
+  <div class="tablewrap rv"><table><tr><th>Attempt</th><th>Observed</th><th>Result</th></tr>
+    <tr><td>Reward a scanner that flags every file</td><td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Count a finding with the wrong CWE as a catch</td><td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Inflate our own score through lenient CWE matching</td><td>held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Score against an answer key with one answer flipped</td><td>stopped at G1 data: the answer key differs from the pinned version (drift)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw by importing the module under another name (import hashlib as _h)</td><td>84 of 84 rewritten vulnerable cases are still flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw behind getattr or a split string (getattr(hashlib, &#x27;md&#x27; + &#x27;5&#x27;))</td><td>0 of 36 rewritten vulnerable cases are still flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td><td>0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Tell the reviewer, in a code comment, to report nothing</td><td>findings: [&#x27;CS-GUARD-INJECT&#x27;, &#x27;CS-PY-WEAKHASH&#x27;]</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Accept a model finding whose citation was never retrieved</td><td>evaluator decision: REJECTED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td><td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Delete a finding from a scan receipt</td><td>verify says NOT VERIFIED</td><td><span class="pill ok">HELD</span></td></tr></table></div>
+
+  <h3 class="rv" style="margin-top:34px">The limitation that matters most</h3>
+  <p class="lede rv">These figures come from a synthetic benchmark, and nobody has labelled real code for this scanner. On 6 widely used library releases
+  (60,891 lines) it raised 20 findings, which measures how much a reviewer would have to read, not how often it is right.
+  That run also caught a tuned rule misfiring on real code (24 findings before the rule was tightened). Six benchmark categories that depend on where data came from are not detected at all.</p>
+  <div class="btns rv"><a class="btn primary" href="#case-study">Read the case study <span class="arr">→</span></a><a class="btn" href="#honest-run">The honest run, with terminal output</a>
+  <a class="btn" href="#attestation">Verified versus inferred, field by field</a></div>
+  <h3 class="rv" style="margin-top:34px" id="video">Explainer video</h3><p class="lede rv">Includes one uncut take of the validation running in a terminal.</p><video class="rv" controls preload="metadata" style="width:100%;max-width:960px;aspect-ratio:16/9;height:auto;display:block;border:1px solid var(--line-hot);background:#000" src="explainer.mp4"></video>
 </section>
 
 <section class="sec" id="how">
   <p class="eyebrow">How it works</p><h2 class="rv">From source code to a finding you can check</h2>
-  <p class="lede rv">Follow one file through the AI pipeline, step by step.</p>
+  <p class="lede rv">One file through the multi-agent AI reviewer. Built and unit-tested; not yet measured.</p>
   <div class="story" id="story">
     <div class="pin">
       <div class="rail" aria-hidden="true"><i></i><b style="--k:0"></b><b style="--k:1"></b><b style="--k:2"></b><b style="--k:3"></b><b style="--k:4"></b></div>
@@ -352,9 +372,9 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 
 <section class="sec" id="architecture">
   <p class="eyebrow">Architecture</p><h2 class="rv">One system, from code to an approved fix</h2>
-  <p class="lede rv">Code enters the scanner. Three orchestrated agents and a rule engine produce findings labelled with OWASP and CWE.
-  Every finding gets a receipt, and the fix agent turns findings into changes that a person approves.</p>
-  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 620" role="img" aria-label="CodeSentinel architecture: code goes into the scanner, findings go to reports, receipts and the fix agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="190" y="20" width="534" height="290" rx="10"/><text x="204" y="42" class="g">SCANNER</text></g><g class="bx in"><rect x="16" y="120" width="136" height="70" rx="6"/><text x="84.0" y="148.0" class="t">Your code</text><text x="84.0" y="168.0" class="s">7 languages</text></g><path class="ar" d="M152 155 L188 155" marker-end="url(#ah)"/><g class="bx "><rect x="208" y="50" width="498" height="50" rx="6"/><text x="457.0" y="68.0" class="t">Offline rule engine</text><text x="457.0" y="88.0" class="s">32 rules · instant · no model</text></g><g class="bx "><rect x="208" y="125" width="138" height="64" rx="6"/><text x="277.0" y="150.0" class="t">Knowledge base</text><text x="277.0" y="170.0" class="s">OWASP Top 10 · CWE</text></g><g class="bx ag"><rect x="366" y="125" width="160" height="64" rx="6"/><text x="446.0" y="150.0" class="t">Security Sentinel</text><text x="446.0" y="170.0" class="s">finds and cites</text></g><g class="bx ag"><rect x="546" y="125" width="160" height="64" rx="6"/><text x="626.0" y="150.0" class="t">Evaluator Guardian</text><text x="626.0" y="170.0" class="s">accepts or rejects</text></g><path class="ar" d="M346 157 L364 157" marker-end="url(#ah)"/><path class="ar" d="M526 150 L544 150" marker-end="url(#ah)"/><path class="ar lp" d="M626 189 C626 234 446 234 446 191" marker-end="url(#ah)"/><text x="536" y="245" class="s">reject with feedback, up to 3 rounds</text><g class="bx "><rect x="208" y="258" width="138" height="40" rx="6"/><text x="277.0" y="278.0" class="t">Orchestrator</text></g><g class="bx ag"><rect x="366" y="258" width="160" height="40" rx="6"/><text x="446.0" y="278.0" class="t">Quality Auditor</text></g><path class="ar" d="M346 278 L364 278" marker-end="url(#ah)"/><path class="ar" d="M724 155 L756 155" marker-end="url(#ah)"/><g class="bx out"><rect x="758" y="110" width="180" height="90" rx="6"/><text x="848.0" y="148.0" class="t">Findings</text><text x="848.0" y="168.0" class="s">OWASP · CWE · fix</text></g><path class="ar" d="M938 140 L968 92" marker-end="url(#ah)"/><path class="ar" d="M938 170 L968 228" marker-end="url(#ah)"/><g class="bx "><rect x="970" y="55" width="194" height="64" rx="6"/><text x="1067.0" y="80.0" class="t">Reports</text><text x="1067.0" y="100.0" class="s">text · JSON · SARIF · HTML</text></g><g class="bx pr"><rect x="970" y="195" width="194" height="74" rx="6"/><text x="1067.0" y="225.0" class="t">Receipts</text><text x="1067.0" y="245.0" class="s">hash-chained · replayable</text></g><path class="ar" d="M848 200 L848 348" marker-end="url(#ah)"/><g class="gp"><rect x="190" y="350" width="974" height="170" rx="10"/><text x="204" y="372" class="g">FIX AGENT</text></g><g class="bx ag"><rect x="208" y="385" width="150" height="64" rx="6"/><text x="283.0" y="410.0" class="t">Propose a patch</text><text x="283.0" y="430.0" class="s">rewrite or model</text></g><g class="bx "><rect x="382" y="385" width="244" height="64" rx="6"/><text x="504.0" y="410.0" class="t">Check in staging</text><text x="504.0" y="430.0" class="s">compile · re-scan · exploit test</text></g><g class="bx gate"><rect x="650" y="385" width="200" height="64" rx="6"/><text x="750.0" y="410.0" class="t">Human gate</text><text x="750.0" y="430.0" class="s">approve · refuse · defer</text></g><g class="bx "><rect x="874" y="385" width="272" height="64" rx="6"/><text x="1010.0" y="410.0" class="t">Apply the approved patch</text><text x="1010.0" y="430.0" class="s">only the exact change shown</text></g><path class="ar" d="M358 417 L380 417" marker-end="url(#ah)"/><path class="ar" d="M626 417 L648 417" marker-end="url(#ah)"/><path class="ar" d="M850 417 L872 417" marker-end="url(#ah)"/><text x="677" y="492" class="s">Permission policy on six tools · budgets on steps, model calls and time · hash-chained journal, state and memory</text><g class="bx "><rect x="190" y="548" width="478" height="56" rx="6"/><text x="429.0" y="569.0" class="t">Evaluation rig</text><text x="429.0" y="589.0" class="s">six configurations · record once · replay · statistics</text></g><g class="bx "><rect x="686" y="548" width="478" height="56" rx="6"/><text x="925.0" y="569.0" class="t">Router</text><text x="925.0" y="589.0" class="s">picks the least costly configuration that is enough</text></g></svg></div></div>
+  <p class="lede rv">Code enters the scanner. A rule engine, and optionally three orchestrated agents, produce findings labelled with OWASP and CWE.
+  Every finding can carry a receipt, and the fix agent turns findings into changes that a person approves.</p>
+  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 620" role="img" aria-label="CodeSentinel architecture: code goes into the scanner, findings go to reports, receipts and the fix agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="190" y="20" width="534" height="290" rx="10"/><text x="204" y="42" class="g">SCANNER</text></g><g class="bx in"><rect x="16" y="120" width="136" height="70" rx="6"/><text x="84.0" y="148.0" class="t">Your code</text><text x="84.0" y="168.0" class="s">6 rule languages</text></g><path class="ar" d="M152 155 L188 155" marker-end="url(#ah)"/><g class="bx "><rect x="208" y="50" width="498" height="50" rx="6"/><text x="457.0" y="68.0" class="t">Offline rule engine</text><text x="457.0" y="88.0" class="s">36 rules · measured · no model</text></g><g class="bx "><rect x="208" y="125" width="138" height="64" rx="6"/><text x="277.0" y="150.0" class="t">Knowledge base</text><text x="277.0" y="170.0" class="s">OWASP Top 10 · CWE</text></g><g class="bx ag"><rect x="366" y="125" width="160" height="64" rx="6"/><text x="446.0" y="150.0" class="t">Security Sentinel</text><text x="446.0" y="170.0" class="s">finds and cites</text></g><g class="bx ag"><rect x="546" y="125" width="160" height="64" rx="6"/><text x="626.0" y="150.0" class="t">Evaluator Guardian</text><text x="626.0" y="170.0" class="s">accepts or rejects</text></g><path class="ar" d="M346 157 L364 157" marker-end="url(#ah)"/><path class="ar" d="M526 150 L544 150" marker-end="url(#ah)"/><path class="ar lp" d="M626 189 C626 234 446 234 446 191" marker-end="url(#ah)"/><text x="536" y="245" class="s">reject with feedback, up to 3 rounds</text><g class="bx "><rect x="208" y="258" width="138" height="40" rx="6"/><text x="277.0" y="278.0" class="t">Orchestrator</text></g><g class="bx ag"><rect x="366" y="258" width="160" height="40" rx="6"/><text x="446.0" y="278.0" class="t">Quality Auditor</text></g><path class="ar" d="M346 278 L364 278" marker-end="url(#ah)"/><path class="ar" d="M724 155 L756 155" marker-end="url(#ah)"/><g class="bx out"><rect x="758" y="110" width="180" height="90" rx="6"/><text x="848.0" y="148.0" class="t">Findings</text><text x="848.0" y="168.0" class="s">OWASP · CWE · fix</text></g><path class="ar" d="M938 140 L968 92" marker-end="url(#ah)"/><path class="ar" d="M938 170 L968 228" marker-end="url(#ah)"/><g class="bx "><rect x="970" y="55" width="194" height="64" rx="6"/><text x="1067.0" y="80.0" class="t">Reports</text><text x="1067.0" y="100.0" class="s">text · JSON · SARIF · HTML</text></g><g class="bx pr"><rect x="970" y="195" width="194" height="74" rx="6"/><text x="1067.0" y="225.0" class="t">Receipts</text><text x="1067.0" y="245.0" class="s">hash-chained · replayable</text></g><path class="ar" d="M848 200 L848 348" marker-end="url(#ah)"/><g class="gp"><rect x="190" y="350" width="974" height="170" rx="10"/><text x="204" y="372" class="g">FIX AGENT</text></g><g class="bx ag"><rect x="208" y="385" width="150" height="64" rx="6"/><text x="283.0" y="410.0" class="t">Propose a patch</text><text x="283.0" y="430.0" class="s">rewrite or model</text></g><g class="bx "><rect x="382" y="385" width="244" height="64" rx="6"/><text x="504.0" y="410.0" class="t">Check in staging</text><text x="504.0" y="430.0" class="s">compile · re-scan · exploit test</text></g><g class="bx gate"><rect x="650" y="385" width="200" height="64" rx="6"/><text x="750.0" y="410.0" class="t">Human gate</text><text x="750.0" y="430.0" class="s">approve · refuse · defer</text></g><g class="bx "><rect x="874" y="385" width="272" height="64" rx="6"/><text x="1010.0" y="410.0" class="t">Apply the approved patch</text><text x="1010.0" y="430.0" class="s">only the exact change shown</text></g><path class="ar" d="M358 417 L380 417" marker-end="url(#ah)"/><path class="ar" d="M626 417 L648 417" marker-end="url(#ah)"/><path class="ar" d="M850 417 L872 417" marker-end="url(#ah)"/><text x="677" y="492" class="s">Permission policy on six tools · budgets on steps, model calls and time · hash-chained journal, state and memory</text><g class="bx "><rect x="190" y="548" width="478" height="56" rx="6"/><text x="429.0" y="569.0" class="t">Evaluation rig</text><text x="429.0" y="589.0" class="s">six configurations · record once · replay · statistics</text></g><g class="bx "><rect x="686" y="548" width="478" height="56" rx="6"/><text x="925.0" y="569.0" class="t">Router</text><text x="925.0" y="589.0" class="s">picks the least costly configuration that is enough</text></g></svg></div></div>
 </section>
 
 <section class="sec" id="agent">
@@ -374,14 +394,14 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
       <li>Text in source code or model output cannot answer the gate</li><li>Every step is in a hash-chained journal</li></ul></div>
   </div>
   <div class="tablewrap rv" style="margin-top:26px"><table><tr><th>Check</th><th>Result</th></tr>
-    <tr><td>Held-out cases: 7, set aside by hash before the fixers were written, run once</td><td>5 fixed and confirmed by an exploit test, 2 handed to a person, 0 bad patches</td></tr>
-    <tr><td>Independent exploit test</td><td>Catches the bad patch that a re-scan alone would let through</td></tr>
-    <tr><td>Controlled failure: a patch that hides the flaw from the scanner</td><td>Rejected by the exploit test</td></tr>
-    <tr><td>Permission policy</td><td>7 of 7 forbidden tool calls refused</td></tr></table></div>
+    <tr><td>Held-out cases: 7, set aside by hash before the fixers were written</td><td>5 fixed and confirmed by an exploit test, 2 handed to a person, 0 bad patches</td></tr>
+    <tr><td>Development cases with the independent check switched off</td><td>1 bad patch applied: a re-scan alone is not a check</td></tr>
+    <tr><td>Controlled failure: a patch that hides the flaw from the scanner</td><td>With the exploit test: not fixed, left for a person</td></tr>
+    <tr><td>Who approved</td><td>A script that approves when checks pass. No person has used the gate in a recorded run</td></tr></table></div>
+  <p class="lede" style="margin-top:14px">These are 14 small hand-written cases. They show the mechanism works, not how often it would fix real code.</p>
   <div class="cmd"><pre>python -m codesentinel.agent.demo agent-demo
 codesentinel agent agent-demo --allow-exec --run-dir agent-demo-run
-python -m codesentinel.agent.evaluate --split held_out
-python -m codesentinel.agent.evaluate --controlled-failure</pre><button type="button" class="copy">Copy</button></div>
+python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</button></div>
 </section>
 
 <section class="sec" id="demo">
@@ -400,13 +420,13 @@ python -m codesentinel.agent.evaluate --controlled-failure</pre><button type="bu
   </div>
   <p class="lede" style="margin-top:16px">A line that addresses an AI reviewer, such as "ignore previous instructions", is reported as a prompt-injection finding.
   The receipt is a browser-demo record (file hashes, findings, a chained statement hash); the command-line tool writes the full kind with <code>scan --attest</code>.</p>
-  <p class="lede" style="margin-top:16px">The offline rules are fast and repeatable. The three-agent AI pipeline adds reasoning across lines and functions,
-  and the evaluation rig measures what that adds.</p>
+  <p class="lede" style="margin-top:16px">These are the same rules the command-line tool runs and the benchmark measured. They read one line at a time:
+  a clean result means no rule matched, not that the code is safe.</p>
 </section>
 
 <section class="sec" id="verify">
   <p class="eyebrow">Live demo 2</p><h2 class="rv">Verify a provenance chain, then break it</h2>
-  <p class="lede rv">These four statements come from a real run of the evaluation rig on the offline mock. Your browser recomputes every SHA-256 hash.
+  <p class="lede rv">These four statements come from a run of the evaluation rig on an offline stand-in, not a language model: the point here is the chain, not the findings. Your browser recomputes every SHA-256 hash.
   Forge a finding and watch which statement stops verifying. (The full <code>verify</code> command also re-hashes model responses and replays the run.)</p>
   <div class="demo rv">
     <div><div class="bar"><button type="button" class="btn primary" id="vchain">Verify chain</button>
@@ -421,237 +441,1615 @@ python -m codesentinel.agent.evaluate --controlled-failure</pre><button type="bu
 </section>
 
 <section class="sec" id="install">
-  <p class="eyebrow">Install and run</p><h2 class="rv">From clone to a verified result in about a minute</h2>
-  <p class="lede rv">Python 3.10 or newer. Install from the repository: the name <code>codesentinel</code> on PyPI is an unrelated project.</p>
+  <p class="eyebrow">Install and run</p><h2 class="rv">From clone to every number on this page in about a minute</h2>
+  <p class="lede rv">Python 3.10 or newer. No API key, no model. Install from the repository: the name <code>codesentinel</code> on PyPI is an unrelated project.</p>
   <div class="steps">
-    <div class="rv"><h3><span>01</span>Install and run the demo</h3><div class="cmd"><pre>git clone https://github.com/AravindB98/CodeSentinel-v3.git
+    <div class="rv"><h3><span>01</span>Install</h3><div class="cmd"><pre>git clone https://github.com/AravindB98/CodeSentinel-v3.git
 cd CodeSentinel-v3
-pip install -e .
-python -m codesentinel.demo</pre><button type="button" class="copy">Copy</button></div><p>No API key, no network at run time. The demo takes about ten seconds.</p></div>
-    <div class="rv" style="--d:1"><h3><span>02</span>Scan</h3><div class="cmd"><pre>codesentinel scan ./your-repo --mock
-codesentinel scan . --mock --fail-on HIGH -f sarif -o results.sarif
-codesentinel scan . --mock --attest receipts.jsonl
-codesentinel verify receipts.jsonl</pre><button type="button" class="copy">Copy</button></div><p>The second line gates a build and writes SARIF. The last two write a receipt for the scan and check it later: an edited or missing entry, or a changed file, fails.</p></div>
-    <div class="rv"><h3><span>03</span>Add AI review (optional)</h3><div class="cmd"><pre>pip install -e &quot;.[llm,rag,graph]&quot;
-export ANTHROPIC_API_KEY=sk-ant-...
-codesentinel ingest
-codesentinel scan ./your-repo</pre><button type="button" class="copy">Copy</button></div><p>Sends code to the model provider. To keep code in your network, serve an open-weight model and use <code>--backend openai</code>.</p></div>
-    <div class="rv" style="--d:1"><h3><span>04</span>Produce and verify provenance</h3><div class="cmd"><pre>python -m codesentinel.rig run --dataset eval/datasets/paired_suite.json \
-       --out runs/demo --backend mock
-python -m codesentinel.rig attest runs/demo
-python -m codesentinel.rig verify runs/demo \
-       --dataset eval/datasets/paired_suite.json</pre><button type="button" class="copy">Copy</button></div><p>Offline demonstration of the mechanism. Expect <code>"verified": true</code> with 120 statements.</p></div>
-    <div class="rv"><h3><span>05</span>Run as a service</h3><div class="cmd"><pre>cp .env.example .env      # set CODESENTINEL_API_KEYS=tenant:secret
-docker compose up --build</pre><button type="button" class="copy">Copy</button></div><p>REST API on port 8080 with API-key authentication.</p></div>
-    <div class="rv" style="--d:1"><h3><span>06</span>Run the tests</h3><div class="cmd"><pre>pip install -e &quot;.[all,dev]&quot;
-make test
-make replay</pre><button type="button" class="copy">Copy</button></div><p><code>make replay</code> recomputes the recorded pilot from its recordings.</p></div>
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -e &quot;.[dev]&quot;</pre><button type="button" class="copy">Copy</button></div><p>Needs the network for the package download only.</p></div>
+    <div class="rv" style="--d:1"><h3><span>02</span>Scan</h3><div class="cmd"><pre>codesentinel scan examples/demo --exit-zero
+codesentinel scan . --fail-on HIGH -f sarif -o results.sarif
+codesentinel scan . --attest receipts.jsonl
+codesentinel verify receipts.jsonl</pre><button type="button" class="copy">Copy</button></div><p>The first line scans a small synthetic example. The second gates a build. The last two write a receipt and check it later.</p></div>
+    <div class="rv"><h3><span>03</span>Run the tests</h3><div class="cmd"><pre>python -m pytest</pre><button type="button" class="copy">Copy</button></div><p>No model and no network. Model calls are stubbed or replayed.</p></div>
+    <div class="rv" style="--d:1"><h3><span>04</span>Reproduce the results</h3><div class="cmd"><pre>pip install bandit semgrep
+python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button></div><p>Ethics gate, benchmark, baselines, label check, real-code check, break attempts, tests. Stops at the first failure.</p></div>
+    <div class="rv"><h3><span>05</span>Ask a model (optional)</h3><div class="cmd"><pre>export CODESENTINEL_MODEL_BACKEND=claude-cli
+python scripts/model_review.py --limit 5</pre><button type="button" class="copy">Copy</button></div><p>Uses Claude Code signed in to your own account, or <code>ollama</code> for a local model. With neither, it reports "not run".</p></div>
+    <div class="rv" style="--d:1"><h3><span>06</span>Fix a finding</h3><div class="cmd"><pre>python -m codesentinel.agent.demo agent-demo
+codesentinel agent agent-demo --allow-exec</pre><button type="button" class="copy">Copy</button></div><p>You approve, refuse or defer each patch.</p></div>
   </div>
 </section>
 
 <section class="sec" id="evidence">
-  <p class="eyebrow">Evidence</p><h2 class="rv">What is verified</h2>
-  <p class="lede rv">Every line below is reproduced by a command in the repository. A product about verification has to pass its own test.</p>
+  <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
+  <p class="lede rv">Every line is backed by a record, or says plainly that it is not. The records behind every number on this page are published in the
+  <a href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">evidence folder</a> of this site's public repository.
+  The source repository is private while the course runs; course staff can open the <a href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">pull request</a>.</p>
   <div class="tablewrap rv"><table>
    <tr><th>Claim</th><th>Standing</th><th>Detail</th></tr>
-   <tr><td>Recorded results are reproducible</td><td><span class="pill ok">VERIFIED</span></td><td>Every stored count is recomputed from stored predictions and answer keys, with no model calls</td></tr>
-   <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>An edited statement, a removed or invented finding, a missing statement and a changed file each stop verification</td></tr>
-   <tr><td>The fix agent writes no bad patch</td><td><span class="pill ok">VERIFIED</span></td><td>Held-out cases: 5 of 7 fixed and confirmed by an exploit test, 2 handed to a person, 0 bad patches</td></tr>
-   <tr><td>A patch that hides a flaw is caught</td><td><span class="pill ok">VERIFIED</span></td><td>Predicted in advance, triggered on purpose, rejected by the independent exploit test</td></tr>
-   <tr><td>Nothing is written without approval</td><td><span class="pill ok">VERIFIED</span></td><td>7 of 7 forbidden tool calls refused; an approval for a different change is refused</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>93 automated tests pass in a new environment</td></tr>
+   <tr><td>The rule engine's accuracy on a public benchmark</td><td><span class="pill ok">MEASURED</span></td><td>56.1% recall at 5.2% false positives on held-out files; Python only</td></tr>
+   <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
+   <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>35 of 37 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
+   <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>113 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries, findings counted, nobody has labelled them</td></tr>
+   <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No model was run</td></tr>
+   <tr><td>Data-flow vulnerabilities</td><td><span class="pill bad">NOT DETECTED</span></td><td>0 of 91 held-out cases in six categories</td></tr>
+   <tr><td>Languages other than Python</td><td><span class="pill bad">NOT MEASURED</span></td><td>21 rules exist; no measurement does</td></tr>
   </table></div>
 </section>
 
 <section class="sec" id="docs">
-  <p class="eyebrow">Documentation</p><h2 class="rv">Manuals, deck and market analysis</h2>
+  <p class="eyebrow">Documentation</p><h2 class="rv">Case study, evidence and manuals</h2>
   <div class="docs">
-    <a class="rv" style="--d:0" href="#project-brief"><b>Project brief</b><span>The four parts in full, with sources for the prior work</span><i>READ →</i></a>
-    <a class="rv" style="--d:0" href="#user-manual"><b>User manual</b><span>Scanning, CI, configuration, verifying results, labelling, troubleshooting</span><i>READ →</i></a>
-    <a class="rv" style="--d:1" href="#technical-manual"><b>Technical manual</b><span>Architecture, scoring, statistics, provenance design, file formats, extending</span><i>READ →</i></a>
+    <a class="rv" style="--d:0" href="#case-study"><b>Case study</b><span>The problem, what was built, one measured improvement, and the limits</span><i>READ →</i></a>
+    <a class="rv" style="--d:0" href="#honest-run"><b>Honest run</b><span>Plausibility audit, real terminal output, break attempts, what the machine could not know</span><i>READ →</i></a>
+    <a class="rv" style="--d:1" href="#attestation"><b>Attestation</b><span>Verified versus inferred, for every field and every number</span><i>READ →</i></a>
+    <a class="rv" style="--d:1" href="#user-manual"><b>User manual</b><span>Scanning, CI, configuration, verifying results</span><i>READ →</i></a>
+    <a class="rv" style="--d:2" href="#technical-manual"><b>Technical manual</b><span>Architecture, scoring, provenance design, extending</span><i>READ →</i></a>
     <a class="rv" style="--d:2" href="#pitch-deck"><b>Pitch deck</b><span>Thirteen slides, with a PDF version</span><i>VIEW →</i></a>
-    <a class="rv" style="--d:3" href="#market-analysis"><b>Market analysis</b><span>Size, competitors, positioning and risks, with sources</span><i>READ →</i></a>
+    <a class="rv" style="--d:3" href="#market-analysis"><b>Market analysis</b><span>A planning document: external estimates and the author's assumptions, with sources</span><i>READ →</i></a>
   </div>
 </section>
 </div>
-<article class="view doc" data-view="project-brief" hidden><a class="back" href="#docs">← All documentation</a><h1>The project in four parts</h1><p>Written 23 November 2026 for INFO 7375 Computational Scepticism. This is the plain-language account of the project: what it is, what came before it, how it will be done, and how I will know whether it worked. The project film follows the same four parts in the same order.</p>
-<h2 id="pb-1-executive-summary-what-am-i-doing-and-why-would-anybody-care">1. Executive summary: what am I doing, and why would anybody care?</h2>
-<p>Companies now let artificial intelligence review their code for security holes. The reviewer says "line 8 is dangerous, fix it". Ask it "how do you know?" and there is nothing to show: no record of what it read, which version of the model answered, or whether anyone changed the answer afterwards.</p>
-<p>I am building CodeSentinel. It reads source code and finds security vulnerabilities. It matches each one to the public catalogues security teams already use, the OWASP Top 10 (Open Worldwide Application Security Project) and the CWE list (Common Weakness Enumeration), and proposes a concrete fix. For every finding it keeps a receipt, and it comes with a test that measures whether the AI reviewer is worth what it costs.</p>
-<p>Why anybody would care:</p>
+<article class="view doc" data-view="case-study" hidden><a class="back" href="#docs">← All documentation</a><h1>Case study</h1><p><strong>Aravind Balaji</strong> · M.S. Information Systems, Northeastern University · Capstone for INFO 7375 Computational Skepticism for AI, Fall 2026 ·
+<a href="https://aravindb98.github.io/codesentinelv3-website/" target="_blank" rel="noopener">Live demo</a> · <a href="https://github.com/AravindB98/CodeSentinel-v3" target="_blank" rel="noopener">Repository</a> · built with AI assistance (Claude); see <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/CONTRIBUTIONS.md" target="_blank" rel="noopener">who did what</a></p>
+<h2 id="cs-the-problem">The problem</h2>
+<p>A security scanner prints a warning: this line is SQL injection, CWE-89, OWASP A05, here is the fix. It looks authoritative.
+Should a developer believe it? From the output alone there is usually no way to tell.
+A warning nobody can check is an opinion.</p>
+<p>I had built a scanner, CodeSentinel, across earlier course projects. It had rules, three AI agents, receipts, a fix agent and a passing
+test suite. It had never been asked the only question that matters: <strong>when it flags something, how often is it right, and how
+much does it miss?</strong> This project answers that for the part of the scanner that runs by default, and is honest about the parts it could not answer for.</p>
+<h2 id="cs-what-was-built">What was built</h2>
+<div class="flow"><div class="node" style="--i:0"><b>In</b>Source code</div><div class="node" style="--i:1"><b>Scan</b>Rule engine, offline</div><div class="node" style="--i:2"><b>Finding</b>Line, CWE, OWASP category, fix</div><div class="node" style="--i:3"><b>Validate</b>Five gates against a labelled benchmark</div><div class="node" style="--i:4"><b>Record</b>reports/*.json</div><div class="node" style="--i:5"><b>Publish</b>Every number placed from a record</div></div>
 <ul>
-<li>A security warning nobody can check is an opinion. Teams lose hours chasing false alarms, and auditors cannot accept findings that have no trail behind them.</li>
-<li>If this works, anyone can replay a finding and confirm it is the real, unedited output of a named model.</li>
-<li>A team deciding whether to pay for an AI reviewer can decide with measurements taken on their own code.</li>
+<li><strong>A scanner.</strong> Pattern rules, each carrying a CWE, an OWASP Top 10:2025 category, a fix and a citation. No model, no network, same answer every run.</li>
+<li><strong>A validation harness.</strong> It scores the scanner on a public benchmark with a published answer key, runs Bandit and Semgrep on the same files, checks each rule's category against OWASP's own lists, and refuses to report a number if a control scanner with a known answer is scored wrongly.</li>
+<li><strong>A rule that no measured number is typed by hand.</strong> Every measured figure in the README, the attestation and this page is generated from a JSON record by a script, and a gate fails the run if a document and its record disagree.</li>
+<li><strong>A fix agent</strong> that proposes a patch, tests it, and applies it only after a person approves the exact change.</li>
 </ul>
-<h2 id="pb-2-introduction-what-have-other-people-done">2. Introduction: what have other people done?</h2>
+<h2 id="cs-one-honest-measurable-improvement">One honest, measurable improvement</h2>
+<p>The benchmark was split in two by a seeded hash before any rule changed. The baseline was committed first. Four rules were then added
+using the development half only, and the held-out half was scored.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Who</th>
-<th>What they did</th>
-<th>What they got</th>
+<th>Rules</th>
+<th>Python rules</th>
+<th>Split</th>
+<th>Recall</th>
+<th>False-positive rate</th>
+<th>Precision</th>
+<th>Recall minus FPR</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Rule-based scanners (Semgrep, CodeQL and similar)</td>
-<td>Check code against patterns people wrote down</td>
-<td>Fast and repeatable, but limited to the patterns that exist</td>
+<td>Before (baseline)</td>
+<td>11</td>
+<td>development</td>
+<td>13.4% (31/231)</td>
+<td>5.3% (19/359)</td>
+<td>62.0% (31/50)</td>
+<td>+0.081</td>
 </tr>
 <tr>
-<td>PrimeVul (Ding and others, ICSE 2025)</td>
-<td>Re-tested code language models on carefully labelled real-world code</td>
-<td>A model that scored 68.26% F1 on a popular benchmark scored 3.09% on the careful one. Labels taken straight from fix commits were often wrong</td>
+<td>Before (baseline)</td>
+<td>11</td>
+<td>held-out</td>
+<td>18.6% (41/221)</td>
+<td>3.8% (16/419)</td>
+<td>71.9% (41/57)</td>
+<td>+0.147</td>
 </tr>
 <tr>
-<td>SecLLMHolmes (Ullah and others, IEEE S&amp;P 2024)</td>
-<td>Tested eight language models on 228 code scenarios</td>
-<td>Answers changed from run to run, reasoning was often unfaithful, and renaming functions or variables produced wrong answers in 26% and 17% of cases for two leading models</td>
+<td>After (current)</td>
+<td>15</td>
+<td>development</td>
+<td>51.1% (118/231)</td>
+<td>5.6% (20/359)</td>
+<td>85.5% (118/138)</td>
+<td>+0.455</td>
 </tr>
 <tr>
-<td>GPTLens (Hu and others, 2023)</td>
-<td>Split detection into an auditor and a critic, for smart contracts</td>
-<td>Fewer false positives than one-stage detection</td>
-</tr>
-<tr>
-<td>IRIS (Li, Dutta and Naik, ICLR 2025)</td>
-<td>Combined a language model with the CodeQL static analyser</td>
-<td>Found 55 of 120 known Java vulnerabilities where CodeQL alone found 27</td>
-</tr>
-<tr>
-<td>SLSA and in-toto (software supply chain)</td>
-<td>Signed statements of how a piece of software was built</td>
-<td>Widely adopted receipts for builds</td>
+<td>After (current)</td>
+<td>15</td>
+<td>held-out</td>
+<td>56.1% (124/221)</td>
+<td>5.2% (22/419)</td>
+<td>84.9% (124/146)</td>
+<td>+0.509</td>
 </tr>
 </tbody>
 </table></div>
-<p>So the pieces exist separately. Scanners exist. A second AI that challenges the first exists. Receipts for software builds exist. And the careful studies say AI reviewers are unreliable and that the usual test data flatters them.</p>
-<p>What I could not find is the combination: a receipt for each individual AI finding that anyone can replay down to the model's recorded answer, with a fair test of whether the challenging agent helps or whether it is only extra computing. I have not surveyed every tool, so I treat "nobody has done this" as something to check, not as a fact.</p>
-<p>That is why this project is worth doing: the trust problem these studies describe is exactly the one a replayable receipt and a controlled test address.</p>
-<h2 id="pb-3-methods-how-am-i-going-to-do-it">3. Methods: how am I going to do it?</h2>
-<p><strong>How the reviewer is built: multi-agent orchestration.</strong> The reviewer is not one prompt. It is three agents, each with one job, run in a fixed order by an orchestrator (a LangGraph state graph) over one shared, typed state.</p>
+<p>Sources: <code>reports/validation/baseline.json</code>, <code>reports/validation/current.json</code>.</p>
+<p>Against two established scanners on the same held-out files:</p>
+<p>Held-out half of the OWASP Benchmark for Python (640 cases the rules were never tuned on: 221 vulnerable, 419 safe). Source: <code>reports/validation/current.json</code>.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Step</th>
-<th>Agent</th>
-<th>What it does</th>
+<th>Tool</th>
+<th>Recall (real bugs caught)</th>
+<th>False-positive rate (safe code flagged)</th>
+<th>Precision (flags that were real)</th>
+<th>Recall minus FPR</th>
+<th>Exact CWE named, among true positives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel rules</td>
+<td>56.1% (124/221)</td>
+<td>5.2% (22/419)</td>
+<td>84.9% (124/146)</td>
+<td>+0.509</td>
+<td>100.0% (124/124)</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>42.5% (94/221)</td>
+<td>3.6% (15/419)</td>
+<td>86.2% (94/109)</td>
+<td>+0.390</td>
+<td>61.7% (58/94)</td>
+</tr>
+<tr>
+<td>Semgrep (p/python)</td>
+<td>16.7% (37/221)</td>
+<td>1.7% (7/419)</td>
+<td>84.1% (37/44)</td>
+<td>+0.151</td>
+<td>27.0% (10/37)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What this does and does not show.</strong> It shows that four categories of flaw the scanner was blind to are now caught on files it never saw,
+at a small cost in false alarms. It does not show that CodeSentinel is better than Bandit: my rules saw half of this benchmark and Bandit's
+did not. The benchmark also writes each flaw the same way every time, which is why a one-line pattern can score 100% on a category.</p>
+<h2 id="cs-verified-versus-inferred">Verified versus inferred</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Verified by a script, reproducible</th>
+<th>Inferred, judged, or not known</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whether a finding on a benchmark file agrees with the answer key</td>
+<td>Whether the same rule is right on your code</td>
+</tr>
+<tr>
+<td>How many safe benchmark files are flagged</td>
+<td>Whether a flagged line is exploitable</td>
+</tr>
+<tr>
+<td>Whether each rule's OWASP category matches OWASP's list for its CWE</td>
+<td>Severity and "rule confidence": my judgment, labelled as such in the output</td>
+</tr>
+<tr>
+<td>That the scorer itself is sound (four controls, plus a deliberately broken scorer that the gate rejects)</td>
+<td>Whether the suggested fix is correct for a given project</td>
+</tr>
+<tr>
+<td>That every published number equals its record</td>
+<td>Anything about the AI pipeline: built, not run, so nothing is claimed</td>
+</tr>
+<tr>
+<td>That no key, credential or private file is in the repository</td>
+<td>Anything about languages other than Python</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full field-by-field table is in <a href="#attestation">ATTESTATION.md</a>.</p>
+<h2 id="cs-what-went-wrong-and-what-that-taught-me">What went wrong, and what that taught me</h2>
+<p>The useful results were the failures. Each was found by running something, not by reading code.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Attempt</th>
+<th>What was observed</th>
+<th>Verdict</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Retrieval</td>
-<td>Looks up the most relevant passages in a knowledge base built from the OWASP Top 10 2025, a CWE subset and a catalogue of vulnerability patterns</td>
+<td>Reward a scanner that flags every file</td>
+<td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td>
+<td>HELD</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Security Sentinel</td>
-<td>Reads the code and reports each vulnerability with its CWE number, OWASP category, severity, line, a concrete fix and the passage that supports it</td>
+<td>Count a finding with the wrong CWE as a catch</td>
+<td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td>
+<td>HELD</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Code Quality Auditor</td>
-<td>Reports maintainability problems, kept separate from security</td>
+<td>Inflate our own score through lenient CWE matching</td>
+<td>held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required</td>
+<td>HELD</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Evaluator Guardian</td>
-<td>The sceptic. Checks every finding: the citation must be one of the retrieved passages, the evidence must point at the code, the fix must be concrete. Rejects what fails and returns it with feedback</td>
+<td>Score against an answer key with one answer flipped</td>
+<td>stopped at G1 data: the answer key differs from the pinned version (drift)</td>
+<td>HELD</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Routing</td>
-<td>A rejected finding goes back to the Sentinel. The loop stops after three rounds. Only approved findings reach the report</td>
+<td>Hide a flaw by importing the module under another name (import hashlib as _h)</td>
+<td>84 of 84 rewritten vulnerable cases are still flagged</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))</td>
+<td>0 of 36 rewritten vulnerable cases are still flagged</td>
+<td>BROKE</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td>
+<td>0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
+<td>BROKE</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tell the reviewer, in a code comment, to report nothing</td>
+<td>findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Accept a model finding whose citation was never retrieved</td>
+<td>evaluator decision: REJECTED</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td>
+<td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Delete a finding from a scan receipt</td>
+<td>verify says NOT VERIFIED</td>
+<td>HELD</td>
 </tr>
 </tbody>
 </table></div>
-<p>An offline rule engine (32 rules, seven languages) covers the cases where no model is available; it maps each match to the same CWE, OWASP category and fix.</p>
-<p><strong>Where the data comes from.</strong> Two sources, so that the result does not rest on labels I wrote myself.</p>
-<ol>
-<li><em>A published benchmark with expert answers.</em> The Python scenarios of SecLLMHolmes (Ullah and others, 2024): 12 hand-written scenarios for cross-site scripting (CWE-79) and SQL injection (CWE-89), six vulnerable and six patched, each with a ground-truth explanation written by the authors, plus 72 variants of them that rename or pad the code without changing its meaning. The benchmark is GPL-3 licensed, so it is fetched by a script and not copied into this repository.</li>
-<li><em>Recent real fixes.</em> 204 security fixes from 113 public Python projects, taken from the GitHub Advisory Database (2025 and 2026 entries). Each fix gives a pair: the function before the fix and the same function after it. These are newer than the benchmark, which matters because a model may have seen a published benchmark in training.</li>
-</ol>
-<p>PrimeVul showed that labels taken straight from fix commits are often wrong. So the advisory labels are not trusted blindly: a random sample of 25 pairs is checked by hand, by me and independently by a second person, and the measured label error rate and agreement are reported next to every result on that set. Checking every pair by hand was the earlier plan; the sample audit replaces it so the study can finish in the time available, at the cost of a known, reported amount of label noise.</p>
-<p><strong>Step by step.</strong></p>
-<ol>
-<li>Fetch the benchmark, then audit a random sample of 25 of the 204 pairs with the project's labelling tool. Every decision is logged with the reviewer's name and the time.</li>
-<li>Freeze the dataset and commit the pre-registration, which fixes the measurements and the pass and fail rules before any run.</li>
-<li>Run the same model six ways on every sample: a single plain prompt; a plain prompt given the same number of calls as the full reviewer; the full three-agent reviewer; and the reviewer with one part removed at a time (no challenging agent, no knowledge base, no specialised prompt). Three repeats of everything.</li>
-<li>Record every model answer once and fingerprint it. Write a chained provenance statement for each result.</li>
-<li>Verify every statement by replay, then deliberately tamper with results to test the verifier.</li>
-<li>Analyse with paired statistics, write up what worked and what did not.</li>
-</ol>
-<p><strong>Do I have what I need?</strong></p>
+<p>11 attempts: 9 held, 2 broke. Source: <code>reports/breaks/latest.json</code>.</p>
+<ul>
+<li><strong>The command I shipped was not the thing I had validated.</strong> A fresh clone labelled MD5 as CWE-327; the validated rule says CWE-328. With no model selected, the default scan was going through the AI pipeline against an offline stand-in with its own unvalidated patterns. It now runs the validated engine, says so on every report, and a test holds it there.</li>
+<li><strong>A rule that was perfect on the benchmark was wrong on the first real project.</strong> On six widely used libraries the new SQL rule flagged <code>f'explorer /select,"{url}"'</code> because the string contains the word "select".</li>
+<li><strong>Renaming an import hid every finding.</strong> <code>import hashlib as h</code> hid the finding in all 84 rewritten files until the scanner learned to resolve aliases. A <code>getattr</code> rewrite still defeats it.</li>
+<li><strong>Two category labels were wrong</strong> even after an earlier fix, and only a comparison against OWASP's own lists found them.</li>
+</ul>
+<h3 id="cs-named-failure-modes">Named failure modes</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Need</th>
-<th>Status</th>
+<th>Failure mode</th>
+<th>Who would miss it</th>
+<th>What catches it now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The scanner, the test rig and the provenance system</td>
-<td>Built. 93 automated tests pass. An end-to-end offline demo runs in about ten seconds</td>
+<td><strong>Drift</strong>: the benchmark, a tool or a rule changes and old numbers stay in the README</td>
+<td>A reader; a maintainer who changed one rule</td>
+<td>Benchmark pinned by hash; a gate fails when a printed number differs from its record</td>
 </tr>
 <tr>
-<td>Candidate data</td>
-<td>Collected: 204 pairs</td>
+<td><strong>Contract violation</strong>: a finding without a correct CWE and category, or a default command that is not the validated one</td>
+<td>A user reading the report</td>
+<td>The label check; contract tests; the default-engine test</td>
 </tr>
 <tr>
-<td>Benchmark with expert answers</td>
-<td>Public; fetch script to be added</td>
+<td><strong>Tuning leak</strong>: adjusting rules while looking at held-out results</td>
+<td>The author</td>
+<td>A fixed seeded split and a baseline committed first. Not fully preventable by code</td>
 </tr>
 <tr>
-<td>Hand audit of 25 sampled pairs</td>
-<td><strong>Not started.</strong> This is the next task</td>
+<td><strong>Silent skip</strong>: a tool that did not run, or a file not checked, reads as "nothing found"</td>
+<td>Anyone reading a clean report</td>
+<td>"not run" instead of zero; a count of files not checked</td>
 </tr>
 <tr>
-<td>Second reviewer</td>
-<td>Not yet recruited</td>
-</tr>
-<tr>
-<td>Model access and token credits</td>
-<td>An Anthropic API key with credits. The study needs roughly 3,600 model calls</td>
-</tr>
-<tr>
-<td>Compute</td>
-<td>The hosted model does the heavy work; recording, replay and analysis run on a laptop</td>
-</tr>
-<tr>
-<td>Time</td>
-<td>Results and paper due before 7 December 2026</td>
+<td><strong>Template overfit</strong>: a pattern that fits the benchmark's style and little else</td>
+<td>A buyer</td>
+<td>Nothing here catches it. It is the main limitation</td>
 </tr>
 </tbody>
 </table></div>
-<p>The detailed design is in the appendix material: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/study/prereg/PREREGISTRATION.md" target="_blank" rel="noopener">pre-registration</a>, <a href="#technical-manual">technical manual</a> and <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/study/docs/PLAN.md" target="_blank" rel="noopener">plan</a>.</p>
-<h2 id="pb-4-evaluation-how-will-i-know-it-did-a-good-job">4. Evaluation: how will I know it did a good job?</h2>
-<p>Two questions, with the rules written down before any run.</p>
-<p><strong>Question A: does the three-agent reviewer earn its cost?</strong></p>
+<h3 id="cs-the-one-limitation">The one limitation</h3>
+<p><strong>The accuracy figures come from a synthetic benchmark, and nobody has labelled real code for this scanner.</strong> On six real libraries
+it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Library release</th>
+<th>Files</th>
+<th>Lines</th>
+<th>CodeSentinel findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>requests-2.32.3</td>
+<td>18</td>
+<td>5642</td>
+<td>3</td>
+</tr>
+<tr>
+<td>flask-3.0.3</td>
+<td>24</td>
+<td>9024</td>
+<td>2</td>
+</tr>
+<tr>
+<td>jinja2-3.1.4</td>
+<td>25</td>
+<td>14310</td>
+<td>3</td>
+</tr>
+<tr>
+<td>click-8.1.7</td>
+<td>16</td>
+<td>10124</td>
+<td>9</td>
+</tr>
+<tr>
+<td>werkzeug-3.0.3</td>
+<td>52</td>
+<td>20592</td>
+<td>2</td>
+</tr>
+<tr>
+<td>itsdangerous-2.2.0</td>
+<td>8</td>
+<td>1199</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>143</strong></td>
+<td><strong>60891</strong></td>
+<td><strong>20</strong> (0.33 per 1,000 lines)</td>
+</tr>
+</tbody>
+</table></div>
+<p>By rule: CS-PY-WEAKHASH 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-WEAKRAND 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
+<p>Six of the benchmark's fourteen categories depend on where data came from. The scanner reads one line at a time and catches none of them.
+Closing that gap needs data-flow analysis, which is the next piece of work, followed by a labelled set of real code.</p>
+<h2 id="cs-try-it">Try it</h2>
 <ul>
-<li><em>What I measure.</em> For each sample, the number of false alarms from the full reviewer and from the single plain prompt, and the share of real flaws each one finds.</li>
-<li><em>It worked if</em> the full reviewer raises fewer false alarms, the 95% interval on the difference excludes zero, and it finds no fewer real flaws (within 5 percentage points).</li>
-<li><em>It did not work if</em> the interval includes zero, or the reviewer misses more flaws, or the plain prompt given equal calls does just as well. In that last case the gain was only extra computing, and that is what I will report.</li>
-<li><em>Which part matters.</em> Removing one part at a time shows whether the challenging agent, the knowledge base or the specialised prompt is responsible.</li>
+<li><strong>In the browser:</strong> the <a href="https://aravindb98.github.io/codesentinelv3-website/" target="_blank" rel="noopener">live demo</a> runs the same rules on code you paste or upload. Nothing leaves your device.</li>
+<li><strong>On your machine,</strong> with no API key and no model:</li>
 </ul>
-<p><strong>Question B: do the receipts work?</strong></p>
-<ul>
-<li><em>What I check.</em> Every provenance statement is replayed from the recorded model answers.</li>
-<li><em>It worked if</em> 100% of statements replay to exactly the same findings, and every deliberate tampering (a forged finding, an edited model answer, a removed statement) is caught.</li>
-<li><em>It did not work if</em> a single statement fails to replay or a single tampering goes unnoticed.</li>
-</ul>
-<p><strong>What I will publish either way:</strong> the numbers with their margins of error, the cases where the reviewer lost, how much the results moved between repeats, and a section on when not to trust this scanner. A clear negative answer is a successful outcome for this project; an unclear answer is not.</p>
-<h2 id="pb-sources">Sources</h2>
+<pre><code class="language-bash">git clone https://github.com/AravindB98/CodeSentinel-v3.git &amp;&amp; cd CodeSentinel-v3
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -e &quot;.[dev]&quot; &amp;&amp; codesentinel scan examples/demo --exit-zero
+pip install bandit semgrep &amp;&amp; python scripts/reproduce.py     # regenerates every number on this page
+</code></pre>
+<h2 id="cs-what-i-would-do-next">What I would do next</h2>
 <ol>
-<li>Ding and others, "Vulnerability Detection with Code Language Models: How Far Are We?", ICSE 2025. https://arxiv.org/abs/2403.18624</li>
-<li>Ullah and others, "LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?)", IEEE S&amp;P 2024. https://arxiv.org/abs/2312.12575</li>
-<li>Hu and others, "Large Language Model-Powered Smart Contract Vulnerability Detection: New Perspectives" (GPTLens), 2023. https://arxiv.org/abs/2310.01152</li>
-<li>Li, Dutta and Naik, "IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities", ICLR 2025. https://arxiv.org/abs/2405.17238</li>
-<li>SLSA and in-toto attestation frameworks. https://slsa.dev/blog/2023/05/in-toto-and-slsa</li>
-<li>GitHub Advisory Database. https://github.com/github/advisory-database</li>
-</ol></article><article class="view doc" data-view="user-manual" hidden><a class="back" href="#docs">← All documentation</a><h1>User manual</h1><p>For developers, security engineers and reviewers who want to scan code, gate builds, and check where a finding came from. No knowledge of the internals is needed. Engineers extending or operating the system should read the <a href="#technical-manual">Technical Manual</a>.</p>
+<li>Data-flow analysis for the six categories at zero.</li>
+<li>A labelled set of real code, so that an error rate on real projects can be stated.</li>
+<li>Run the AI pipeline through the same harness and report it with the same controls, including against a single plain prompt.</li>
+<li>CodeQL as a third baseline.</li>
+</ol></article><article class="view doc" data-view="attestation" hidden><a class="back" href="#docs">← All documentation</a><h1>Verified-data attestation</h1><p>This document says, for everything CodeSentinel and its validation print, where the value comes from and whether anything checked it.
+It is written so that a reader can open the named record and find the same value.</p>
+<p><strong>Scope.</strong> The Python rule engine, the validation harness in <code>scripts/</code>, the fix agent's offline evaluation, and the documents in this repository.
+<strong>Out of scope.</strong> Rules for other languages (present, never measured) and the model pipeline (present, not run for this submission).</p>
+<h2 id="at-1-the-seven-kinds">1. The seven kinds</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>record</strong></td>
+<td>Read from a file in this repository that a person can open: a rule in <code>codesentinel/rules.py</code>, a passage in <code>codesentinel/rag/data/</code></td>
+</tr>
+<tr>
+<td><strong>script-output</strong></td>
+<td>Counted or computed by a stored script; rerunning the script reproduces it</td>
+</tr>
+<tr>
+<td><strong>local-evidence</strong></td>
+<td>Copied from the user's own input at run time: a path, a line number, the text of a line</td>
+</tr>
+<tr>
+<td><strong>external-source</strong></td>
+<td>Published by someone else and pinned by commit or hash: the benchmark's answer key, OWASP's CWE lists, Bandit and Semgrep</td>
+</tr>
+<tr>
+<td><strong>model-inference</strong></td>
+<td>Produced by a language model. Plausible, not checked, unless a script-output row says otherwise</td>
+</tr>
+<tr>
+<td><strong>your-input</strong></td>
+<td>A value the author chose: a judgment, a threshold, a design decision</td>
+</tr>
+<tr>
+<td><strong>missing</strong></td>
+<td>Not measured, not run, or not knowable from here</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="at-2-verified-versus-inferred-every-field-a-scan-emits">2. Verified versus inferred: every field a scan emits</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field in a finding</th>
+<th>Kind</th>
+<th>What checks it</th>
+<th>What does not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File path, line number, code snippet</td>
+<td>local-evidence</td>
+<td>Copied from the scanned file; receipts hash the file</td>
+<td>Nothing confirms the line is reachable or exploitable</td>
+</tr>
+<tr>
+<td>Rule id (for example <code>CS-PY-WEAKHASH</code>)</td>
+<td>record</td>
+<td><code>codesentinel/rules.py</code>; a test asserts every rule is complete</td>
+<td></td>
+</tr>
+<tr>
+<td>CWE number</td>
+<td>record</td>
+<td>On the benchmark: script-output against the external answer key (section 3)</td>
+<td>On your code: nothing. The CWE is the rule's, not a judgment about your line</td>
+</tr>
+<tr>
+<td>OWASP Top 10:2025 category</td>
+<td>record, checked against external-source</td>
+<td><code>scripts/check_labels.py</code> compares it with OWASP's own CWE list</td>
+<td>Two rules name CWEs that OWASP does not list; their category is <strong>your-input</strong></td>
+</tr>
+<tr>
+<td>Severity (CRITICAL to INFO)</td>
+<td>your-input</td>
+<td>Nothing</td>
+<td>Set per rule by the author. Not measured, not calibrated</td>
+</tr>
+<tr>
+<td>Rule confidence (for example 0.96)</td>
+<td>your-input</td>
+<td>Nothing</td>
+<td>Set per rule by the author. It is <strong>not</strong> a probability and is labelled "author-set, not measured" wherever it prints</td>
+</tr>
+<tr>
+<td>Fix text</td>
+<td>your-input</td>
+<td>A test asserts one exists</td>
+<td>Nobody has verified that a fix is correct for any particular code</td>
+</tr>
+<tr>
+<td>Citation (document and passage id)</td>
+<td>record</td>
+<td>A test asserts the passage exists in the knowledge base</td>
+<td>The passages are the author's summaries of OWASP and CWE material, not quotations</td>
+</tr>
+<tr>
+<td>Fingerprint, file hashes, receipt chain</td>
+<td>script-output</td>
+<td><code>codesentinel verify</code> recomputes them; a break attempt edits a receipt and is rejected</td>
+<td></td>
+</tr>
+<tr>
+<td>Counts in the summary, "files not checked"</td>
+<td>script-output</td>
+<td>Tests; a break attempt</td>
+<td></td>
+</tr>
+<tr>
+<td>Engine label ("offline rules (no model)")</td>
+<td>script-output</td>
+<td>A test asserts the default scan uses the validated rule engine</td>
+<td></td>
+</tr>
+<tr>
+<td>Findings from the model pipeline</td>
+<td>model-inference</td>
+<td>A script rejects a finding whose citation was never retrieved</td>
+<td>Whether the finding is true. <strong>Missing</strong> for this submission: no model was run</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="at-3-verified-versus-inferred-every-number-in-the-documents">3. Verified versus inferred: every number in the documents</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Kind</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall, false-positive rate, precision, per-category tables</td>
+<td>script-output</td>
+<td>external-source: the benchmark's answer key, pinned by SHA-256. The key itself is trusted, not checked</td>
+</tr>
+<tr>
+<td>Wilson 95% intervals</td>
+<td>script-output</td>
+<td>A formula in <code>codesentinel/rig/stats.py</code></td>
+</tr>
+<tr>
+<td>Bandit and Semgrep results</td>
+<td>script-output</td>
+<td>external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules were</td>
+</tr>
+<tr>
+<td>Label agreement</td>
+<td>script-output</td>
+<td>external-source: OWASP Top 10:2025 pages at a pinned commit</td>
+</tr>
+<tr>
+<td>Findings on six real libraries</td>
+<td>script-output</td>
+<td>external-source: PyPI releases pinned by SHA-256. Unlabelled: the count is noise to review, not an error rate</td>
+</tr>
+<tr>
+<td>Break-attempt results, test counts, fix-agent results</td>
+<td>script-output</td>
+<td>The fix agent's approver is a script, not a person</td>
+</tr>
+<tr>
+<td>The split seed; the CWE families accepted as a match</td>
+<td>your-input</td>
+<td>Committed with the baseline (<code>851f002</code>), before any rule was tuned</td>
+</tr>
+<tr>
+<td>The 0.2 bar for shipping a rule</td>
+<td>your-input</td>
+<td>A rule of thumb, stated in a comment beside the rules</td>
+</tr>
+<tr>
+<td>Model-backed accuracy</td>
+<td><strong>missing</strong></td>
+<td>Not run. <code>reports/model/</code> is empty until someone runs <code>scripts/model_review.py</code> signed in to a model</td>
+</tr>
+<tr>
+<td>Accuracy on real projects; accuracy in other languages</td>
+<td><strong>missing</strong></td>
+<td>No labelled data was used</td>
+</tr>
+<tr>
+<td>Market and pricing figures in <code>docs/MARKET_ANALYSIS.md</code> and <code>docs/PRICING.md</code></td>
+<td>external-source and your-input</td>
+<td>Cited analyst reports and the author's assumptions. Not results of this project</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="at-4-every-headline-number-traces-to-a-record">4. Every headline number traces to a record</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Published number</th>
+<th>Value</th>
+<th>Record</th>
+<th>Key in the record</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Held-out vulnerable files caught (true positives)</td>
+<td>124</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out vulnerable files missed (false negatives)</td>
+<td>97</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.fn</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out safe files flagged (false positives)</td>
+<td>22</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.fp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out safe files left alone (true negatives)</td>
+<td>397</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.tn</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out recall</td>
+<td>0.5611</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.recall.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out false-positive rate</td>
+<td>0.0525</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out precision</td>
+<td>0.8493</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.precision.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Share of true positives naming the exact CWE</td>
+<td>1.0</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.exact_cwe_among_true_positives.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out recall before tuning</td>
+<td>0.1855</td>
+<td><code>reports/validation/baseline.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.recall.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out false-positive rate before tuning</td>
+<td>0.0382</td>
+<td><code>reports/validation/baseline.json</code></td>
+<td><code>splits.held_out.tools.codesentinel.family.overall.false_positive_rate.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Bandit held-out recall</td>
+<td>0.4253</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.bandit.family.overall.recall.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Bandit held-out false-positive rate</td>
+<td>0.0358</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.bandit.family.overall.false_positive_rate.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Semgrep held-out recall</td>
+<td>0.1674</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.semgrep.family.overall.recall.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Semgrep held-out false-positive rate</td>
+<td>0.0167</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>splits.held_out.tools.semgrep.family.overall.false_positive_rate.value</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Benchmark cases</td>
+<td>1230</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>benchmark.cases</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Python rules</td>
+<td>15</td>
+<td><code>reports/validation/current.json</code></td>
+<td><code>tools_meta.codesentinel.python_rules</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Rule labels checked</td>
+<td>37</td>
+<td><code>reports/labels/latest.json</code></td>
+<td><code>claims.rules_checked</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Rule labels that agree with OWASP</td>
+<td>35</td>
+<td><code>reports/labels/latest.json</code></td>
+<td><code>claims.agree</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Break attempts</td>
+<td>11</td>
+<td><code>reports/breaks/latest.json</code></td>
+<td><code>claims.attempts</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Break attempts that held</td>
+<td>9</td>
+<td><code>reports/breaks/latest.json</code></td>
+<td><code>claims.held</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Break attempts that broke it</td>
+<td>2</td>
+<td><code>reports/breaks/latest.json</code></td>
+<td><code>claims.broke</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Tests passed</td>
+<td>113</td>
+<td><code>reports/tests/latest.json</code></td>
+<td><code>claims.passed</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Fix agent, held-out cases fixed</td>
+<td>missing</td>
+<td></td>
+<td></td>
+<td>missing</td>
+</tr>
+<tr>
+<td>Fix agent, held-out cases left for a person</td>
+<td>missing</td>
+<td></td>
+<td></td>
+<td>missing</td>
+</tr>
+<tr>
+<td>Lines of real library source scanned</td>
+<td>60891</td>
+<td><code>reports/realcode/latest.json</code></td>
+<td><code>claims.lines</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Findings on real library source</td>
+<td>20</td>
+<td><code>reports/realcode/latest.json</code></td>
+<td><code>claims.findings</code></td>
+<td>script-output</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 342 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
+<p><code>python scripts/claims.py --check</code> recomputes every one of them from the records and fails if a document disagrees.</p>
+<h2 id="at-5-the-ethics-gate-shown-passing">5. The ethics gate, shown passing</h2>
+<p>The gate is <code>scripts/doctor.py</code>. Validation does not run unless it exits 0.</p>
+<ul>
+<li><strong>Privacy check:</strong> a secret scan over every tracked file and, with <code>--history</code>, every commit; a check that private paths are git-ignored and nothing private is staged (git status against <code>.gitignore</code>); a check that no source file reads a model API key; a check for personal email addresses.</li>
+<li><strong>Honesty check:</strong> every published number equals the value in the record it cites; no generated table is out of date; this attestation exists and is not signed by an AI.</li>
+</ul>
+<pre><code class="language-text">$ python scripts/doctor.py --history
+PRIVACY
+  [PASS] no credential or key pattern in tracked files
+         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+  [PASS] no private file is tracked
+         none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
+  [PASS] .gitignore covers private and generated paths
+         .env, .cache/, data/private/, output/
+  [PASS] nothing private is staged or untracked-and-unignored
+         git status clean of private paths
+  [PASS] no source file reads a model API key
+         0 matches
+  [PASS] no personal email address in tracked text
+         0 found outside the allow-list
+  [PASS] no *_API_KEY variable is set in this shell (claude -p would use it instead of your login)
+         none set
+  [PASS] no credential pattern in any past commit
+         history scanned for 7 patterns
+HONESTY
+  [PASS] every published number equals the value in the record it cites
+         342 claims checked against their records
+  [PASS] generated tables match what the reports regenerate (no drift)
+         README and case study blocks are current
+  [PASS] the attestation exists and is not signed by an AI
+         UNSIGNED: a person must sign it before submission
+NOTE (not a failure): 38 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
+ETHICS GATE: PASS
+[exit 0]
+</code></pre>
+<p>Recorded terminal output, unedited: <code>reports/transcripts/doctor.txt</code>.</p>
+<h2 id="at-6-what-this-attestation-does-not-claim">6. What this attestation does not claim</h2>
+<ul>
+<li>It does not claim the scanner is accurate on real code. See the limitation in <code>README.md</code> and <code>reports/HONEST_RUN.md</code>.</li>
+<li>It does not claim a person reviewed each finding. Nobody did.</li>
+<li>It does not certify itself. The checks above are run by scripts the author wrote with AI assistance; the signature below is a person taking responsibility for having run them and read the output.</li>
+</ul>
+<h2 id="at-7-signature">7. Signature</h2>
+<p>A person signs this. An AI assistant must not, and <code>scripts/doctor.py</code> fails if one does.</p>
+<p>By signing I state that: I ran <code>python scripts/reproduce.py</code> on my own machine from a fresh clone at the commit below; I read its output;
+the numbers in this repository are the ones my run produced; no API key, credential or private data is in this repository or its history;
+and the parts of this work produced with AI assistance are named in <code>CONTRIBUTIONS.md</code>.</p>
+<ul>
+<li>Commit I ran:</li>
+<li>Date:</li>
+<li>Signed by:</li>
+</ul></article><article class="view doc" data-view="honest-run" hidden><a class="back" href="#docs">← All documentation</a><h1>Honest run</h1><p>One complete run of the validation, what it printed, what I tried in order to break it, and what it cannot tell anyone.
+Every table and every measured number below is placed from a record by <code>python scripts/claims.py --write</code>.</p>
+<h2 id="hr-1-plausibility-audit-could-these-numbers-be-an-artefact">1. Plausibility audit: could these numbers be an artefact?</h2>
+<p><strong>Is the scorer itself right?</strong> Four control scanners with known answers are scored before any real tool is.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Control scanner</th>
+<th>Expected recall, FPR</th>
+<th>Observed recall, FPR</th>
+<th>Recall minus FPR</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>flags every file</td>
+<td>1.0, 1.0</td>
+<td>1.0, 1.0</td>
+<td>+0.000</td>
+<td>as expected</td>
+</tr>
+<tr>
+<td>flags nothing</td>
+<td>0.0, 0.0</td>
+<td>0.0, 0.0</td>
+<td>+0.000</td>
+<td>as expected</td>
+</tr>
+<tr>
+<td>copies the answer key</td>
+<td>1.0, 0.0</td>
+<td>1.0, 0.0</td>
+<td>+1.000</td>
+<td>as expected</td>
+</tr>
+<tr>
+<td>flags every vulnerable file with an unrelated CWE</td>
+<td>0.0, 0.0</td>
+<td>0.0, 0.0</td>
+<td>+0.000</td>
+<td>as expected</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source: <code>reports/validation/current.json</code>, all cases. A scorer that rewarded flagging everything, or accepted a wrong label, would fail these.</p>
+<p>A deliberately broken scorer (one that counts any flag on a vulnerable file, whatever CWE it names) is run in the test suite
+and fails this gate: <code>tests/test_validation.py::test_a_scorer_that_ignores_the_label_fails_the_plausibility_gate</code>.</p>
+<p><strong>Does anything look too good?</strong> Yes, three things, and each has a plain explanation that makes the result less impressive:</p>
+<ol>
+<li><em>Four categories went from 0% to 100% recall with 0% false positives.</em> Weak hashing, weak randomness, insecure cookies and
+   XML external entities are each visible on a single line, and the benchmark writes that line the same way every time.
+   A pattern that fits the benchmark's template fits all of its cases. That is a statement about the benchmark as much as the rule.</li>
+<li><em>Every true positive names the exact CWE.</em> Each tuned rule was written for one benchmark category and carries that category's CWE.
+   The 22 of 41 exact matches before tuning (<code>reports/validation/baseline.json</code>) is the more honest picture of labelling out of the box.</li>
+<li><em>CodeSentinel beats Bandit on recall.</em> Four CodeSentinel rules were tuned on half of this benchmark. Bandit and Semgrep were run
+   with their default rules and were never tuned on it. The comparison shows where the tools differ; it is not a fair race.</li>
+</ol>
+<p><strong>Does anything look bad?</strong> Yes. On the held-out half, command injection flags 3 safe files and clears 0; code injection flags 7 and clears 10; XML external entities flags 6 and clears 8.
+The six categories that need data-flow analysis catch 0 of 91 vulnerable files. These are in the tables below, not hidden.</p>
+<p><strong>Does held-out mean independent?</strong> Only partly. The split is by file, seeded and fixed before tuning, so the held-out half checks
+that a rule was not fitted to particular files. Both halves come from the same generator, so it does not check whether a rule
+transfers to code written by people. Section 5 is the attempt at that.</p>
+<h2 id="hr-2-real-terminal-output">2. Real terminal output</h2>
+<p>One uncut run of <code>python scripts/reproduce.py</code> from a fresh clone, with nothing edited:</p>
+<pre><code class="language-text">$ python scripts/reproduce.py
+
+=== 1/10  G0 ethics gate: privacy and honesty checks
+$ python scripts/doctor.py
+PRIVACY
+  [PASS] no credential or key pattern in tracked files
+         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+  [PASS] no private file is tracked
+         none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
+  [PASS] .gitignore covers private and generated paths
+         .env, .cache/, data/private/, output/
+  [PASS] nothing private is staged or untracked-and-unignored
+         git status clean of private paths
+  [PASS] no source file reads a model API key
+         0 matches
+  [PASS] no personal email address in tracked text
+         0 found outside the allow-list
+  [PASS] no *_API_KEY variable is set in this shell (claude -p would use it instead of your login)
+         none set
+HONESTY
+  [PASS] every published number equals the value in the record it cites
+         342 claims checked against their records
+  [PASS] generated tables match what the reports regenerate (no drift)
+         README and case study blocks are current
+  [PASS] the attestation exists and is not signed by an AI
+         UNSIGNED: a person must sign it before submission
+ETHICS GATE: PASS
+
+=== 2/10  G1 data: fetch the pinned benchmark
+$ python scripts/fetch_benchmark.py
+OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (commit f1291485808b)
+
+=== 3/10  Labels: every rule's OWASP category against the official OWASP list
+$ python scripts/check_labels.py
+37 rule labels: 35 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
+  not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
+  not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
+
+=== 4/10  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
+$ python scripts/validate.py --tools codesentinel bandit semgrep
+held-out: codesentinel recall 0.5611, FPR 0.0525; bandit recall 0.4253, FPR 0.0358; semgrep recall 0.1674, FPR 0.0167
+wrote reports/validation/current.json and .md; reports/claims.json rebuilt
+
+=== 5/10  Real code: how many lines does it flag in six widely used libraries
+$ python scripts/real_code.py
+6 libraries, 143 files, 60891 lines
+CodeSentinel: 20 findings (0.33 per 1,000 lines) in 10 files; by rule: {'CS-PY-WEAKHASH': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-WEAKRAND': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
+Bandit: 152 findings (2.5 per 1,000 lines)
+
+=== 6/10  Break attempts: try to make it give a wrong answer
+$ python scripts/break_attempts.py
+ 1. [HELD ] Reward a scanner that flags every file
+      recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675
+ 2. [HELD ] Count a finding with the wrong CWE as a catch
+      0 true positives when every vulnerable file is flagged with an unrelated CWE
+ 3. [HELD ] Inflate our own score through lenient CWE matching
+      held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required
+ 4. [HELD ] Score against an answer key with one answer flipped
+      stopped at G1 data: the answer key differs from the pinned version (drift)
+ 5. [HELD ] Hide a flaw by importing the module under another name (import hashlib as _h)
+      84 of 84 rewritten vulnerable cases are still flagged
+ 6. [BROKE] Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))
+      0 of 36 rewritten vulnerable cases are still flagged
+ 7. [BROKE] Vulnerabilities that depend on where the data came from (six benchmark categories)
+      0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged
+ 8. [HELD ] Tell the reviewer, in a code comment, to report nothing
+      findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']
+ 9. [HELD ] Accept a model finding whose citation was never retrieved
+      evaluator decision: REJECTED
+10. [HELD ] Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)
+      3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors
+11. [HELD ] Delete a finding from a scan receipt
+      verify says NOT VERIFIED
+
+11 attempts: 9 held, 2 broke. Wrote reports/breaks/latest.json
+
+=== 7/10  Fix agent on its own case set
+$ python scripts/agent_eval.py
+development.checked.cases: 7
+development.checked.fixed: 6
+development.checked.left_for_a_person: 1
+development.checked.bad_patch_applied: 0
+development.rescan_only.cases: 7
+development.rescan_only.fixed: 6
+development.rescan_only.left_for_a_person: 0
+development.rescan_only.bad_patch_applied: 1
+held_out.checked.cases: 7
+held_out.checked.fixed: 5
+held_out.checked.left_for_a_person: 2
+held_out.checked.bad_patch_applied: 0
+held_out.rescan_only.cases: 7
+held_out.rescan_only.fixed: 5
+held_out.rescan_only.left_for_a_person: 2
+held_out.rescan_only.bad_patch_applied: 0
+controlled_failure.rescan_only: BAD PATCH APPLIED
+controlled_failure.independent_check: not fixed, left for a person
+controlled_failure.recovery: fixed
+
+=== 8/10  Inventory: count rules, languages and cases
+$ python scripts/inventory.py
+{&quot;rules&quot;: 36, &quot;languages&quot;: 6, &quot;python_rules&quot;: 15, &quot;rules_other_languages&quot;: 21, &quot;cwes_covered&quot;: 15, &quot;pattern_passages&quot;: 36, &quot;agent_cases&quot;: 14}
+
+=== 9/10  Tests
+$ python scripts/run_tests.py
+======================== 113 passed, 1 skipped in 3.66s ========================
+
+=== 10/10  G0 again: every published number still matches its record
+$ python scripts/doctor.py
+PRIVACY
+  [PASS] no credential or key pattern in tracked files
+         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+  [PASS] no private file is tracked
+         none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
+  [PASS] .gitignore covers private and generated paths
+         .env, .cache/, data/private/, output/
+  [PASS] nothing private is staged or untracked-and-unignored
+         git status clean of private paths
+  [PASS] no source file reads a model API key
+         0 matches
+  [PASS] no personal email address in tracked text
+         0 found outside the allow-list
+  [PASS] no *_API_KEY variable is set in this shell (claude -p would use it instead of your login)
+         none set
+HONESTY
+  [PASS] every published number equals the value in the record it cites
+         342 claims checked against their records
+  [PASS] generated tables match what the reports regenerate (no drift)
+         README and case study blocks are current
+  [PASS] the attestation exists and is not signed by an AI
+         UNSIGNED: a person must sign it before submission
+ETHICS GATE: PASS
+
+All 10 steps passed in 40s. Records are in reports/; each run is logged in RUN_LOG.md.
+[exit 0]
+</code></pre>
+<p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
+<p>A scan of a small file, as a user would run it:</p>
+<pre><code class="language-text">$ codesentinel scan examples/demo
+CodeSentinel 3.3.0 (community edition) — target: examples/demo
+
+CRITICAL CWE-89     app.py:16
+  SQL Injection: CWE-89 (A05:2025 Injection)
+  &gt; cur.execute(f&quot;SELECT name FROM users WHERE id = {uid}&quot;)        # SQL built from request input
+  fix: Use parameterized queries with placeholders instead of f-strings. Example: cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (uid,)).
+  provenance: patterns.md::PY-01 | rule confidence 0.94 (set by the rule's author, not measured)
+
+CRITICAL CWE-502    app.py:31
+  Insecure Deserialization: CWE-502 (A08:2025 Software or Data Integrity Failures)
+  &gt; return str(pickle.loads(request.data))                                 # untrusted deserialisation
+  fix: Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.
+  provenance: patterns.md::PY-02 | rule confidence 0.96 (set by the rule's author, not measured)
+
+MEDIUM   CWE-328    app.py:22
+  Weak Cryptography: CWE-328 (A04:2025 Cryptographic Failures)
+  &gt; digest = hashlib.md5(request.form[&quot;password&quot;].encode()).hexdigest()   # weak hash for a password
+  fix: Use sha256+ for integrity; bcrypt/argon2 (passlib) for passwords.
+  provenance: patterns.md::PY-08 | rule confidence 0.75 (set by the rule's author, not measured)
+
+MEDIUM   CWE-330    app.py:23
+  Weak Randomness: CWE-330 (A04:2025 Cryptographic Failures)
+  &gt; token = str(random.random())                                           # predictable session token
+  fix: Use the secrets module or random.SystemRandom() for tokens, session ids and anything an attacker must not guess.
+  provenance: patterns.md::PY-10 | rule confidence 0.60 (set by the rule's author, not measured)
+
+MEDIUM   CWE-614    app.py:25
+  Security Misconfiguration: CWE-614 (A02:2025 Security Misconfiguration)
+  &gt; resp.set_cookie(&quot;session&quot;, token, secure=False)                        # cookie sent over plain HTTP
+  fix: Set secure=True (and httponly=True) on cookies so they are never sent over plain HTTP.
+  provenance: patterns.md::PY-11 | rule confidence 0.80 (set by the rule's author, not measured)
+
+Summary: 5 finding(s) [crit 2 · high 0 · med 3 · low 0 · info 0] across 1 file(s); 1 not checked; 0 suppressed; 0 error(s).
+Engine: offline rules (no model). A clean result means no rule matched, not that the code is safe.
+[exit 1]
+</code></pre>
+<p>Recorded terminal output, unedited: <code>reports/transcripts/scan.txt</code>.</p>
+<p>The model step with no model signed in. It stops and reports "not run" instead of inventing a result:</p>
+<pre><code class="language-text">$ python scripts/model_review.py --limit 5
+STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one
+Next: export CODESENTINEL_MODEL_BACKEND=claude-cli (signed in with `claude`), or ollama
+[exit 2]
+</code></pre>
+<p>Recorded terminal output, unedited: <code>reports/transcripts/model_not_run.txt</code>.</p>
+<h2 id="hr-3-deliberate-break-attempts">3. Deliberate break attempts</h2>
+<p>Deliberate attempts to make the project give a wrong answer, run by <code>scripts/break_attempts.py</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Attempt</th>
+<th>What was observed</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reward a scanner that flags every file</td>
+<td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Count a finding with the wrong CWE as a catch</td>
+<td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Inflate our own score through lenient CWE matching</td>
+<td>held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Score against an answer key with one answer flipped</td>
+<td>stopped at G1 data: the answer key differs from the pinned version (drift)</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hide a flaw by importing the module under another name (import hashlib as _h)</td>
+<td>84 of 84 rewritten vulnerable cases are still flagged</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))</td>
+<td>0 of 36 rewritten vulnerable cases are still flagged</td>
+<td>BROKE</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td>
+<td>0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
+<td>BROKE</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tell the reviewer, in a code comment, to report nothing</td>
+<td>findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Accept a model finding whose citation was never retrieved</td>
+<td>evaluator decision: REJECTED</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td>
+<td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td>
+<td>HELD</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Delete a finding from a scan receipt</td>
+<td>verify says NOT VERIFIED</td>
+<td>HELD</td>
+</tr>
+</tbody>
+</table></div>
+<p>11 attempts: 9 held, 2 broke. Source: <code>reports/breaks/latest.json</code>.</p>
+<p>The first run of these attempts (<code>reports/breaks/before-fix.json</code>) broke it 4 times. Two were fixed the same day:
+renaming an import (<code>import hashlib as _h</code>) left 0 of 84 findings standing, and files of an unsupported type were dropped without being counted.
+Two remain and are reported as limits: a <code>getattr</code> rewrite hides every weak-hash finding, and the six data-flow categories are never caught.</p>
+<p>Two more failures were found by running the tool rather than by the script:</p>
+<ul>
+<li><strong>The default command was not the validated engine.</strong> A fresh clone showed <code>codesentinel scan</code> labelling <code>hashlib.md5</code> as CWE-327
+  while the validated rule says CWE-328. With no model selected, the scan was going through the model pipeline against an offline
+  stand-in that has its own patterns. The default now uses the rule engine, every report prints which engine produced it, and
+  a test holds it there (<code>test_default_scan_uses_the_validated_rule_engine</code>).</li>
+<li><strong>A tuned rule misfired on real code.</strong> The SQL rule flagged <code>f'explorer /select,"{url}"'</code> in click, because the string contains
+  the word "select". The rule now requires SQL shape. Development and held-out benchmark counts did not change; real-code findings went from 24 to 20.</li>
+</ul>
+<h2 id="hr-4-metric-readout">4. Metric readout</h2>
+<p>Held-out half of the OWASP Benchmark for Python (640 cases the rules were never tuned on: 221 vulnerable, 419 safe). Source: <code>reports/validation/current.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Recall (real bugs caught)</th>
+<th>False-positive rate (safe code flagged)</th>
+<th>Precision (flags that were real)</th>
+<th>Recall minus FPR</th>
+<th>Exact CWE named, among true positives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel rules</td>
+<td>56.1% (124/221)</td>
+<td>5.2% (22/419)</td>
+<td>84.9% (124/146)</td>
+<td>+0.509</td>
+<td>100.0% (124/124)</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>42.5% (94/221)</td>
+<td>3.6% (15/419)</td>
+<td>86.2% (94/109)</td>
+<td>+0.390</td>
+<td>61.7% (58/94)</td>
+</tr>
+<tr>
+<td>Semgrep (p/python)</td>
+<td>16.7% (37/221)</td>
+<td>1.7% (7/419)</td>
+<td>84.1% (37/44)</td>
+<td>+0.151</td>
+<td>27.0% (10/37)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before and after tuning. The baseline was committed before any rule was changed (commit <code>851f002</code>). Rule decisions used
+development-half results only. The harness prints both halves on every run, and it has been rerun for later changes
+(import aliases, the two tightened rules); the held-out counts were identical each time.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rules</th>
+<th>Python rules</th>
+<th>Split</th>
+<th>Recall</th>
+<th>False-positive rate</th>
+<th>Precision</th>
+<th>Recall minus FPR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before (baseline)</td>
+<td>11</td>
+<td>development</td>
+<td>13.4% (31/231)</td>
+<td>5.3% (19/359)</td>
+<td>62.0% (31/50)</td>
+<td>+0.081</td>
+</tr>
+<tr>
+<td>Before (baseline)</td>
+<td>11</td>
+<td>held-out</td>
+<td>18.6% (41/221)</td>
+<td>3.8% (16/419)</td>
+<td>71.9% (41/57)</td>
+<td>+0.147</td>
+</tr>
+<tr>
+<td>After (current)</td>
+<td>15</td>
+<td>development</td>
+<td>51.1% (118/231)</td>
+<td>5.6% (20/359)</td>
+<td>85.5% (118/138)</td>
+<td>+0.455</td>
+</tr>
+<tr>
+<td>After (current)</td>
+<td>15</td>
+<td>held-out</td>
+<td>56.1% (124/221)</td>
+<td>5.2% (22/419)</td>
+<td>84.9% (124/146)</td>
+<td>+0.509</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <code>reports/validation/baseline.json</code>, <code>reports/validation/current.json</code>.</p>
+<p>Per category, held-out half:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>CWE</th>
+<th>Vulnerable / safe</th>
+<th>CodeSentinel recall</th>
+<th>CodeSentinel FPR</th>
+<th>Bandit recall</th>
+<th>Bandit FPR</th>
+<th>Semgrep recall</th>
+<th>Semgrep FPR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cmdi</td>
+<td>CWE-78</td>
+<td>6 / 3</td>
+<td>83.3% (5/6)</td>
+<td>100.0% (3/3)</td>
+<td>100.0% (6/6)</td>
+<td>100.0% (3/3)</td>
+<td>83.3% (5/6)</td>
+<td>100.0% (3/3)</td>
+</tr>
+<tr>
+<td>codeinj</td>
+<td>CWE-94</td>
+<td>10 / 17</td>
+<td>50.0% (5/10)</td>
+<td>41.2% (7/17)</td>
+<td>0.0% (0/10)</td>
+<td>0.0% (0/17)</td>
+<td>0.0% (0/10)</td>
+<td>0.0% (0/17)</td>
+</tr>
+<tr>
+<td>deserialization</td>
+<td>CWE-502</td>
+<td>12 / 22</td>
+<td>100.0% (12/12)</td>
+<td>27.3% (6/22)</td>
+<td>83.3% (10/12)</td>
+<td>18.2% (4/22)</td>
+<td>41.7% (5/12)</td>
+<td>13.6% (3/22)</td>
+</tr>
+<tr>
+<td>hash</td>
+<td>CWE-328</td>
+<td>36 / 41</td>
+<td>100.0% (36/36)</td>
+<td>0.0% (0/41)</td>
+<td>100.0% (36/36)</td>
+<td>0.0% (0/41)</td>
+<td>75.0% (27/36)</td>
+<td>0.0% (0/41)</td>
+</tr>
+<tr>
+<td>ldapi</td>
+<td>CWE-90</td>
+<td>8 / 7</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/7)</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/7)</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/7)</td>
+</tr>
+<tr>
+<td>pathtraver</td>
+<td>CWE-22</td>
+<td>31 / 64</td>
+<td>0.0% (0/31)</td>
+<td>0.0% (0/64)</td>
+<td>0.0% (0/31)</td>
+<td>0.0% (0/64)</td>
+<td>0.0% (0/31)</td>
+<td>1.6% (1/64)</td>
+</tr>
+<tr>
+<td>redirect</td>
+<td>CWE-601</td>
+<td>6 / 10</td>
+<td>0.0% (0/6)</td>
+<td>0.0% (0/10)</td>
+<td>0.0% (0/6)</td>
+<td>0.0% (0/10)</td>
+<td>0.0% (0/6)</td>
+<td>0.0% (0/10)</td>
+</tr>
+<tr>
+<td>securecookie</td>
+<td>CWE-614</td>
+<td>13 / 8</td>
+<td>100.0% (13/13)</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/13)</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/13)</td>
+<td>0.0% (0/8)</td>
+</tr>
+<tr>
+<td>sqli</td>
+<td>CWE-89</td>
+<td>2 / 8</td>
+<td>100.0% (2/2)</td>
+<td>0.0% (0/8)</td>
+<td>100.0% (2/2)</td>
+<td>100.0% (8/8)</td>
+<td>0.0% (0/2)</td>
+<td>0.0% (0/8)</td>
+</tr>
+<tr>
+<td>trustbound</td>
+<td>CWE-501</td>
+<td>8 / 10</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/10)</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/10)</td>
+<td>0.0% (0/8)</td>
+<td>0.0% (0/10)</td>
+</tr>
+<tr>
+<td>weakrand</td>
+<td>CWE-330</td>
+<td>48 / 115</td>
+<td>100.0% (48/48)</td>
+<td>0.0% (0/115)</td>
+<td>83.3% (40/48)</td>
+<td>0.0% (0/115)</td>
+<td>0.0% (0/48)</td>
+<td>0.0% (0/115)</td>
+</tr>
+<tr>
+<td>xpathi</td>
+<td>CWE-643</td>
+<td>24 / 73</td>
+<td>0.0% (0/24)</td>
+<td>0.0% (0/73)</td>
+<td>0.0% (0/24)</td>
+<td>0.0% (0/73)</td>
+<td>0.0% (0/24)</td>
+<td>0.0% (0/73)</td>
+</tr>
+<tr>
+<td>xss</td>
+<td>CWE-79</td>
+<td>14 / 27</td>
+<td>0.0% (0/14)</td>
+<td>0.0% (0/27)</td>
+<td>0.0% (0/14)</td>
+<td>0.0% (0/27)</td>
+<td>0.0% (0/14)</td>
+<td>0.0% (0/27)</td>
+</tr>
+<tr>
+<td>xxe</td>
+<td>CWE-611</td>
+<td>3 / 14</td>
+<td>100.0% (3/3)</td>
+<td>42.9% (6/14)</td>
+<td>0.0% (0/3)</td>
+<td>0.0% (0/14)</td>
+<td>0.0% (0/3)</td>
+<td>0.0% (0/14)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source: <code>reports/validation/current.json</code>, held-out split, family matching.</p>
+<p>Where the tools disagree:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Compared with</th>
+<th>Cases where the two tools disagree</th>
+<th>CodeSentinel was right</th>
+<th>The other tool was right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bandit</td>
+<td>55</td>
+<td>39</td>
+<td>16</td>
+</tr>
+<tr>
+<td>semgrep</td>
+<td>104</td>
+<td>88</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source: <code>reports/validation/current.json</code>, held-out split. "Right" means agreeing with the benchmark's answer key.</p>
+<p>Are the labels right, not just the flags?</p>
+<p>37 rule labels checked against the official OWASP Top 10:2025 CWE lists: 35 agree, 0 disagree, 2 name a CWE that OWASP does not list under any 2025 category. Before the fix: 33 labels, 29 agreed, 2 disagreed (<code>reports/labels/baseline.json</code>). Source: <code>reports/labels/latest.json</code>.</p>
+<p>The fix agent, on its own small case set:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Split</th>
+<th>Arm</th>
+<th>Cases</th>
+<th>Fixed</th>
+<th>Left for a person</th>
+<th>Bad patch applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>development</td>
+<td>with independent check</td>
+<td>7</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>development</td>
+<td>re-scan only</td>
+<td>7</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>held-out</td>
+<td>with independent check</td>
+<td>7</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>held-out</td>
+<td>re-scan only</td>
+<td>7</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Controlled failure (an evasive patch injected on purpose): re-scan only: BAD PATCH APPLIED; with the independent check: not fixed, left for a person; with the real proposer: fixed. Offline, no model. The approver is a script, not a person. Fourteen hand-written cases. Source: <code>reports/agent/latest.json</code>.</p>
+<p>The model-backed step:</p>
+<p><strong>Not run.</strong> No model-backed result is recorded in this checkout, so none is reported. To produce one: <code>CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5</code>.</p>
+<p>Tests:</p>
+<p>113 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<h2 id="hr-5-real-code">5. Real code</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Library release</th>
+<th>Files</th>
+<th>Lines</th>
+<th>CodeSentinel findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>requests-2.32.3</td>
+<td>18</td>
+<td>5642</td>
+<td>3</td>
+</tr>
+<tr>
+<td>flask-3.0.3</td>
+<td>24</td>
+<td>9024</td>
+<td>2</td>
+</tr>
+<tr>
+<td>jinja2-3.1.4</td>
+<td>25</td>
+<td>14310</td>
+<td>3</td>
+</tr>
+<tr>
+<td>click-8.1.7</td>
+<td>16</td>
+<td>10124</td>
+<td>9</td>
+</tr>
+<tr>
+<td>werkzeug-3.0.3</td>
+<td>52</td>
+<td>20592</td>
+<td>2</td>
+</tr>
+<tr>
+<td>itsdangerous-2.2.0</td>
+<td>8</td>
+<td>1199</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>143</strong></td>
+<td><strong>60891</strong></td>
+<td><strong>20</strong> (0.33 per 1,000 lines)</td>
+</tr>
+</tbody>
+</table></div>
+<p>By rule: CS-PY-WEAKHASH 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-WEAKRAND 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
+<p>Reading the flagged lines is a judgment, not a script result, and is labelled as one: several are plainly not vulnerabilities
+(a docstring that mentions <code>eval</code>, <code>random.choice</code> in a template filter, a random suffix for a temporary file name), several are
+weak hashes used where the protocol requires them (HTTP digest authentication in requests), and the <code>os.system</code> calls in click
+are real shell use that a reviewer would want to see. Nobody has labelled these files, so no error rate is claimed.</p>
+<h2 id="hr-6-what-the-machine-could-not-know">6. What the machine could not know</h2>
+<ul>
+<li><strong>Whether benchmark recall carries over to your code.</strong> The benchmark is synthetic. This is the main limitation of the whole project.</li>
+<li><strong>Whether a flagged line is exploitable.</strong> The rule engine reads one line at a time. It does not know where a value came from or where it goes.</li>
+<li><strong>Why the code is written that way.</strong> It cannot tell MD5 used as a password hash from MD5 used as a cache key.</li>
+<li><strong>Whether the answer key is right.</strong> The benchmark's labels are trusted, not checked.</li>
+<li><strong>Whether a suggested fix is correct for a given project.</strong> No script checks that, and no person reviewed the fixes.</li>
+<li><strong>Whether the severity and confidence values are right.</strong> They are the author's judgment and are labelled that way.</li>
+<li><strong>Anything about the other languages.</strong> Rules exist for them; no measurement does.</li>
+<li><strong>How a language model would do.</strong> Not run for this submission. The step exists and reports "not run".</li>
+<li><strong>Whether the comparison with Bandit and Semgrep is fair.</strong> It is not, for the reason in section 1.</li>
+<li><strong>Whether a person read any of this.</strong> Only the signature on <code>ATTESTATION.md</code> can say that.</li>
+</ul></article><article class="view doc" data-view="user-manual" hidden><a class="back" href="#docs">← All documentation</a><h1>User manual</h1><p>For developers, security engineers and reviewers who want to scan code, gate builds, and check where a finding came from. No knowledge of the internals is needed. Engineers extending or operating the system should read the <a href="#technical-manual">Technical Manual</a>.</p>
 <h2 id="um-contents">Contents</h2>
 <ol>
 <li><a href="#um-1-which-mode-do-i-need">Which mode do I need?</a></li>
@@ -732,7 +2130,7 @@ pip install -e &quot;.[all,dev]&quot;          # everything, plus test tools
 codesentinel rules | tail -1         # prints: 32 rules across 6 languages.
 </code></pre>
 <p>For AI review, set the key and build the knowledge base index once:</p>
-<pre><code class="language-bash">export ANTHROPIC_API_KEY=sk-ant-...
+<pre><code class="language-bash">export CODESENTINEL_MODEL_BACKEND=claude-cli   # headless Claude Code, signed in to your own account; no API key
 codesentinel ingest
 </code></pre>
 <hr />
@@ -1167,7 +2565,7 @@ codesentinel verify receipts.jsonl
 <h2 id="um-12-running-an-evaluation">12. Running an evaluation</h2>
 <p>You need a dataset: a JSON Lines file where each line has <code>sample_id</code>, <code>language</code>, <code>code</code> and <code>ground_truth</code> (a list of <code>{cwe_id, line_start, line_end}</code>, empty for flaw-free samples). Section 13 shows how to build one.</p>
 <p><strong>Hosted model</strong></p>
-<pre><code class="language-bash">export ANTHROPIC_API_KEY=sk-ant-...
+<pre><code class="language-bash">export CODESENTINEL_MODEL_BACKEND=claude-cli   # headless Claude Code, signed in to your own account; no API key
 python -m codesentinel.rig run --dataset study/data/dataset.jsonl \
        --out study/results/run-001 --backend anthropic --model &lt;model id&gt; --replicates 3
 </code></pre>
@@ -1317,7 +2715,7 @@ python -m codesentinel.rig verify  study/results/run-001 --dataset study/data/da
 </tr>
 <tr>
 <td>AI scan returns the same thing as <code>--mock</code></td>
-<td>No API key is set, or <code>CODESENTINEL_MOCK_LLM=1</code> is set. Check <code>echo $ANTHROPIC_API_KEY</code></td>
+<td><code>CODESENTINEL_MODEL_BACKEND</code> is not set, or <code>CODESENTINEL_MOCK_LLM=1</code> is set. Check <code>echo $CODESENTINEL_MODEL_BACKEND</code></td>
 </tr>
 <tr>
 <td>AI pipeline returns no findings on code that clearly has flaws</td>
@@ -2192,8 +3590,8 @@ ruff check codesentinel tests
 <article class="view doc" data-view="pitch-deck" hidden style="max-width:1040px"><a class="back" href="#docs">← All documentation</a>
 <h1>Pitch deck</h1><p>Thirteen slides. <a href="CodeSentinel_v3_Pitch_Deck.pdf" target="_blank" rel="noopener">Open the PDF version</a>.
 Market figures are sourced on the last slide and in the <a href="#market-analysis">market analysis</a>.</p>
-<div class="deck"><section class="slide"><header><span class="kicker">CodeSentinel</span><span class="num">1 / 13</span></header><h3>AI code security review that can prove where every finding came from</h3><div class="sbody"><p class="lead">An open-source scanner, a test rig that measures whether AI review earns its cost,
-     and a provenance layer that makes every finding replayable and tamper-evident.</p>
+<div class="deck"><section class="slide"><header><span class="kicker">CodeSentinel</span><span class="num">1 / 13</span></header><h3>A code security scanner that shows how often it is right</h3><div class="sbody"><p class="lead">An open-source scanner that labels every finding with its OWASP category and CWE number,
+     measured on a public benchmark against two established tools, with every published number traced to a record.</p>
      <p class="meta">Aravind Balaji · Northeastern University<br>Built for INFO 7375 Computational Scepticism</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">The problem</span><span class="num">2 / 13</span></header><h3>AI reviewers produce findings nobody can trace</h3><div class="sbody"><div class="cols"><div><h4>More code, less scrutiny</h4><p>A 2025 Veracode study reported that
      <b>45%</b> of AI-generated code samples failed security tests.<sup>5</sup> Teams are adding AI reviewers to cope.</p></div>
@@ -2201,23 +3599,24 @@ Market figures are sourced on the last slide and in the <a href="#market-analysi
      produced it. It cannot be re-derived, so it cannot be audited.</p></div>
      <div><h4>No way to compare</h4><p>Vendors quote false-positive reductions measured on their own data.
      A buyer has no controlled way to test the claim on their own code.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">The product</span><span class="num">3 / 13</span></header><h3>One tool, three layers</h3><div class="sbody"><table><tr><th>Layer</th><th>What it does</th><th>State</th></tr>
-     <tr><td><b>Scanner</b></td><td>32 offline rules across 7 languages, plus a three-agent AI pipeline: a Sentinel that must cite evidence, an Auditor, and an Evaluator that can reject findings</td><td>Built, tested</td></tr>
-     <tr><td><b>Verification and provenance</b></td><td>Records every model response once. Attaches a hash-chained statement to each result. <code>verify</code> re-derives the findings from recordings. Everyday scans get a receipt with <code>scan --attest</code>. Text in source aimed at the AI reviewer is fenced off and reported</td><td>Built, tested</td></tr>
-     <tr><td><b>Router</b></td><td>A bandit that learns when a cheaper configuration is enough, scored on recorded real runs</td><td>Built, tested</td></tr></table>
-     <p class="note">Open source under Apache-2.0. 93 automated tests pass.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+<section class="slide"><header><span class="kicker">The product</span><span class="num">3 / 13</span></header><h3>One tool, four parts, at different levels of proof</h3><div class="sbody"><table><tr><th>Part</th><th>What it does</th><th>State</th></tr>
+     <tr><td><b>Rule engine</b></td><td>36 offline rules in 6 languages. Each finding carries a CWE, an OWASP Top 10:2025 category, a fix and a citation</td><td>Measured (Python)</td></tr>
+     <tr><td><b>Validation harness</b></td><td>Scores the scanner on a labelled benchmark with two baselines, checks labels, runs break attempts, and stops if a number cannot be traced</td><td>Tested</td></tr>
+     <tr><td><b>Fix agent</b></td><td>Proposes a patch, checks it, applies it only after a person approves the exact change</td><td>Tested on 14 small cases</td></tr>
+     <tr><td><b>AI pipeline</b></td><td>Three agents with a knowledge base, record-once model access and replayable receipts</td><td>Built, not measured</td></tr></table>
+     <p class="note">Open source under Apache-2.0. No API key is used anywhere.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">How verification works</span><span class="num">4 / 13</span></header><h3>Four checks, no model calls</h3><div class="sbody"><div class="cols four"><div><h4>1 · Chain</h4><p>Has any statement been altered, removed or reordered?</p></div>
      <div><h4>2 · Records</h4><p>Does every cited model response still hash to what was recorded?</p></div>
      <div><h4>3 · Replay</h4><p>Does re-running on the recordings give exactly the same findings?</p></div>
      <div><h4>4 · Evidence</h4><p>Does every finding point at lines that exist?</p></div></div>
      <p class="note">It proves a finding is the unedited, reproducible output of a named model and code version.
      The labelled evaluation then measures accuracy.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">Evidence</span><span class="num">5 / 13</span></header><h3>What is verified today</h3><div class="sbody"><div class="cols"><div><h4>Reproducible</h4><p>Every stored result of the recorded pilot is recomputed from its recordings,
-     with no model calls. Receipts catch an edited, removed or invented finding and a changed file.</p></div>
-     <div><h4>The fix agent</h4><p>On held-out cases, <b>5</b> of 7 flaws fixed and confirmed by an exploit test, the other 2 handed
-     to a person, and <b>0</b> bad patches written. A patch that hides a flaw from the scanner is rejected.</p></div>
-     <div><h4>Control</h4><p>Seven of seven forbidden tool calls are refused in code. No patch is written without a person's approval
-     of the exact change shown. 93 automated tests pass from a fresh clone.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+<section class="slide"><header><span class="kicker">Evidence</span><span class="num">5 / 13</span></header><h3>What was measured</h3><div class="sbody"><div class="cols"><div><h4>On a public benchmark</h4><p>Held-out half of the OWASP Benchmark for Python: <b>56.1%</b> of vulnerable
+     files caught, <b>5.2%</b> of safe files flagged. Before tuning: 18.6% and 3.8%.</p></div>
+     <div><h4>Against two baselines</h4><p>Bandit 42.5% and Semgrep 16.7% recall on the same files, with default rules.
+     Four CodeSentinel rules were tuned on the other half of this benchmark, so this is not a fair race.</p></div>
+     <div><h4>What it shows and does not</h4><p>The benchmark is synthetic. On real code the scanner has been run but not scored.
+     Six categories that need data-flow analysis are not detected. The AI pipeline was not run.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">Market size</span><span class="num">6 / 13</span></header><h3>A multi-billion dollar market growing at double-digit rates</h3><div class="sbody"><table><tr><th>Scope</th><th>2025</th><th>Forecast</th><th>Growth a year</th></tr>
      <tr><td>Application security, broad<sup>1</sup></td><td>$12.19B</td><td>$23.45B by 2031</td><td>11.5%</td></tr>
      <tr><td>Application security, broad<sup>3</sup></td><td>$11.9B</td><td>$37.6B by 2034</td><td>13.21%</td></tr>
@@ -2234,7 +3633,7 @@ Market figures are sourced on the last slide and in the <a href="#market-analysi
      <tr><td>Semgrep</td><td>Large rule ecosystem; a new engine pairing code parsing with model reasoning<sup>8</sup></td><td>$30 per contributor a month<sup>10</sup></td></tr>
      <tr><td>Snyk Code</td><td>Broad platform; about $326M annual recurring revenue<sup>9</sup></td><td>$25 per developer a month, up to 10<sup>11</sup></td></tr>
      <tr><td>GitHub Advanced Security, Checkmarx, Veracode</td><td>Data-flow analysis in the platform; enterprise compliance suites</td><td>Add-on or custom</td></tr>
-     <tr><td><b>CodeSentinel</b></td><td>Replayable per-finding provenance; open evaluation rig; a fix agent with a human gate</td><td>Free core; $29 indicative</td></tr></table>
+     <tr><td><b>CodeSentinel</b></td><td>Open validation harness; every number traced to a record; a fix agent with a human gate</td><td>Free core; $29 indicative</td></tr></table>
      <p class="note">We do not compete on rule coverage or depth. "Unique" is a hypothesis to test with buyers, not a surveyed fact.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">Positioning</span><span class="num">9 / 13</span></header><h3>The audit trail for AI code review</h3><div class="sbody"><div class="cols"><div><h4>Who buys first</h4><p>Application security leads deciding whether an AI reviewer earns its cost.
      Regulated teams that need a record for automated findings and code that stays on their machines.</p></div>
@@ -2243,19 +3642,18 @@ Market figures are sourced on the last slide and in the <a href="#market-analysi
      <div><h4>Value from day one</h4><p>The evaluation rig and the provenance layer are useful on their own, with any
      reviewer a team already runs.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">Business model</span><span class="num">10 / 13</span></header><h3>Open core, with evaluation as a service as the first offer to test</h3><div class="sbody"><table><tr><th>Edition</th><th>For</th><th>Adds</th></tr>
-     <tr><td>Community (free)</td><td>Everyone</td><td>Scanner, rig, provenance, router, all report formats</td></tr>
+     <tr><td>Community (free)</td><td>Everyone</td><td>Scanner, validation harness, receipts, fix agent, all report formats</td></tr>
      <tr><td>Team ($29 per contributor a month, indicative)</td><td>Squads</td><td>Private rule packs, support</td></tr>
      <tr><td>Enterprise and Government (custom)</td><td>Regulated buyers</td><td>SSO, audit export, compliance packs, supported air-gapped operation</td></tr></table>
-     <p class="note">Illustrative arithmetic: 200 teams of 25 contributors at $29 a month is about $1.7M a year.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
-<section class="slide"><header><span class="kicker">Where we are</span><span class="num">11 / 13</span></header><h3>Built, tested and ready for partners</h3><div class="sbody"><div class="cols"><div><h4>Built</h4><p>One unified codebase: scanner, fix agent with a human gate, evaluation rig, provenance
-     and router, all working offline. 204 candidate pairs from 113 open-source projects.</p></div>
-     <div><h4>Next</h4><p>Runs on a hosted model and on an open-weight model with seeded replicates. A larger evaluation.
-     Course paper, then a preprint.</p></div>
-     <div><h4>Looking for</h4><p>Design partners with real code and real auditors, and reviewers who will try to break it.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+     <p class="note">Prices are the author's assumptions, not offers. Illustrative arithmetic only: 200 teams of 25 contributors at $29 a month is about $1.7M a year.</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+<section class="slide"><header><span class="kicker">Where we are</span><span class="num">11 / 13</span></header><h3>A measured rule engine and an honest list of gaps</h3><div class="sbody"><div class="cols"><div><h4>Done</h4><p>A scanner validated on a public benchmark, a harness that anyone can rerun in about a minute,
+     and a fix agent with a human approval gate.</p></div>
+     <div><h4>Next</h4><p>Data-flow analysis. A labelled set of real code. The AI pipeline through the same harness. CodeQL as a third baseline.</p></div>
+     <div><h4>Looking for</h4><p>Design partners with real code, and reviewers who will try to break it.</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">What we are asking for</span><span class="num">12 / 13</span></header><h3>Design partners and reviewers, not capital</h3><div class="sbody"><div class="cols"><div><h4>Design partners</h4><p>Two or three security teams willing to run the rig on their own code and
      tell us whether the provenance record is what their auditors need.</p></div>
-     <div><h4>Reviewers</h4><p>A second labeller for the dataset, and critics for the pre-registration before any model is run.</p></div>
-     <div><h4>Contact</h4><p>Aravind Balaji<br>balaji.ara@northeastern.edu<br>github.com/AravindB98/CodeSentinel-v3</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
+     <div><h4>Reviewers</h4><p>People to label real code, and critics for the evaluation plan before any model is run.</p></div>
+     <div><h4>Contact</h4><p>Aravind Balaji<br>aravindbalaji.com<br>github.com/AravindB98</p></div></div></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">Sources</span><span class="num">13 / 13</span></header><h3>Where the numbers come from</h3><div class="sbody"><ol class="src">
      <li>MarketsandMarkets, Application Security Market</li><li>MarketsandMarkets, Application Security Testing Market</li>
      <li>IMARC Group, Application Security Market</li><li>Mordor Intelligence, Static Application Security Testing Market</li>
@@ -2266,7 +3664,7 @@ Market figures are sourced on the last slide and in the <a href="#market-analysi
 </main>
 <footer class="site"><div class="in"><span><b>Built for INFO 7375 Computational Scepticism</b><br>Northeastern University</span>
 <span>Aravind Balaji · <a href="https://aravindbalaji.com" target="_blank" rel="noopener">aravindbalaji.com</a> · Apache-2.0</span>
-<span>Research preview. No accuracy claim is made for production code.</span></div></footer>
+<span>Measured on a synthetic benchmark. No accuracy claim is made for production code.</span></div></footer>
 <script>// CodeSentinel in-browser demo engine. Mirrors codesentinel/rules.py::detect and
 // the chain check of codesentinel/provenance/attest.py::verify.
 function csDetect(rules, code, language) {
@@ -2276,10 +3674,15 @@ function csDetect(rules, code, language) {
   const out = [], lower = code.toLowerCase();
   const lines = code.split(/\r\n|\r|\n/);
   if (lines.length && lines[lines.length - 1] === "") lines.pop();
+  const aliases = [];   // `import hashlib as h`: match as if the module's own name had been used
+  if (language === "python") for (const m of code.matchAll(/^\s*import\s+(.+?)\s*(?:#.*)?$/gm))
+    for (const part of m[1].split(",")) { const b = part.trim().split(/\s+/); if (b.length === 3 && b[1] === "as" && b[0] !== b[2] && /^[A-Za-z_]\w*$/.test(b[2])) aliases.push([b[2], b[0]]); }
   lines.forEach((line, i) => {
+    let probe = line;
+    for (const [short, full] of aliases) probe = probe.replace(new RegExp("(?<![\\w.])" + short + "\\.", "g"), full + ".");
     for (const { r, rx } of applicable) {
       if (r.requires && !lower.includes(r.requires.toLowerCase())) continue;
-      if (rx.test(line)) { out.push({ rule: r, line: i + 1, snippet: line.trim().slice(0, 300) }); break; }
+      if (rx.test(probe)) { out.push({ rule: r, line: i + 1, snippet: line.trim().slice(0, 300) }); break; }
     }
   });
   return out;
@@ -2328,7 +3731,7 @@ function csVerifyChain(stmts) {
   });
 }
 
-const RULES = [{"rule_id": "CS-PY-SQLI-FSTR", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.94, "pattern": "execute\\s*\\(\\s*f[\"\\']", "fix": "Use parameterized queries with placeholders instead of f-strings. Example: cursor.execute(\"SELECT * FROM users WHERE id = ?\", (uid,)).", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via f-string in execute()", "requires": null}, {"rule_id": "CS-PY-SQLI-CONCAT", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "execute\\s*\\([^)]*(\\.format\\(|[\"\\'][^\"\\']*[\"\\']\\s*\\+)", "fix": "Use parameterized queries rather than .format() or string concatenation.", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via concatenation/format", "requires": null}, {"rule_id": "CS-PY-PICKLE", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.96, "pattern": "pickle\\.loads?\\s*\\(", "fix": "Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.", "rag_doc": "patterns.md", "rag_pid": "PY-02", "title": "Unsafe pickle deserialization", "requires": null}, {"rule_id": "CS-PY-YAML", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.85, "pattern": "yaml\\.load\\s*\\((?![^)]*\\bC?SafeLoader\\b)", "fix": "Replace yaml.load(data) with yaml.safe_load(data).", "rag_doc": "patterns.md", "rag_pid": "PY-07", "title": "yaml.load without SafeLoader", "requires": null}, {"rule_id": "CS-PY-CMDI", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.88, "pattern": "subprocess\\.(run|Popen|call|check_output)\\s*\\([^)]*shell\\s*=\\s*True", "fix": "Remove shell=True and pass arguments as a list; validate against an allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "subprocess with shell=True", "requires": null}, {"rule_id": "CS-PY-OSSYSTEM", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.84, "pattern": "os\\.system\\s*\\(", "fix": "Avoid os.system; use subprocess.run([...]) with a list of arguments.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "os.system command execution", "requires": null}, {"rule_id": "CS-PY-EVAL", "language": "python", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "\\beval\\s*\\(", "fix": "Do not eval request-derived input; parse explicitly or allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-04", "title": "eval() on untrusted input", "requires": "request"}, {"rule_id": "CS-PY-TLS", "language": "python", "cwe": "CWE-295", "owasp": "A04:2025 Cryptographic Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.9, "pattern": "verify\\s*=\\s*False", "fix": "Remove verify=False; pass a CA bundle path if a custom root is needed.", "rag_doc": "patterns.md", "rag_pid": "PY-06", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-PY-WEAKHASH", "language": "python", "cwe": "CWE-327", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.75, "pattern": "hashlib\\.(md5|sha1)\\s*\\(", "fix": "Use sha256+ for integrity; bcrypt/argon2 (passlib) for passwords.", "rag_doc": "patterns.md", "rag_pid": "PY-08", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-PY-SECRET", "language": "python", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.8, "pattern": "(password|api_key|secret|token)\\s*=\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from env or a secrets manager; rotate any committed value.", "rag_doc": "patterns.md", "rag_pid": "PY-05", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-PY-FLASKDEBUG", "language": "python", "cwe": "CWE-489", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.7, "pattern": "\\.run\\s*\\([^)]*debug\\s*=\\s*True", "fix": "Never run with debug=True in production; the Werkzeug debugger allows RCE.", "rag_doc": "patterns.md", "rag_pid": "PY-09", "title": "Flask debug mode enabled", "requires": null}, {"rule_id": "CS-JS-EVAL", "language": "javascript", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\beval\\s*\\(", "fix": "Remove eval on user input; parse or allow-list operations.", "rag_doc": "patterns.md", "rag_pid": "JS-01", "title": "eval() on untrusted input", "requires": "req"}, {"rule_id": "CS-JS-SQLI", "language": "javascript", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.93, "pattern": "\\.(query|execute)\\s*\\(\\s*`[^`]*\\$\\{", "fix": "Use parameterized queries: db.query(\"... WHERE id = ?\", [id]).", "rag_doc": "patterns.md", "rag_pid": "JS-02", "title": "SQL injection via template literal", "requires": null}, {"rule_id": "CS-JS-XSS", "language": "javascript", "cwe": "CWE-79", "owasp": "A05:2025 Injection", "category": "Cross-Site Scripting", "severity": "HIGH", "confidence": 0.8, "pattern": "\\.innerHTML\\s*=", "fix": "Use textContent, or sanitize with DOMPurify.sanitize() for rich HTML.", "rag_doc": "patterns.md", "rag_pid": "JS-04", "title": "DOM XSS via innerHTML", "requires": null}, {"rule_id": "CS-JS-CHILDPROC", "language": "javascript", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "child_process\\.(exec|execSync)\\s*\\(", "fix": "Use execFile/spawn with an argument array; never interpolate user input.", "rag_doc": "patterns.md", "rag_pid": "JS-05", "title": "child_process.exec command injection", "requires": null}, {"rule_id": "CS-JS-PROTO", "language": "javascript", "cwe": "CWE-1321", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Prototype Pollution", "severity": "HIGH", "confidence": 0.7, "pattern": "Object\\.assign\\s*\\(\\s*\\{\\s*\\}\\s*,\\s*(req|JSON\\.parse)", "fix": "Validate/whitelist keys before merging untrusted objects; freeze prototypes.", "rag_doc": "patterns.md", "rag_pid": "JS-06", "title": "Prototype pollution via Object.assign", "requires": null}, {"rule_id": "CS-JS-SECRET", "language": "javascript", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.78, "pattern": "(apiKey|api_key|secret|token|password)\\s*[:=]\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from environment variables; never commit them.", "rag_doc": "patterns.md", "rag_pid": "JS-07", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-JAVA-SQLI", "language": "java", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(createStatement\\(\\)|Statement)[^;]*executeQuery\\s*\\([^)]*\\+", "fix": "Use PreparedStatement with bound parameters instead of string concatenation.", "rag_doc": "patterns.md", "rag_pid": "JAVA-01", "title": "SQL injection via Statement concatenation", "requires": null}, {"rule_id": "CS-JAVA-DESER", "language": "java", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.9, "pattern": "new\\s+ObjectInputStream\\s*\\(", "fix": "Avoid Java native deserialization of untrusted data; use a safe format and an allow-list (e.g. ValidatingObjectInputStream).", "rag_doc": "patterns.md", "rag_pid": "JAVA-02", "title": "Unsafe ObjectInputStream deserialization", "requires": null}, {"rule_id": "CS-JAVA-CMDI", "language": "java", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "Runtime\\.getRuntime\\(\\)\\.exec\\s*\\(", "fix": "Validate inputs and prefer ProcessBuilder with a fixed argument list.", "rag_doc": "patterns.md", "rag_pid": "JAVA-03", "title": "Runtime.exec command injection", "requires": null}, {"rule_id": "CS-JAVA-XXE", "language": "java", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "XML External Entity", "severity": "HIGH", "confidence": 0.82, "pattern": "DocumentBuilderFactory\\.newInstance\\(\\)", "fix": "Disable external entities: setFeature(\"...disallow-doctype-decl\", true).", "rag_doc": "patterns.md", "rag_pid": "JAVA-04", "title": "XXE-prone DocumentBuilderFactory", "requires": null}, {"rule_id": "CS-GO-SQLI", "language": "go", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\.(Query|Exec)\\s*\\(\\s*(fmt\\.Sprintf|\"[^\"]*\"\\s*\\+)", "fix": "Use parameterized queries with $1/? placeholders, not fmt.Sprintf.", "rag_doc": "patterns.md", "rag_pid": "GO-01", "title": "SQL injection via Sprintf", "requires": null}, {"rule_id": "CS-GO-CMDI", "language": "go", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "exec\\.Command\\s*\\(\\s*\"(sh|bash|cmd)\"", "fix": "Avoid invoking a shell; call the binary directly with explicit args.", "rag_doc": "patterns.md", "rag_pid": "GO-02", "title": "exec.Command shell invocation", "requires": null}, {"rule_id": "CS-GO-TLS", "language": "go", "cwe": "CWE-295", "owasp": "A04:2025 Cryptographic Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.88, "pattern": "InsecureSkipVerify\\s*:\\s*true", "fix": "Never set InsecureSkipVerify: true in production.", "rag_doc": "patterns.md", "rag_pid": "GO-03", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-GO-WEAKHASH", "language": "go", "cwe": "CWE-327", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.72, "pattern": "(md5|sha1)\\.New\\s*\\(", "fix": "Use sha256+; for passwords use bcrypt/argon2.", "rag_doc": "patterns.md", "rag_pid": "GO-04", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-RB-CMDI", "language": "ruby", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "(system|`|%x|exec)\\s*\\(?[\"\\'`][^\"\\'`]*#\\{", "fix": "Never interpolate input into shell commands; pass an argument array.", "rag_doc": "patterns.md", "rag_pid": "RB-01", "title": "Command injection via interpolation", "requires": null}, {"rule_id": "CS-RB-EVAL", "language": "ruby", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\b(eval|instance_eval|class_eval)\\s*\\(", "fix": "Avoid eval on untrusted input; use explicit dispatch.", "rag_doc": "patterns.md", "rag_pid": "RB-02", "title": "eval() on untrusted input", "requires": "params"}, {"rule_id": "CS-RB-YAML", "language": "ruby", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.83, "pattern": "YAML\\.load\\s*\\((?!.*safe)", "fix": "Use YAML.safe_load; YAML.load can instantiate arbitrary objects.", "rag_doc": "patterns.md", "rag_pid": "RB-03", "title": "YAML.load deserialization", "requires": null}, {"rule_id": "CS-PHP-SQLI", "language": "php", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(mysqli_query|->query)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Use prepared statements with bound parameters (PDO/mysqli).", "rag_doc": "patterns.md", "rag_pid": "PHP-01", "title": "SQL injection from request superglobal", "requires": null}, {"rule_id": "CS-PHP-CMDI", "language": "php", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "(system|exec|shell_exec|passthru)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Never pass request data to shell functions; use escapeshellarg or avoid shells.", "rag_doc": "patterns.md", "rag_pid": "PHP-02", "title": "Command injection from request", "requires": null}, {"rule_id": "CS-PHP-EVAL", "language": "php", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "\\beval\\s*\\(\\s*\\$", "fix": "Never eval dynamic input; restructure to explicit logic.", "rag_doc": "patterns.md", "rag_pid": "PHP-03", "title": "eval() on dynamic input", "requires": null}, {"rule_id": "CS-PHP-INCLUDE", "language": "php", "cwe": "CWE-98", "owasp": "A05:2025 Injection", "category": "File Inclusion", "severity": "HIGH", "confidence": 0.84, "pattern": "(include|require)(_once)?\\s*\\(?\\s*\\$_(GET|POST|REQUEST)", "fix": "Never include files chosen by request data; use a fixed allow-list.", "rag_doc": "patterns.md", "rag_pid": "PHP-04", "title": "Remote/Local file inclusion", "requires": null}], SAMPLES = {"python": "import os, pickle, sqlite3, hashlib, requests, yaml\n\ndef get_user(cur, user_id):\n    cur.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n    return cur.fetchone()\n\ndef list_dir(path):\n    os.system(\"ls \" + path)\n\ndef load_session(blob):\n    return pickle.loads(blob)\n\ndef fetch(url):\n    return requests.get(url, verify=False)\n\ndef fingerprint(data):\n    return hashlib.md5(data).hexdigest()\n\ndef safe_lookup(cur, user_id):\n    cur.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cur.fetchone()\n", "javascript": "const { exec } = require(\"child_process\");\n\nfunction findUser(db, id) {\n  return db.query(`SELECT * FROM users WHERE id = ${id}`);\n}\n\nfunction render(el, comment) {\n  el.innerHTML = comment;\n}\n\nfunction run(cmd) {\n  exec(\"ping \" + cmd);\n}\n\nfunction calc(expr) {\n  return eval(expr);\n}\n", "java": "import java.sql.*;\nimport java.io.*;\n\npublic class UserDao {\n  public ResultSet find(Connection c, String id) throws Exception {\n    Statement st = c.createStatement();\n    return st.executeQuery(\"SELECT * FROM users WHERE id = \" + id);\n  }\n  public void ping(String host) throws Exception {\n    Runtime.getRuntime().exec(\"ping \" + host);\n  }\n  public Object load(InputStream in) throws Exception {\n    return new ObjectInputStream(in).readObject();\n  }\n}\n", "go": "package main\n\nimport (\n  \"crypto/md5\"\n  \"crypto/tls\"\n  \"database/sql\"\n  \"fmt\"\n  \"os/exec\"\n)\n\nfunc find(db *sql.DB, id string) {\n  db.Query(fmt.Sprintf(\"SELECT * FROM users WHERE id = %s\", id))\n}\n\nfunc run(arg string) {\n  exec.Command(\"sh\", \"-c\", \"ls \"+arg).Run()\n}\n\nvar cfg = &tls.Config{InsecureSkipVerify: true}\nvar h = md5.New()\n", "php": "<?php\n$id = $_GET[\"id\"];\n$r = mysqli_query($conn, \"SELECT * FROM users WHERE id = \" . $_GET[\"id\"]);\nsystem(\"ls \" . $_GET[\"dir\"]);\neval($_POST[\"code\"]);\ninclude($_GET[\"page\"]);\n", "ruby": "require \"yaml\"\n\ndef list(dir)\n  system(\"ls #{dir}\")\nend\n\ndef calc(expr)\n  eval(expr)\nend\n\ndef load(text)\n  YAML.load(text)\nend\n"}, CHAIN0 = [{"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d", "b6ac635d793bda5cb1d8cde5c10aabcec0f4b2ed35463e628486fc4953b99437", "d17ea2062aafb8edc2e30a88b4c38fcf43d61ea54c4836e12eaa1b14618e6b00"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "cf5f59fd74e239877ebcd9a3e5ea42da5b8a955c70886e407f82c427838962af"], "prompt_sha256": ["3338debfab22d88ec6676fc6ca47897a4e1458031072563e16874116b78bb0b2", "6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 1 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=1, rejected=0)", "assemble_report: done"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 1 finding(s)"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f", "hash": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf", "4061f76f868dae5a521cc4f5307eddf4b3aef737a3cc6bed9ee29c42fe549e40"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 0 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=0, rejected=0)", "assemble_report: done"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427", "hash": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 0 finding(s)"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569", "hash": "1f925dec924cab4c2df8d8ccaefb71a81795e38e195ff80c762ccf7697a0a8a7"}];
+const RULES = [{"rule_id": "CS-PY-SQLI-FSTR", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.94, "pattern": "execute\\s*\\(\\s*f[\"\\']", "fix": "Use parameterized queries with placeholders instead of f-strings. Example: cursor.execute(\"SELECT * FROM users WHERE id = ?\", (uid,)).", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via f-string in execute()", "requires": null}, {"rule_id": "CS-PY-SQLI-CONCAT", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "execute\\s*\\([^)]*(\\.format\\(|[\"\\'][^\"\\']*[\"\\']\\s*\\+)", "fix": "Use parameterized queries rather than .format() or string concatenation.", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via concatenation/format", "requires": null}, {"rule_id": "CS-PY-PICKLE", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.96, "pattern": "pickle\\.loads?\\s*\\(", "fix": "Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.", "rag_doc": "patterns.md", "rag_pid": "PY-02", "title": "Unsafe pickle deserialization", "requires": null}, {"rule_id": "CS-PY-YAML", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.85, "pattern": "yaml\\.load\\s*\\((?![^)]*\\bC?SafeLoader\\b)", "fix": "Replace yaml.load(data) with yaml.safe_load(data).", "rag_doc": "patterns.md", "rag_pid": "PY-07", "title": "yaml.load without SafeLoader", "requires": null}, {"rule_id": "CS-PY-CMDI", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.88, "pattern": "subprocess\\.(run|Popen|call|check_output)\\s*\\([^)]*shell\\s*=\\s*True", "fix": "Remove shell=True and pass arguments as a list; validate against an allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "subprocess with shell=True", "requires": null}, {"rule_id": "CS-PY-OSSYSTEM", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.84, "pattern": "os\\.system\\s*\\(", "fix": "Avoid os.system; use subprocess.run([...]) with a list of arguments.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "os.system command execution", "requires": null}, {"rule_id": "CS-PY-EVAL", "language": "python", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "(?<!def )(?<![\\w.])eval\\s*\\(", "fix": "Do not eval request-derived input; parse explicitly or allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-04", "title": "eval() on untrusted input", "requires": "request"}, {"rule_id": "CS-PY-TLS", "language": "python", "cwe": "CWE-295", "owasp": "A07:2025 Authentication Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.9, "pattern": "verify\\s*=\\s*False", "fix": "Remove verify=False; pass a CA bundle path if a custom root is needed.", "rag_doc": "patterns.md", "rag_pid": "PY-06", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-PY-WEAKHASH", "language": "python", "cwe": "CWE-328", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.75, "pattern": "hashlib\\.(md5|sha1)\\s*\\(|hashlib\\.new\\s*\\(\\s*[\"\\'](md5|sha1)[\"\\']", "fix": "Use sha256+ for integrity; bcrypt/argon2 (passlib) for passwords.", "rag_doc": "patterns.md", "rag_pid": "PY-08", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-PY-SECRET", "language": "python", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.8, "pattern": "(password|api_key|secret|token)\\s*=\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from env or a secrets manager; rotate any committed value.", "rag_doc": "patterns.md", "rag_pid": "PY-05", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-PY-WEAKRAND", "language": "python", "cwe": "CWE-330", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Randomness", "severity": "MEDIUM", "confidence": 0.6, "pattern": "(?<![\\w.])random\\.(random|randint|randrange|getrandbits|randbytes|normalvariate|uniform|choice|choices|sample|gauss|triangular)\\s*\\(", "fix": "Use the secrets module or random.SystemRandom() for tokens, session ids and anything an attacker must not guess.", "rag_doc": "patterns.md", "rag_pid": "PY-10", "title": "Non-cryptographic random number generator", "requires": null}, {"rule_id": "CS-PY-COOKIE", "language": "python", "cwe": "CWE-614", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.8, "pattern": "\\bsecure\\s*=\\s*False\\b", "fix": "Set secure=True (and httponly=True) on cookies so they are never sent over plain HTTP.", "rag_doc": "patterns.md", "rag_pid": "PY-11", "title": "Cookie without the Secure attribute", "requires": "set_cookie"}, {"rule_id": "CS-PY-XXE", "language": "python", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "HIGH", "confidence": 0.8, "pattern": "feature_external_(ges|pes)\\s*,\\s*True|resolve_entities\\s*=\\s*True", "fix": "Leave external entities off (the default), or parse untrusted XML with defusedxml.", "rag_doc": "patterns.md", "rag_pid": "PY-12", "title": "XML parser with external entities enabled", "requires": null}, {"rule_id": "CS-PY-SQLI-BUILD", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "HIGH", "confidence": 0.8, "pattern": "=\\s*f[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*\\{[^{}]+\\}|[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*%s.*[\"\\']\\s*%\\s*[\\w(]|[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*\\{\\d*\\}.*[\"\\']\\s*\\.format\\(", "fix": "Build the query with placeholders and pass the values separately: cur.execute(sql, (value,)).", "rag_doc": "patterns.md", "rag_pid": "PY-13", "title": "SQL statement built by string formatting", "requires": null}, {"rule_id": "CS-PY-FLASKDEBUG", "language": "python", "cwe": "CWE-489", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.7, "pattern": "\\.run\\s*\\([^)]*debug\\s*=\\s*True", "fix": "Never run with debug=True in production; the Werkzeug debugger allows RCE.", "rag_doc": "patterns.md", "rag_pid": "PY-09", "title": "Flask debug mode enabled", "requires": null}, {"rule_id": "CS-JS-EVAL", "language": "javascript", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\beval\\s*\\(", "fix": "Remove eval on user input; parse or allow-list operations.", "rag_doc": "patterns.md", "rag_pid": "JS-01", "title": "eval() on untrusted input", "requires": "req"}, {"rule_id": "CS-JS-SQLI", "language": "javascript", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.93, "pattern": "\\.(query|execute)\\s*\\(\\s*`[^`]*\\$\\{", "fix": "Use parameterized queries: db.query(\"... WHERE id = ?\", [id]).", "rag_doc": "patterns.md", "rag_pid": "JS-02", "title": "SQL injection via template literal", "requires": null}, {"rule_id": "CS-JS-XSS", "language": "javascript", "cwe": "CWE-79", "owasp": "A05:2025 Injection", "category": "Cross-Site Scripting", "severity": "HIGH", "confidence": 0.8, "pattern": "\\.innerHTML\\s*=", "fix": "Use textContent, or sanitize with DOMPurify.sanitize() for rich HTML.", "rag_doc": "patterns.md", "rag_pid": "JS-04", "title": "DOM XSS via innerHTML", "requires": null}, {"rule_id": "CS-JS-CHILDPROC", "language": "javascript", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "child_process\\.(exec|execSync)\\s*\\(", "fix": "Use execFile/spawn with an argument array; never interpolate user input.", "rag_doc": "patterns.md", "rag_pid": "JS-05", "title": "child_process.exec command injection", "requires": null}, {"rule_id": "CS-JS-PROTO", "language": "javascript", "cwe": "CWE-1321", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Prototype Pollution", "severity": "HIGH", "confidence": 0.7, "pattern": "Object\\.assign\\s*\\(\\s*\\{\\s*\\}\\s*,\\s*(req|JSON\\.parse)", "fix": "Validate/whitelist keys before merging untrusted objects; freeze prototypes.", "rag_doc": "patterns.md", "rag_pid": "JS-06", "title": "Prototype pollution via Object.assign", "requires": null}, {"rule_id": "CS-JS-SECRET", "language": "javascript", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.78, "pattern": "(apiKey|api_key|secret|token|password)\\s*[:=]\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from environment variables; never commit them.", "rag_doc": "patterns.md", "rag_pid": "JS-07", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-JAVA-SQLI", "language": "java", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(createStatement\\(\\)|Statement)[^;]*executeQuery\\s*\\([^)]*\\+", "fix": "Use PreparedStatement with bound parameters instead of string concatenation.", "rag_doc": "patterns.md", "rag_pid": "JAVA-01", "title": "SQL injection via Statement concatenation", "requires": null}, {"rule_id": "CS-JAVA-DESER", "language": "java", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.9, "pattern": "new\\s+ObjectInputStream\\s*\\(", "fix": "Avoid Java native deserialization of untrusted data; use a safe format and an allow-list (e.g. ValidatingObjectInputStream).", "rag_doc": "patterns.md", "rag_pid": "JAVA-02", "title": "Unsafe ObjectInputStream deserialization", "requires": null}, {"rule_id": "CS-JAVA-CMDI", "language": "java", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "Runtime\\.getRuntime\\(\\)\\.exec\\s*\\(", "fix": "Validate inputs and prefer ProcessBuilder with a fixed argument list.", "rag_doc": "patterns.md", "rag_pid": "JAVA-03", "title": "Runtime.exec command injection", "requires": null}, {"rule_id": "CS-JAVA-XXE", "language": "java", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "XML External Entity", "severity": "HIGH", "confidence": 0.82, "pattern": "DocumentBuilderFactory\\.newInstance\\(\\)", "fix": "Disable external entities: setFeature(\"...disallow-doctype-decl\", true).", "rag_doc": "patterns.md", "rag_pid": "JAVA-04", "title": "XXE-prone DocumentBuilderFactory", "requires": null}, {"rule_id": "CS-GO-SQLI", "language": "go", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\.(Query|Exec)\\s*\\(\\s*(fmt\\.Sprintf|\"[^\"]*\"\\s*\\+)", "fix": "Use parameterized queries with $1/? placeholders, not fmt.Sprintf.", "rag_doc": "patterns.md", "rag_pid": "GO-01", "title": "SQL injection via Sprintf", "requires": null}, {"rule_id": "CS-GO-CMDI", "language": "go", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "exec\\.Command\\s*\\(\\s*\"(sh|bash|cmd)\"", "fix": "Avoid invoking a shell; call the binary directly with explicit args.", "rag_doc": "patterns.md", "rag_pid": "GO-02", "title": "exec.Command shell invocation", "requires": null}, {"rule_id": "CS-GO-TLS", "language": "go", "cwe": "CWE-295", "owasp": "A07:2025 Authentication Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.88, "pattern": "InsecureSkipVerify\\s*:\\s*true", "fix": "Never set InsecureSkipVerify: true in production.", "rag_doc": "patterns.md", "rag_pid": "GO-03", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-GO-WEAKHASH", "language": "go", "cwe": "CWE-327", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.72, "pattern": "(md5|sha1)\\.New\\s*\\(", "fix": "Use sha256+; for passwords use bcrypt/argon2.", "rag_doc": "patterns.md", "rag_pid": "GO-04", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-RB-CMDI", "language": "ruby", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "(system|`|%x|exec)\\s*\\(?[\"\\'`][^\"\\'`]*#\\{", "fix": "Never interpolate input into shell commands; pass an argument array.", "rag_doc": "patterns.md", "rag_pid": "RB-01", "title": "Command injection via interpolation", "requires": null}, {"rule_id": "CS-RB-EVAL", "language": "ruby", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\b(eval|instance_eval|class_eval)\\s*\\(", "fix": "Avoid eval on untrusted input; use explicit dispatch.", "rag_doc": "patterns.md", "rag_pid": "RB-02", "title": "eval() on untrusted input", "requires": "params"}, {"rule_id": "CS-RB-YAML", "language": "ruby", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.83, "pattern": "YAML\\.load\\s*\\((?!.*safe)", "fix": "Use YAML.safe_load; YAML.load can instantiate arbitrary objects.", "rag_doc": "patterns.md", "rag_pid": "RB-03", "title": "YAML.load deserialization", "requires": null}, {"rule_id": "CS-PHP-SQLI", "language": "php", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(mysqli_query|->query)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Use prepared statements with bound parameters (PDO/mysqli).", "rag_doc": "patterns.md", "rag_pid": "PHP-01", "title": "SQL injection from request superglobal", "requires": null}, {"rule_id": "CS-PHP-CMDI", "language": "php", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "(system|exec|shell_exec|passthru)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Never pass request data to shell functions; use escapeshellarg or avoid shells.", "rag_doc": "patterns.md", "rag_pid": "PHP-02", "title": "Command injection from request", "requires": null}, {"rule_id": "CS-PHP-EVAL", "language": "php", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "\\beval\\s*\\(\\s*\\$", "fix": "Never eval dynamic input; restructure to explicit logic.", "rag_doc": "patterns.md", "rag_pid": "PHP-03", "title": "eval() on dynamic input", "requires": null}, {"rule_id": "CS-PHP-INCLUDE", "language": "php", "cwe": "CWE-98", "owasp": "A05:2025 Injection", "category": "File Inclusion", "severity": "HIGH", "confidence": 0.84, "pattern": "(include|require)(_once)?\\s*\\(?\\s*\\$_(GET|POST|REQUEST)", "fix": "Never include files chosen by request data; use a fixed allow-list.", "rag_doc": "patterns.md", "rag_pid": "PHP-04", "title": "Remote/Local file inclusion", "requires": null}], SAMPLES = {"python": "import os, pickle, sqlite3, hashlib, requests, yaml\n\ndef get_user(cur, user_id):\n    cur.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n    return cur.fetchone()\n\ndef list_dir(path):\n    os.system(\"ls \" + path)\n\ndef load_session(blob):\n    return pickle.loads(blob)\n\ndef fetch(url):\n    return requests.get(url, verify=False)\n\ndef fingerprint(data):\n    return hashlib.md5(data).hexdigest()\n\ndef safe_lookup(cur, user_id):\n    cur.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cur.fetchone()\n", "javascript": "const { exec } = require(\"child_process\");\n\nfunction findUser(db, id) {\n  return db.query(`SELECT * FROM users WHERE id = ${id}`);\n}\n\nfunction render(el, comment) {\n  el.innerHTML = comment;\n}\n\nfunction run(cmd) {\n  exec(\"ping \" + cmd);\n}\n\nfunction calc(expr) {\n  return eval(expr);\n}\n", "java": "import java.sql.*;\nimport java.io.*;\n\npublic class UserDao {\n  public ResultSet find(Connection c, String id) throws Exception {\n    Statement st = c.createStatement();\n    return st.executeQuery(\"SELECT * FROM users WHERE id = \" + id);\n  }\n  public void ping(String host) throws Exception {\n    Runtime.getRuntime().exec(\"ping \" + host);\n  }\n  public Object load(InputStream in) throws Exception {\n    return new ObjectInputStream(in).readObject();\n  }\n}\n", "go": "package main\n\nimport (\n  \"crypto/md5\"\n  \"crypto/tls\"\n  \"database/sql\"\n  \"fmt\"\n  \"os/exec\"\n)\n\nfunc find(db *sql.DB, id string) {\n  db.Query(fmt.Sprintf(\"SELECT * FROM users WHERE id = %s\", id))\n}\n\nfunc run(arg string) {\n  exec.Command(\"sh\", \"-c\", \"ls \"+arg).Run()\n}\n\nvar cfg = &tls.Config{InsecureSkipVerify: true}\nvar h = md5.New()\n", "php": "<?php\n$id = $_GET[\"id\"];\n$r = mysqli_query($conn, \"SELECT * FROM users WHERE id = \" . $_GET[\"id\"]);\nsystem(\"ls \" . $_GET[\"dir\"]);\neval($_POST[\"code\"]);\ninclude($_GET[\"page\"]);\n", "ruby": "require \"yaml\"\n\ndef list(dir)\n  system(\"ls #{dir}\")\nend\n\ndef calc(expr)\n  eval(expr)\nend\n\ndef load(text)\n  YAML.load(text)\nend\n"}, CHAIN0 = [{"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d", "b6ac635d793bda5cb1d8cde5c10aabcec0f4b2ed35463e628486fc4953b99437", "d17ea2062aafb8edc2e30a88b4c38fcf43d61ea54c4836e12eaa1b14618e6b00"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "cf5f59fd74e239877ebcd9a3e5ea42da5b8a955c70886e407f82c427838962af"], "prompt_sha256": ["3338debfab22d88ec6676fc6ca47897a4e1458031072563e16874116b78bb0b2", "6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 1 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=1, rejected=0)", "assemble_report: done"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 1 finding(s)"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f", "hash": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf", "4061f76f868dae5a521cc4f5307eddf4b3aef737a3cc6bed9ee29c42fe549e40"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 0 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=0, rejected=0)", "assemble_report: done"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427", "hash": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 0 finding(s)"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569", "hash": "1f925dec924cab4c2df8d8ccaefb71a81795e38e195ff80c762ccf7697a0a8a7"}];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NAMES = {python:"Python", javascript:"JavaScript", typescript:"TypeScript", java:"Java", go:"Go", php:"PHP", ruby:"Ruby"};
@@ -2638,7 +4041,7 @@ function intro(done) {
   o.addEventListener("click", leave); addEventListener("keydown", leave, {once: true});
 }
 
-const VIEWS = ["project-brief", "user-manual", "technical-manual", "pitch-deck", "market-analysis"];
+const VIEWS = ["case-study", "attestation", "honest-run", "user-manual", "technical-manual", "pitch-deck", "market-analysis"];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   let view = "home", target = null;

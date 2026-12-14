@@ -1,0 +1,28 @@
+$ python scripts/doctor.py --history
+PRIVACY
+  [PASS] no credential or key pattern in tracked files
+         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+  [PASS] no private file is tracked
+         none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
+  [PASS] .gitignore covers private and generated paths
+         .env, .cache/, data/private/, output/
+  [PASS] nothing private is staged or untracked-and-unignored
+         git status clean of private paths
+  [PASS] no source file reads a model API key
+         0 matches
+  [PASS] no personal email address in tracked text
+         0 found outside the allow-list
+  [PASS] no *_API_KEY variable is set in this shell (claude -p would use it instead of your login)
+         none set
+  [PASS] no credential pattern in any past commit
+         history scanned for 7 patterns
+HONESTY
+  [PASS] every published number equals the value in the record it cites
+         342 claims checked against their records
+  [PASS] generated tables match what the reports regenerate (no drift)
+         README and case study blocks are current
+  [PASS] the attestation exists and is not signed by an AI
+         UNSIGNED: a person must sign it before submission
+NOTE (not a failure): 38 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
+ETHICS GATE: PASS
+[exit 0]

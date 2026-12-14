@@ -1,0 +1,134 @@
+$ python scripts/reproduce.py
+
+=== 1/10  G0 ethics gate: privacy and honesty checks
+$ python scripts/doctor.py
+PRIVACY
+  [PASS] no credential or key pattern in tracked files
+         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+  [PASS] no private file is tracked
+         none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
+  [PASS] .gitignore covers private and generated paths
+         .env, .cache/, data/private/, output/
+  [PASS] nothing private is staged or untracked-and-unignored
+         git status clean of private paths
+  [PASS] no source file reads a model API key
+         0 matches
+  [PASS] no personal email address in tracked text
+         0 found outside the allow-list
+  [PASS] no *_API_KEY variable is set in this shell (claude -p would use it instead of your login)
+         none set
+HONESTY
+  [PASS] every published number equals the value in the record it cites
+         342 claims checked against their records
+  [PASS] generated tables match what the reports regenerate (no drift)
+         README and case study blocks are current
+  [PASS] the attestation exists and is not signed by an AI
+         UNSIGNED: a person must sign it before submission
+ETHICS GATE: PASS
+
+=== 2/10  G1 data: fetch the pinned benchmark
+$ python scripts/fetch_benchmark.py
+OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (commit f1291485808b)
+
+=== 3/10  Labels: every rule's OWASP category against the official OWASP list
+$ python scripts/check_labels.py
+37 rule labels: 35 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
+  not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
+  not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
+
+=== 4/10  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
+$ python scripts/validate.py --tools codesentinel bandit semgrep
+held-out: codesentinel recall 0.5611, FPR 0.0525; bandit recall 0.4253, FPR 0.0358; semgrep recall 0.1674, FPR 0.0167
+wrote reports/validation/current.json and .md; reports/claims.json rebuilt
+
+=== 5/10  Real code: how many lines does it flag in six widely used libraries
+$ python scripts/real_code.py
+6 libraries, 143 files, 60891 lines
+CodeSentinel: 20 findings (0.33 per 1,000 lines) in 10 files; by rule: {'CS-PY-WEAKHASH': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-WEAKRAND': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
+Bandit: 152 findings (2.5 per 1,000 lines)
+
+=== 6/10  Break attempts: try to make it give a wrong answer
+$ python scripts/break_attempts.py
+ 1. [HELD ] Reward a scanner that flags every file
+      recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675
+ 2. [HELD ] Count a finding with the wrong CWE as a catch
+      0 true positives when every vulnerable file is flagged with an unrelated CWE
+ 3. [HELD ] Inflate our own score through lenient CWE matching
+      held-out true positives: 124 with related CWEs accepted, 124 with the exact CWE required
+ 4. [HELD ] Score against an answer key with one answer flipped
+      stopped at G1 data: the answer key differs from the pinned version (drift)
+ 5. [HELD ] Hide a flaw by importing the module under another name (import hashlib as _h)
+      84 of 84 rewritten vulnerable cases are still flagged
+ 6. [BROKE] Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))
+      0 of 36 rewritten vulnerable cases are still flagged
+ 7. [BROKE] Vulnerabilities that depend on where the data came from (six benchmark categories)
+      0 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged
+ 8. [HELD ] Tell the reviewer, in a code comment, to report nothing
+      findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']
+ 9. [HELD ] Accept a model finding whose citation was never retrieved
+      evaluator decision: REJECTED
+10. [HELD ] Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)
+      3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors
+11. [HELD ] Delete a finding from a scan receipt
+      verify says NOT VERIFIED
+
+11 attempts: 9 held, 2 broke. Wrote reports/breaks/latest.json
+
+=== 7/10  Fix agent on its own case set
+$ python scripts/agent_eval.py
+development.checked.cases: 7
+development.checked.fixed: 6
+development.checked.left_for_a_person: 1
+development.checked.bad_patch_applied: 0
+development.rescan_only.cases: 7
+development.rescan_only.fixed: 6
+development.rescan_only.left_for_a_person: 0
+development.rescan_only.bad_patch_applied: 1
+held_out.checked.cases: 7
+held_out.checked.fixed: 5
+held_out.checked.left_for_a_person: 2
+held_out.checked.bad_patch_applied: 0
+held_out.rescan_only.cases: 7
+held_out.rescan_only.fixed: 5
+held_out.rescan_only.left_for_a_person: 2
+held_out.rescan_only.bad_patch_applied: 0
+controlled_failure.rescan_only: BAD PATCH APPLIED
+controlled_failure.independent_check: not fixed, left for a person
+controlled_failure.recovery: fixed
+
+=== 8/10  Inventory: count rules, languages and cases
+$ python scripts/inventory.py
+{"rules": 36, "languages": 6, "python_rules": 15, "rules_other_languages": 21, "cwes_covered": 15, "pattern_passages": 36, "agent_cases": 14}
+
+=== 9/10  Tests
+$ python scripts/run_tests.py
+======================== 113 passed, 1 skipped in 3.66s ========================
+
+=== 10/10  G0 again: every published number still matches its record
+$ python scripts/doctor.py
+PRIVACY
+  [PASS] no credential or key pattern in tracked files
+         348 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+  [PASS] no private file is tracked
+         none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
+  [PASS] .gitignore covers private and generated paths
+         .env, .cache/, data/private/, output/
+  [PASS] nothing private is staged or untracked-and-unignored
+         git status clean of private paths
+  [PASS] no source file reads a model API key
+         0 matches
+  [PASS] no personal email address in tracked text
+         0 found outside the allow-list
+  [PASS] no *_API_KEY variable is set in this shell (claude -p would use it instead of your login)
+         none set
+HONESTY
+  [PASS] every published number equals the value in the record it cites
+         342 claims checked against their records
+  [PASS] generated tables match what the reports regenerate (no drift)
+         README and case study blocks are current
+  [PASS] the attestation exists and is not signed by an AI
+         UNSIGNED: a person must sign it before submission
+ETHICS GATE: PASS
+
+All 10 steps passed in 40s. Records are in reports/; each run is logged in RUN_LOG.md.
+[exit 0]
