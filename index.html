@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CodeSentinel</title>
+<title>CodeSentinel</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2F0E9'/><line x1='21' y1='32' x2='23' y2='32' stroke='%23D97757' stroke-width='3.4'/><line x1='41' y1='32' x2='43' y2='32' stroke='%23D97757' stroke-width='3.4'/><rect x='3' y='23' width='18' height='18' fill='%23FAF9F5' stroke='%233D3929' stroke-width='2.6'/><rect x='23' y='23' width='18' height='18' fill='%23FAF9F5' stroke='%233D3929' stroke-width='2.6'/><rect x='43' y='23' width='18' height='18' fill='%23FAF9F5' stroke='%233D3929' stroke-width='2.6'/></svg>">
 <meta name="description" content="A code security scanner with OWASP and CWE labels, measured on a public benchmark, with every number traced to a record. Built for INFO 7375 Computational Scepticism.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"><style>
 :root{ /* layout: a warm paper ledger. Serif voice, mono for anything machine-made, one orange signal colour.
@@ -30,7 +30,7 @@ a{color:var(--accent-dim)} a:focus-visible,button:focus-visible,select:focus-vis
 .top{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{max-width:1180px;margin:auto;padding:12px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .brand{display:flex;gap:10px;align-items:center;font:600 21px/1 var(--display);color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
-.brand svg{width:26px;height:26px}
+.brand svg{height:22px;width:auto;flex:none}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 nav{display:flex;gap:4px 18px;flex-wrap:wrap;font:400 12.5px/1 var(--mono);letter-spacing:.04em}
@@ -47,8 +47,10 @@ h2{font:500 clamp(28px,3.4vw,40px)/1.1 var(--display);letter-spacing:-.015em;mar
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
 .sec{padding:76px 0 0}
 .sec>.lede{color:var(--muted);max-width:66ch;margin:0 0 26px;font-size:18px}
-.hero{padding:64px 0 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
-.hero p.sub{font-size:20px;max-width:52ch;margin:22px 0 26px;color:var(--muted);animation:rise .9s var(--ease) .5s both}
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px);max-width:16ch}
+.hero p.slogan{font:700 clamp(17px,1.45vw,21px)/1.35 var(--display);color:var(--ink);max-width:46ch;margin:18px 0 0;padding-left:14px;border-left:4px solid #D97757;animation:rise .9s var(--ease) .4s both}
+.hero p.sub{font-size:20px;max-width:52ch;margin:16px 0 26px;color:var(--muted);animation:rise .9s var(--ease) .5s both}
 .btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .9s var(--ease) .62s both}
 .btn{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);letter-spacing:.04em;padding:14px 20px;border:1px solid var(--line-hot);color:var(--ink);background:var(--surface);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,color .2s,box-shadow .2s,background .2s}
 .btn:hover{border-color:var(--accent);color:var(--accent-dim);transform:translateY(-2px);box-shadow:0 8px 20px -12px rgba(180,83,9,.55)}
@@ -162,9 +164,9 @@ h2.rv.pre{opacity:1;clip-path:inset(0 0 100% 0);transform:translateY(45%)}
 .intro{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .8s cubic-bezier(.7,0,.2,1)}
 .intro.out{transform:translateY(-100%)}
 .intro .c{display:grid;justify-items:center;gap:22px}
-.intro svg{width:84px;height:84px}
-.intro svg path{fill:none;stroke:var(--bg);stroke-width:1.6;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1s var(--ease) .1s forwards}
-.intro svg path.tick{stroke:var(--accent);stroke-width:2.4;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s var(--ease) .95s forwards}
+.intro svg{width:150px;height:auto}
+.intro svg path{fill:none;stroke:var(--bg);stroke-width:5;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1s var(--ease) .1s forwards}
+.intro svg path.tick{stroke:#D97757;stroke-width:7;stroke-dasharray:36;stroke-dashoffset:36;animation:draw .5s var(--ease) .95s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .intro .t{font:500 15px/1 var(--mono);letter-spacing:.42em;padding-left:.42em}
 .intro .s{font:400 11px/1 var(--mono);letter-spacing:.2em;color:var(--ghost);text-transform:uppercase;min-height:1em}
@@ -250,7 +252,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 </style></head><body>
 <div class="progress" id="progress"></div>
 <div class="course">Built for INFO 7375 Computational Scepticism · Northeastern University</div>
-<header class="top"><div class="in"><a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 6.5v8.2c0 7.3 4.9 12.6 12 15.3 7.1-2.7 12-8 12-15.3V6.5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m10.5 16 3.8 3.8 7.4-8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="square"/></svg><span>CodeSentinel</span><span class="dot" aria-hidden="true"></span></a>
+<header class="top"><div class="in"><a class="brand" href="#home"><svg viewBox="0 0 272 80" role="img" aria-label="CodeSentinel logo"><line x1="70" y1="40" x2="106" y2="40" stroke="#D97757" stroke-width="7"/><line x1="166" y1="40" x2="202" y2="40" stroke="#D97757" stroke-width="7"/><rect x="10" y="10" width="60" height="60" fill="#FAF9F5" stroke="#3D3929" stroke-width="5"/><rect x="106" y="10" width="60" height="60" fill="#FAF9F5" stroke="#3D3929" stroke-width="5"/><rect x="202" y="10" width="60" height="60" fill="#FAF9F5" stroke="#3D3929" stroke-width="5"/></svg><span>CodeSentinel</span><span class="dot" aria-hidden="true"></span></a>
 <nav aria-label="Site"><a href="#home">Overview</a><a href="#results">Results</a><a href="#case-study">Case study</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#agent">Fix agent</a><a href="#demo">Live demo</a><a href="#install">Install and run</a>
 <a href="#honest-run">Honest run</a><a href="#docs">Docs</a></nav></div></header>
 <main>
@@ -260,8 +262,8 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
   <div>
     <p class="eyebrow">Open source · Apache-2.0 · no API key</p>
     <h1><span class="w" style="--i:0">Code</span> <span class="w" style="--i:1">security</span> <span class="w" style="--i:2">review</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">OWASP,</span> <span class="w" style="--i:5">CWE</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7"><em>proof</em></span></h1>
-    <p class="sub">CodeSentinel finds security flaws, follows web-request data to the call where it does harm, labels each finding with its OWASP Top 10 category and CWE number, and proposes a fix.
-    It is measured on a public benchmark against two established scanners. A local AI second opinion, a multi-agent AI reviewer and a fix agent are built on top.</p>
+    <p class="slogan">One open tool for what usually takes several: scan, trace, AI second opinion, approved fix, and proof of how often it is right.</p>
+    <p class="sub" style="font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5">A security scanner prints a warning, and the developer reading it cannot tell whether to believe it. CodeSentinel finds flaws in source code, follows data from the web request to the call where it does harm, labels each finding with its OWASP Top 10 category and CWE number, and proposes a fix that a person approves. Then it shows its evidence: scored on a public benchmark beside two established scanners, every number traced to a record, limits stated next to results. It runs offline with no API key, with an optional AI second opinion on your own computer and a multi-agent AI reviewer on top.</p>
     <div class="btns"><a class="btn primary" href="#demo">Try the live demo <span class="arr">→</span></a><a class="btn" href="#results">See the results</a>
     <a class="btn" href="#case-study">Case study</a></div>
     <div class="status"><b>Measured, with its limits stated.</b> On 640 held-out benchmark files it catches 100.0% of the vulnerable ones
@@ -4541,7 +4543,7 @@ ruff check codesentinel tests
 <article class="view doc" data-view="pitch-deck" hidden style="max-width:1040px"><a class="back" href="#docs">← All documentation</a>
 <h1>Pitch deck</h1><p>Thirteen slides. <a href="CodeSentinel_v3_Pitch_Deck.pdf" target="_blank" rel="noopener">Open the PDF version</a>.
 Market figures are sourced on the last slide and in the <a href="#market-analysis">market analysis</a>.</p>
-<div class="deck"><section class="slide"><header><span class="kicker">CodeSentinel</span><span class="num">1 / 13</span></header><h3>A code security scanner that shows how often it is right</h3><div class="sbody"><p class="lead">An open-source scanner that labels every finding with its OWASP category and CWE number,
+<div class="deck"><section class="slide"><header><span class="kicker">CodeSentinel</span><span class="num">1 / 13</span></header><h3>A code security scanner that shows how often it is right</h3><div class="sbody"><div style="width:clamp(64px,15%,190px);margin:0 0 1.6%"><svg viewBox="0 0 272 80" role="img" aria-label="CodeSentinel logo"><line x1="70" y1="40" x2="106" y2="40" stroke="#D97757" stroke-width="7"/><line x1="166" y1="40" x2="202" y2="40" stroke="#D97757" stroke-width="7"/><rect x="10" y="10" width="60" height="60" fill="#FAF9F5" stroke="#3D3929" stroke-width="5"/><rect x="106" y="10" width="60" height="60" fill="#FAF9F5" stroke="#3D3929" stroke-width="5"/><rect x="202" y="10" width="60" height="60" fill="#FAF9F5" stroke="#3D3929" stroke-width="5"/></svg></div><p class="lead">An open-source scanner that labels every finding with its OWASP category and CWE number,
      measured on a public benchmark against two established tools, with every published number traced to a record.</p>
      <p class="meta">Aravind Balaji · Northeastern University<br>Built for INFO 7375 Computational Scepticism</p></div><footer>CodeSentinel · Built for INFO 7375 Computational Scepticism</footer></section>
 <section class="slide"><header><span class="kicker">The problem</span><span class="num">2 / 13</span></header><h3>AI reviewers produce findings nobody can trace</h3><div class="sbody"><div class="cols"><div><h4>More code, less scrutiny</h4><p>A 2025 Veracode study reported that
@@ -4980,7 +4982,7 @@ function intro(done) {
   let seen = false; try { seen = sessionStorage.getItem("cs-intro") === "1"; sessionStorage.setItem("cs-intro", "1"); } catch (e) {}
   if (CALM || seen || location.hash) return done();
   const o = document.createElement("div"); o.className = "intro";
-  o.innerHTML = `<div class="c"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 6.5v8.2c0 7.3 4.9 12.6 12 15.3 7.1-2.7 12-8 12-15.3V6.5z"/><path class="tick" d="m10.5 16 3.8 3.8 7.4-8"/></svg>
+  o.innerHTML = `<div class="c"><svg viewBox="0 0 272 80" aria-hidden="true"><path d="M10 10h60v60h-60z"/><path d="M106 10h60v60h-60z"/><path d="M202 10h60v60h-60z"/><path class="tick" d="M70 40h36"/><path class="tick" d="M166 40h36"/></svg>
     <div class="t" id="it">${noise(12).toUpperCase()}</div><div class="s" id="is">recording</div></div><button type="button" class="skip">skip</button>`;
   document.body.appendChild(o);
   const WORD = "CODESENTINEL", t = o.querySelector("#it"), sub = o.querySelector("#is");

@@ -1,5 +1,9 @@
 # CodeSentinel website
 
+<p><img src="./brand/codesentinel-mark.svg" alt="CodeSentinel logo: three records joined in a chain" width="170"></p>
+
+**One open tool for what usually takes several: scan, trace, AI second opinion, approved fix, and proof of how often it is right.**
+
 The public website for CodeSentinel: a code security scanner that follows web-request data to the call where it does harm, labels every
 finding with its OWASP Top 10:2025 category and CWE number, and is measured on a public benchmark, with every published number traced to a record.
 
