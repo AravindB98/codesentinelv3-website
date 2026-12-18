@@ -1,7 +1,7 @@
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         472 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
