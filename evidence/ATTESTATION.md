@@ -55,6 +55,9 @@ It is written so that a reader can open the named record and find the same value
 | The split seed; the CWE families accepted as a match | your-input | Committed with the baseline (`851f002`), before any rule was tuned |
 | The 0.2 bar for shipping a rule | your-input | A rule of thumb, stated in a comment beside the rules |
 | Accuracy of the three-agent model pipeline | **missing** | `reports/model/` is empty until someone runs `scripts/model_review.py` with a model available |
+| Counts for every combination of the three tools on the held-out files (`reports/combine/`) | script-output | The same answer key; the per-file results recorded by `scripts/validate.py` |
+| Counts on the labelled case suite (`reports/cases/`) | script-output | model-inference: the `expect` line in each case file was written by an AI assistant before any tool was run. It is a judgment until the owner has read it, and the suite's author knew how the scanner works |
+| Counts on the outside suite (`reports/outside/`) | script-output | external-source: the `ruleid` and `ok` labels written by Semgrep's rule authors, pinned by commit; trusted, not checked. The scoring rule (any finding on a line inside the statement) is this project's choice and is generous to every tool |
 | How any other model would do as a second opinion | **missing** | Only one small model was scored |
 | Accuracy on real projects; accuracy in other languages | **missing** | No labelled data was used |
 | Statements about other companies' and laboratories' tools in the "Related work" sections | external-source | The linked pages, read on 14 December 2026. Vendor claims are the vendors' own and were not tested here. No figure from them is repeated |

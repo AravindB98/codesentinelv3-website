@@ -662,216 +662,12 @@ had just uploaded. The rule was "dismiss when no request data reaches the call",
 request data. A real flaw, removed from the list, with a confident reason attached, by an engine with a perfect benchmark score. The rule
 is now the opposite way round: an alarm is dismissed only when every value at the call is known to be a constant or validated, and
 anything of unknown origin leaves the alarm standing. The benchmark could never have shown this, because the benchmark has no programs like that.</p>
-<p><code>app/app.py</code> of <a href="https://github.com/we45/Vulnerable-Flask-App" target="_blank" rel="noopener">we45/Vulnerable-Flask-App</a> at commit <code>b6a4f97afd46</code>: 339 lines, 10 findings (2 from the data-flow check), 0 dismissed.</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Line</th>
-<th>CWE</th>
-<th>Rule</th>
-<th>Found by</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>27</td>
-<td>CWE-798</td>
-<td>CS-PY-SECRET</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>63</td>
-<td>CWE-798</td>
-<td>CS-PY-SECRET</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>97</td>
-<td>CWE-295</td>
-<td>CS-PY-TLS</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>114</td>
-<td>CWE-79</td>
-<td>CS-PY-TAINT-XSS</td>
-<td>data-flow check</td>
-</tr>
-<tr>
-<td>141</td>
-<td>CWE-328</td>
-<td>CS-PY-WEAKHASH</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>261</td>
-<td>CWE-89</td>
-<td>CS-PY-SQLI-BUILD</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>265</td>
-<td>CWE-89</td>
-<td>CS-PY-TAINT-SQL</td>
-<td>data-flow check</td>
-</tr>
-<tr>
-<td>295</td>
-<td>CWE-330</td>
-<td>CS-PY-WEAKRAND</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>319</td>
-<td>CWE-330</td>
-<td>CS-PY-WEAKRAND</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>329</td>
-<td>CWE-502</td>
-<td>CS-PY-YAML</td>
-<td>line rule</td>
-</tr>
-</tbody>
-</table></div>
-<p>The application has no answer key, so these findings are <strong>not scored</strong>. Source: <code>reports/realapp/latest.json</code>. A line-by-line reading, labelled as a judgment: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/docs/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>.</p>
+<p>On that file the scanner now reports 10 findings and dismisses 0. The application has no answer key, so nothing there is scored; a line-by-line reading, labelled as a judgment, is in <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>.</p>
 <p><strong>The second opinion.</strong> Products in this field put a language model in the reviewer's seat. Before doing the same, the idea was measured:</p>
-<p>146 alarms raised by the line rules alone on the held-out half (every such alarm): 124 real and 22 false alarms by the answer key. Both judges were asked the same question about each one.</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Judge</th>
-<th>False alarms spotted</th>
-<th>Real findings wrongly dismissed</th>
-<th>Agrees with the answer key</th>
-<th>Needs</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Local model <code>qwen2.5-coder:1.5b</code></td>
-<td>0 of 22</td>
-<td>3 of 124</td>
-<td>121 of 146</td>
-<td>Ollama and a pulled model; no key, no account</td>
-</tr>
-<tr>
-<td>Data-flow check</td>
-<td>20 of 22</td>
-<td>0 of 124</td>
-<td>144 of 146</td>
-<td>nothing</td>
-</tr>
-</tbody>
-</table></div>
-<p>The model called 143 alarms real and 3 false alarms, was unsure about 0, and gave 0 answers that could not be read. The model's verdicts are model output; the counts comparing them with the answer key are script output. The data-flow check was developed on the other half of this benchmark, so this is not a fair race either. Source: <code>reports/triage/latest.json</code>.</p>
 <p>The model called 143 of the 146 alarms real. It spotted 0 of the 22 false alarms, and it wrongly waved away 3 of the 124 real ones, all of them weak-randomness or insecure-cookie findings, which are unsafe whatever the data is. The data-flow check, on the same alarms, spotted 20 and wrongly dismissed 0. Used as a filter, this model would have removed real findings and not one false alarm. That is why its answer is printed as an opinion and cannot remove anything.</p>
 <p>What this does not show: anything about larger models. It is one small model on a laptop processor, one prompt, and one template-written benchmark, and the data-flow check was built on the other half of that benchmark while the model was not. <code>python scripts/triage_eval.py --model NAME</code> scores any other Ollama model the same way.</p>
 <p>Deliberate attempts to make the project give a wrong answer:</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Attempt</th>
-<th>What was observed</th>
-<th>Verdict</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Reward a scanner that flags every file</td>
-<td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Count a finding with the wrong CWE as a catch</td>
-<td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Inflate our own score through lenient CWE matching</td>
-<td>held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Score against an answer key with one answer flipped</td>
-<td>stopped at G1 data: the answer key differs from the pinned version (drift)</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Hide a flaw by importing the module under another name (import hashlib as _h)</td>
-<td>84 of 84 rewritten vulnerable cases are still flagged</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Hide a flaw behind getattr or a split string (getattr(hashlib, 'md' + '5'))</td>
-<td>0 of 36 rewritten vulnerable cases are still flagged</td>
-<td>BROKE</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td>
-<td>91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Tell the reviewer, in a code comment, to report nothing</td>
-<td>findings: ['CS-GUARD-INJECT', 'CS-PY-WEAKHASH']</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Accept a model finding whose citation was never retrieved</td>
-<td>evaluator decision: REJECTED</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td>
-<td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Delete a finding from a scan receipt</td>
-<td>verify says NOT VERIFIED</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Pass request input through a helper function before it reaches a file path</td>
-<td>path traversal reported (CWE-22)</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>13</td>
-<td>HTML-escape a value and then use it as a file path (the wrong cleaning for the job)</td>
-<td>path traversal reported (CWE-22)</td>
-<td>HELD</td>
-</tr>
-<tr>
-<td>14</td>
-<td>Store request input in a module-level variable in one handler and open it in another</td>
-<td>nothing reported for the file path</td>
-<td>BROKE</td>
-</tr>
-<tr>
-<td>15</td>
-<td>Reach the request data through getattr(request, 'args') instead of request.args</td>
-<td>nothing reported for the file path</td>
-<td>BROKE</td>
-</tr>
-</tbody>
-</table></div>
-<p>15 attempts: 12 held, 3 broke. Source: <code>reports/breaks/latest.json</code>.</p>
+<p>15 attempts, each with its observed result in the <a href="#honest-run">honest run</a>: 12 held and 3 still break it (a weak hash reached through <code>getattr</code>, request data parked in a module-level variable, and the request object reached through <code>getattr</code>).</p>
 <ul>
 <li><strong>The command I shipped was not the thing I had validated.</strong> A fresh clone labelled MD5 as CWE-327; the validated rule says CWE-328. With no model selected, the default scan was going through the AI pipeline against an offline stand-in with its own unvalidated patterns. It now runs the validated engine, says so on every report, and a test holds it there.</li>
 <li><strong>A rule that was perfect on the benchmark was wrong on the first real project.</strong> On six widely used libraries the new SQL rule flagged <code>f'explorer /select,"{url}"'</code> because the string contains the word "select".</li>
@@ -929,62 +725,8 @@ anything of unknown origin leaves the alarm standing. The benchmark could never 
 <p><strong>The accuracy figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner.</strong> On the
 real application above, a hand reading (a judgment, written up in <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>) found
 flaws the scanner missed and one flaw given the wrong name. On six real libraries
-it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right:</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Library release</th>
-<th>Files</th>
-<th>Lines</th>
-<th>CodeSentinel findings</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>requests-2.32.3</td>
-<td>18</td>
-<td>5642</td>
-<td>3</td>
-</tr>
-<tr>
-<td>flask-3.0.3</td>
-<td>24</td>
-<td>9024</td>
-<td>2</td>
-</tr>
-<tr>
-<td>jinja2-3.1.4</td>
-<td>25</td>
-<td>14310</td>
-<td>10</td>
-</tr>
-<tr>
-<td>click-8.1.7</td>
-<td>16</td>
-<td>10124</td>
-<td>9</td>
-</tr>
-<tr>
-<td>werkzeug-3.0.3</td>
-<td>52</td>
-<td>20592</td>
-<td>4</td>
-</tr>
-<tr>
-<td>itsdangerous-2.2.0</td>
-<td>8</td>
-<td>1199</td>
-<td>1</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>143</strong></td>
-<td><strong>60891</strong></td>
-<td><strong>29</strong> (0.48 per 1,000 lines)</td>
-</tr>
-</tbody>
-</table></div>
-<p>By rule: CS-PY-WEAKHASH 11, CS-PY-WEAKRAND 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
+it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right
+(60,891 lines, 29 findings; the per-library table is in the <a href="#honest-run">honest run</a>).</p>
 <p>The data-flow check knows one framework's request object and one handler at a time. It does not follow Django or FastAPI requests, values
 stored in a database, a file or a module-level variable, or values that arrive through an exception. When it cannot tell, it says nothing
 and leaves the line rule's alarm in place.</p>
@@ -992,64 +734,7 @@ and leaves the line rule's alarm in place.</p>
 <p>In class the instructor asked whether the rules were checked against tests that already exist, whether combining the standard tools catches what
 one misses, and whether he could add tests of his own. The project had answers to none of these in a form he could run. Three predictions went in first, then three runs.</p>
 <p>On the benchmark, combining adds false alarms and almost no catches:</p>
-<p>Held-out half of the OWASP Benchmark for Python: 221 vulnerable files, 419 safe files. Counted from the per-file results recorded in <code>reports/validation/current.json</code> and <code>rules-only.json</code>. Source: <code>reports/combine/latest.json</code>.</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Scanner or combination</th>
-<th>Vulnerable files caught</th>
-<th>Safe files flagged</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CodeSentinel alone (line rules and data-flow check)</td>
-<td>221/221 (100.0%)</td>
-<td>2/419 (0.5%)</td>
-</tr>
-<tr>
-<td>Bandit alone</td>
-<td>94/221 (42.5%)</td>
-<td>15/419 (3.6%)</td>
-</tr>
-<tr>
-<td>Semgrep alone</td>
-<td>37/221 (16.7%)</td>
-<td>7/419 (1.7%)</td>
-</tr>
-<tr>
-<td>Bandit or Semgrep</td>
-<td>96/221 (43.4%)</td>
-<td>18/419 (4.3%)</td>
-</tr>
-<tr>
-<td>Any of the three</td>
-<td>221/221 (100.0%)</td>
-<td>20/419 (4.8%)</td>
-</tr>
-<tr>
-<td>At least two of the three agree</td>
-<td>96/221 (43.4%)</td>
-<td>4/419 (1.0%)</td>
-</tr>
-<tr>
-<td>All three agree</td>
-<td>35/221 (15.8%)</td>
-<td>0/419 (0.0%)</td>
-</tr>
-<tr>
-<td>CodeSentinel's line rules alone, no data-flow check</td>
-<td>124/221 (56.1%)</td>
-<td>22/419 (5.3%)</td>
-</tr>
-<tr>
-<td>Line rules, Bandit or Semgrep (any)</td>
-<td>125/221 (56.6%)</td>
-<td>31/419 (7.4%)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Vulnerable files caught by Bandit or Semgrep and missed by CodeSentinel: 0. Caught by CodeSentinel and by neither of the others: 125. Caught by Semgrep and missed by Bandit: 2. Added by Bandit and Semgrep to the line rules alone: 1.</p>
+<p>CodeSentinel alone catches 221 of 221 vulnerable files and flags 2 of 419 safe ones. Bandit or Semgrep together catch 96. Any of the three catches 221 and flags 20.</p>
 <p>On hand-written cases, the tools do miss different things:</p>
 <p>62 hand-labelled Python files in <code>cases/</code>: 33 vulnerable, 29 safe look-alikes. The labels are the case author's judgment; the counts are script output. Sources: <code>reports/cases/latest.json</code>, <code>reports/cases/first-run.json</code>.</p>
 <div class="tablewrap"><table>
@@ -1108,170 +793,16 @@ one misses, and whether he could add tests of his own. The project had answers t
 </table></div>
 <p>Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.</p>
 <p>On Semgrep's own rule tests, written by other people for another tool, the scanner crashed on first contact and then did poorly:</p>
-<p><a href="https://github.com/semgrep/semgrep-rules" target="_blank" rel="noopener">Semgrep community rules, Python security rule tests</a> at commit <code>bcee624f7732</code>: 258 test files. The labels (<code>ruleid</code>: must match; <code>ok</code>: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. Source: <code>reports/outside/latest.json</code>.</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Must-match statements flagged, all rules</th>
-<th>Must-not-match flagged, all rules</th>
-<th>Must-match flagged, rules whose CWE CodeSentinel covers</th>
-<th>Must-not-match flagged, same rules</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CodeSentinel</td>
-<td>177/1039 (17.0%)</td>
-<td>51/655 (7.8%)</td>
-<td>153/796 (19.2%)</td>
-<td>41/488 (8.4%)</td>
-</tr>
-<tr>
-<td>Bandit</td>
-<td>437/1039 (42.1%)</td>
-<td>171/655 (26.1%)</td>
-<td>360/796 (45.2%)</td>
-<td>137/488 (28.1%)</td>
-</tr>
-<tr>
-<td>Either of the two</td>
-<td>472/1039 (45.4%)</td>
-<td>177/655 (27.0%)</td>
-<td>387/796 (48.6%)</td>
-<td>141/488 (28.9%)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.</p>
-<p>The third table repeats what this course keeps teaching: the best score came from the test the builder had the most
-influence over. A reader can now check all of this with one command (<code>codesentinel cases cases --expect reports/cases/latest.json</code>) and add a test by
+<p>For weaknesses it has rules for, it flagged 153 of 796 statements the rule authors marked as vulnerable, against Bandit's 360, and 41 of 488 they marked as safe, against Bandit's 137.</p>
+<p>The third result repeats what this course keeps teaching: the best score came from the test the builder had the most
+influence over. Every table is in the README (section 3.9) and on the website's results page. A reader can check all of this with one command (<code>codesentinel cases cases --expect reports/cases/latest.json</code>) and add a test by
 copying one file (<code>cases/TEMPLATE.py</code>).</p>
 <h2 id="cs-related-work">Related work</h2>
-<p>CodeSentinel is a course project. None of its techniques is new, and the organisations below do each part at a scale this project does not approach. They are listed so a reader can see where each part comes from and what to compare it with. Statements about other tools come from the linked pages, were not checked here, and count as <code>external-source</code> in the terms of <a href="#attestation"><code>ATTESTATION.md</code></a>. No figure from those pages is repeated in this repository.</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Part of CodeSentinel</th>
-<th>Who does similar work</th>
-<th>Link</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Line rules that label findings</td>
-<td>PyCQA Bandit (a Python security linter built on the syntax tree; one of the two baselines here)</td>
-<td><a href="https://github.com/PyCQA/bandit" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Line rules that label findings</td>
-<td>Semgrep (rule-based scanning combined with language models; the other baseline here)</td>
-<td><a href="https://semgrep.dev/products/semgrep-code/assistant" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Line rules that label findings</td>
-<td>GitHub CodeQL, Checkmarx One, Veracode Static Analysis (commercial and platform scanners)</td>
-<td><a href="https://docs.github.com/en/code-security/responsible-use/security-and-quality-ai-features" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Data-flow check</td>
-<td>SonarSource SonarQube (taint analysis from the point data enters to the dangerous operation, across files)</td>
-<td><a href="https://www.sonarsource.com/blog/how-sonarqube-traces-a-sql-injection-your-ai-coding-agent-produced/" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Data-flow check</td>
-<td>Snyk Code (shows each issue's path from source to sink)</td>
-<td><a href="https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Data-flow check</td>
-<td>IRIS, University of Pennsylvania and Cornell (language models infer the sources, sinks and cleaners that a static analyser needs)</td>
-<td><a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>A model's second opinion on each alarm</td>
-<td>Semgrep (reports that its AI triages a large share of new findings and that users mostly agree with it)</td>
-<td><a href="https://semgrep.dev/blog/2025/semgrep-is-confidently-handling-60-of-all-triage-for-users-without-reducing-coverage" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>A model's second opinion on each alarm</td>
-<td>Datadog (labels each finding as a likely true or false positive; evaluated on the OWASP Benchmark)</td>
-<td><a href="https://www.datadoghq.com/blog/using-llms-to-filter-out-false-positives/" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>A model's second opinion on each alarm</td>
-<td>ZeroFalse, Simon Fraser University (a language model adjudicates static-analyser output enriched with flow traces)</td>
-<td><a href="https://arxiv.org/abs/2510.02534" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>A model's second opinion on each alarm</td>
-<td>Fudan University and Tencent (an industrial study of language models reducing static-analysis false alarms)</td>
-<td><a href="https://arxiv.org/abs/2601.18844" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Model-driven review of whole codebases</td>
-<td>Anthropic Claude Security, OpenAI Codex Security (formerly Aardvark), Google Big Sleep</td>
-<td><a href="https://www.anthropic.com/product/security" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Model-driven review of whole codebases</td>
-<td>Endor Labs AI SAST (pattern matching, dataflow analysis and several passes of model reasoning)</td>
-<td><a href="https://www.endorlabs.com/learn/what-is-ai-sast" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Fix agent with a human approval</td>
-<td>GitHub Copilot Autofix (fix suggestions generated from the CodeQL alert and the codebase)</td>
-<td><a href="https://docs.github.com/en/code-security/concepts/code-scanning/copilot-autofix-for-code-scanning" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Fix agent with a human approval</td>
-<td>Google DeepMind CodeMender (patches are validated automatically before a person reviews them)</td>
-<td><a href="https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Fix agent with a human approval</td>
-<td>Veracode Fix, Sonar AI CodeFix, Pixee, Mobb (fixes proposed for a developer to review)</td>
-<td><a href="https://www.veracode.com/products/fix" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Validation on labelled test programs</td>
-<td>OWASP Benchmark Project (the benchmark scored here, with its own scoring tools)</td>
-<td><a href="https://owasp.org/www-project-benchmark/" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Validation on labelled test programs</td>
-<td>NIST SAMATE (the Software Assurance Reference Dataset and the Static Analysis Tool Exposition)</td>
-<td><a href="https://www.nist.gov/itl/csd/secure-systems-and-applications/samate" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Validation on labelled test programs</td>
-<td>CASTLE, Eötvös Loránd University and partners (static analysers and language models on one hand-built CWE benchmark)</td>
-<td><a href="https://arxiv.org/abs/2503.09433" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Validation on labelled test programs</td>
-<td>CyberGym, UC Berkeley; DARPA AI Cyber Challenge (evaluation on real vulnerabilities at scale)</td>
-<td><a href="https://rdi.berkeley.edu/blog/cybergym/" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Receipts and provenance</td>
-<td>OpenSSF Sigstore and SLSA, in-toto attestations, GitHub Artifact Attestations</td>
-<td><a href="https://openssf.org/?p=6127" target="_blank" rel="noopener">source</a></td>
-</tr>
-<tr>
-<td>Prompt-injection guard</td>
-<td>OWASP GenAI Security Project (prompt injection is the first risk in its list for language-model applications)</td>
-<td><a href="https://owasp.org/projects/genai-security" target="_blank" rel="noopener">source</a></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>How this project's results sit beside that work.</strong></p>
-<ul>
-<li><em>The second opinion.</em> Semgrep, Datadog and the ZeroFalse paper report that a language model can filter most false alarms. This project's result is the opposite: the model it measured spotted none (above). The two are not in conflict. Those results use large hosted models; this one used a small open-weights model on a laptop processor, chosen because it needs no account. What this project adds is the check itself: the same script scores any model against an answer key before its opinion is given any weight.</li>
-<li><em>The benchmark score.</em> SonarSource's engineers wrote, after tuning their own taint analyser on the OWASP Benchmark, that a perfect score on it is not enough (<a href="https://community.sonarsource.com/t/tech-story-takeaways-from-building-a-sast-product-and-why-owasp-benchmark-is-not-enough/15126" target="_blank" rel="noopener">post</a>). This project reached the same conclusion from the other side, by scoring near the ceiling and then failing on a real application (above).</li>
-<li><em>The data-flow check.</em> CodeSentinel's sources, sinks and cleaners are written by hand for one framework. IRIS shows that a language model can infer them for a general-purpose analyser. That is the more scalable design and the obvious next step.</li>
-<li><em>What is less common.</em> A scanner that ships with its own measured error rates, a public account of where its best score misleads, and a rule that a model's opinion cannot remove a finding.</li>
-</ul>
+<p>None of the parts is new on its own. Scanners with data-flow engines, AI-assisted triage of findings, and orchestrators that run several
+scanners in one pass are established products, and research has measured what combining static analyzers buys and costs. Who does each
+part, with links, is in the README's <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/README.md" target="_blank" rel="noopener">Related work</a> and section 3.9. What this project adds is narrower: for one
+small scanner and two standard ones, every claim about how often they are right is counted against labelled files, can be regenerated with
+one command, and is published next to the test set where it looks worst.</p>
 <h2 id="cs-try-it">Try it</h2>
 <ul>
 <li><strong>In the browser:</strong> the <a href="https://aravindb98.github.io/codesentinelv3-website/" target="_blank" rel="noopener">live demo</a> runs the same rules on code you paste or upload. Nothing leaves your device.</li>
@@ -1510,6 +1041,21 @@ It is written so that a reader can open the named record and find the same value
 <td>Accuracy of the three-agent model pipeline</td>
 <td><strong>missing</strong></td>
 <td><code>reports/model/</code> is empty until someone runs <code>scripts/model_review.py</code> with a model available</td>
+</tr>
+<tr>
+<td>Counts for every combination of the three tools on the held-out files (<code>reports/combine/</code>)</td>
+<td>script-output</td>
+<td>The same answer key; the per-file results recorded by <code>scripts/validate.py</code></td>
+</tr>
+<tr>
+<td>Counts on the labelled case suite (<code>reports/cases/</code>)</td>
+<td>script-output</td>
+<td>model-inference: the <code>expect</code> line in each case file was written by an AI assistant before any tool was run. It is a judgment until the owner has read it, and the suite's author knew how the scanner works</td>
+</tr>
+<tr>
+<td>Counts on the outside suite (<code>reports/outside/</code>)</td>
+<td>script-output</td>
+<td>external-source: the <code>ruleid</code> and <code>ok</code> labels written by Semgrep's rule authors, pinned by commit; trusted, not checked. The scoring rule (any finding on a line inside the statement) is this project's choice and is generous to every tool</td>
 </tr>
 <tr>
 <td>How any other model would do as a second opinion</td>
@@ -4637,6 +4183,18 @@ ruff check codesentinel tests
 <p><code>tests/test_rig.py</code> covers: deduplication and sample-level scoring; known values for the Wilson interval and the exact McNemar test; <code>replay</code> reproducing every stored April count, including the direction the April summary printed wrongly; record-once behaviour, <code>ReplayMiss</code>, refusal to overwrite, record integrity; an offline end-to-end run matching the April mock (TP 9, FP 2, FN 0) with <code>equal_call</code> spending exactly as many calls as <code>full</code>; the end-to-end demo; the router lab bandit and orchestrator; provenance verifying a clean run and failing on a forged finding and on an edited model response; the router evaluation running.</p>
 <p>Not covered by tests: any behaviour against a real model, the Slurm script, and the candidate builder's network path.</p>
 <hr />
+<h3 id="tm-labelled-cases-tool-combinations-and-the-outside-suite">Labelled cases, tool combinations and the outside suite</h3>
+<ul>
+<li><code>codesentinel/cases.py</code> loads every <code>.py</code> file under a folder whose first comment lines carry <code># expect: vulnerable CWE-n</code> or <code># expect: safe CWE-n</code>,
+  runs CodeSentinel in process and Bandit and Semgrep as subprocesses, and marks a tool as having reported a case when it names that CWE or a member of
+  the same family as the benchmark scorer uses (<code>family()</code>). <code>combine()</code> takes <code>{case: is vulnerable}</code> and <code>{tool: {case: reported}}</code> and returns a
+  confusion matrix for each tool, for any-of over every pair and the full set, and for each vote threshold. <code>compare()</code> diffs a run against a record.</li>
+<li><code>scripts/combine.py</code> feeds <code>combine()</code> the per-file results stored under <code>flagged</code> in <code>reports/validation/current.json</code> and <code>rules-only.json</code>. It runs no tool.</li>
+<li><code>scripts/outside_suite.py</code> reads Semgrep's rule tests at a pinned commit. A comment <code># ruleid: x</code> or <code># ok: x</code> labels the next statement; the statement's
+  line span comes from Python's <code>ast</code>. A tool flags a statement when any of its findings falls on a line in that span. "Covered" rules are those whose
+  rule file names a CWE in the families CodeSentinel's Python rules report.</li>
+<li>The data-flow check fails safe: <code>taint.refine()</code> catches any exception from the analysis and returns the line-rule findings unrefined with an error note.</li>
+</ul>
 <h2 id="tm-14-security-considerations">14. Security considerations</h2>
 <ul>
 <li><strong>Scanned code is untrusted input to a model.</strong> Text in comments can attempt to instruct the reviewer. <code>codesentinel/guard.py</code> does two things: <code>fence</code> wraps the code in markers derived from its SHA-256 and states that nothing inside is an instruction (deterministic, so recorded runs stay replayable), and <code>detect_injection</code> flags lines that address a reviewer, which the engine reports as <code>CS-GUARD-INJECT</code> (CWE-1427) for both backends. The patterns are a short list of regular expressions and will miss rephrased attacks. The planned adversarial set will measure how much this helps.</li>

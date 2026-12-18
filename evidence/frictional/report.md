@@ -2,18 +2,22 @@
 
 Missing or inaccessible evidence does not imply an absence of learning. This report does not assign grades or scores.
 
-Created: 2026\-12\-14T23\:28\:02\+00\:00
+Created: 2026\-12\-18T08\:30\:13\+00\:00
 Skill version: 0\.2\.0
 
 Target kind: folder
-Recorded Git revision: `50e298e5b50156072ff8572143994b6d4a727bed`
-Files seen in bounded scan: 424
+Recorded Git revision: `bca4ef07fc0fe478b6cd744275683c62e6659c7e`
+Files seen in bounded scan: 482
 Snapshot scope: Working directory; may differ from Git HEAD\.
 Report for: the student
 
 ## Next steps
 
-No next steps follow from what this audit could check. That is not a verdict on the work.
+### P2 — clarity and traceability
+
+- Fill in the after\-run section for 1 prediction\(s\)\: what actually happened and how it differed\. (where: PREDICTIONS\.md; from: prediction\-log)
+  - How you will know it worked: Rerun the audit\: after\-run notes filled in 13 of 13\.
+
 
 ## Container run
 
@@ -74,13 +78,15 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### purpose\-scope
 
-- 424 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
+- 482 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Looked for a root README and setup/test cues in common documentation; did not validate the instructions\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Documentation candidate\. (locator: CONTRIBUTING\.md)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Documentation candidate\. (locator: README\.md)
+  - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
+- Documentation candidate\. (locator: docs/brand/README\.md)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Documentation candidate\. (locator: docs/video/README\.md)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
@@ -126,12 +132,12 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
 - Possible setup instructions; inspect before use\. (locator: CONTRIBUTING\.md\:21)
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
-- Possible setup instructions; inspect before use\. (locator: README\.md\:67)
+- Possible setup instructions; inspect before use\. (locator: README\.md\:71)
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
 
 ### verification
 
-- Found 23 test\-path candidates and 5 CI configuration candidates\. Naming and presence do not prove coverage or execution\. (locator: STEM static intake)
+- Found 24 test\-path candidates and 5 CI configuration candidates\. Naming and presence do not prove coverage or execution\. (locator: STEM static intake)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: reports/tests/latest\.json)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
@@ -161,9 +167,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Possible test command; inspect before use\. (locator: CONTRIBUTING\.md\:22)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:97)
+- Possible test command; inspect before use\. (locator: README\.md\:101)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:115)
+- Possible test command; inspect before use\. (locator: README\.md\:122)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 
 ### documentation\-licensing
@@ -175,9 +181,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### commit\-history
 
-- 73 verified HEAD first\-parent commit object\(s\); coverage\: complete; 1 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
+- 84 verified HEAD first\-parent commit object\(s\); coverage\: partial; 1 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Squash merges, rebases, alternate branches or work outside Git can change the visible record\.
-- Author\-date span 5733\.45 h; committer\-date span 5733\.45 h; 2 author/committer timestamp difference\(s\); 11 distinct UTC author calendar day\(s\); 14 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
+- Author\-date span 5797\.22 h; committer\-date span 5797\.22 h; 2 author/committer timestamp difference\(s\); 13 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times\.
   - Alternative explanation: Offline work, rebases and clock differences can alter these patterns\.
 
@@ -189,42 +195,42 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### naming\-conventions
 
-- 13/168 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
+- 14/232 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
   - Alternative explanation: Conventions may vary; generated files and externally imposed names can be exceptions\.
 
 ### repo\-hygiene
 
-- Inspected a bounded worktree inventory \(505 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 3; common generated/cache directory names skipped\: 20; regular files at least 5,000,000 bytes\: 0; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
+- Inspected a bounded worktree inventory \(585 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 21; regular files at least 5,000,000 bytes\: 0; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
   - Alternative explanation: Worktree observations do not establish a tracked file, a live secret, or a build artifact\.
   - Alternative explanation: Credential\-like filenames may be ordinary files; contents were not read\.
 
 ### contribution\-distribution
 
-- 4 distinct exact author metadata value\(s\); largest bucket 54/73 first\-parent commit object\(s\); coverage\: complete\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
+- 4 distinct exact author metadata value\(s\); largest bucket 68/84 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Author metadata can differ for the same person or be shared; pair work, co\-authorship and offline work are not resolved\.
   - Alternative explanation: This count is not an individual contribution, effort or authorship estimate\.
 
 ### process\-log
 
-- Bounded log present; 3 distinct valid date\-heading cue\(s\); 7/7 distinct commit\-reference cue\(s\) uniquely matched in the inspected first\-parent history \(complete\)\. No log text retained\. (locator: worktree\:FRICTIONAL\.md)
+- Bounded log present; 3 distinct valid date\-heading cue\(s\); 8/8 distinct commit\-reference cue\(s\) uniquely matched in the inspected first\-parent history \(partial\)\. No log text retained\. (locator: worktree\:FRICTIONAL\.md)
   - Alternative explanation: Unmatched references may point to other branches, rebased history, abbreviation collisions or unavailable objects\.
   - Alternative explanation: Log cues are not proof of timing, completeness, authorship or learning\.
 
 ### log\-rubric\-rows
 
-- 18 entries \(18 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 18/18; Friction and response 18/18; Human and AI contributions 18/18; Learning and uncertainty 18/18; Traceable process 18/18\. Entries naming what was done next\: 18/18\. Commit references\: 7, 7 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
+- 19 entries \(19 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 19/19; Friction and response 19/19; Human and AI contributions 19/19; Learning and uncertainty 19/19; Traceable process 19/19\. Entries naming what was done next\: 19/19\. Commit references\: 9, 9 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
   - Alternative explanation: A filled field is not necessarily a specific one; the course rubric's specific \(2\), vague \(1\), absent \(0\) judgment needs a reader\.
   - Alternative explanation: Entries without template labels can still meet the rubric; a reader has to judge them\.
 
 ### log\-commit\-consistency
 
-- Log dates within one day of a commit to this folder\: 4/4\. Commit days within one day of a log entry\: 5/11\. Span of log dates 2026\-11\-16 to 2026\-12\-14; span of commit days 2026\-04\-20 to 2026\-12\-14\. (locator: FRICTIONAL\.md)
+- Log dates within one day of a commit to this folder\: 5/5\. Commit days within one day of a log entry\: 7/13\. Span of log dates 2026\-11\-16 to 2026\-12\-18; span of commit days 2026\-04\-20 to 2026\-12\-18\. (locator: FRICTIONAL\.md)
   - Alternative explanation: Work happens without commits, and commits happen without log\-worthy events\.
   - Alternative explanation: Commit dates are editable and use UTC here, which can shift a date by a day\.
 
 ### prediction\-log
 
-- 10 prediction\(s\)\. Confidence stated in 10 \(3 as a number\)\. After\-run notes filled in 10\. Outcome marked \(held\: yes, partly, no\) in 7\. (locator: PREDICTIONS\.md)
+- 13 prediction\(s\)\. Confidence stated in 13 \(6 as a number\)\. After\-run notes filled in 12\. Outcome marked \(held\: yes, partly, no\) in 7\. (locator: PREDICTIONS\.md)
   - Alternative explanation: A few predictions are too few to measure calibration; these numbers are descriptive\.
   - Alternative explanation: Students choose which predictions to write down, and outcome marks are their own\.
 
