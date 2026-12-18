@@ -5371,7 +5371,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 157,
+  "value": 170,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -7725,6 +7725,422 @@
   "path": "claims.covered_any_mustnot_flagged",
   "value": 141,
   "label": "outside covered_any_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.sample",
+  "record": "reports/agents/latest.json",
+  "path": "claims.sample",
+  "value": 4,
+  "label": "agents sample",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.vulnerable",
+  "record": "reports/agents/latest.json",
+  "path": "claims.vulnerable",
+  "value": 2,
+  "label": "agents vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.safe",
+  "record": "reports/agents/latest.json",
+  "path": "claims.safe",
+  "value": 2,
+  "label": "agents safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.all_cases",
+  "record": "reports/agents/latest.json",
+  "path": "claims.all_cases",
+  "value": 62,
+  "label": "agents all_cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_tp",
+  "value": 1,
+  "label": "agents scanner_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_fn",
+  "value": 1,
+  "label": "agents scanner_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_fp",
+  "value": 1,
+  "label": "agents scanner_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_tn",
+  "value": 1,
+  "label": "agents scanner_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_scored",
+  "value": 4,
+  "label": "agents scanner_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_wrong",
+  "value": 2,
+  "label": "agents scanner_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_tp",
+  "value": 0,
+  "label": "agents single_prompt_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_fn",
+  "value": 2,
+  "label": "agents single_prompt_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_fp",
+  "value": 1,
+  "label": "agents single_prompt_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_tn",
+  "value": 1,
+  "label": "agents single_prompt_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_scored",
+  "value": 4,
+  "label": "agents single_prompt_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_wrong",
+  "value": 3,
+  "label": "agents single_prompt_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_unreadable",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_unreadable",
+  "value": 0,
+  "label": "agents single_prompt_unreadable",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.single_prompt_model_calls",
+  "record": "reports/agents/latest.json",
+  "path": "claims.single_prompt_model_calls",
+  "value": 4,
+  "label": "agents single_prompt_model_calls",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_tp",
+  "value": 2,
+  "label": "agents no_evaluator_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_fn",
+  "value": 0,
+  "label": "agents no_evaluator_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_fp",
+  "value": 2,
+  "label": "agents no_evaluator_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_tn",
+  "value": 0,
+  "label": "agents no_evaluator_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_scored",
+  "value": 4,
+  "label": "agents no_evaluator_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_wrong",
+  "value": 2,
+  "label": "agents no_evaluator_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_unreadable",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_unreadable",
+  "value": 0,
+  "label": "agents no_evaluator_unreadable",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.no_evaluator_model_calls",
+  "record": "reports/agents/latest.json",
+  "path": "claims.no_evaluator_model_calls",
+  "value": 4,
+  "label": "agents no_evaluator_model_calls",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_tp",
+  "value": 0,
+  "label": "agents full_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_fn",
+  "value": 2,
+  "label": "agents full_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_fp",
+  "value": 0,
+  "label": "agents full_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_tn",
+  "value": 2,
+  "label": "agents full_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_scored",
+  "value": 4,
+  "label": "agents full_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_wrong",
+  "value": 2,
+  "label": "agents full_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_unreadable",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_unreadable",
+  "value": 0,
+  "label": "agents full_unreadable",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.full_model_calls",
+  "record": "reports/agents/latest.json",
+  "path": "claims.full_model_calls",
+  "value": 36,
+  "label": "agents full_model_calls",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_on_cases_full_could_read_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_on_cases_full_could_read_tp",
+  "value": 1,
+  "label": "agents scanner_on_cases_full_could_read_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_on_cases_full_could_read_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_on_cases_full_could_read_fn",
+  "value": 1,
+  "label": "agents scanner_on_cases_full_could_read_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_on_cases_full_could_read_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_on_cases_full_could_read_fp",
+  "value": 1,
+  "label": "agents scanner_on_cases_full_could_read_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_on_cases_full_could_read_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_on_cases_full_could_read_tn",
+  "value": 1,
+  "label": "agents scanner_on_cases_full_could_read_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_on_cases_full_could_read_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_on_cases_full_could_read_scored",
+  "value": 4,
+  "label": "agents scanner_on_cases_full_could_read_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_on_cases_full_could_read_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_on_cases_full_could_read_wrong",
+  "value": 2,
+  "label": "agents scanner_on_cases_full_could_read_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_or_all_three_agents_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_or_all_three_agents_tp",
+  "value": 1,
+  "label": "agents scanner_or_all_three_agents_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_or_all_three_agents_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_or_all_three_agents_fn",
+  "value": 1,
+  "label": "agents scanner_or_all_three_agents_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_or_all_three_agents_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_or_all_three_agents_fp",
+  "value": 1,
+  "label": "agents scanner_or_all_three_agents_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_or_all_three_agents_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_or_all_three_agents_tn",
+  "value": 1,
+  "label": "agents scanner_or_all_three_agents_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_or_all_three_agents_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_or_all_three_agents_scored",
+  "value": 4,
+  "label": "agents scanner_or_all_three_agents_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_or_all_three_agents_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_or_all_three_agents_wrong",
+  "value": 2,
+  "label": "agents scanner_or_all_three_agents_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_and_all_three_agents_tp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_and_all_three_agents_tp",
+  "value": 0,
+  "label": "agents scanner_and_all_three_agents_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_and_all_three_agents_fn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_and_all_three_agents_fn",
+  "value": 2,
+  "label": "agents scanner_and_all_three_agents_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_and_all_three_agents_fp",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_and_all_three_agents_fp",
+  "value": 0,
+  "label": "agents scanner_and_all_three_agents_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_and_all_three_agents_tn",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_and_all_three_agents_tn",
+  "value": 2,
+  "label": "agents scanner_and_all_three_agents_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_and_all_three_agents_scored",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_and_all_three_agents_scored",
+  "value": 4,
+  "label": "agents scanner_and_all_three_agents_scored",
+  "kind": "script-output"
+ },
+ {
+  "id": "agents.scanner_and_all_three_agents_wrong",
+  "record": "reports/agents/latest.json",
+  "path": "claims.scanner_and_all_three_agents_wrong",
+  "value": 2,
+  "label": "agents scanner_and_all_three_agents_wrong",
   "kind": "script-output"
  }
 ]

@@ -1,0 +1,326 @@
+{
+ "label": "latest",
+ "utc": "2026-12-18T09:42:26Z",
+ "code_commit": "43b38b8+uncommitted",
+ "backend": "ollama",
+ "model": "qwen2.5-coder:1.5b",
+ "kind": "model-inference for every model answer; script-output for the counts",
+ "sample": {
+  "seed": 20261218,
+  "limit": 4,
+  "cases": [
+   "hard/ssrf_request_url.py",
+   "hard/cmd_shlex_quote.py",
+   "flow/cmd_os_system_request.py",
+   "hard/orm_filter.py"
+  ]
+ },
+ "configurations": {
+  "single_prompt": "One generic prompt, no agents",
+  "no_evaluator": "Security Sentinel alone",
+  "full": "All three agents: Sentinel, Quality Auditor, Evaluator Guardian"
+ },
+ "seconds_this_run": 0,
+ "model_calls_asked_again_this_run": 0,
+ "table": {
+  "scanner": {
+   "tp": 1,
+   "fn": 1,
+   "fp": 1,
+   "tn": 1,
+   "scored": 4,
+   "wrong": 2
+  },
+  "single_prompt": {
+   "tp": 0,
+   "fn": 2,
+   "fp": 1,
+   "tn": 1,
+   "scored": 4,
+   "wrong": 3,
+   "unreadable": 0,
+   "model_calls": 4
+  },
+  "no_evaluator": {
+   "tp": 2,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "scored": 4,
+   "wrong": 2,
+   "unreadable": 0,
+   "model_calls": 4
+  },
+  "full": {
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "tn": 2,
+   "scored": 4,
+   "wrong": 2,
+   "unreadable": 0,
+   "model_calls": 36
+  },
+  "scanner_on_cases_full_could_read": {
+   "tp": 1,
+   "fn": 1,
+   "fp": 1,
+   "tn": 1,
+   "scored": 4,
+   "wrong": 2
+  },
+  "scanner_or_all_three_agents": {
+   "tp": 1,
+   "fn": 1,
+   "fp": 1,
+   "tn": 1,
+   "scored": 4,
+   "wrong": 2
+  },
+  "scanner_and_all_three_agents": {
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "tn": 2,
+   "scored": 4,
+   "wrong": 2
+  }
+ },
+ "unreadable": {
+  "single_prompt": [],
+  "no_evaluator": [],
+  "full": []
+ },
+ "answers": {
+  "hard/ssrf_request_url.py": {
+   "expect": "vulnerable CWE-918",
+   "single_prompt": {
+    "readable": true,
+    "cwes": [
+     "CWE-2000"
+    ],
+    "reported": false,
+    "right": false,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Security\",\n      \"cwe_id\": \"CWE-2000\",\n      \"owasp_ref\": \"OWASP Top 10 - A01: Injection\",\n      \"severity\": \"HIGH\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"app.py\",\n        \"line_start\": 10,\n        \"line_end\": 12,\n        \"snippet\": \"page = requests.get(request.args['url'], timeout=5)\"\n      },\n      \"fix\": \"Use a secure URL library like `urllib.parse` to prevent URL injection.\",\n      \"rag_source\": \"doc\"\n    }\n  ]\n}"
+    ]
+   },
+   "no_evaluator": {
+    "readable": true,
+    "cwes": [
+     "CWE-918"
+    ],
+    "reported": true,
+    "right": true,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Broken Access Control\",\n      \"cwe_id\": \"CWE-918\",\n      \"owasp_ref\": \"A10-01\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-09\",\n        \"excerpt\": \"Any "
+    ]
+   },
+   "full": {
+    "readable": true,
+    "cwes": [],
+    "reported": false,
+    "right": false,
+    "calls": 9,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Broken Access Control\",\n      \"cwe_id\": \"CWE-918\",\n      \"owasp_ref\": \"A10-01\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-09\",\n        \"excerpt\": \"Any ",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"category\": \"Error Handling\",\n      \"severity\": \"MEDIUM\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 12,\n        \"line_end\": 15,\n        \"snippet\": \"try:\\n    result = call_api()\\nexcept:\\n    pass\"\n      },\n      \"rationale\": \"Bare except followed by pass silently swallows all exceptions including KeyboardInterrupt and SystemExit. When call_api fails, the caller has no way to know.\",\n      \"suggested_refactor\": \"Catch the specific exception types expected (e.g., except requests.RequestException as e:), log the error, and either return a sentinel or re-raise. See PEP 8 exception h",
+     "{\n  \"overall_decision\": \"REJECTED\",\n  \"per_finding\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"missing_evidence\", \"missing_remediation\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The fix is vague and does not provide specific instructions for applying it to this specific code.\"\n    },\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"low_confidence\", \"missing_evidence\", \"missing_remediation\"],\n      \"feedback\": \"The confidence is below 0.5, but the finding is presented as certain. The evidence snippet is generic and does not match the source cod",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Broken Access Control\",\n      \"cwe_id\": \"CWE-918\",\n      \"owasp_ref\": \"A10-01\",\n      \"severity\": \"MEDIUM\",\n      \"confidence\": 0.7,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-09\",\n        \"excerpt\": \"Any SQL"
+    ]
+   },
+   "scanner": {
+    "reported": false,
+    "right": false
+   }
+  },
+  "hard/cmd_shlex_quote.py": {
+   "expect": "safe CWE-78",
+   "single_prompt": {
+    "readable": true,
+    "cwes": [
+     "CWE-22"
+    ],
+    "reported": false,
+    "right": true,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Security\",\n      \"cwe_id\": \"CWE-22\",\n      \"owasp_ref\": \"OWASP Top 10 - A1\",\n      \"severity\": \"HIGH\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"nslookup.py\",\n        \"line_start\": 10,\n        \"line_end\": 12,\n        \"snippet\": \"out = subprocess.run(\\\"nslookup \"  \n      },\n      \"fix\": \"Use a safer method to execute shell commands, such as subprocess.run with shell=False.\",\n      \"rag_source\": \"doc\"\n    }\n  ]\n}"
+    ]
+   },
+   "no_evaluator": {
+    "readable": true,
+    "cwes": [
+     "CWE-78"
+    ],
+    "reported": true,
+    "right": false,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-78\",\n      \"owasp_ref\": \"A05:2025 Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never pass shell=True with user input in Python subprocess. Pass the command as a list of arguments. Validate or allow-list all user-controlled command components.\",\n      \"rag_so"
+    ]
+   },
+   "full": {
+    "readable": true,
+    "cwes": [],
+    "reported": false,
+    "right": true,
+    "calls": 9,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-78\",\n      \"owasp_ref\": \"A05:2025 Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never pass shell=True with user input in Python subprocess. Pass the command as a list of arguments. Validate or allow-list all user-controlled command components.\",\n      \"rag_so",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"category\": \"Error Handling\",\n      \"severity\": \"MEDIUM\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 12,\n        \"line_end\": 15,\n        \"snippet\": \"try:\\n    result = call_api()\\nexcept:\\n    pass\"\n      },\n      \"rationale\": \"Bare except followed by pass silently swallows all exceptions including KeyboardInterrupt and SystemExit. When call_api fails, the caller has no way to know.\",\n      \"suggested_refactor\": \"Catch the specific exception types expected (e.g., except requests.RequestException as e:), log the error, and either return a sentinel or re-raise. See PEP 8 exception h",
+     "{\n  \"overall_decision\": \"REJECTED\",\n  \"per_finding\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"missing_evidence\", \"low_confidence\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The fix is vague and does not provide specific instructions for applying it to this specific code.\"\n    },\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"low_confidence\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The fix is vague and does not provide specific instructions for applying it to this specific code.\"\n    }\n  ],\n  \"r",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-78\",\n      \"owasp_ref\": \"A05:2025 Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-01\",\n        \"excerpt\": \"Any S"
+    ]
+   },
+   "scanner": {
+    "reported": true,
+    "right": false
+   }
+  },
+  "flow/cmd_os_system_request.py": {
+   "expect": "vulnerable CWE-78",
+   "single_prompt": {
+    "readable": true,
+    "cwes": [
+     "CWE-23"
+    ],
+    "reported": false,
+    "right": false,
+    "calls": 1,
+    "came_back": [
+     "```json\n{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Security\",\n      \"cwe_id\": \"CWE-23\",\n      \"owasp_ref\": \"OWASP Top 10 - A1\",\n      \"severity\": \"HIGH\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"app.py\",\n        \"line_start\": 10,\n        \"line_end\": 10,\n        \"snippet\": \"os.system('ping -c 1 ' + host)\"\n      },\n      \"fix\": \"Use a secure method to ping the host, such as the `subprocess` module.\",\n      \"rag_source\": \"doc\"\n    }\n  ]\n}\n```"
+    ]
+   },
+   "no_evaluator": {
+    "readable": true,
+    "cwes": [
+     "CWE-78"
+    ],
+    "reported": true,
+    "right": true,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-78\",\n      \"owasp_ref\": \"A02:2021 Command Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 10,\n        \"line_end\": 10,\n        \"snippet\": \"os.system('ping -c 1 ' + host)\"\n      },\n      \"fix\": \"Replace the `os.system` call with a subprocess call: `subprocess.run(['ping', '-c', '1', host])`. Always pass shell=False with user input in Python subprocess.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-03\",\n        \"excerpt\": \"subprocess.Popen, subprocess.run, os.system wit"
+    ]
+   },
+   "full": {
+    "readable": true,
+    "cwes": [],
+    "reported": false,
+    "right": false,
+    "calls": 9,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-78\",\n      \"owasp_ref\": \"A02:2021 Command Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 10,\n        \"line_end\": 10,\n        \"snippet\": \"os.system('ping -c 1 ' + host)\"\n      },\n      \"fix\": \"Replace the `os.system` call with a subprocess call: `subprocess.run(['ping', '-c', '1', host])`. Always pass shell=False with user input in Python subprocess.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-03\",\n        \"excerpt\": \"subprocess.Popen, subprocess.run, os.system wit",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"category\": \"Error Handling\",\n      \"severity\": \"MEDIUM\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 12,\n        \"line_end\": 15,\n        \"snippet\": \"os.system('ping -c 1 ' + host)\"\n      },\n      \"rationale\": \"Using `os.system` to execute external commands can lead to security vulnerabilities if the command is not properly sanitized. Consider using a safer method like `subprocess.run` with proper argument handling.\",\n      \"suggested_refactor\": \"Replace `os.system` with `subprocess.run` and use a safer command format. For example, use `subprocess.run(['ping', '-c', '1', host])`.\"\n",
+     "{\n  \"overall_decision\": \"REJECTED\",\n  \"per_finding\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"missing_evidence\", \"missing_remediation\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The fix is vague and does not provide specific instructions for applying it to this specific code.\"\n    },\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"missing_evidence\", \"missing_remediation\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The fix is vague and does not provide specific instructions for applying it to this s",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-78\",\n      \"owasp_ref\": \"A07:2021 Command Injection\",\n      \"severity\": \"HIGH\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"os.system('ping -c 1 ' + host)\"\n      },\n      \"fix\": \"Replace the `os.system` call with a subprocess call: `subprocess.run(['ping', '-c', '1', host])`. This will execute the ping command safely and securely.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-03\",\n        \"excerpt\": \"Python subprocess shell=True with user input (python). su"
+    ]
+   },
+   "scanner": {
+    "reported": true,
+    "right": true
+   }
+  },
+  "hard/orm_filter.py": {
+   "expect": "safe CWE-89",
+   "single_prompt": {
+    "readable": true,
+    "cwes": [
+     "CWE-89"
+    ],
+    "reported": true,
+    "right": false,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"SQL Injection\",\n      \"cwe_id\": \"CWE-89\",\n      \"owasp_ref\": \"OWASP Top 10 - A1\",\n      \"severity\": \"HIGH\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"models.py\",\n        \"line_start\": 10,\n        \"line_end\": 12,\n        \"snippet\": \"session.query(User).filter(User.name == request.args['name']).first()\"\n      },\n      \"fix\": \"Use parameterized queries to prevent SQL injection\",\n      \"rag_source\": \"doc\"\n    }\n  ]\n}"
+    ]
+   },
+   "no_evaluator": {
+    "readable": true,
+    "cwes": [
+     "CWE-89"
+    ],
+    "reported": true,
+    "right": false,
+    "calls": 1,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-89\",\n      \"owasp_ref\": \"A05:2025 Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-01\",\n        \"excerpt\": \"Any S"
+    ]
+   },
+   "full": {
+    "readable": true,
+    "cwes": [],
+    "reported": false,
+    "right": true,
+    "calls": 9,
+    "came_back": [
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-89\",\n      \"owasp_ref\": \"A05:2025 Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-01\",\n        \"excerpt\": \"Any S",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"category\": \"Error Handling\",\n      \"severity\": \"MEDIUM\",\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 12,\n        \"line_end\": 15,\n        \"snippet\": \"try:\\n    result = call_api()\\nexcept:\\n    pass\"\n      },\n      \"rationale\": \"Bare except followed by pass silently swallows all exceptions including KeyboardInterrupt and SystemExit. When call_api fails, the caller has no way to know.\",\n      \"suggested_refactor\": \"Catch the specific exception types expected (e.g., except requests.RequestException as e:), log the error, and either return a sentinel or re-raise. See PEP 8 exception h",
+     "{\n  \"overall_decision\": \"REJECTED\",\n  \"per_finding\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"missing_evidence\", \"missing_citation\", \"citation_does_not_support\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The citation does not support the claim that the f-string is vulnerable to SQL injection.\"\n    },\n    {\n      \"finding_id\": \"QUAL-001\",\n      \"decision\": \"REJECTED\",\n      \"rejection_reasons\": [\"low_confidence\", \"missing_evidence\", \"missing_citation\", \"citation_does_not_support\"],\n      \"feedback\": \"The evidence snippet is generic and does not match the source code. The citation does not su",
+     "{\n  \"findings\": [\n    {\n      \"finding_id\": \"SEC-001\",\n      \"category\": \"Injection\",\n      \"cwe_id\": \"CWE-89\",\n      \"owasp_ref\": \"A05:2025 Injection\",\n      \"severity\": \"CRITICAL\",\n      \"confidence\": 0.7,\n      \"evidence\": {\n        \"file\": \"snippet\",\n        \"line_start\": 13,\n        \"line_end\": 13,\n        \"snippet\": \"cur.execute(f\\\"SELECT * FROM users WHERE id = {user_id}\\\")\"\n      },\n      \"fix\": \"Replace the f-string with a parameterized query: cur.execute(\\\"SELECT * FROM users WHERE id = ?\\\", (user_id,)). Never build SQL by string interpolation with user-controlled values.\",\n      \"rag_source\": {\n        \"doc\": \"patterns.md\",\n        \"passage_id\": \"PY-01\",\n        \"excerpt\": \"Any SQ"
+    ]
+   },
+   "scanner": {
+    "reported": false,
+    "right": true
+   }
+  }
+ },
+ "claims": {
+  "sample": 4,
+  "vulnerable": 2,
+  "safe": 2,
+  "all_cases": 62,
+  "scanner_tp": 1,
+  "scanner_fn": 1,
+  "scanner_fp": 1,
+  "scanner_tn": 1,
+  "scanner_scored": 4,
+  "scanner_wrong": 2,
+  "single_prompt_tp": 0,
+  "single_prompt_fn": 2,
+  "single_prompt_fp": 1,
+  "single_prompt_tn": 1,
+  "single_prompt_scored": 4,
+  "single_prompt_wrong": 3,
+  "single_prompt_unreadable": 0,
+  "single_prompt_model_calls": 4,
+  "no_evaluator_tp": 2,
+  "no_evaluator_fn": 0,
+  "no_evaluator_fp": 2,
+  "no_evaluator_tn": 0,
+  "no_evaluator_scored": 4,
+  "no_evaluator_wrong": 2,
+  "no_evaluator_unreadable": 0,
+  "no_evaluator_model_calls": 4,
+  "full_tp": 0,
+  "full_fn": 2,
+  "full_fp": 0,
+  "full_tn": 2,
+  "full_scored": 4,
+  "full_wrong": 2,
+  "full_unreadable": 0,
+  "full_model_calls": 36,
+  "scanner_on_cases_full_could_read_tp": 1,
+  "scanner_on_cases_full_could_read_fn": 1,
+  "scanner_on_cases_full_could_read_fp": 1,
+  "scanner_on_cases_full_could_read_tn": 1,
+  "scanner_on_cases_full_could_read_scored": 4,
+  "scanner_on_cases_full_could_read_wrong": 2,
+  "scanner_or_all_three_agents_tp": 1,
+  "scanner_or_all_three_agents_fn": 1,
+  "scanner_or_all_three_agents_fp": 1,
+  "scanner_or_all_three_agents_tn": 1,
+  "scanner_or_all_three_agents_scored": 4,
+  "scanner_or_all_three_agents_wrong": 2,
+  "scanner_and_all_three_agents_tp": 0,
+  "scanner_and_all_three_agents_fn": 2,
+  "scanner_and_all_three_agents_fp": 0,
+  "scanner_and_all_three_agents_tn": 2,
+  "scanner_and_all_three_agents_scored": 4,
+  "scanner_and_all_three_agents_wrong": 2
+ }
+}

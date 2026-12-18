@@ -67,7 +67,7 @@ $ python scripts/reproduce.py
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -82,7 +82,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         966 claims checked against their records
+         1018 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -292,13 +292,13 @@ $ python scripts/inventory.py
 
 === 15/16  Tests
 $ python scripts/run_tests.py
-======================== 157 passed, 1 skipped in 7.28s ========================
+======================== 170 passed, 1 skipped in 8.97s ========================
 
 === 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -313,14 +313,14 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         966 claims checked against their records
+         1018 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 16 steps passed in 88s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 99s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 ```
 
@@ -609,7 +609,7 @@ The three-agent model pipeline:
 Tests:
 
 <!-- claims:tests -->
-157 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+170 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
@@ -764,6 +764,28 @@ Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is 
 What went wrong here, in order: the scanner crashed on its first contact with this suite; the first run of the case suite showed <!--c:cases_first.codesentinel_wrong-->14<!--/c--> wrong
 answers; and for weaknesses the scanner has rules for, it flagged <!--c:outside.covered_codesentinel_must_flagged-->153<!--/c--> of <!--c:outside.covered_must-->796<!--/c--> statements other people marked as vulnerable.
 The held-out benchmark counts did not change through any of the fixes, which is one more sign that the benchmark does not measure what these two suites measure.
+
+## 5c. The three AI agents, alone and together
+
+Added on 18 December. Prediction 14 was committed before the script existed.
+
+<!-- claims:agents -->
+4 of the 62 labelled cases (a seeded sample: 2 vulnerable, 2 safe), each given to the model with its answer comments removed. Model: `qwen2.5-coder:1.5b` through ollama, on this project's build machine. The model's answers are model output; the counts are script output. Source: `reports/agents/latest.json`.
+
+| Configuration | Cases scored | Vulnerable cases caught | Safe cases flagged | Wrong answers | Answers that could not be read | Model calls |
+|---|---|---|---|---|---|---|
+| Line rules and data-flow check, no model | 4 | 1 of 2 | 1 of 2 | 2 | n/a | 0 |
+| One generic prompt, no agents | 4 | 0 of 2 | 1 of 2 | 3 | 0 | 4 |
+| Security Sentinel alone | 4 | 2 of 2 | 2 of 2 | 2 | 0 | 4 |
+| All three agents: Sentinel, Quality Auditor, Evaluator Guardian | 4 | 0 of 2 | 0 of 2 | 2 | 0 | 36 |
+| Scanner or all three agents (either reports) | 4 | 1 of 2 | 1 of 2 | 2 | n/a | 0 |
+
+**4 cases cannot rank these configurations.** The table shows that the comparison runs end to end and what each configuration did on these files. The same command accepts `claude -p` as its backend and any number of cases.
+<!-- /claims -->
+
+What went wrong on the way to this small table: the first attempt did not finish one case in ten minutes because the model kept writing after its answer; the model server
+then failed on some requests; and the script crashed on a failed call. All three are fixed and the script now stops, scores nothing from a partial run and resumes.
+Every model answer is in the record. Read them before trusting the table: the generic prompt's CWE numbers include ones that do not exist.
 
 ## 6. What the machine could not know
 

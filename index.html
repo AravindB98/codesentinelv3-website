@@ -253,8 +253,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="progress" id="progress"></div>
 <div class="course">Built for INFO 7375 Computational Scepticism · Northeastern University</div>
 <header class="top"><div class="in"><a class="brand" href="#home"><svg viewBox="-70 -70 140 150" role="img" aria-label="CodeSentinel logo"><polygon points="-62,-62 62,-62 62,-5 0,72 -62,-5" fill="#FAF9F5" stroke="#3D3929" stroke-width="4.6"/><line x1="0" y1="48" x2="0" y2="-40" stroke="#3D3929" stroke-width="5.4"/><polygon points="-7,-34 7,-34 0,-50" fill="#3D3929" stroke="#3D3929" stroke-width="1.5"/><line x1="-22" y1="18" x2="22" y2="18" stroke="#3D3929" stroke-width="5.4"/><polyline points="-28,-24 -44,-6 -28,12" fill="none" stroke="#3D3929" stroke-width="4.6"/><polyline points="28,-24 44,-6 28,12" fill="none" stroke="#3D3929" stroke-width="4.6"/><circle cx="0" cy="52" r="6.5" fill="#D97757"/></svg><span>CodeSentinel</span><span class="dot" aria-hidden="true"></span></a>
-<nav aria-label="Site"><a href="#home">Overview</a><a href="#results">Results</a><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#check">Check it yourself</a><a href="#install">Install</a>
-<a href="#case-study">Case study</a><a href="#docs">Docs</a></nav></div></header>
+<nav aria-label="Site"><a href="#home">Overview</a><a href="#what">What it is</a><a href="#features">Features</a><a href="#results">Results</a><a href="#video">Video</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#agent">Fix agent</a><a href="#demo">Live demo</a><a href="#verify">Receipts</a><a href="#check">Check it yourself</a><a href="#install">Install</a><a href="#compare">Compare</a><a href="#related">Related work</a><a href="#future">Future scope</a><a href="#evidence">Evidence</a><a href="#case-study">Case study</a><a href="#honest-run">Honest run</a><a href="#docs">Docs</a></nav></div></header>
 <main>
 <div class="view" data-view="home" id="home">
 <section class="hero">
@@ -263,7 +262,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
     <p class="eyebrow">Open source · Apache-2.0 · no API key</p>
     <h1><span class="w" style="--i:0">Code</span> <span class="w" style="--i:1">security</span> <span class="w" style="--i:2">review</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">OWASP,</span> <span class="w" style="--i:5">CWE</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7"><em>proof</em></span></h1>
     <p class="slogan">One open tool for what usually takes several: scan, trace, AI second opinion, approved fix, and proof of how often it is right.</p>
-    <p class="sub" style="font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5">CodeSentinel finds flaws in source code, labels each one with its OWASP Top 10 category and CWE number, and proposes a fix a person approves. Then it shows how often it is right, scored beside two established scanners, with every number traced to a record. Offline, no API key.</p>
+    <p class="sub" style="font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5">Point CodeSentinel at a file, a folder or a repository address. It finds flaws in the source code, labels each one with its OWASP Top 10 category and CWE number, and proposes a fix a person approves. Then it shows how often it is right, scored beside two established scanners, with every number traced to a record. Offline, no API key.</p>
     <div class="btns"><a class="btn primary" href="#demo">Try the live demo <span class="arr">→</span></a><a class="btn" href="#results">See the results</a>
     <a class="btn" href="#case-study">Case study</a></div>
     <div class="status"><b>Measured three ways, limits stated.</b> 100.0% of vulnerable files caught on its own benchmark; 28 of 33 on hand-written cases; 153 of 796 on a suite other people wrote.</div>
@@ -283,7 +282,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="stats rv">
   <div><b data-n="36">36</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
   <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
-  <div><b data-n="157">157</b><span>automated tests</span></div>
+  <div><b data-n="170">170</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
@@ -296,6 +295,20 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
     <div class="card rv" style="--d:2"><span class="tag">03 · Fix</span><h3>Change code only with approval</h3><p>An agent proposes a patch, tests it in a copy, and writes nothing until a person approves the exact change.</p></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#user-manual">User manual</a><a class="btn" href="#technical-manual">How it is built</a></div>
+</section>
+
+<section class="sec" id="features">
+  <p class="eyebrow">Features</p><h2 class="rv">What is in the box</h2>
+  <div class="four">
+    <div class="card rv" style="--d:0"><span class="tag">Input</span><h3>Scan anything you can point at</h3><p>A file, a folder, or a repository's https address. An address is fetched to a temporary folder, scanned and removed. Nothing in it is run.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Rules</span><h3>36 offline rules</h3><p>Python, JavaScript and TypeScript, Java, Go, Ruby and PHP. No model, no network, the same answer every run.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">Labels</span><h3>OWASP and CWE on every finding</h3><p>The line, a CWE number, an OWASP Top 10 category, a severity, a fix and a citation.</p></div>
+    <div class="card rv" style="--d:3"><span class="tag">Data flow</span><h3>Follows the data</h3><p>For Python, it traces web-request data to 11 kinds of dangerous call, and rules out alarms where only fixed values arrive.</p></div>
+    <div class="card rv" style="--d:0"><span class="tag">AI second opinion</span><h3>A model, kept in its place</h3><p>A local open-weights model says whether each finding looks real. No key, no account. It cannot add or remove a finding.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">AI agents</span><h3>Three agents</h3><p>Security Sentinel finds, Quality Auditor reviews, Evaluator Guardian approves or rejects each finding against its citation.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">Fix</span><h3>A fix agent with a human gate</h3><p>It proposes a patch and tests it in a copy. Only the exact change a person approved is written.</p></div>
+    <div class="card rv" style="--d:3"><span class="tag">Proof</span><h3>Evidence you can rerun</h3><p>Three test sets, two standard scanners beside it, receipts for every scan, and test cases you can add to.</p></div>
+  </div>
 </section>
 
 <section class="sec" id="results">
@@ -351,8 +364,8 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 
 <section class="sec" id="architecture">
   <p class="eyebrow">Architecture</p><h2 class="rv">One system, from code to an approved fix</h2>
-  <p class="lede rv">Code in, labelled findings out, each with a receipt. A person approves every fix.</p>
-  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 620" role="img" aria-label="CodeSentinel architecture: code goes into the scanner, findings go to reports, receipts and the fix agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="190" y="20" width="534" height="290" rx="10"/><text x="204" y="42" class="g">SCANNER</text></g><g class="bx in"><rect x="16" y="120" width="136" height="70" rx="6"/><text x="84.0" y="148.0" class="t">Your code</text><text x="84.0" y="168.0" class="s">6 rule languages</text></g><path class="ar" d="M152 155 L188 155" marker-end="url(#ah)"/><g class="bx "><rect x="208" y="50" width="498" height="50" rx="6"/><text x="457.0" y="68.0" class="t">Line rules + data-flow check</text><text x="457.0" y="88.0" class="s">36 rules · 11 flow rules · no model</text></g><g class="bx "><rect x="208" y="125" width="138" height="64" rx="6"/><text x="277.0" y="150.0" class="t">Knowledge base</text><text x="277.0" y="170.0" class="s">OWASP Top 10 · CWE</text></g><g class="bx ag"><rect x="366" y="125" width="160" height="64" rx="6"/><text x="446.0" y="150.0" class="t">Security Sentinel</text><text x="446.0" y="170.0" class="s">finds and cites</text></g><g class="bx ag"><rect x="546" y="125" width="160" height="64" rx="6"/><text x="626.0" y="150.0" class="t">Evaluator Guardian</text><text x="626.0" y="170.0" class="s">accepts or rejects</text></g><path class="ar" d="M346 157 L364 157" marker-end="url(#ah)"/><path class="ar" d="M526 150 L544 150" marker-end="url(#ah)"/><path class="ar lp" d="M626 189 C626 234 446 234 446 191" marker-end="url(#ah)"/><text x="536" y="245" class="s">reject with feedback, up to 3 rounds</text><g class="bx "><rect x="208" y="258" width="138" height="40" rx="6"/><text x="277.0" y="278.0" class="t">Orchestrator</text></g><g class="bx ag"><rect x="366" y="258" width="160" height="40" rx="6"/><text x="446.0" y="278.0" class="t">Quality Auditor</text></g><path class="ar" d="M346 278 L364 278" marker-end="url(#ah)"/><path class="ar" d="M724 155 L756 155" marker-end="url(#ah)"/><g class="bx out"><rect x="758" y="110" width="180" height="90" rx="6"/><text x="848.0" y="148.0" class="t">Findings</text><text x="848.0" y="168.0" class="s">OWASP · CWE · fix</text></g><path class="ar" d="M938 140 L968 92" marker-end="url(#ah)"/><path class="ar" d="M938 170 L968 228" marker-end="url(#ah)"/><g class="bx "><rect x="970" y="55" width="194" height="64" rx="6"/><text x="1067.0" y="80.0" class="t">Reports</text><text x="1067.0" y="100.0" class="s">text · JSON · SARIF · HTML</text></g><g class="bx pr"><rect x="970" y="195" width="194" height="74" rx="6"/><text x="1067.0" y="225.0" class="t">Receipts</text><text x="1067.0" y="245.0" class="s">hash-chained · replayable</text></g><path class="ar" d="M848 200 L848 348" marker-end="url(#ah)"/><g class="gp"><rect x="190" y="350" width="974" height="170" rx="10"/><text x="204" y="372" class="g">FIX AGENT</text></g><g class="bx ag"><rect x="208" y="385" width="150" height="64" rx="6"/><text x="283.0" y="410.0" class="t">Propose a patch</text><text x="283.0" y="430.0" class="s">rewrite or model</text></g><g class="bx "><rect x="382" y="385" width="244" height="64" rx="6"/><text x="504.0" y="410.0" class="t">Check in staging</text><text x="504.0" y="430.0" class="s">compile · re-scan · exploit test</text></g><g class="bx gate"><rect x="650" y="385" width="200" height="64" rx="6"/><text x="750.0" y="410.0" class="t">Human gate</text><text x="750.0" y="430.0" class="s">approve · refuse · defer</text></g><g class="bx "><rect x="874" y="385" width="272" height="64" rx="6"/><text x="1010.0" y="410.0" class="t">Apply the approved patch</text><text x="1010.0" y="430.0" class="s">only the exact change shown</text></g><path class="ar" d="M358 417 L380 417" marker-end="url(#ah)"/><path class="ar" d="M626 417 L648 417" marker-end="url(#ah)"/><path class="ar" d="M850 417 L872 417" marker-end="url(#ah)"/><text x="677" y="492" class="s">Permission policy on six tools · budgets on steps, model calls and time · hash-chained journal, state and memory</text><g class="bx "><rect x="190" y="548" width="478" height="56" rx="6"/><text x="429.0" y="569.0" class="t">Evaluation rig</text><text x="429.0" y="589.0" class="s">six configurations · record once · replay · statistics</text></g><g class="bx "><rect x="686" y="548" width="478" height="56" rx="6"/><text x="925.0" y="569.0" class="t">Router</text><text x="925.0" y="589.0" class="s">picks the least costly configuration that is enough</text></g></svg></div></div>
+  <p class="lede rv">The top row runs offline with no model: line rules, then a data-flow check, produce labelled findings. The AI layer is optional and needs no API key. Underneath, a validation harness measures how often the scanner is right.</p>
+  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 700" role="img" aria-label="CodeSentinel architecture: input goes through line rules and a data-flow check to findings; an optional AI layer adds a second opinion and three agents; findings go to reports, receipts and a fix agent; a validation harness measures the scanner"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="196" y="16" width="480" height="300" rx="10"/><text x="210" y="38" class="g">SCANNER · OFFLINE · NO MODEL</text></g><g class="gp"><rect x="696" y="16" width="468" height="300" rx="10"/><text x="710" y="38" class="g">AI LAYER · OPTIONAL · NO API KEY</text></g><g class="gp"><rect x="196" y="336" width="968" height="150" rx="10"/><text x="210" y="358" class="g">WHAT COMES OUT</text></g><g class="gp"><rect x="16" y="516" width="1148" height="168" rx="10"/><text x="30" y="538" class="g">VALIDATION HARNESS · HOW OFTEN IS IT RIGHT?</text></g><g class="bx in"><rect x="16" y="110" width="150" height="112" rx="6"/><text x="91.0" y="139.0" class="t">Your code</text><text x="91.0" y="158.0" class="s">a file, a folder,</text><text x="91.0" y="174.0" class="s">or a repository</text><text x="91.0" y="190.0" class="s">address</text></g><g class="bx "><rect x="216" y="56" width="200" height="96" rx="6"/><text x="316.0" y="86.0" class="t">Line rules</text><text x="316.0" y="105.0" class="s">36 rules, 6 language groups</text><text x="316.0" y="121.0" class="s">one line at a time</text></g><g class="bx "><rect x="216" y="184" width="200" height="112" rx="6"/><text x="316.0" y="213.0" class="t">Data-flow check</text><text x="316.0" y="232.0" class="s">Python: follows web-request</text><text x="316.0" y="248.0" class="s">data to the dangerous call;</text><text x="316.0" y="264.0" class="s">rules out fixed values</text></g><g class="bx out"><rect x="456" y="110" width="200" height="112" rx="6"/><text x="556.0" y="139.0" class="t">Findings</text><text x="556.0" y="158.0" class="s">line · CWE number</text><text x="556.0" y="174.0" class="s">OWASP Top 10 category</text><text x="556.0" y="190.0" class="s">fix · citation</text></g><g class="bx pr"><rect x="716" y="56" width="428" height="84" rx="6"/><text x="930.0" y="80.0" class="t">AI second opinion</text><text x="930.0" y="99.0" class="s">a local open-weights model says real or false alarm;</text><text x="930.0" y="115.0" class="s">shown as an opinion, cannot remove a finding</text></g><g class="bx ag"><rect x="716" y="176" width="134" height="120" rx="6"/><text x="783.0" y="218.0" class="t">Security</text><text x="783.0" y="237.0" class="s">Sentinel</text><text x="783.0" y="253.0" class="s">finds flaws</text></g><g class="bx ag"><rect x="863" y="176" width="134" height="120" rx="6"/><text x="930.0" y="218.0" class="t">Quality</text><text x="930.0" y="237.0" class="s">Auditor</text><text x="930.0" y="253.0" class="s">reviews the code</text></g><g class="bx ag"><rect x="1010" y="176" width="134" height="120" rx="6"/><text x="1077.0" y="209.0" class="t">Evaluator</text><text x="1077.0" y="228.0" class="s">Guardian</text><text x="1077.0" y="244.0" class="s">approves or rejects</text><text x="1077.0" y="260.0" class="s">each finding</text></g><g class="bx "><rect x="216" y="376" width="290" height="90" rx="6"/><text x="361.0" y="403.0" class="t">Reports</text><text x="361.0" y="422.0" class="s">text · JSON · SARIF · Markdown · HTML</text><text x="361.0" y="438.0" class="s">build gate: fail on HIGH</text></g><g class="bx "><rect x="536" y="376" width="290" height="90" rx="6"/><text x="681.0" y="403.0" class="t">Receipts</text><text x="681.0" y="422.0" class="s">a hash-chained record of each scan</text><text x="681.0" y="438.0" class="s">anyone can verify it later</text></g><g class="bx gate"><rect x="856" y="376" width="288" height="90" rx="6"/><text x="1000.0" y="403.0" class="t">Fix agent</text><text x="1000.0" y="422.0" class="s">proposes a patch, tests it in a copy,</text><text x="1000.0" y="438.0" class="s">writes only what a person approved</text></g><g class="bx gate"><rect x="36" y="558" width="200" height="104" rx="6"/><text x="136.0" y="583.0" class="t">Five gates</text><text x="136.0" y="602.0" class="s">ethics · data · tools</text><text x="136.0" y="618.0" class="s">plausibility · report</text><text x="136.0" y="634.0" class="s">each stops on failure</text></g><g class="bx "><rect x="266" y="558" width="300" height="104" rx="6"/><text x="416.0" y="583.0" class="t">Three test sets</text><text x="416.0" y="602.0" class="s">OWASP Benchmark for Python</text><text x="416.0" y="618.0" class="s">labelled cases anyone can extend</text><text x="416.0" y="634.0" class="s">tests other people wrote</text></g><g class="bx "><rect x="596" y="558" width="250" height="104" rx="6"/><text x="721.0" y="592.0" class="t">Compared with</text><text x="721.0" y="611.0" class="s">Bandit and Semgrep,</text><text x="721.0" y="627.0" class="s">alone and in every combination</text></g><g class="bx out"><rect x="876" y="558" width="268" height="104" rx="6"/><text x="1010.0" y="583.0" class="t">Records</text><text x="1010.0" y="602.0" class="s">reports/*.json</text><text x="1010.0" y="618.0" class="s">every published number</text><text x="1010.0" y="634.0" class="s">is read from one</text></g><path class="ar" d="M166 150 L214 110" marker-end="url(#ah)"/><path class="ar" d="M166 186 L214 236" marker-end="url(#ah)"/><path class="ar" d="M416 104 L454 146" marker-end="url(#ah)"/><path class="ar" d="M416 240 L454 190" marker-end="url(#ah)"/><path class="ar" d="M656 150 L714 104" marker-end="url(#ah)"/><path class="ar" d="M656 186 L714 232" marker-end="url(#ah)"/><path class="ar" d="M850 236 L861 236" marker-end="url(#ah)"/><path class="ar" d="M997 236 L1008 236" marker-end="url(#ah)"/><path class="ar" d="M556 222 L556 334" marker-end="url(#ah)"/><path class="ar" d="M236 558 L264 600" marker-end="url(#ah)"/><path class="ar" d="M566 610 L594 610" marker-end="url(#ah)"/><path class="ar" d="M846 610 L874 610" marker-end="url(#ah)"/><path class="ar lp" d="M316 316 L316 334 M136 516 L136 240" marker-end="url(#ah)"/><text x="24" y="506" class="s" style="text-anchor:start">the scanner is measured by the harness below</text></svg></div></div>
 </section>
 
 <section class="sec" id="agent">
@@ -421,6 +434,7 @@ cd CodeSentinel-v3
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 pip install -e &quot;.[dev]&quot;</pre><button type="button" class="copy">Copy</button></div></div>
     <div class="rv" style="--d:1"><h3><span>02</span>Scan</h3><div class="cmd"><pre>codesentinel scan examples/demo --exit-zero
+codesentinel scan https://github.com/owner/repo
 codesentinel scan . --fail-on HIGH -f sarif -o results.sarif</pre><button type="button" class="copy">Copy</button></div></div>
     <div class="rv"><h3><span>03</span>Test</h3><div class="cmd"><pre>python -m pytest</pre><button type="button" class="copy">Copy</button></div></div>
     <div class="rv" style="--d:1"><h3><span>04</span>Reproduce every number</h3><div class="cmd"><pre>pip install bandit semgrep
@@ -429,11 +443,44 @@ python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#user-manual">All commands, including the AI second opinion and the fix agent</a></div>
 </section>
 
+<section class="sec" id="compare">
+  <p class="eyebrow">How it compares</p><h2 class="rv">Similar to existing tools, and different</h2>
+  <p class="lede rv">None of these ideas is new, and the tools named here are far larger. The last column is what this project does differently.</p>
+  <div class="tablewrap rv"><table><tr><th>Capability</th><th>In CodeSentinel</th><th>Who does it at scale</th><th>What is different here</th></tr>
+    <tr><td><b>Rules that label findings</b></td><td>36 rules with CWE and OWASP labels</td><td>Bandit, Semgrep, CodeQL, Checkmarx, Veracode</td><td>Far fewer rules. Every label is checked against OWASP's own list, and the error counts are published</td></tr>
+    <tr><td><b>Data-flow analysis</b></td><td>Python web-request data to 11 kinds of dangerous call</td><td>SonarQube, Snyk Code; IRIS in research</td><td>An alarm is dismissed only on fixed or validated values, and every dismissed alarm is listed</td></tr>
+    <tr><td><b>AI triage of findings</b></td><td>A local model's opinion beside each finding</td><td>Semgrep Assistant, Datadog; ZeroFalse in research</td><td>Measured before it was trusted. Runs on your computer with no key. It cannot remove a finding</td></tr>
+    <tr><td><b>AI agents reviewing code</b></td><td>Three agents, each with an on/off switch</td><td>Claude Security, Codex Security, Big Sleep, Endor Labs</td><td>Ships with the harness that compares one agent against three</td></tr>
+    <tr><td><b>Fixes with human approval</b></td><td>Fix agent</td><td>Copilot Autofix, CodeMender, Veracode Fix, Sonar AI CodeFix, Pixee, Mobb</td><td>The approval is bound to the exact patch; a separate exploit test checks the fix</td></tr>
+    <tr><td><b>Validation on labelled tests</b></td><td>Benchmark, labelled cases, outside suite</td><td>OWASP Benchmark, NIST SAMATE, CASTLE, CyberGym</td><td>The results ship with the tool, including the test set where it looks worst</td></tr></table></div>
+  <p class="lede" style="margin-top:14px">Only Bandit and Semgrep were run here. Everything else in the third column comes from those organisations' own pages, linked below.</p>
+</section>
+
+<section class="sec" id="related">
+  <p class="eyebrow">Related work</p><h2 class="rv">Who else works on this</h2>
+  <div class="grid3">
+    <div class="card rv" style="--d:0"><span class="tag">Companies</span><h3>Scanners and platforms</h3><p><a href="https://github.com/PyCQA/bandit" target="_blank" rel="noopener">Bandit</a>, <a href="https://semgrep.dev/products/semgrep-code/assistant" target="_blank" rel="noopener">Semgrep</a>, GitHub CodeQL and <a href="https://docs.github.com/en/code-security/concepts/code-scanning/copilot-autofix-for-code-scanning" target="_blank" rel="noopener">Copilot Autofix</a>, <a href="https://www.sonarsource.com/blog/how-sonarqube-traces-a-sql-injection-your-ai-coding-agent-produced/" target="_blank" rel="noopener">SonarQube</a>, <a href="https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code" target="_blank" rel="noopener">Snyk Code</a>, <a href="https://www.datadoghq.com/blog/using-llms-to-filter-out-false-positives/" target="_blank" rel="noopener">Datadog</a>, Checkmarx, <a href="https://www.veracode.com/products/fix" target="_blank" rel="noopener">Veracode</a>, <a href="https://www.endorlabs.com/learn/what-is-ai-sast" target="_blank" rel="noopener">Endor Labs</a>, Pixee, Mobb.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">AI laboratories</span><h3>Model-driven security review</h3><p><a href="https://www.anthropic.com/product/security" target="_blank" rel="noopener">Anthropic Claude Security</a>, OpenAI Codex Security, Google Big Sleep, and <a href="https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/" target="_blank" rel="noopener">Google DeepMind CodeMender</a>, which validates a patch before a person reviews it.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">Research and standards</span><h3>Universities and public bodies</h3><p><a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener">IRIS</a> (Pennsylvania and Cornell), <a href="https://arxiv.org/abs/2510.02534" target="_blank" rel="noopener">ZeroFalse</a> (Simon Fraser), <a href="https://arxiv.org/abs/2503.09433" target="_blank" rel="noopener">CASTLE</a>, <a href="https://rdi.berkeley.edu/blog/cybergym/" target="_blank" rel="noopener">CyberGym</a> (UC Berkeley), the DARPA AI Cyber Challenge, <a href="https://owasp.org/www-project-benchmark/" target="_blank" rel="noopener">OWASP</a>, <a href="https://cwe.mitre.org/" target="_blank" rel="noopener">MITRE CWE</a> and <a href="https://www.nist.gov/itl/csd/secure-systems-and-applications/samate" target="_blank" rel="noopener">NIST SAMATE</a>.</p></div>
+  </div>
+  <p class="lede" style="margin-top:14px">What each one does, with a source for every statement, is in the repository's README. No figure from any of them is repeated here.</p>
+</section>
+
+<section class="sec" id="future">
+  <p class="eyebrow">Future scope</p><h2 class="rv">Where this goes next</h2>
+  <p class="lede rv">Plans, not results. Nothing in this section has been done.</p>
+  <div class="grid3">
+    <div class="card rv" style="--d:0"><span class="tag">Research</span><h3>A published study, on an HPC cluster</h3><p>The question: do several specialised AI agents beat one prompt given the same number of model calls, and does a deterministic data-flow check beat both, as models get larger? The evaluation rig, the recorded answers and three test sets exist. On Northeastern's Explorer cluster the same runs would cover every benchmark program, several model sizes and repeated seeds. Preprint first, then peer review.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Coverage</span><h3>More rules, more frameworks</h3><p>More rules for the weaknesses already claimed. Data flow for Django, FastAPI, JavaScript and TypeScript, and for values that pass through a file or a database. A set of real applications with labels checked by two people.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">Product</span><h3>Closer to the developer</h3><p>Findings posted on a pull request with the data-flow path shown step by step. A scan of only the lines a change touched. A larger local model as the second opinion, scored before it is trusted.</p></div>
+  </div>
+</section>
+
 <section class="sec" id="evidence">
   <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
   <div class="grid3">
     <div class="card rv" style="--d:0"><span class="tag">Measured</span><h3>Counted by a script</h3><p>Accuracy on a public benchmark. Three tools alone and combined. A hand-written case suite. An outside suite. One local AI model as a second opinion.</p></div>
-    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 157 tests pass with no model and no key.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 170 tests pass with no model and no key.</p></div>
     <div class="card rv" style="--d:2"><span class="tag">Not measured</span><h3>Said plainly</h3><p>Accuracy on real projects. The multi-agent AI reviewer. Data flow outside one framework. Languages other than Python.</p></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#what-stands-where">Claim by claim</a><a class="btn" href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">The records</a><a class="btn" href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">Pull request</a></div>
@@ -1058,6 +1105,11 @@ It is written so that a reader can open the named record and find the same value
 <td>external-source: the <code>ruleid</code> and <code>ok</code> labels written by Semgrep's rule authors, pinned by commit; trusted, not checked. The scoring rule (any finding on a line inside the statement) is this project's choice and is generous to every tool</td>
 </tr>
 <tr>
+<td>Counts for the three agents alone and together (<code>reports/agents/</code>)</td>
+<td>script-output, over model-inference</td>
+<td>Every answer in that record is model output from one small local model on a handful of cases; the labels are the case author's judgment. The counts compare the two. Too few cases to support any ranking</td>
+</tr>
+<tr>
 <td>How any other model would do as a second opinion</td>
 <td><strong>missing</strong></td>
 <td>Only one small model was scored</td>
@@ -1282,7 +1334,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>157</td>
+<td>170</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
@@ -1362,6 +1414,34 @@ It is written so that a reader can open the named record and find the same value
 <td>20</td>
 <td><code>reports/triage/latest.json</code></td>
 <td><code>claims.flow_false_alarms_spotted</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Cases given to the three-agent comparison</td>
+<td>4</td>
+<td><code>reports/agents/latest.json</code></td>
+<td><code>claims.sample</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Model calls made by all three agents on them</td>
+<td>36</td>
+<td><code>reports/agents/latest.json</code></td>
+<td><code>claims.full_model_calls</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Vulnerable cases caught by the Security Sentinel alone</td>
+<td>2</td>
+<td><code>reports/agents/latest.json</code></td>
+<td><code>claims.no_evaluator_tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Vulnerable cases caught by all three agents</td>
+<td>0</td>
+<td><code>reports/agents/latest.json</code></td>
+<td><code>claims.full_tp</code></td>
 <td>script-output</td>
 </tr>
 <tr>
@@ -1450,7 +1530,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 </tbody>
 </table></div>
-<p>All 966 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
+<p>All 1018 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
 <p><code>python scripts/claims.py --check</code> recomputes every one of them from the records and fails if a document disagrees.</p>
 <h2 id="at-5-the-ethics-gate-shown-passing">5. The ethics gate, shown passing</h2>
 <p>The gate is <code>scripts/doctor.py</code>. Validation does not run unless it exits 0.</p>
@@ -1461,7 +1541,7 @@ It is written so that a reader can open the named record and find the same value
 <pre><code class="language-text">$ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1478,7 +1558,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         966 claims checked against their records
+         1018 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -1591,7 +1671,7 @@ first run. All of this is in <a href="https://github.com/AravindB98/CodeSentinel
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1606,7 +1686,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         966 claims checked against their records
+         1018 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -1816,13 +1896,13 @@ $ python scripts/inventory.py
 
 === 15/16  Tests
 $ python scripts/run_tests.py
-======================== 157 passed, 1 skipped in 7.28s ========================
+======================== 170 passed, 1 skipped in 8.97s ========================
 
 === 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1837,14 +1917,14 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         966 claims checked against their records
+         1018 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 16 steps passed in 88s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 99s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
@@ -2496,7 +2576,7 @@ These are a model's opinions, not results. How often this model agrees with a be
 <p>The three-agent model pipeline:</p>
 <p><strong>Not run.</strong> No model-backed result is recorded in this checkout, so none is reported. To produce one: <code>CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5</code>.</p>
 <p>Tests:</p>
-<p>157 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>170 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -2834,6 +2914,73 @@ Compared with reports/cases/latest.json: 186 of 186 answers are the same.
 <p>What went wrong here, in order: the scanner crashed on its first contact with this suite; the first run of the case suite showed 14 wrong
 answers; and for weaknesses the scanner has rules for, it flagged 153 of 796 statements other people marked as vulnerable.
 The held-out benchmark counts did not change through any of the fixes, which is one more sign that the benchmark does not measure what these two suites measure.</p>
+<h2 id="hr-5c-the-three-ai-agents-alone-and-together">5c. The three AI agents, alone and together</h2>
+<p>Added on 18 December. Prediction 14 was committed before the script existed.</p>
+<p>4 of the 62 labelled cases (a seeded sample: 2 vulnerable, 2 safe), each given to the model with its answer comments removed. Model: <code>qwen2.5-coder:1.5b</code> through ollama, on this project's build machine. The model's answers are model output; the counts are script output. Source: <code>reports/agents/latest.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Cases scored</th>
+<th>Vulnerable cases caught</th>
+<th>Safe cases flagged</th>
+<th>Wrong answers</th>
+<th>Answers that could not be read</th>
+<th>Model calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line rules and data-flow check, no model</td>
+<td>4</td>
+<td>1 of 2</td>
+<td>1 of 2</td>
+<td>2</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+<tr>
+<td>One generic prompt, no agents</td>
+<td>4</td>
+<td>0 of 2</td>
+<td>1 of 2</td>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Security Sentinel alone</td>
+<td>4</td>
+<td>2 of 2</td>
+<td>2 of 2</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>All three agents: Sentinel, Quality Auditor, Evaluator Guardian</td>
+<td>4</td>
+<td>0 of 2</td>
+<td>0 of 2</td>
+<td>2</td>
+<td>0</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Scanner or all three agents (either reports)</td>
+<td>4</td>
+<td>1 of 2</td>
+<td>1 of 2</td>
+<td>2</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4 cases cannot rank these configurations.</strong> The table shows that the comparison runs end to end and what each configuration did on these files. The same command accepts <code>claude -p</code> as its backend and any number of cases.</p>
+<p>What went wrong on the way to this small table: the first attempt did not finish one case in ten minutes because the model kept writing after its answer; the model server
+then failed on some requests; and the script crashed on a failed call. All three are fixed and the script now stops, scores nothing from a partial run and resumes.
+Every model answer is in the record. Read them before trusting the table: the generic prompt's CWE numbers include ones that do not exist.</p>
 <h2 id="hr-6-what-the-machine-could-not-know">6. What the machine could not know</h2>
 <ul>
 <li><strong>Whether benchmark recall carries over to your code.</strong> The benchmark is synthetic and template-written. This is the main limitation of the whole project, and section 5 is a concrete example of it.</li>
@@ -3174,6 +3321,14 @@ answer key is published in the README (section 3.8); read that before giving its
 </tbody>
 </table></div>
 <hr />
+<h3 id="um-a-repository-by-its-address">A repository by its address</h3>
+<pre><code class="language-bash">codesentinel scan https://github.com/owner/repo                    # the default branch
+codesentinel scan https://github.com/owner/repo/tree/dev/src       # a branch and a folder, as the browser shows it
+codesentinel scan https://github.com/owner/repo --ref v2.1 -f sarif -o results.sarif
+</code></pre>
+<p>The repository's latest commit is fetched with <code>git</code> into a temporary folder, scanned, and the folder is removed. Nothing in the repository is
+run, installed or imported. Only <code>https://</code> addresses are accepted. CodeSentinel reads no token: a private repository works only if your own
+git already has access to it, and git is told never to prompt. The first line of output names the repository and the commit that was scanned.</p>
 <h3 id="um-labelled-test-cases-codesentinel-cases">Labelled test cases: <code>codesentinel cases</code></h3>
 <pre><code class="language-bash">codesentinel cases cases                                       # run every labelled file under cases/
 codesentinel cases cases --expect reports/cases/latest.json    # and list every answer that differs from the published record
@@ -4636,6 +4791,69 @@ ruff check codesentinel tests
 </table>
 <p>Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.</p></div>
 <p class="lede">The scanner crashed on its first contact with this suite. That is fixed, and the data-flow check now fails safe.</p>
+<h2 id="rd-agents">The three AI agents, alone and together</h2>
+<div class="tablewrap"><p>4 of the 62 labelled cases (a seeded sample: 2 vulnerable, 2 safe), each given to the model with its answer comments removed. Model: <code>qwen2.5-coder:1.5b</code> through ollama, on this project's build machine. The model's answers are model output; the counts are script output. Source: <code>reports/agents/latest.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Cases scored</th>
+<th>Vulnerable cases caught</th>
+<th>Safe cases flagged</th>
+<th>Wrong answers</th>
+<th>Answers that could not be read</th>
+<th>Model calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line rules and data-flow check, no model</td>
+<td>4</td>
+<td>1 of 2</td>
+<td>1 of 2</td>
+<td>2</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+<tr>
+<td>One generic prompt, no agents</td>
+<td>4</td>
+<td>0 of 2</td>
+<td>1 of 2</td>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Security Sentinel alone</td>
+<td>4</td>
+<td>2 of 2</td>
+<td>2 of 2</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>All three agents: Sentinel, Quality Auditor, Evaluator Guardian</td>
+<td>4</td>
+<td>0 of 2</td>
+<td>0 of 2</td>
+<td>2</td>
+<td>0</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Scanner or all three agents (either reports)</td>
+<td>4</td>
+<td>1 of 2</td>
+<td>1 of 2</td>
+<td>2</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4 cases cannot rank these configurations.</strong> The table shows that the comparison runs end to end and what each configuration did on these files. The same command accepts <code>claude -p</code> as its backend and any number of cases.</p></div>
 <h2 id="rd-benchmark">The benchmark table in full</h2>
 <div class="tablewrap"><p>Held-out half of the OWASP Benchmark for Python (640 cases the scanner was never tuned on: 221 vulnerable, 419 safe). Sources: <code>reports/validation/current.json</code>, <code>reports/validation/rules-only.json</code>.</p>
 <table>
@@ -4738,7 +4956,7 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
    <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
    <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>46 of 48 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
    <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>157 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>170 automated tests pass in a new environment with no model and no key</td></tr>
    <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
    <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
    <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>

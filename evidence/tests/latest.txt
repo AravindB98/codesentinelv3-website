@@ -4,26 +4,28 @@ rootdir: .
 configfile: pyproject.toml
 testpaths: tests
 plugins: cov-7.1.0, anyio-4.15.1, platformdirs-4.13.5
-collected 157 items / 1 skipped
+collected 170 items / 1 skipped
 
-tests/test_adversarial_failures.py ........                              [  5%]
-tests/test_agent_contract.py ...........                                 [ 12%]
-tests/test_agent_model.py ...                                            [ 14%]
-tests/test_agents.py .............                                       [ 22%]
+tests/test_adversarial_failures.py ........                              [  4%]
+tests/test_agent_contract.py ...........                                 [ 11%]
+tests/test_agent_model.py ...                                            [ 12%]
+tests/test_agents.py .............                                       [ 20%]
+tests/test_agents_eval.py ...                                            [ 22%]
 tests/test_audit.py ..                                                   [ 23%]
 tests/test_cases.py .....                                                [ 26%]
 tests/test_config.py ......                                              [ 30%]
-tests/test_editions.py ....                                              [ 33%]
-tests/test_engine.py .....                                               [ 36%]
-tests/test_model_backends.py ....                                        [ 38%]
-tests/test_pipeline.py .......                                           [ 43%]
-tests/test_rag.py .......                                                [ 47%]
-tests/test_receipt_and_guard.py .......                                  [ 52%]
-tests/test_reporters.py ...                                              [ 54%]
-tests/test_rig.py ...........                                            [ 61%]
-tests/test_rules_registry.py ......                                      [ 64%]
-tests/test_taint.py ............................                         [ 82%]
-tests/test_triage.py ...........                                         [ 89%]
+tests/test_editions.py ....                                              [ 32%]
+tests/test_engine.py .....                                               [ 35%]
+tests/test_model_backends.py ....                                        [ 37%]
+tests/test_pipeline.py .......                                           [ 41%]
+tests/test_rag.py .......                                                [ 45%]
+tests/test_receipt_and_guard.py .......                                  [ 50%]
+tests/test_remote.py ..........                                          [ 55%]
+tests/test_reporters.py ...                                              [ 57%]
+tests/test_rig.py ...........                                            [ 64%]
+tests/test_rules_registry.py ......                                      [ 67%]
+tests/test_taint.py ............................                         [ 84%]
+tests/test_triage.py ...........                                         [ 90%]
 tests/test_validation.py ................                                [100%]
 
-======================== 157 passed, 1 skipped in 7.28s ========================
+======================== 170 passed, 1 skipped in 8.97s ========================

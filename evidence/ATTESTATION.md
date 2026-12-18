@@ -58,6 +58,7 @@ It is written so that a reader can open the named record and find the same value
 | Counts for every combination of the three tools on the held-out files (`reports/combine/`) | script-output | The same answer key; the per-file results recorded by `scripts/validate.py` |
 | Counts on the labelled case suite (`reports/cases/`) | script-output | model-inference: the `expect` line in each case file was written by an AI assistant before any tool was run. It is a judgment until the owner has read it, and the suite's author knew how the scanner works |
 | Counts on the outside suite (`reports/outside/`) | script-output | external-source: the `ruleid` and `ok` labels written by Semgrep's rule authors, pinned by commit; trusted, not checked. The scoring rule (any finding on a line inside the statement) is this project's choice and is generous to every tool |
+| Counts for the three agents alone and together (`reports/agents/`) | script-output, over model-inference | Every answer in that record is model output from one small local model on a handful of cases; the labels are the case author's judgment. The counts compare the two. Too few cases to support any ranking |
 | How any other model would do as a second opinion | **missing** | Only one small model was scored |
 | Accuracy on real projects; accuracy in other languages | **missing** | No labelled data was used |
 | Statements about other companies' and laboratories' tools in the "Related work" sections | external-source | The linked pages, read on 14 December 2026. Vendor claims are the vendors' own and were not tested here. No figure from them is repeated |
@@ -95,7 +96,7 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 157 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 170 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
@@ -107,6 +108,10 @@ It is written so that a reader can open the named record and find the same value
 | False alarms the local model spotted | 0 | `reports/triage/latest.json` | `claims.model_false_alarms_spotted` | script-output |
 | Real findings the local model wrongly dismissed | 3 | `reports/triage/latest.json` | `claims.model_real_wrongly_dismissed` | script-output |
 | False alarms the data-flow check spotted | 20 | `reports/triage/latest.json` | `claims.flow_false_alarms_spotted` | script-output |
+| Cases given to the three-agent comparison | 4 | `reports/agents/latest.json` | `claims.sample` | script-output |
+| Model calls made by all three agents on them | 36 | `reports/agents/latest.json` | `claims.full_model_calls` | script-output |
+| Vulnerable cases caught by the Security Sentinel alone | 2 | `reports/agents/latest.json` | `claims.no_evaluator_tp` | script-output |
+| Vulnerable cases caught by all three agents | 0 | `reports/agents/latest.json` | `claims.full_tp` | script-output |
 | Hand-labelled cases | 62 | `reports/cases/latest.json` | `claims.cases` | script-output |
 | Wrong answers on them, first run | 14 | `reports/cases/first-run.json` | `claims.codesentinel_wrong` | script-output |
 | Wrong answers on them now | 10 | `reports/cases/latest.json` | `claims.codesentinel_wrong` | script-output |
@@ -120,7 +125,7 @@ It is written so that a reader can open the named record and find the same value
 | Outside suite, must-not-match statements flagged by CodeSentinel | 41 | `reports/outside/latest.json` | `claims.covered_codesentinel_mustnot_flagged` | script-output |
 | Real findings the data-flow check wrongly dismissed | 0 | `reports/triage/latest.json` | `claims.flow_real_wrongly_dismissed` | script-output |
 
-All 966 published numbers are listed in `reports/claims.json` with the same four fields.
+All 1018 published numbers are listed in `reports/claims.json` with the same four fields.
 <!-- /claims -->
 
 `python scripts/claims.py --check` recomputes every one of them from the records and fails if a document disagrees.
@@ -137,7 +142,7 @@ The gate is `scripts/doctor.py`. Validation does not run unless it exits 0.
 $ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -154,7 +159,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         966 claims checked against their records
+         1018 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
