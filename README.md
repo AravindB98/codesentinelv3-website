@@ -1,6 +1,6 @@
 # CodeSentinel website
 
-<p><img src="./brand/codesentinel-mark.svg" alt="CodeSentinel logo: three records joined in a chain" width="170"></p>
+<p><img src="./brand/codesentinel-mark.svg" alt="CodeSentinel logo: a shield with a sword and code chevrons" width="96"></p>
 
 **One open tool for what usually takes several: scan, trace, AI second opinion, approved fix, and proof of how often it is right.**
 
