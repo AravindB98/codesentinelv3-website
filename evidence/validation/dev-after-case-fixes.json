@@ -1,0 +1,685 @@
+{
+ "label": "after-case-fixes",
+ "split": "development",
+ "utc": "2026-12-18T07:42:15Z",
+ "code_commit": "21c3487+uncommitted",
+ "tool": {
+  "tool": "CodeSentinel line rules and data-flow check",
+  "python_rules": 15,
+  "rules_sha256": "47f7938d87352cca0c2c2fc27680a83ca7b33fc586415d13ad400534da43f11c",
+  "data_flow": true,
+  "data_flow_rules": 11,
+  "dismissed_by_data_flow": 19,
+  "taint_sha256": "27b756f6377098547ea7b5ddbb12d9b1928c02aff6cc21e89a9da09caa04f4e2"
+ },
+ "score": {
+  "match": "family",
+  "overall": {
+   "tp": 231,
+   "fp": 1,
+   "fn": 0,
+   "tn": 358,
+   "recall": {
+    "k": 231,
+    "n": 231,
+    "value": 1.0,
+    "ci95": [
+     0.9836,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 1,
+    "n": 359,
+    "value": 0.0028,
+    "ci95": [
+     0.0005,
+     0.0156
+    ]
+   },
+   "precision": {
+    "k": 231,
+    "n": 232,
+    "value": 0.9957,
+    "ci95": [
+     0.976,
+     0.9992
+    ]
+   },
+   "youden": 0.9972,
+   "exact_cwe_among_true_positives": {
+    "k": 231,
+    "n": 231,
+    "value": 1.0,
+    "ci95": [
+     0.9836,
+     1.0
+    ]
+   }
+  },
+  "by_category": {
+   "cmdi": {
+    "cwe": "CWE-78",
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "recall": {
+     "k": 7,
+     "n": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 4,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.4899
+     ]
+    },
+    "precision": {
+     "k": 7,
+     "n": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 7,
+     "n": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    }
+   },
+   "codeinj": {
+    "cwe": "CWE-94",
+    "tp": 10,
+    "fp": 1,
+    "fn": 0,
+    "tn": 15,
+    "recall": {
+     "k": 10,
+     "n": 10,
+     "value": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 1,
+     "n": 16,
+     "value": 0.0625,
+     "ci95": [
+      0.0111,
+      0.2833
+     ]
+    },
+    "precision": {
+     "k": 10,
+     "n": 11,
+     "value": 0.9091,
+     "ci95": [
+      0.6226,
+      0.9838
+     ]
+    },
+    "youden": 0.9375,
+    "exact_cwe_among_true_positives": {
+     "k": 10,
+     "n": 10,
+     "value": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    }
+   },
+   "deserialization": {
+    "cwe": "CWE-502",
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 14,
+    "recall": {
+     "k": 6,
+     "n": 6,
+     "value": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 14,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.2153
+     ]
+    },
+    "precision": {
+     "k": 6,
+     "n": 6,
+     "value": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 6,
+     "n": 6,
+     "value": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    }
+   },
+   "hash": {
+    "cwe": "CWE-328",
+    "tp": 35,
+    "fp": 0,
+    "fn": 0,
+    "tn": 39,
+    "recall": {
+     "k": 35,
+     "n": 35,
+     "value": 1.0,
+     "ci95": [
+      0.9011,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 39,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0897
+     ]
+    },
+    "precision": {
+     "k": 35,
+     "n": 35,
+     "value": 1.0,
+     "ci95": [
+      0.9011,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 35,
+     "n": 35,
+     "value": 1.0,
+     "ci95": [
+      0.9011,
+      1.0
+     ]
+    }
+   },
+   "ldapi": {
+    "cwe": "CWE-90",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6,
+    "recall": {
+     "k": 8,
+     "n": 8,
+     "value": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 6,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "precision": {
+     "k": 8,
+     "n": 8,
+     "value": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 8,
+     "n": 8,
+     "value": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    }
+   },
+   "pathtraver": {
+    "cwe": "CWE-22",
+    "tp": 34,
+    "fp": 0,
+    "fn": 0,
+    "tn": 39,
+    "recall": {
+     "k": 34,
+     "n": 34,
+     "value": 1.0,
+     "ci95": [
+      0.8985,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 39,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0897
+     ]
+    },
+    "precision": {
+     "k": 34,
+     "n": 34,
+     "value": 1.0,
+     "ci95": [
+      0.8985,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 34,
+     "n": 34,
+     "value": 1.0,
+     "ci95": [
+      0.8985,
+      1.0
+     ]
+    }
+   },
+   "redirect": {
+    "cwe": "CWE-601",
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 11,
+    "recall": {
+     "k": 7,
+     "n": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 11,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.2588
+     ]
+    },
+    "precision": {
+     "k": 7,
+     "n": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 7,
+     "n": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    }
+   },
+   "securecookie": {
+    "cwe": "CWE-614",
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "tn": 7,
+    "recall": {
+     "k": 11,
+     "n": 11,
+     "value": 1.0,
+     "ci95": [
+      0.7412,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 7,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.3543
+     ]
+    },
+    "precision": {
+     "k": 11,
+     "n": 11,
+     "value": 1.0,
+     "ci95": [
+      0.7412,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 11,
+     "n": 11,
+     "value": 1.0,
+     "ci95": [
+      0.7412,
+      1.0
+     ]
+    }
+   },
+   "sqli": {
+    "cwe": "CWE-89",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3,
+    "recall": {
+     "k": 3,
+     "n": 3,
+     "value": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 3,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "precision": {
+     "k": 3,
+     "n": 3,
+     "value": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 3,
+     "n": 3,
+     "value": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    }
+   },
+   "trustbound": {
+    "cwe": "CWE-501",
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9,
+    "recall": {
+     "k": 10,
+     "n": 10,
+     "value": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 9,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.2991
+     ]
+    },
+    "precision": {
+     "k": 10,
+     "n": 10,
+     "value": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 10,
+     "n": 10,
+     "value": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    }
+   },
+   "weakrand": {
+    "cwe": "CWE-330",
+    "tp": 51,
+    "fp": 0,
+    "fn": 0,
+    "tn": 112,
+    "recall": {
+     "k": 51,
+     "n": 51,
+     "value": 1.0,
+     "ci95": [
+      0.93,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 112,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0332
+     ]
+    },
+    "precision": {
+     "k": 51,
+     "n": 51,
+     "value": 1.0,
+     "ci95": [
+      0.93,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 51,
+     "n": 51,
+     "value": 1.0,
+     "ci95": [
+      0.93,
+      1.0
+     ]
+    }
+   },
+   "xpathi": {
+    "cwe": "CWE-643",
+    "tp": 27,
+    "fp": 0,
+    "fn": 0,
+    "tn": 62,
+    "recall": {
+     "k": 27,
+     "n": 27,
+     "value": 1.0,
+     "ci95": [
+      0.8754,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 62,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0583
+     ]
+    },
+    "precision": {
+     "k": 27,
+     "n": 27,
+     "value": 1.0,
+     "ci95": [
+      0.8754,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 27,
+     "n": 27,
+     "value": 1.0,
+     "ci95": [
+      0.8754,
+      1.0
+     ]
+    }
+   },
+   "xss": {
+    "cwe": "CWE-79",
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "tn": 31,
+    "recall": {
+     "k": 17,
+     "n": 17,
+     "value": 1.0,
+     "ci95": [
+      0.8157,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 31,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.1103
+     ]
+    },
+    "precision": {
+     "k": 17,
+     "n": 17,
+     "value": 1.0,
+     "ci95": [
+      0.8157,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 17,
+     "n": 17,
+     "value": 1.0,
+     "ci95": [
+      0.8157,
+      1.0
+     ]
+    }
+   },
+   "xxe": {
+    "cwe": "CWE-611",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6,
+    "recall": {
+     "k": 5,
+     "n": 5,
+     "value": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "false_positive_rate": {
+     "k": 0,
+     "n": 6,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "precision": {
+     "k": 5,
+     "n": 5,
+     "value": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "youden": 1.0,
+    "exact_cwe_among_true_positives": {
+     "k": 5,
+     "n": 5,
+     "value": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "claims": {
+  "tp": 231,
+  "fp": 1,
+  "fn": 0,
+  "tn": 358
+ }
+}

@@ -1,0 +1,1500 @@
+{
+ "cases": {
+  "total": 62,
+  "vulnerable": 33,
+  "safe": 29
+ },
+ "skipped_no_header": [],
+ "tools_meta": {
+  "codesentinel": {
+   "tool": "CodeSentinel",
+   "config": "line rules and data-flow check"
+  },
+  "bandit": {
+   "tool": "Bandit",
+   "version": "bandit 1.9.4",
+   "config": "defaults, all severities"
+  },
+  "semgrep": {
+   "tool": "Semgrep",
+   "version": "1.190.0",
+   "config": "p/python"
+  }
+ },
+ "combined": {
+  "single": {
+   "codesentinel": {
+    "tp": 26,
+    "fn": 7,
+    "fp": 7,
+    "tn": 22
+   },
+   "bandit": {
+    "tp": 17,
+    "fn": 16,
+    "fp": 6,
+    "tn": 23
+   },
+   "semgrep": {
+    "tp": 16,
+    "fn": 17,
+    "fp": 3,
+    "tn": 26
+   }
+  },
+  "any_of": {
+   "codesentinel+bandit": {
+    "tp": 30,
+    "fn": 3,
+    "fp": 8,
+    "tn": 21
+   },
+   "codesentinel+semgrep": {
+    "tp": 29,
+    "fn": 4,
+    "fp": 9,
+    "tn": 20
+   },
+   "bandit+semgrep": {
+    "tp": 24,
+    "fn": 9,
+    "fp": 8,
+    "tn": 21
+   },
+   "codesentinel+bandit+semgrep": {
+    "tp": 31,
+    "fn": 2,
+    "fp": 10,
+    "tn": 19
+   }
+  },
+  "votes": {
+   "at_least_2_of_3": {
+    "tp": 21,
+    "fn": 12,
+    "fp": 5,
+    "tn": 24
+   },
+   "at_least_3_of_3": {
+    "tp": 7,
+    "fn": 26,
+    "fp": 1,
+    "tn": 28
+   }
+  },
+  "vulnerable_caught_by_exactly": {
+   "none": 2,
+   "codesentinel": 7,
+   "bandit": 2,
+   "semgrep": 1,
+   "codesentinel+bandit": 6,
+   "codesentinel+semgrep": 6,
+   "bandit+semgrep": 2,
+   "codesentinel+bandit+semgrep": 7
+  }
+ },
+ "answers": {
+  "flow/cmd_allowlisted_host.py": {
+   "expect": "safe CWE-78",
+   "why": "the request value is checked against a fixed list and passed as one argument without a shell",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/cmd_fixed_list.py": {
+   "expect": "safe CWE-78",
+   "why": "a fixed argument list, no shell, no outside value",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/cmd_os_system_request.py": {
+   "expect": "vulnerable CWE-78",
+   "why": "a request value is joined into a shell command",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   }
+  },
+  "flow/cmd_shell_constant.py": {
+   "expect": "safe CWE-78",
+   "why": "the shell command is a constant string, nothing from outside can change it",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/cmd_shell_true_request.py": {
+   "expect": "vulnerable CWE-78",
+   "why": "a form value is placed in a command line run through the shell",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   }
+  },
+  "flow/eval_literal_eval.py": {
+   "expect": "safe CWE-94",
+   "why": "ast.literal_eval only reads literals and cannot run code",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/eval_request.py": {
+   "expect": "vulnerable CWE-94",
+   "why": "a form value is evaluated as Python",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-94"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-95"
+    ]
+   }
+  },
+  "flow/exec_request_json.py": {
+   "expect": "vulnerable CWE-94",
+   "why": "code from the request body is compiled and executed",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-94"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-95"
+    ]
+   }
+  },
+  "flow/json_request_body.py": {
+   "expect": "safe CWE-502",
+   "why": "json.loads builds plain data and cannot run code",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/ldap_filter_escaped.py": {
+   "expect": "safe CWE-90",
+   "why": "the value is escaped for LDAP filters first",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/ldap_filter_request.py": {
+   "expect": "vulnerable CWE-90",
+   "why": "a request value is joined into an LDAP search filter",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-90"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/path_open_request.py": {
+   "expect": "vulnerable CWE-22",
+   "why": "a request value picks the file to open, so ../ walks out of the folder",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-22"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-22"
+    ]
+   }
+  },
+  "flow/path_secure_filename.py": {
+   "expect": "safe CWE-22",
+   "why": "the name is reduced to a bare file name before it is joined to the folder",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-22"
+    ]
+   }
+  },
+  "flow/path_send_file_request.py": {
+   "expect": "vulnerable CWE-22",
+   "why": "send_file is given a path taken straight from the request",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-22"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/pickle_request_body.py": {
+   "expect": "vulnerable CWE-502",
+   "why": "the request body is unpickled",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-502"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-502"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/redirect_fixed.py": {
+   "expect": "safe CWE-601",
+   "why": "the redirect target is a route of this application",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/redirect_request.py": {
+   "expect": "vulnerable CWE-601",
+   "why": "the redirect target is taken from the request",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-601"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/sql_allowlisted_table.py": {
+   "expect": "safe CWE-89",
+   "why": "the table name comes from a fixed dictionary, never from the request text itself",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": [
+     "CWE-704"
+    ]
+   }
+  },
+  "flow/sql_format_method.py": {
+   "expect": "vulnerable CWE-89",
+   "why": "str.format puts the request value into the SQL text",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-704",
+     "CWE-89"
+    ]
+   }
+  },
+  "flow/sql_fstring_request.py": {
+   "expect": "vulnerable CWE-89",
+   "why": "a request value is written into the SQL text",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-704",
+     "CWE-89"
+    ]
+   }
+  },
+  "flow/sql_parameter.py": {
+   "expect": "safe CWE-89",
+   "why": "the request value is passed as a parameter, the SQL text is constant",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/sql_through_helper.py": {
+   "expect": "vulnerable CWE-89",
+   "why": "the request value reaches the SQL text through a helper function",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/sql_time_concat.py": {
+   "expect": "safe CWE-89",
+   "why": "the only value joined into the SQL text is an integer the server computed",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/xml_defused.py": {
+   "expect": "safe CWE-611",
+   "why": "defusedxml refuses external entities",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/xpath_request.py": {
+   "expect": "vulnerable CWE-643",
+   "why": "a request value is joined into an XPath query",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-643"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/xpath_variable.py": {
+   "expect": "safe CWE-643",
+   "why": "the value is passed as an XPath variable, the query text is constant",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/xss_escaped.py": {
+   "expect": "safe CWE-79",
+   "why": "the value is escaped for HTML before it is returned",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-79"
+    ]
+   }
+  },
+  "flow/xss_html_concat.py": {
+   "expect": "vulnerable CWE-79",
+   "why": "a request value is returned inside HTML without escaping",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   }
+  },
+  "flow/xss_markup_request.py": {
+   "expect": "vulnerable CWE-79",
+   "why": "Markup marks a string holding a request value as safe HTML",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   }
+  },
+  "flow/xss_template_autoescape.py": {
+   "expect": "safe CWE-79",
+   "why": "the value goes through a template file, where Flask escapes it",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "flow/xxe_lxml_request.py": {
+   "expect": "vulnerable CWE-611",
+   "why": "request XML is parsed with external entities switched on",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-611"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "flow/yaml_load_upload.py": {
+   "expect": "vulnerable CWE-502",
+   "why": "an uploaded file is parsed with the full YAML loader, which can build any object",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-502"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-20"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-502"
+    ]
+   }
+  },
+  "flow/yaml_safe_load.py": {
+   "expect": "safe CWE-502",
+   "why": "safe_load builds plain data only",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": [
+     "CWE-79"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "hard/cmd_shlex_quote.py": {
+   "expect": "safe CWE-78",
+   "why": "the request value is quoted for the shell before it is used",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-78"
+    ]
+   }
+  },
+  "hard/commented_out_eval.py": {
+   "expect": "safe CWE-94",
+   "why": "the dangerous call is in a comment and never runs (a weak spot this project already admits)",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-94"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "hard/django_raw_sql.py": {
+   "expect": "vulnerable CWE-89",
+   "why": "a Django view puts a query-string value into raw SQL",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   }
+  },
+  "hard/eval_in_help_text.py": {
+   "expect": "safe CWE-94",
+   "why": "the word eval appears only inside a help string",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "hard/fastapi_popen.py": {
+   "expect": "vulnerable CWE-78",
+   "why": "a FastAPI path parameter is joined into a shell command",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "hard/jwt_signature_off.py": {
+   "expect": "vulnerable CWE-347",
+   "why": "the token is decoded with signature checking switched off (a weak spot this project already admits)",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-287"
+    ]
+   }
+  },
+  "hard/md5_import_alias.py": {
+   "expect": "vulnerable CWE-328",
+   "why": "MD5 is imported under another name and used for a password",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
+   }
+  },
+  "hard/orm_filter.py": {
+   "expect": "safe CWE-89",
+   "why": "the ORM builds a parameterised query from the request value",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "hard/pickle_alias_request.py": {
+   "expect": "vulnerable CWE-502",
+   "why": "pickle is imported under another name and fed the request body",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-502"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-502"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "hard/secret_via_subscript.py": {
+   "expect": "vulnerable CWE-798",
+   "why": "a secret key is assigned through a subscript (a weak spot this project already admits)",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-259"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "hard/sql_two_hops_class.py": {
+   "expect": "vulnerable CWE-89",
+   "why": "the request value is stored on an object and reaches the SQL text two calls later",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-89"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "hard/ssrf_request_url.py": {
+   "expect": "vulnerable CWE-918",
+   "why": "the server fetches whatever URL the request names",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-918"
+    ]
+   }
+  },
+  "hard/tempfile_mktemp.py": {
+   "expect": "vulnerable CWE-377",
+   "why": "mktemp returns a name another process can claim first",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-377"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "hard/tempfile_named.py": {
+   "expect": "safe CWE-377",
+   "why": "the temporary file is created and opened in one step",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/cookie_not_secure.py": {
+   "expect": "vulnerable CWE-614",
+   "why": "the session cookie is set with secure switched off",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-614"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "line/cookie_secure.py": {
+   "expect": "safe CWE-614",
+   "why": "the cookie is marked secure and HTTP-only",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/flask_debug_off.py": {
+   "expect": "safe CWE-489",
+   "why": "debug is off",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/flask_debug_on.py": {
+   "expect": "vulnerable CWE-489",
+   "why": "the debug server, with its code console, is switched on",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-489"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-94"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-489"
+    ]
+   }
+  },
+  "line/hardcoded_password.py": {
+   "expect": "vulnerable CWE-798",
+   "why": "a database password is written in the source",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-798"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": false,
+    "cwes": [
+     "CWE-259"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "line/hash_sha256.py": {
+   "expect": "safe CWE-328",
+   "why": "SHA-256 is not a broken hash",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/md5_not_for_security.py": {
+   "expect": "safe CWE-328",
+   "why": "MD5 is declared as a non-security checksum for cache keys",
+   "codesentinel": {
+    "reported": true,
+    "right": false,
+    "cwes": [
+     "CWE-328"
+    ]
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/password_from_env.py": {
+   "expect": "safe CWE-798",
+   "why": "the password is read from the environment",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/random_shuffle_game.py": {
+   "expect": "safe CWE-330",
+   "why": "random is used to shuffle a deck in a game, nothing secret depends on it",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/secrets_token.py": {
+   "expect": "safe CWE-330",
+   "why": "the secrets module is made for tokens",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/tls_default.py": {
+   "expect": "safe CWE-295",
+   "why": "certificate checking is left on",
+   "codesentinel": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   },
+   "semgrep": {
+    "reported": false,
+    "right": true,
+    "cwes": []
+   }
+  },
+  "line/tls_verify_off.py": {
+   "expect": "vulnerable CWE-295",
+   "why": "certificate checking is switched off",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-295"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-295"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  },
+  "line/weak_cipher_des.py": {
+   "expect": "vulnerable CWE-327",
+   "why": "DES is a broken cipher",
+   "codesentinel": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
+   }
+  },
+  "line/weak_hash_md5_password.py": {
+   "expect": "vulnerable CWE-328",
+   "why": "MD5 is used to store a password",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-328"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
+   },
+   "semgrep": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
+   }
+  },
+  "line/weak_random_token.py": {
+   "expect": "vulnerable CWE-330",
+   "why": "a password-reset token is made with the predictable random module",
+   "codesentinel": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-330"
+    ]
+   },
+   "bandit": {
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-330"
+    ]
+   },
+   "semgrep": {
+    "reported": false,
+    "right": false,
+    "cwes": []
+   }
+  }
+ },
+ "claims": {
+  "cases": 62,
+  "vulnerable": 33,
+  "safe": 29,
+  "codesentinel_tp": 26,
+  "codesentinel_fn": 7,
+  "codesentinel_fp": 7,
+  "codesentinel_tn": 22,
+  "codesentinel_wrong": 14,
+  "bandit_tp": 17,
+  "bandit_fn": 16,
+  "bandit_fp": 6,
+  "bandit_tn": 23,
+  "bandit_wrong": 22,
+  "semgrep_tp": 16,
+  "semgrep_fn": 17,
+  "semgrep_fp": 3,
+  "semgrep_tn": 26,
+  "semgrep_wrong": 20,
+  "codesentinel_or_bandit_tp": 30,
+  "codesentinel_or_bandit_fn": 3,
+  "codesentinel_or_bandit_fp": 8,
+  "codesentinel_or_bandit_tn": 21,
+  "codesentinel_or_semgrep_tp": 29,
+  "codesentinel_or_semgrep_fn": 4,
+  "codesentinel_or_semgrep_fp": 9,
+  "codesentinel_or_semgrep_tn": 20,
+  "bandit_or_semgrep_tp": 24,
+  "bandit_or_semgrep_fn": 9,
+  "bandit_or_semgrep_fp": 8,
+  "bandit_or_semgrep_tn": 21,
+  "codesentinel_or_bandit_or_semgrep_tp": 31,
+  "codesentinel_or_bandit_or_semgrep_fn": 2,
+  "codesentinel_or_bandit_or_semgrep_fp": 10,
+  "codesentinel_or_bandit_or_semgrep_tn": 19,
+  "at_least_2_of_3_tp": 21,
+  "at_least_2_of_3_fn": 12,
+  "at_least_2_of_3_fp": 5,
+  "at_least_2_of_3_tn": 24,
+  "at_least_3_of_3_tp": 7,
+  "at_least_3_of_3_fn": 26,
+  "at_least_3_of_3_fp": 1,
+  "at_least_3_of_3_tn": 28,
+  "others_catch_what_codesentinel_misses": 5,
+  "codesentinel_catches_what_others_miss": 7,
+  "missed_by_every_tool": 2
+ },
+ "code_commit": "8a75c56+uncommitted"
+}

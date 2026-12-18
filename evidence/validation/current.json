@@ -1,7 +1,7 @@
 {
  "label": "current",
- "utc": "2026-12-14T23:27:36Z",
- "code_commit": "50e298e+uncommitted",
+ "utc": "2026-12-18T08:16:04Z",
+ "code_commit": "2867198+uncommitted",
  "benchmark": {
   "name": "OWASP Benchmark for Python",
   "version": "0.1",
@@ -19,11 +19,11 @@
   "codesentinel": {
    "tool": "CodeSentinel line rules and data-flow check",
    "python_rules": 15,
-   "rules_sha256": "d73aae890dd7120db801a3e5acf4635e04f9774b5c7ba7dbf9bacddc058f6921",
+   "rules_sha256": "47f7938d87352cca0c2c2fc27680a83ca7b33fc586415d13ad400534da43f11c",
    "data_flow": true,
    "data_flow_rules": 11,
    "dismissed_by_data_flow": 39,
-   "taint_sha256": "5f77573ee735036be5859f1e520e3b6c7b5e25e8fd5af7cf66aa5b70a7471e31"
+   "taint_sha256": "1d1e3bcbbcaa20fca5be0ce11bcd54f146c4bc5348d6fc03d47aecb99767fe6d"
   },
   "bandit": {
    "tool": "Bandit",
@@ -33,7 +33,7 @@
   },
   "semgrep": {
    "tool": "Semgrep",
-   "version": "1.189.0",
+   "version": "1.190.0",
    "config": "p/python",
    "findings": 184
   }
@@ -115,7 +115,7 @@
   {
    "gate": "G4 report",
    "status": "pass",
-   "detail": "766 published numbers match their records"
+   "detail": "966 published numbers match their records"
   }
  ],
  "splits": {

@@ -115,6 +115,7 @@ anything of unknown origin leaves the alarm standing. The benchmark could never 
 
 | Line | CWE | Rule | Found by |
 |---|---|---|---|
+| 27 | CWE-798 | CS-PY-SECRET | line rule |
 | 63 | CWE-798 | CS-PY-SECRET | line rule |
 | 97 | CWE-295 | CS-PY-TLS | line rule |
 | 114 | CWE-79 | CS-PY-TAINT-XSS | data-flow check |
@@ -124,7 +125,6 @@ anything of unknown origin leaves the alarm standing. The benchmark could never 
 | 295 | CWE-330 | CS-PY-WEAKRAND | line rule |
 | 319 | CWE-330 | CS-PY-WEAKRAND | line rule |
 | 329 | CWE-502 | CS-PY-YAML | line rule |
-| 339 | CWE-489 | CS-PY-FLASKDEBUG | line rule |
 
 The application has no answer key, so these findings are **not scored**. Source: `reports/realapp/latest.json`. A line-by-line reading, labelled as a judgment: [`reports/realapp/reading.md`](./reports/realapp/reading.md).
 <!-- /claims -->
@@ -191,7 +191,7 @@ Deliberate attempts to make the project give a wrong answer:
 
 **The accuracy figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner.** On the
 real application above, a hand reading (a judgment, written up in [`reports/realapp/reading.md`](../reports/realapp/reading.md)) found
-flaws the scanner missed, one false alarm on a commented-out line, and one flaw given the wrong name. On six real libraries
+flaws the scanner missed and one flaw given the wrong name. On six real libraries
 it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right:
 
 <!-- claims:realcode -->
@@ -199,18 +199,79 @@ it was run and its findings counted, which measures how much a reviewer would ha
 |---|---|---|---|
 | requests-2.32.3 | 18 | 5642 | 3 |
 | flask-3.0.3 | 24 | 9024 | 2 |
-| jinja2-3.1.4 | 25 | 14310 | 3 |
+| jinja2-3.1.4 | 25 | 14310 | 10 |
 | click-8.1.7 | 16 | 10124 | 9 |
-| werkzeug-3.0.3 | 52 | 20592 | 2 |
+| werkzeug-3.0.3 | 52 | 20592 | 4 |
 | itsdangerous-2.2.0 | 8 | 1199 | 1 |
-| **Total** | **143** | **60891** | **20** (0.33 per 1,000 lines) |
+| **Total** | **143** | **60891** | **29** (0.48 per 1,000 lines) |
 
-By rule: CS-PY-WEAKHASH 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-WEAKRAND 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (`reports/realcode/before-tightening.json`). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in `reports/realcode/latest.json`.
+By rule: CS-PY-WEAKHASH 11, CS-PY-WEAKRAND 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (`reports/realcode/before-tightening.json`). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in `reports/realcode/latest.json`.
 <!-- /claims -->
 
 The data-flow check knows one framework's request object and one handler at a time. It does not follow Django or FastAPI requests, values
 stored in a database, a file or a module-level variable, or values that arrive through an exception. When it cannot tell, it says nothing
 and leaves the line rule's alarm in place.
+
+## One scanner or three? What the instructor asked, and what the count said
+
+In class the instructor asked whether the rules were checked against tests that already exist, whether combining the standard tools catches what
+one misses, and whether he could add tests of his own. The project had answers to none of these in a form he could run. Three predictions went in first, then three runs.
+
+On the benchmark, combining adds false alarms and almost no catches:
+
+<!-- claims:combine -->
+Held-out half of the OWASP Benchmark for Python: 221 vulnerable files, 419 safe files. Counted from the per-file results recorded in `reports/validation/current.json` and `rules-only.json`. Source: `reports/combine/latest.json`.
+
+| Scanner or combination | Vulnerable files caught | Safe files flagged |
+|---|---|---|
+| CodeSentinel alone (line rules and data-flow check) | 221/221 (100.0%) | 2/419 (0.5%) |
+| Bandit alone | 94/221 (42.5%) | 15/419 (3.6%) |
+| Semgrep alone | 37/221 (16.7%) | 7/419 (1.7%) |
+| Bandit or Semgrep | 96/221 (43.4%) | 18/419 (4.3%) |
+| Any of the three | 221/221 (100.0%) | 20/419 (4.8%) |
+| At least two of the three agree | 96/221 (43.4%) | 4/419 (1.0%) |
+| All three agree | 35/221 (15.8%) | 0/419 (0.0%) |
+| CodeSentinel's line rules alone, no data-flow check | 124/221 (56.1%) | 22/419 (5.3%) |
+| Line rules, Bandit or Semgrep (any) | 125/221 (56.6%) | 31/419 (7.4%) |
+
+Vulnerable files caught by Bandit or Semgrep and missed by CodeSentinel: 0. Caught by CodeSentinel and by neither of the others: 125. Caught by Semgrep and missed by Bandit: 2. Added by Bandit and Semgrep to the line rules alone: 1.
+<!-- /claims -->
+
+On hand-written cases, the tools do miss different things:
+
+<!-- claims:cases -->
+62 hand-labelled Python files in `cases/`: 33 vulnerable, 29 safe look-alikes. The labels are the case author's judgment; the counts are script output. Sources: `reports/cases/latest.json`, `reports/cases/first-run.json`.
+
+| Scanner or combination | Vulnerable cases caught | Safe cases flagged | Wrong answers |
+|---|---|---|---|
+| CodeSentinel, first run, before any fix | 26/33 (78.8%) | 7/29 (24.1%) | 14 |
+| CodeSentinel, after the fixes it led to | 28/33 (84.8%) | 5/29 (17.2%) | 10 |
+| Bandit | 17/33 (51.5%) | 6/29 (20.7%) | 22 |
+| Semgrep (p/python) | 16/33 (48.5%) | 3/29 (10.3%) | 20 |
+| Bandit or Semgrep | 24/33 (72.7%) | 8/29 (27.6%) | 17 |
+| Any of the three | 32/33 (97.0%) | 8/29 (27.6%) | 9 |
+| At least two of the three agree | 21/33 (63.6%) | 5/29 (17.2%) | 17 |
+
+Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.
+<!-- /claims -->
+
+On Semgrep's own rule tests, written by other people for another tool, the scanner crashed on first contact and then did poorly:
+
+<!-- claims:outside -->
+[Semgrep community rules, Python security rule tests](https://github.com/semgrep/semgrep-rules) at commit `bcee624f7732`: 258 test files. The labels (`ruleid`: must match; `ok`: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. Source: `reports/outside/latest.json`.
+
+| Tool | Must-match statements flagged, all rules | Must-not-match flagged, all rules | Must-match flagged, rules whose CWE CodeSentinel covers | Must-not-match flagged, same rules |
+|---|---|---|---|---|
+| CodeSentinel | 177/1039 (17.0%) | 51/655 (7.8%) | 153/796 (19.2%) | 41/488 (8.4%) |
+| Bandit | 437/1039 (42.1%) | 171/655 (26.1%) | 360/796 (45.2%) | 137/488 (28.1%) |
+| Either of the two | 472/1039 (45.4%) | 177/655 (27.0%) | 387/796 (48.6%) | 141/488 (28.9%) |
+
+Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.
+<!-- /claims -->
+
+The third table repeats what this course keeps teaching: the best score came from the test the builder had the most
+influence over. A reader can now check all of this with one command (`codesentinel cases cases --expect reports/cases/latest.json`) and add a test by
+copying one file (`cases/TEMPLATE.py`).
 
 ## Related work
 
@@ -263,7 +324,7 @@ pip install bandit semgrep && python scripts/reproduce.py     # regenerates ever
 ## What I would do next
 
 1. A labelled set of real applications, so that an error rate on real code can be stated. This is now clearly the first priority.
-2. Fix what the real application showed: secrets assigned through a subscript, commented-out code, values that arrive through an exception.
+2. Close the gap the outside suite showed: more rules for the weaknesses already claimed, and data flow for a second framework.
 3. Other request sources (Django, FastAPI) and values that pass through storage.
 4. Score a larger local model as the second opinion with the same script, and the three-agent pipeline with the same controls.
 5. CodeQL as a third baseline.

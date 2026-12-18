@@ -1,0 +1,250 @@
+{
+ "code_commit": "2867198+uncommitted",
+ "source_records": [
+  "reports/validation/current.json",
+  "reports/validation/rules-only.json"
+ ],
+ "validation_run_utc": "2026-12-18T08:16:04Z",
+ "split": "held_out",
+ "cases": {
+  "total": 640,
+  "vulnerable": 221,
+  "safe": 419
+ },
+ "full_scanner_with_bandit_and_semgrep": {
+  "single": {
+   "codesentinel": {
+    "tp": 221,
+    "fn": 0,
+    "fp": 2,
+    "tn": 417
+   },
+   "bandit": {
+    "tp": 94,
+    "fn": 127,
+    "fp": 15,
+    "tn": 404
+   },
+   "semgrep": {
+    "tp": 37,
+    "fn": 184,
+    "fp": 7,
+    "tn": 412
+   }
+  },
+  "any_of": {
+   "codesentinel+bandit": {
+    "tp": 221,
+    "fn": 0,
+    "fp": 17,
+    "tn": 402
+   },
+   "codesentinel+semgrep": {
+    "tp": 221,
+    "fn": 0,
+    "fp": 9,
+    "tn": 410
+   },
+   "bandit+semgrep": {
+    "tp": 96,
+    "fn": 125,
+    "fp": 18,
+    "tn": 401
+   },
+   "codesentinel+bandit+semgrep": {
+    "tp": 221,
+    "fn": 0,
+    "fp": 20,
+    "tn": 399
+   }
+  },
+  "votes": {
+   "at_least_2_of_3": {
+    "tp": 96,
+    "fn": 125,
+    "fp": 4,
+    "tn": 415
+   },
+   "at_least_3_of_3": {
+    "tp": 35,
+    "fn": 186,
+    "fp": 0,
+    "tn": 419
+   }
+  },
+  "vulnerable_caught_by_exactly": {
+   "none": 0,
+   "codesentinel": 125,
+   "bandit": 0,
+   "semgrep": 0,
+   "codesentinel+bandit": 59,
+   "codesentinel+semgrep": 2,
+   "bandit+semgrep": 0,
+   "codesentinel+bandit+semgrep": 35
+  }
+ },
+ "line_rules_with_bandit_and_semgrep": {
+  "single": {
+   "line_rules": {
+    "tp": 124,
+    "fn": 97,
+    "fp": 22,
+    "tn": 397
+   },
+   "bandit": {
+    "tp": 94,
+    "fn": 127,
+    "fp": 15,
+    "tn": 404
+   },
+   "semgrep": {
+    "tp": 37,
+    "fn": 184,
+    "fp": 7,
+    "tn": 412
+   }
+  },
+  "any_of": {
+   "line_rules+bandit": {
+    "tp": 125,
+    "fn": 96,
+    "fp": 30,
+    "tn": 389
+   },
+   "line_rules+semgrep": {
+    "tp": 124,
+    "fn": 97,
+    "fp": 23,
+    "tn": 396
+   },
+   "bandit+semgrep": {
+    "tp": 96,
+    "fn": 125,
+    "fp": 18,
+    "tn": 401
+   },
+   "line_rules+bandit+semgrep": {
+    "tp": 125,
+    "fn": 96,
+    "fp": 31,
+    "tn": 388
+   }
+  },
+  "votes": {
+   "at_least_2_of_3": {
+    "tp": 95,
+    "fn": 126,
+    "fp": 9,
+    "tn": 410
+   },
+   "at_least_3_of_3": {
+    "tp": 35,
+    "fn": 186,
+    "fp": 4,
+    "tn": 415
+   }
+  },
+  "vulnerable_caught_by_exactly": {
+   "none": 96,
+   "line_rules": 29,
+   "bandit": 1,
+   "semgrep": 0,
+   "line_rules+bandit": 58,
+   "line_rules+semgrep": 2,
+   "bandit+semgrep": 0,
+   "line_rules+bandit+semgrep": 35
+  }
+ },
+ "claims": {
+  "vulnerable": 221,
+  "safe": 419,
+  "full_codesentinel_tp": 221,
+  "full_codesentinel_fn": 0,
+  "full_codesentinel_fp": 2,
+  "full_codesentinel_tn": 417,
+  "full_bandit_tp": 94,
+  "full_bandit_fn": 127,
+  "full_bandit_fp": 15,
+  "full_bandit_tn": 404,
+  "full_semgrep_tp": 37,
+  "full_semgrep_fn": 184,
+  "full_semgrep_fp": 7,
+  "full_semgrep_tn": 412,
+  "full_any_codesentinel_bandit_tp": 221,
+  "full_any_codesentinel_bandit_fn": 0,
+  "full_any_codesentinel_bandit_fp": 17,
+  "full_any_codesentinel_bandit_tn": 402,
+  "full_any_codesentinel_semgrep_tp": 221,
+  "full_any_codesentinel_semgrep_fn": 0,
+  "full_any_codesentinel_semgrep_fp": 9,
+  "full_any_codesentinel_semgrep_tn": 410,
+  "full_any_bandit_semgrep_tp": 96,
+  "full_any_bandit_semgrep_fn": 125,
+  "full_any_bandit_semgrep_fp": 18,
+  "full_any_bandit_semgrep_tn": 401,
+  "full_any_codesentinel_bandit_semgrep_tp": 221,
+  "full_any_codesentinel_bandit_semgrep_fn": 0,
+  "full_any_codesentinel_bandit_semgrep_fp": 20,
+  "full_any_codesentinel_bandit_semgrep_tn": 399,
+  "full_at_least_2_of_3_tp": 96,
+  "full_at_least_2_of_3_fn": 125,
+  "full_at_least_2_of_3_fp": 4,
+  "full_at_least_2_of_3_tn": 415,
+  "full_at_least_3_of_3_tp": 35,
+  "full_at_least_3_of_3_fn": 186,
+  "full_at_least_3_of_3_fp": 0,
+  "full_at_least_3_of_3_tn": 419,
+  "full_exactly_none": 0,
+  "full_exactly_codesentinel": 125,
+  "full_exactly_bandit": 0,
+  "full_exactly_semgrep": 0,
+  "full_exactly_codesentinel_bandit": 59,
+  "full_exactly_codesentinel_semgrep": 2,
+  "full_exactly_bandit_semgrep": 0,
+  "full_exactly_codesentinel_bandit_semgrep": 35,
+  "lines_line_rules_tp": 124,
+  "lines_line_rules_fn": 97,
+  "lines_line_rules_fp": 22,
+  "lines_line_rules_tn": 397,
+  "lines_bandit_tp": 94,
+  "lines_bandit_fn": 127,
+  "lines_bandit_fp": 15,
+  "lines_bandit_tn": 404,
+  "lines_semgrep_tp": 37,
+  "lines_semgrep_fn": 184,
+  "lines_semgrep_fp": 7,
+  "lines_semgrep_tn": 412,
+  "lines_any_line_rules_bandit_tp": 125,
+  "lines_any_line_rules_bandit_fn": 96,
+  "lines_any_line_rules_bandit_fp": 30,
+  "lines_any_line_rules_bandit_tn": 389,
+  "lines_any_line_rules_semgrep_tp": 124,
+  "lines_any_line_rules_semgrep_fn": 97,
+  "lines_any_line_rules_semgrep_fp": 23,
+  "lines_any_line_rules_semgrep_tn": 396,
+  "lines_any_bandit_semgrep_tp": 96,
+  "lines_any_bandit_semgrep_fn": 125,
+  "lines_any_bandit_semgrep_fp": 18,
+  "lines_any_bandit_semgrep_tn": 401,
+  "lines_any_line_rules_bandit_semgrep_tp": 125,
+  "lines_any_line_rules_bandit_semgrep_fn": 96,
+  "lines_any_line_rules_bandit_semgrep_fp": 31,
+  "lines_any_line_rules_bandit_semgrep_tn": 388,
+  "lines_at_least_2_of_3_tp": 95,
+  "lines_at_least_2_of_3_fn": 126,
+  "lines_at_least_2_of_3_fp": 9,
+  "lines_at_least_2_of_3_tn": 410,
+  "lines_at_least_3_of_3_tp": 35,
+  "lines_at_least_3_of_3_fn": 186,
+  "lines_at_least_3_of_3_fp": 4,
+  "lines_at_least_3_of_3_tn": 415,
+  "lines_exactly_none": 96,
+  "lines_exactly_line_rules": 29,
+  "lines_exactly_bandit": 1,
+  "lines_exactly_semgrep": 0,
+  "lines_exactly_line_rules_bandit": 58,
+  "lines_exactly_line_rules_semgrep": 2,
+  "lines_exactly_bandit_semgrep": 0,
+  "lines_exactly_line_rules_bandit_semgrep": 35
+ }
+}

@@ -1,5 +1,5 @@
 $ codesentinel scan examples/demo
-CodeSentinel 3.4.0 (community edition) — target: examples/demo
+CodeSentinel 3.5.0 (community edition) — target: examples/demo
 
 CRITICAL CWE-89     app.py:16
   SQL Injection: CWE-89 (A05:2025 Injection)

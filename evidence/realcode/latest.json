@@ -1,6 +1,6 @@
 {
- "utc": "2026-12-14T23:27:38Z",
- "code_commit": "50e298e+uncommitted",
+ "utc": "2026-12-18T08:16:15Z",
+ "code_commit": "2867198+uncommitted",
  "kind": "script-output",
  "corpus": {
   "requests-2.32.3.tar.gz": {
@@ -42,7 +42,7 @@
   "jinja2-3.1.4": {
    "files": 25,
    "lines": 14310,
-   "codesentinel_findings": 3
+   "codesentinel_findings": 10
   },
   "click-8.1.7": {
    "files": 16,
@@ -52,7 +52,7 @@
   "werkzeug-3.0.3": {
    "files": 52,
    "lines": 20592,
-   "codesentinel_findings": 2
+   "codesentinel_findings": 4
   },
   "itsdangerous-2.2.0": {
    "files": 8,
@@ -111,6 +111,22 @@
   },
   {
    "library": "jinja2-3.1.4",
+   "file": "jinja2/bccache.py",
+   "line": 156,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "hash = sha1(name.encode(\"utf-8\"))"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/bccache.py",
+   "line": 165,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return sha1(source.encode(\"utf-8\")).hexdigest()"
+  },
+  {
+   "library": "jinja2-3.1.4",
    "file": "jinja2/filters.py",
    "line": 686,
    "rule": "CS-PY-WEAKRAND",
@@ -119,11 +135,51 @@
   },
   {
    "library": "jinja2-3.1.4",
+   "file": "jinja2/loaders.py",
+   "line": 635,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return \"tmpl_\" + sha1(name.encode(\"utf-8\")).hexdigest()"
+  },
+  {
+   "library": "jinja2-3.1.4",
    "file": "jinja2/nodes.py",
    "line": 581,
    "rule": "CS-PY-EVAL",
    "cwe": "CWE-94",
    "snippet": "representation (objects where ``eval(repr(x)) == x`` is true)."
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/utils.py",
+   "line": 359,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "for idx, _ in enumerate(range(randrange(min, max))):"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/utils.py",
+   "line": 361,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "word = choice(words)"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/utils.py",
+   "line": 369,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "if idx - randrange(3, 8) > last_comma:"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/utils.py",
+   "line": 374,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "if idx - randrange(10, 20) > last_fullstop:"
   },
   {
    "library": "click-8.1.7",
@@ -214,6 +270,22 @@
    "snippet": "h = hashlib.sha1()"
   },
   {
+   "library": "werkzeug-3.0.3",
+   "file": "werkzeug/http.py",
+   "line": 956,
+   "rule": "CS-PY-WEAKHASH",
+   "cwe": "CWE-328",
+   "snippet": "return sha1(data).hexdigest()"
+  },
+  {
+   "library": "werkzeug-3.0.3",
+   "file": "werkzeug/test.py",
+   "line": 68,
+   "rule": "CS-PY-WEAKRAND",
+   "cwe": "CWE-330",
+   "snippet": "boundary = f\"---------------WerkzeugFormPart_{time()}{random()}\""
+  },
+  {
    "library": "itsdangerous-2.2.0",
    "file": "itsdangerous/signer.py",
    "line": 45,
@@ -226,19 +298,19 @@
   "libraries": 6,
   "files": 143,
   "lines": 60891,
-  "findings": 20,
-  "files_with_a_finding": 10,
-  "findings_per_1000_lines": 0.33,
+  "findings": 29,
+  "files_with_a_finding": 14,
+  "findings_per_1000_lines": 0.48,
   "dismissed_by_data_flow": 0,
   "data_flow_findings": 0,
   "bandit_findings": 152,
   "bandit_findings_per_1000_lines": 2.5
  },
  "by_rule": {
-  "CS-PY-WEAKHASH": 7,
+  "CS-PY-WEAKHASH": 11,
+  "CS-PY-WEAKRAND": 7,
   "CS-PY-OSSYSTEM": 6,
   "CS-PY-EVAL": 2,
-  "CS-PY-WEAKRAND": 2,
   "CS-PY-CMDI": 2,
   "CS-PY-PICKLE": 1
  },

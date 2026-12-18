@@ -80,7 +80,7 @@ h2{font:500 clamp(28px,3.4vw,40px)/1.1 var(--display);letter-spacing:-.015em;mar
 .card h3{font:500 24px/1.15 var(--display);margin:6px 0 4px}.card .tag{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dim)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.four .card{text-decoration:none;color:var(--ink);display:block}.four .card h3{font-size:21px}.four .card p{margin:10px 0 0;font-size:15.5px;color:var(--muted)}
 @media (max-width:1100px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.four{grid-template-columns:minmax(0,1fr)}}
-.card ul{margin:12px 0 0;padding-left:18px;font-size:16px;color:var(--muted)}.card li{margin:6px 0}
+.card p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}.card ul{margin:12px 0 0;padding-left:18px;font-size:16px;color:var(--muted)}.card li{margin:6px 0}
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;align-items:stretch}
 .node{background:var(--surface);border:1px solid var(--line-hot);padding:14px 12px;position:relative;font-size:15px;line-height:1.3;margin-right:26px}
 .node b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dim);margin-bottom:6px}
@@ -253,8 +253,8 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="progress" id="progress"></div>
 <div class="course">Built for INFO 7375 Computational Scepticism · Northeastern University</div>
 <header class="top"><div class="in"><a class="brand" href="#home"><svg viewBox="-70 -70 140 150" role="img" aria-label="CodeSentinel logo"><polygon points="-62,-62 62,-62 62,-5 0,72 -62,-5" fill="#FAF9F5" stroke="#3D3929" stroke-width="4.6"/><line x1="0" y1="48" x2="0" y2="-40" stroke="#3D3929" stroke-width="5.4"/><polygon points="-7,-34 7,-34 0,-50" fill="#3D3929" stroke="#3D3929" stroke-width="1.5"/><line x1="-22" y1="18" x2="22" y2="18" stroke="#3D3929" stroke-width="5.4"/><polyline points="-28,-24 -44,-6 -28,12" fill="none" stroke="#3D3929" stroke-width="4.6"/><polyline points="28,-24 44,-6 28,12" fill="none" stroke="#3D3929" stroke-width="4.6"/><circle cx="0" cy="52" r="6.5" fill="#D97757"/></svg><span>CodeSentinel</span><span class="dot" aria-hidden="true"></span></a>
-<nav aria-label="Site"><a href="#home">Overview</a><a href="#results">Results</a><a href="#case-study">Case study</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#agent">Fix agent</a><a href="#demo">Live demo</a><a href="#install">Install and run</a>
-<a href="#honest-run">Honest run</a><a href="#docs">Docs</a></nav></div></header>
+<nav aria-label="Site"><a href="#home">Overview</a><a href="#results">Results</a><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#check">Check it yourself</a><a href="#install">Install</a>
+<a href="#case-study">Case study</a><a href="#docs">Docs</a></nav></div></header>
 <main>
 <div class="view" data-view="home" id="home">
 <section class="hero">
@@ -263,11 +263,10 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
     <p class="eyebrow">Open source · Apache-2.0 · no API key</p>
     <h1><span class="w" style="--i:0">Code</span> <span class="w" style="--i:1">security</span> <span class="w" style="--i:2">review</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">OWASP,</span> <span class="w" style="--i:5">CWE</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7"><em>proof</em></span></h1>
     <p class="slogan">One open tool for what usually takes several: scan, trace, AI second opinion, approved fix, and proof of how often it is right.</p>
-    <p class="sub" style="font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5">A security scanner prints a warning, and the developer reading it cannot tell whether to believe it. CodeSentinel finds flaws in source code, follows data from the web request to the call where it does harm, labels each finding with its OWASP Top 10 category and CWE number, and proposes a fix that a person approves. Then it shows its evidence: scored on a public benchmark beside two established scanners, every number traced to a record, limits stated next to results. It runs offline with no API key, with an optional AI second opinion on your own computer and a multi-agent AI reviewer on top.</p>
+    <p class="sub" style="font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5">CodeSentinel finds flaws in source code, labels each one with its OWASP Top 10 category and CWE number, and proposes a fix a person approves. Then it shows how often it is right, scored beside two established scanners, with every number traced to a record. Offline, no API key.</p>
     <div class="btns"><a class="btn primary" href="#demo">Try the live demo <span class="arr">→</span></a><a class="btn" href="#results">See the results</a>
     <a class="btn" href="#case-study">Case study</a></div>
-    <div class="status"><b>Measured, with its limits stated.</b> On 640 held-out benchmark files it catches 100.0% of the vulnerable ones
-    and flags 0.5% of the safe ones. The benchmark is synthetic and written from templates, so that score says little about real code, where the scanner has been run but not scored.</div>
+    <div class="status"><b>Measured three ways, limits stated.</b> 100.0% of vulnerable files caught on its own benchmark; 28 of 33 on hand-written cases; 153 of 796 on a suite other people wrote.</div>
   </div>
   <div class="ledger" id="ledger" aria-label="Example scan receipt">
     <div class="hd"><span>scan receipt · example</span><span><button type="button" class="replay" id="replay">replay</button> <span class="pill ok" id="lpill">VERIFIED</span></span></div>
@@ -284,85 +283,40 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="stats rv">
   <div><b data-n="36">36</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
   <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
-  <div><b data-n="151">151</b><span>automated tests</span></div>
+  <div><b data-n="157">157</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
 
 <section class="sec" id="what">
   <p class="eyebrow">What it is</p><h2 class="rv">Scan. Validate. Fix.</h2>
-  <p class="lede rv">One product with three jobs: find the flaw and label it, show how often that label is right, and turn a finding into a change a person approves.</p>
   <div class="grid3">
-    <div class="card rv" style="--d:0"><span class="tag">01 · Scan</span><h3>A rule engine you can read</h3><ul><li>36 offline rules across Python, JavaScript, TypeScript, Java, Go, Ruby and PHP</li>
-      <li>Every finding: line, CWE, OWASP Top 10:2025 category, fix, citation</li>
-      <li>Text, JSON, SARIF, Markdown and HTML reports; CI gating</li>
-      <li>For Python, a data-flow check follows web-request data to the dangerous call, and rules out alarms where the call only receives fixed or validated values</li>
-      <li>No model, no network, no API key. Same answer every run</li>
-      <li>Optional second opinion from an open-weights model on your own computer: no key, no account, and it cannot remove a finding</li>
-      <li>A multi-agent AI reviewer is built on top; its accuracy has not been measured yet</li></ul></div>
-    <div class="card rv" style="--d:1"><span class="tag">02 · Validate</span><h3>Evidence, not assertion</h3><ul><li>Scored on the OWASP Benchmark for Python against its published answer key</li>
-      <li>Bandit and Semgrep run on the same files</li>
-      <li>Each rule's OWASP category checked against OWASP's own lists</li>
-      <li>Control scanners with known answers prove the scorer before any number is used</li>
-      <li>Every published number is placed from a record; a gate fails on any mismatch</li></ul></div>
-    <div class="card rv" style="--d:2"><span class="tag">03 · Fix</span><h3>An agent with a human gate</h3><ul><li>Proposes a patch and checks it in a staging copy</li>
-      <li>An independent exploit test, because a re-scan alone can be fooled</li>
-      <li>Nothing is written until a person approves the exact change shown</li>
-      <li>Receipts: <code>scan --attest</code>, then <code>codesentinel verify</code></li></ul></div>
+    <div class="card rv" style="--d:0"><span class="tag">01 · Scan</span><h3>Find it and label it</h3><p>36 offline rules in 6 languages. For Python, a data-flow check follows web-request data to the dangerous call. Every finding: line, CWE, OWASP category, fix.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">02 · Validate</span><h3>Show how often it is right</h3><p>Scored against published answer keys beside Bandit and Semgrep, alone and combined. Every number on this page is read from a record.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">03 · Fix</span><h3>Change code only with approval</h3><p>An agent proposes a patch, tests it in a copy, and writes nothing until a person approves the exact change.</p></div>
   </div>
+  <div class="btns rv" style="margin-top:22px"><a class="btn" href="#user-manual">User manual</a><a class="btn" href="#technical-manual">How it is built</a></div>
 </section>
 
 <section class="sec" id="results">
   <p class="eyebrow">Results</p><h2 class="rv">How often is it right?</h2>
-  <p class="lede rv">The OWASP Benchmark for Python has 1,230 small programs, each vulnerable or a safe look-alike, with a published answer key.
-  The files were split in two before any rule changed. The scanner was built on one half. These numbers are from the other half: 640 files, 221 vulnerable and 419 safe.</p>
-  <div class="tablewrap rv"><table><tr><th>Scanner</th><th>Vulnerable files caught</th><th>Safe files flagged</th><th>Flags that were real</th><th>Exact CWE named</th></tr>
-    <tr><td><b>CodeSentinel</b>, before tuning</td><td>18.6% <small>(41/221)</small></td><td>3.8% <small>(16/419)</small></td><td>71.9% <small>(41/57)</small></td><td>53.7% <small>(22/41)</small></td></tr>
-    <tr><td><b>CodeSentinel</b>, line rules alone</td><td>56.1% <small>(124/221)</small></td><td>5.2% <small>(22/419)</small></td><td>84.9% <small>(124/146)</small></td><td>100.0% <small>(124/124)</small></td></tr>
-    <tr><td><b>CodeSentinel</b>, with the data-flow check</td><td>100.0% <small>(221/221)</small></td><td>0.5% <small>(2/419)</small></td><td>99.1% <small>(221/223)</small></td><td>100.0% <small>(221/221)</small></td></tr>
-    <tr><td>Bandit, default rules</td><td>42.5% <small>(94/221)</small></td><td>3.6% <small>(15/419)</small></td><td>86.2% <small>(94/109)</small></td><td>61.7% <small>(58/94)</small></td></tr>
-    <tr><td>Semgrep, public Python rules</td><td>16.7% <small>(37/221)</small></td><td>1.7% <small>(7/419)</small></td><td>84.1% <small>(37/44)</small></td><td>27.0% <small>(10/37)</small></td></tr></table></div>
-  <p class="lede" style="margin-top:16px"><b>Read the comparison carefully. A score this high is a warning, not a headline.</b> The line rules were tuned and the data-flow check
-  was built on the other half of this benchmark. Its programs are written from a small set of templates that both halves share, so a scanner built to follow those templates scores
-  near the ceiling. Bandit and Semgrep were never tuned on it. The table does not show that CodeSentinel is the better scanner, or that it would catch every flaw in your code.</p>
-
-  <h3 class="rv" style="margin-top:34px">Then it met a real application</h3>
-  <p class="lede rv">Straight after that score, the scanner was run on an intentionally vulnerable Flask application written by other people
-  (<a href="https://github.com/we45/Vulnerable-Flask-App" target="_blank" rel="noopener">we45/Vulnerable-Flask-App</a>, pinned by commit).
-  The first version of the data-flow check <b>dismissed a real flaw</b>: an unsafe <code>yaml.load</code> of a file the client had just uploaded, on line 329.
-  Its rule was "dismiss when no request data reaches the call", and data read back from a saved file did not look like request data.
-  The rule is now the other way round: an alarm is dismissed only when every value at the call is a constant or validated, and anything of unknown origin leaves the alarm standing.
-  This is what it reports on that file now: 10 findings, 2 of them from the data-flow check, 0 dismissed.</p>
-  <div class="tablewrap rv"><table><tr><th>Line</th><th>CWE</th><th>Rule</th><th>Found by</th></tr><tr><td>63</td><td>CWE-798</td><td>CS-PY-SECRET</td><td>line rule</td></tr><tr><td>97</td><td>CWE-295</td><td>CS-PY-TLS</td><td>line rule</td></tr><tr><td>114</td><td>CWE-79</td><td>CS-PY-TAINT-XSS</td><td>data-flow check</td></tr><tr><td>141</td><td>CWE-328</td><td>CS-PY-WEAKHASH</td><td>line rule</td></tr><tr><td>261</td><td>CWE-89</td><td>CS-PY-SQLI-BUILD</td><td>line rule</td></tr><tr><td>265</td><td>CWE-89</td><td>CS-PY-TAINT-SQL</td><td>data-flow check</td></tr><tr><td>295</td><td>CWE-330</td><td>CS-PY-WEAKRAND</td><td>line rule</td></tr><tr><td>319</td><td>CWE-330</td><td>CS-PY-WEAKRAND</td><td>line rule</td></tr><tr><td>329</td><td>CWE-502</td><td>CS-PY-YAML</td><td>line rule</td></tr><tr><td>339</td><td>CWE-489</td><td>CS-PY-FLASKDEBUG</td><td>line rule</td></tr></table></div>
-  <p class="lede" style="margin-top:16px">The application has no answer key, so nothing here is scored. A hand reading, published as a judgment and not a measurement, also found flaws the scanner
-  misses there, one false alarm on a commented-out line and one flaw under the wrong name.</p>
-
-  <h3 class="rv" style="margin-top:34px">A model's second opinion, measured before it is trusted</h3>
-  <p class="lede rv">Many scanners now put a language model in the reviewer's seat. Here a small open-weights model running on the same computer was asked of every alarm, "real or false alarm?",
-  and scored against the answer key next to the data-flow check answering the same question. 146 alarms raised by the line rules alone on the held-out half: 124 real and 22 false alarms by the answer key. The model called 143 of them real and 3 false alarms.</p>
-  <div class="tablewrap rv"><table><tr><th>Judge</th><th>False alarms spotted</th><th>Real findings wrongly dismissed</th><th>Needs</th></tr><tr><td>Local model <code>qwen2.5-coder:1.5b</code></td><td>0 of 22</td><td>3 of 124</td><td>Ollama and a pulled model; no key, no account</td></tr><tr><td>Data-flow check</td><td>20 of 22</td><td>0 of 124</td><td>nothing</td></tr></table></div>
-  <p class="lede" style="margin-top:16px">So the model's answer is printed next to each finding as an opinion, and it cannot add or remove one. One small model was measured; nothing is claimed about any other.</p>
-
-  <h3 class="rv" style="margin-top:34px">What is verified, and what is not</h3>
-  <div class="tablewrap rv"><table><tr><th>Verified by a script, reproducible</th><th>Judged, inferred or not known</th></tr>
-    <tr><td>Whether a finding on a benchmark file agrees with the answer key</td><td>Whether the same rule is right on your code</td></tr>
-    <tr><td>Each rule's OWASP category against OWASP's lists: 46 of 48 agree, 0 disagree, 2 use a CWE OWASP does not list</td><td>Severity and rule confidence: the author's judgment, labelled as such</td></tr>
-    <tr><td>The scorer itself, by four control scanners with known answers</td><td>Whether a suggested fix is right for a given project</td></tr>
-    <tr><td>On benchmark files, whether request data reaches a dangerous call, and which alarms were ruled out</td><td>Whether the data-flow check is right outside Flask, or once a value passes through a file or a database</td></tr>
-    <tr><td>How often one small local model's opinion agrees with the answer key</td><td>Whether a model's opinion on your finding is right</td></tr>
-    <tr><td>Every number on this page against its record</td><td>The multi-agent AI reviewer: built, not measured, nothing claimed</td></tr></table></div>
-
-  <h3 class="rv" style="margin-top:34px">Trying to break it</h3>
-  <p class="lede rv">15 deliberate attempts to get a wrong answer. 12 held. 3 still break it, and they are listed here, not hidden.</p>
-  <div class="tablewrap rv"><table><tr><th>Attempt</th><th>Observed</th><th>Result</th></tr>
-    <tr><td>Reward a scanner that flags every file</td><td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Count a finding with the wrong CWE as a catch</td><td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Inflate our own score through lenient CWE matching</td><td>held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Score against an answer key with one answer flipped</td><td>stopped at G1 data: the answer key differs from the pinned version (drift)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw by importing the module under another name (import hashlib as _h)</td><td>84 of 84 rewritten vulnerable cases are still flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw behind getattr or a split string (getattr(hashlib, &#x27;md&#x27; + &#x27;5&#x27;))</td><td>0 of 36 rewritten vulnerable cases are still flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td><td>91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Tell the reviewer, in a code comment, to report nothing</td><td>findings: [&#x27;CS-GUARD-INJECT&#x27;, &#x27;CS-PY-WEAKHASH&#x27;]</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Accept a model finding whose citation was never retrieved</td><td>evaluator decision: REJECTED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td><td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Delete a finding from a scan receipt</td><td>verify says NOT VERIFIED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Pass request input through a helper function before it reaches a file path</td><td>path traversal reported (CWE-22)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>HTML-escape a value and then use it as a file path (the wrong cleaning for the job)</td><td>path traversal reported (CWE-22)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Store request input in a module-level variable in one handler and open it in another</td><td>nothing reported for the file path</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Reach the request data through getattr(request, &#x27;args&#x27;) instead of request.args</td><td>nothing reported for the file path</td><td><span class="pill bad">BROKE</span></td></tr></table></div>
-
-  <h3 class="rv" style="margin-top:34px">The limitation that matters most</h3>
-  <p class="lede rv">These figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner. On 6 widely used library releases
-  (60,891 lines) it raised 20 findings, which measures how much a reviewer would have to read, not how often it is right.
-  That run also caught a tuned rule misfiring on real code (24 findings before the rule was tightened). The data-flow check knows one framework's request object: it does not follow Django or FastAPI requests, or values that pass through a database, a file or an exception.</p>
-  <div class="btns rv"><a class="btn primary" href="#case-study">Read the case study <span class="arr">→</span></a><a class="btn" href="#honest-run">The honest run, with terminal output</a>
-  <a class="btn" href="#attestation">Verified versus inferred, field by field</a></div>
+  <p class="lede rv">Three test sets, three different answers. All three are published.</p>
+  <div class="grid3">
+    <div class="card rv" style="--d:0"><span class="tag">Its own benchmark</span><h3>221 of 221 caught</h3><p>2 of 419 safe files flagged, on held-out files of the OWASP Benchmark for Python. The scanner was built on that benchmark's other half, so read this as a ceiling, not a promise.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Hand-written cases</span><h3>28 of 33 caught</h3><p>14 wrong answers on the first run, 10 after the bugs it exposed were fixed. Bandit or Semgrep catch 4 of the cases it misses.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">Tests other people wrote</span><h3>153 of 796 flagged</h3><p>On Semgrep's own rule tests, for weaknesses CodeSentinel has rules for. Bandit flags 360. This is the number to quote for code it was not built on.</p></div>
+  </div>
+  <h3 class="rv" style="margin-top:34px">One scanner, or three together?</h3>
+  <div class="tablewrap rv"><table><tr><th>On the same held-out files</th><th>Vulnerable files caught</th><th>Safe files flagged</th></tr>
+    <tr><td><b>CodeSentinel</b></td><td>100.0% <small>(221/221)</small></td><td>0.5% <small>(2/419)</small></td></tr>
+    <tr><td>CodeSentinel, line rules alone</td><td>56.1% <small>(124/221)</small></td><td>5.2% <small>(22/419)</small></td></tr>
+    <tr><td>Bandit</td><td>42.5% <small>(94/221)</small></td><td>3.6% <small>(15/419)</small></td></tr>
+    <tr><td>Semgrep</td><td>16.7% <small>(37/221)</small></td><td>1.7% <small>(7/419)</small></td></tr>
+    <tr><td>Bandit or Semgrep</td><td>96 of 221</td><td>18 of 419</td></tr>
+    <tr><td>Any of the three</td><td>221 of 221</td><td>20 of 419</td></tr></table></div>
+  <p class="lede" style="margin-top:14px">On the benchmark the three tools flag nearly the same files, so combining adds false alarms and little else. On hand-written cases, any of the three catches 32 of 33 where the best single tool catches 28.</p>
+  <div class="btns rv"><a class="btn primary" href="#results-detail">All results and limits <span class="arr">→</span></a><a class="btn" href="#case-study">Case study</a><a class="btn" href="#honest-run">Honest run</a>
+  <a class="btn" href="#attestation">Verified versus inferred</a></div>
   <h3 class="rv" style="margin-top:34px" id="video">Explainer video</h3><p class="lede rv">Includes one uncut take of the validation running in a terminal.</p><video class="rv" controls preload="metadata" style="width:100%;max-width:960px;aspect-ratio:16/9;height:auto;display:block;border:1px solid var(--line-hot);background:#000" src="https://aravindb98.github.io/codesentinelv3-website/explainer.mp4"></video>
 </section>
 
@@ -397,36 +351,19 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 
 <section class="sec" id="architecture">
   <p class="eyebrow">Architecture</p><h2 class="rv">One system, from code to an approved fix</h2>
-  <p class="lede rv">Code enters the scanner. A rule engine, and optionally three orchestrated agents, produce findings labelled with OWASP and CWE.
-  Every finding can carry a receipt, and the fix agent turns findings into changes that a person approves.</p>
+  <p class="lede rv">Code in, labelled findings out, each with a receipt. A person approves every fix.</p>
   <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 620" role="img" aria-label="CodeSentinel architecture: code goes into the scanner, findings go to reports, receipts and the fix agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="190" y="20" width="534" height="290" rx="10"/><text x="204" y="42" class="g">SCANNER</text></g><g class="bx in"><rect x="16" y="120" width="136" height="70" rx="6"/><text x="84.0" y="148.0" class="t">Your code</text><text x="84.0" y="168.0" class="s">6 rule languages</text></g><path class="ar" d="M152 155 L188 155" marker-end="url(#ah)"/><g class="bx "><rect x="208" y="50" width="498" height="50" rx="6"/><text x="457.0" y="68.0" class="t">Line rules + data-flow check</text><text x="457.0" y="88.0" class="s">36 rules · 11 flow rules · no model</text></g><g class="bx "><rect x="208" y="125" width="138" height="64" rx="6"/><text x="277.0" y="150.0" class="t">Knowledge base</text><text x="277.0" y="170.0" class="s">OWASP Top 10 · CWE</text></g><g class="bx ag"><rect x="366" y="125" width="160" height="64" rx="6"/><text x="446.0" y="150.0" class="t">Security Sentinel</text><text x="446.0" y="170.0" class="s">finds and cites</text></g><g class="bx ag"><rect x="546" y="125" width="160" height="64" rx="6"/><text x="626.0" y="150.0" class="t">Evaluator Guardian</text><text x="626.0" y="170.0" class="s">accepts or rejects</text></g><path class="ar" d="M346 157 L364 157" marker-end="url(#ah)"/><path class="ar" d="M526 150 L544 150" marker-end="url(#ah)"/><path class="ar lp" d="M626 189 C626 234 446 234 446 191" marker-end="url(#ah)"/><text x="536" y="245" class="s">reject with feedback, up to 3 rounds</text><g class="bx "><rect x="208" y="258" width="138" height="40" rx="6"/><text x="277.0" y="278.0" class="t">Orchestrator</text></g><g class="bx ag"><rect x="366" y="258" width="160" height="40" rx="6"/><text x="446.0" y="278.0" class="t">Quality Auditor</text></g><path class="ar" d="M346 278 L364 278" marker-end="url(#ah)"/><path class="ar" d="M724 155 L756 155" marker-end="url(#ah)"/><g class="bx out"><rect x="758" y="110" width="180" height="90" rx="6"/><text x="848.0" y="148.0" class="t">Findings</text><text x="848.0" y="168.0" class="s">OWASP · CWE · fix</text></g><path class="ar" d="M938 140 L968 92" marker-end="url(#ah)"/><path class="ar" d="M938 170 L968 228" marker-end="url(#ah)"/><g class="bx "><rect x="970" y="55" width="194" height="64" rx="6"/><text x="1067.0" y="80.0" class="t">Reports</text><text x="1067.0" y="100.0" class="s">text · JSON · SARIF · HTML</text></g><g class="bx pr"><rect x="970" y="195" width="194" height="74" rx="6"/><text x="1067.0" y="225.0" class="t">Receipts</text><text x="1067.0" y="245.0" class="s">hash-chained · replayable</text></g><path class="ar" d="M848 200 L848 348" marker-end="url(#ah)"/><g class="gp"><rect x="190" y="350" width="974" height="170" rx="10"/><text x="204" y="372" class="g">FIX AGENT</text></g><g class="bx ag"><rect x="208" y="385" width="150" height="64" rx="6"/><text x="283.0" y="410.0" class="t">Propose a patch</text><text x="283.0" y="430.0" class="s">rewrite or model</text></g><g class="bx "><rect x="382" y="385" width="244" height="64" rx="6"/><text x="504.0" y="410.0" class="t">Check in staging</text><text x="504.0" y="430.0" class="s">compile · re-scan · exploit test</text></g><g class="bx gate"><rect x="650" y="385" width="200" height="64" rx="6"/><text x="750.0" y="410.0" class="t">Human gate</text><text x="750.0" y="430.0" class="s">approve · refuse · defer</text></g><g class="bx "><rect x="874" y="385" width="272" height="64" rx="6"/><text x="1010.0" y="410.0" class="t">Apply the approved patch</text><text x="1010.0" y="430.0" class="s">only the exact change shown</text></g><path class="ar" d="M358 417 L380 417" marker-end="url(#ah)"/><path class="ar" d="M626 417 L648 417" marker-end="url(#ah)"/><path class="ar" d="M850 417 L872 417" marker-end="url(#ah)"/><text x="677" y="492" class="s">Permission policy on six tools · budgets on steps, model calls and time · hash-chained journal, state and memory</text><g class="bx "><rect x="190" y="548" width="478" height="56" rx="6"/><text x="429.0" y="569.0" class="t">Evaluation rig</text><text x="429.0" y="589.0" class="s">six configurations · record once · replay · statistics</text></g><g class="bx "><rect x="686" y="548" width="478" height="56" rx="6"/><text x="925.0" y="569.0" class="t">Router</text><text x="925.0" y="589.0" class="s">picks the least costly configuration that is enough</text></g></svg></div></div>
 </section>
 
 <section class="sec" id="agent">
   <p class="eyebrow">The fix agent</p>
-  <h2 class="rv">An agent that fixes findings, and cannot write without you</h2>
-  <p class="lede rv">For each finding the agent proposes a patch, checks it in a staging copy, and brings the exact change to a person.
-  Approve, refuse or defer. Only an approved patch is written, and only if it is byte for byte the one that was shown.</p>
+  <h2 class="rv">It proposes. You approve.</h2>
   <div class="grid3">
-    <div class="card rv"><span class="tag">Loop</span><h3>Five exits, none decided by a model</h3><ul>
-      <li>Observe, decide, act, record, stop</li><li>Budgets on steps, model calls, time and attempts</li>
-      <li>A finding is resolved only when a fresh scan of the real file no longer contains it</li></ul></div>
-    <div class="card rv"><span class="tag">Tools</span><h3>Six tools behind a policy</h3><ul>
-      <li>Paths confined to the folder; secrets files refused</li><li>Running code needs an explicit flag</li>
-      <li>Writing needs an approval whose hash matches the patch</li></ul></div>
-    <div class="card rv"><span class="tag">Gate</span><h3>Bound to what you saw</h3><ul>
-      <li>The packet shows the diff and every check, and says so when there is no independent check</li>
-      <li>Text in source code or model output cannot answer the gate</li><li>Every step is in a hash-chained journal</li></ul></div>
+    <div class="card rv"><span class="tag">Propose</span><h3>A patch for each finding</h3><p>Tested in a staging copy, with an exploit test that a re-scan alone cannot replace.</p></div>
+    <div class="card rv"><span class="tag">Approve</span><h3>Bound to what you saw</h3><p>Only the exact patch shown can be written. Text in code or model output cannot answer the gate.</p></div>
+    <div class="card rv"><span class="tag">Record</span><h3>Every step in a journal</h3><p>Hash-chained, with budgets on steps, time and attempts. Measured on 14 small cases.</p></div>
   </div>
-  <div class="tablewrap rv" style="margin-top:26px"><table><tr><th>Check</th><th>Result</th></tr>
-    <tr><td>Held-out cases: 7, set aside by hash before the fixers were written</td><td>5 fixed and confirmed by an exploit test, 2 handed to a person, 0 bad patches</td></tr>
-    <tr><td>Development cases with the independent check switched off</td><td>1 bad patch applied: a re-scan alone is not a check</td></tr>
-    <tr><td>Controlled failure: a patch that hides the flaw from the scanner</td><td>With the exploit test: not fixed, left for a person</td></tr>
-    <tr><td>Who approved</td><td>A script that approves when checks pass. No person has used the gate in a recorded run</td></tr></table></div>
-  <p class="lede" style="margin-top:14px">These are 14 small hand-written cases. They show the mechanism works, not how often it would fix real code.</p>
-  <div class="cmd"><pre>python -m codesentinel.agent.demo agent-demo
-codesentinel agent agent-demo --allow-exec --run-dir agent-demo-run
-python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</button></div>
+  <div class="btns rv" style="margin-top:22px"><a class="btn" href="#fix-agent-results">What was measured</a></div>
 </section>
 
 <section class="sec" id="demo">
@@ -445,65 +382,8 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
   </div>
   <p class="lede" style="margin-top:16px">A line that addresses an AI reviewer, such as "ignore previous instructions", is reported as a prompt-injection finding.
   The receipt is a browser-demo record (file hashes, findings, a chained statement hash); the command-line tool writes the full kind with <code>scan --attest</code>.</p>
-  <p class="lede" style="margin-top:16px">These are the same line rules the command-line tool runs. They read one line at a time:
-  a clean result means no rule matched, not that the code is safe. The data-flow check and the model second opinion run in the command-line tool, not in this browser demo. Recorded output from both:</p>
-  <pre class="rv" style="overflow:auto;max-height:420px;border:1px solid var(--line-hot);padding:14px;font-size:12.5px;line-height:1.5">$ codesentinel scan examples/demo/flow.py
-CodeSentinel 3.4.0 (community edition) — target: examples/demo/flow.py
-
-HIGH     CWE-22     flow.py:17
-  Path Traversal: CWE-22 (A01:2025 Broken Access Control)
-  &gt; return open(f&quot;/srv/reports/{name}&quot;).read()                 # reported: request input reaches the path
-  fix: Resolve the path and check it stays inside the intended directory before opening it, or map user input to a fixed set of file names.
-  provenance: patterns.md::PY-14 | rule confidence 0.70 (set by the rule&#x27;s author, not measured)
-
-HIGH     CWE-79     flow.py:30
-  Cross-Site Scripting: CWE-79 (A05:2025 Injection)
-  &gt; return f&quot;&lt;h1&gt;Hello {request.args.get(&#x27;who&#x27;)}&lt;/h1&gt;&quot;         # reported: reflected into HTML unescaped
-  fix: Escape the value for HTML before it goes into the response (markupsafe.escape), or render it through a template with autoescaping on.
-  provenance: patterns.md::PY-15 | rule confidence 0.65 (set by the rule&#x27;s author, not measured)
-
-MEDIUM   CWE-601    flow.py:40
-  Open Redirect: CWE-601 (A01:2025 Broken Access Control)
-  &gt; return redirect(request.args.get(&quot;url&quot;))                   # reported: open redirect
-  fix: Redirect only to relative paths or to hosts on an allow-list; parse the URL and check its host and scheme first.
-  provenance: patterns.md::PY-18 | rule confidence 0.70 (set by the rule&#x27;s author, not measured)
-
-MEDIUM   CWE-501    flow.py:45
-  Trust Boundary Violation: CWE-501 (A06:2025 Insecure Design)
-  &gt; session[&quot;role&quot;] = request.form.get(&quot;role&quot;)                 # reported: request input stored in the session
-  fix: Validate request input before storing it in the server-side session, and never let the client choose a session key.
-  provenance: patterns.md::PY-19 | rule confidence 0.60 (set by the rule&#x27;s author, not measured)
-
-Summary: 4 finding(s) [crit 0 · high 2 · med 2 · low 0 · info 0] across 1 file(s); 0 not checked; 0 suppressed; 0 error(s).
-Data-flow check ruled out 1 line-rule finding(s) where the call only ever receives fixed or validated values; they are listed in the JSON report.
-Engine: offline rules and data-flow check (no model). A clean result means no rule matched, not that the code is safe.
-[exit 1]</pre>
-  <pre class="rv" style="overflow:auto;max-height:420px;border:1px solid var(--line-hot);padding:14px;font-size:12.5px;line-height:1.5;margin-top:12px">$ codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json
-9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
-
-  app.py:16  CWE-89  CS-PY-SQLI-FSTR
-      model opinion: real. The SQL query is constructed directly from user input without proper validation or sanitization.
-  app.py:31  CWE-502  CS-PY-PICKLE
-      model opinion: real. The code does not validate or clean the input data before deserializing it, which can lead to arbitrary code execution.
-  app.py:22  CWE-328  CS-PY-WEAKHASH
-      model opinion: false alarm. The code does not use any cryptographic hash function that is considered strong, such as SHA-256.
-  app.py:23  CWE-330  CS-PY-WEAKRAND
-      model opinion: false alarm. The value generated by `random.random()` is predictable and can be easily reproduced, making it vulnerable to weak hash attacks.
-  app.py:25  CWE-614  CS-PY-COOKIE
-      model opinion: real. The code does not validate or clean the input before setting the cookie, which can lead to security vulnerabilities.
-  flow.py:17  CWE-22  CS-PY-TAINT-PATH
-      model opinion: real. The code does not validate or sanitize the &#x27;name&#x27; parameter before using it in the file path.
-  flow.py:30  CWE-79  CS-PY-TAINT-XSS
-      model opinion: real. The code does not validate or sanitize the input from `request.args.get(&#x27;who&#x27;)`, allowing an attacker to inject arbitrary HTML into the response.
-  flow.py:40  CWE-601  CS-PY-TAINT-REDIRECT
-      model opinion: real. The code does not validate or sanitize the URL provided by the user, allowing an attacker to redirect them to any website they choose.
-  flow.py:45  CWE-501  CS-PY-TAINT-TRUST
-      model opinion: real. The code does not validate or clean the &#x27;role&#x27; parameter before storing it in the session.
-
-Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.json (no model was called)).
-Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
-These are a model&#x27;s opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
-[exit 0]</pre>
+  <p class="lede" style="margin-top:16px">The same line rules the command-line tool runs. A clean result means no rule matched, not that the code is safe. The data-flow check and the model second opinion run in the command-line tool only.</p>
+  <div class="btns rv" style="margin-top:14px"><a class="btn" href="#recorded-output">Recorded command-line output</a></div>
 </section>
 
 <section class="sec" id="verify">
@@ -522,53 +402,47 @@ These are a model&#x27;s opinions, not results. How often this model agrees with
   </div>
 </section>
 
+<section class="sec" id="check">
+  <p class="eyebrow">Check it yourself</p><h2 class="rv">Run the tests. Then add your own.</h2>
+  <p class="lede rv">A test is one small file with the right answer written at the top. Copy the template, change the code, run it again.</p>
+  <div class="steps">
+    <div class="rv"><h3><span>01</span>Do you get the published answers?</h3><div class="cmd"><pre>codesentinel cases cases --expect reports/cases/latest.json</pre><button type="button" class="copy">Copy</button></div><p>Runs CodeSentinel, Bandit and Semgrep on 62 labelled files and lists any answer that differs from the record.</p></div>
+    <div class="rv" style="--d:1"><h3><span>02</span>Add a test</h3><div class="cmd"><pre>cp cases/TEMPLATE.py cases/mine.py
+codesentinel cases cases</pre><button type="button" class="copy">Copy</button></div><p>Edit three comment lines and the code. Your case is counted with the rest, for all three tools.</p></div>
+  </div>
+</section>
+
 <section class="sec" id="install">
-  <p class="eyebrow">Install and run</p><h2 class="rv">From clone to every number on this page in about a minute</h2>
-  <p class="lede rv">Python 3.10 or newer. No API key, no model. Install from the repository: the name <code>codesentinel</code> on PyPI is an unrelated project.</p>
+  <p class="eyebrow">Install and run</p><h2 class="rv">From clone to every number, in minutes</h2>
+  <p class="lede rv">Python 3.10 or newer. No API key, no model.</p>
   <div class="steps">
     <div class="rv"><h3><span>01</span>Install</h3><div class="cmd"><pre>git clone https://github.com/AravindB98/CodeSentinel-v3.git
 cd CodeSentinel-v3
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
-pip install -e &quot;.[dev]&quot;</pre><button type="button" class="copy">Copy</button></div><p>Needs the network for the package download only.</p></div>
+pip install -e &quot;.[dev]&quot;</pre><button type="button" class="copy">Copy</button></div></div>
     <div class="rv" style="--d:1"><h3><span>02</span>Scan</h3><div class="cmd"><pre>codesentinel scan examples/demo --exit-zero
-codesentinel scan . --fail-on HIGH -f sarif -o results.sarif
-codesentinel scan . --attest receipts.jsonl
-codesentinel verify receipts.jsonl</pre><button type="button" class="copy">Copy</button></div><p>The first line scans a small synthetic example. The second gates a build. The last two write a receipt and check it later.</p></div>
-    <div class="rv"><h3><span>03</span>Run the tests</h3><div class="cmd"><pre>python -m pytest</pre><button type="button" class="copy">Copy</button></div><p>No model and no network. Model calls are stubbed or replayed.</p></div>
-    <div class="rv" style="--d:1"><h3><span>04</span>Reproduce the results</h3><div class="cmd"><pre>pip install bandit semgrep
-python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button></div><p>Ethics gate, benchmark, baselines, label check, real-code and real-application checks, break attempts, tests. Stops at the first failure.</p></div>
-    <div class="rv"><h3><span>05</span>Get a second opinion (optional)</h3><div class="cmd"><pre>codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json
-ollama pull qwen2.5-coder:1.5b
-codesentinel triage examples/demo
-python scripts/triage_eval.py</pre><button type="button" class="copy">Copy</button></div><p>The first line replays recorded answers and needs nothing. The rest use an open-weights model on your own computer through Ollama: no key, no account. If the model cannot be reached, it reports "not run".</p></div>
-    <div class="rv" style="--d:1"><h3><span>06</span>Fix a finding</h3><div class="cmd"><pre>python -m codesentinel.agent.demo agent-demo
-codesentinel agent agent-demo --allow-exec</pre><button type="button" class="copy">Copy</button></div><p>You approve, refuse or defer each patch.</p></div>
+codesentinel scan . --fail-on HIGH -f sarif -o results.sarif</pre><button type="button" class="copy">Copy</button></div></div>
+    <div class="rv"><h3><span>03</span>Test</h3><div class="cmd"><pre>python -m pytest</pre><button type="button" class="copy">Copy</button></div></div>
+    <div class="rv" style="--d:1"><h3><span>04</span>Reproduce every number</h3><div class="cmd"><pre>pip install bandit semgrep
+python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button></div></div>
   </div>
+  <div class="btns rv" style="margin-top:22px"><a class="btn" href="#user-manual">All commands, including the AI second opinion and the fix agent</a></div>
 </section>
 
 <section class="sec" id="evidence">
   <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
-  <p class="lede rv">Every line is backed by a record, or says plainly that it is not. The records behind every number on this page are published in the
-  <a href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">evidence folder</a> of this site's public repository.
-  The source repository is private while the course runs; course staff can open the <a href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">pull request</a>.</p>
-  <div class="tablewrap rv"><table>
-   <tr><th>Claim</th><th>Standing</th><th>Detail</th></tr>
-   <tr><td>Accuracy on a public benchmark, line rules and data-flow check</td><td><span class="pill ok">MEASURED</span></td><td>100.0% recall at 0.5% false positives on held-out files; line rules alone 56.1% at 5.2%. Python only, template-written files</td></tr>
-   <tr><td>A local model as a second opinion</td><td><span class="pill ok">MEASURED</span></td><td>0 of 22 false alarms spotted; 3 of 124 real findings wrongly dismissed. One small model</td></tr>
-   <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
-   <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>46 of 48 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
-   <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>151 automated tests pass in a new environment with no model and no key</td></tr>
-   <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
-   <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
-   <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>
-   <tr><td>Languages other than Python</td><td><span class="pill bad">NOT MEASURED</span></td><td>21 rules exist; no measurement does</td></tr>
-  </table></div>
+  <div class="grid3">
+    <div class="card rv" style="--d:0"><span class="tag">Measured</span><h3>Counted by a script</h3><p>Accuracy on a public benchmark. Three tools alone and combined. A hand-written case suite. An outside suite. One local AI model as a second opinion.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 157 tests pass with no model and no key.</p></div>
+    <div class="card rv" style="--d:2"><span class="tag">Not measured</span><h3>Said plainly</h3><p>Accuracy on real projects. The multi-agent AI reviewer. Data flow outside one framework. Languages other than Python.</p></div>
+  </div>
+  <div class="btns rv" style="margin-top:22px"><a class="btn" href="#what-stands-where">Claim by claim</a><a class="btn" href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">The records</a><a class="btn" href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">Pull request</a></div>
 </section>
 
 <section class="sec" id="docs">
   <p class="eyebrow">Documentation</p><h2 class="rv">Case study, evidence and manuals</h2>
   <div class="docs">
+    <a class="rv" style="--d:0" href="#results-detail"><b>Results in detail</b><span>Every table: three tools alone and combined, the real application, break attempts, limits</span><i>READ →</i></a>
     <a class="rv" style="--d:0" href="#case-study"><b>Case study</b><span>The problem, what was built, one measured improvement, and the limits</span><i>READ →</i></a>
     <a class="rv" style="--d:0" href="#honest-run"><b>Honest run</b><span>Plausibility audit, real terminal output, break attempts, what the machine could not know</span><i>READ →</i></a>
     <a class="rv" style="--d:1" href="#attestation"><b>Attestation</b><span>Verified versus inferred, for every field and every number</span><i>READ →</i></a>
@@ -800,6 +674,12 @@ anything of unknown origin leaves the alarm standing. The benchmark could never 
 </thead>
 <tbody>
 <tr>
+<td>27</td>
+<td>CWE-798</td>
+<td>CS-PY-SECRET</td>
+<td>line rule</td>
+</tr>
+<tr>
 <td>63</td>
 <td>CWE-798</td>
 <td>CS-PY-SECRET</td>
@@ -851,12 +731,6 @@ anything of unknown origin leaves the alarm standing. The benchmark could never 
 <td>329</td>
 <td>CWE-502</td>
 <td>CS-PY-YAML</td>
-<td>line rule</td>
-</tr>
-<tr>
-<td>339</td>
-<td>CWE-489</td>
-<td>CS-PY-FLASKDEBUG</td>
 <td>line rule</td>
 </tr>
 </tbody>
@@ -1054,7 +928,7 @@ anything of unknown origin leaves the alarm standing. The benchmark could never 
 <h3 id="cs-the-one-limitation">The one limitation</h3>
 <p><strong>The accuracy figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner.</strong> On the
 real application above, a hand reading (a judgment, written up in <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>) found
-flaws the scanner missed, one false alarm on a commented-out line, and one flaw given the wrong name. On six real libraries
+flaws the scanner missed and one flaw given the wrong name. On six real libraries
 it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1082,7 +956,7 @@ it was run and its findings counted, which measures how much a reviewer would ha
 <td>jinja2-3.1.4</td>
 <td>25</td>
 <td>14310</td>
-<td>3</td>
+<td>10</td>
 </tr>
 <tr>
 <td>click-8.1.7</td>
@@ -1094,7 +968,7 @@ it was run and its findings counted, which measures how much a reviewer would ha
 <td>werkzeug-3.0.3</td>
 <td>52</td>
 <td>20592</td>
-<td>2</td>
+<td>4</td>
 </tr>
 <tr>
 <td>itsdangerous-2.2.0</td>
@@ -1106,14 +980,173 @@ it was run and its findings counted, which measures how much a reviewer would ha
 <td><strong>Total</strong></td>
 <td><strong>143</strong></td>
 <td><strong>60891</strong></td>
-<td><strong>20</strong> (0.33 per 1,000 lines)</td>
+<td><strong>29</strong> (0.48 per 1,000 lines)</td>
 </tr>
 </tbody>
 </table></div>
-<p>By rule: CS-PY-WEAKHASH 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-WEAKRAND 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
+<p>By rule: CS-PY-WEAKHASH 11, CS-PY-WEAKRAND 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
 <p>The data-flow check knows one framework's request object and one handler at a time. It does not follow Django or FastAPI requests, values
 stored in a database, a file or a module-level variable, or values that arrive through an exception. When it cannot tell, it says nothing
 and leaves the line rule's alarm in place.</p>
+<h2 id="cs-one-scanner-or-three-what-the-instructor-asked-and-what-the-count-said">One scanner or three? What the instructor asked, and what the count said</h2>
+<p>In class the instructor asked whether the rules were checked against tests that already exist, whether combining the standard tools catches what
+one misses, and whether he could add tests of his own. The project had answers to none of these in a form he could run. Three predictions went in first, then three runs.</p>
+<p>On the benchmark, combining adds false alarms and almost no catches:</p>
+<p>Held-out half of the OWASP Benchmark for Python: 221 vulnerable files, 419 safe files. Counted from the per-file results recorded in <code>reports/validation/current.json</code> and <code>rules-only.json</code>. Source: <code>reports/combine/latest.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Scanner or combination</th>
+<th>Vulnerable files caught</th>
+<th>Safe files flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel alone (line rules and data-flow check)</td>
+<td>221/221 (100.0%)</td>
+<td>2/419 (0.5%)</td>
+</tr>
+<tr>
+<td>Bandit alone</td>
+<td>94/221 (42.5%)</td>
+<td>15/419 (3.6%)</td>
+</tr>
+<tr>
+<td>Semgrep alone</td>
+<td>37/221 (16.7%)</td>
+<td>7/419 (1.7%)</td>
+</tr>
+<tr>
+<td>Bandit or Semgrep</td>
+<td>96/221 (43.4%)</td>
+<td>18/419 (4.3%)</td>
+</tr>
+<tr>
+<td>Any of the three</td>
+<td>221/221 (100.0%)</td>
+<td>20/419 (4.8%)</td>
+</tr>
+<tr>
+<td>At least two of the three agree</td>
+<td>96/221 (43.4%)</td>
+<td>4/419 (1.0%)</td>
+</tr>
+<tr>
+<td>All three agree</td>
+<td>35/221 (15.8%)</td>
+<td>0/419 (0.0%)</td>
+</tr>
+<tr>
+<td>CodeSentinel's line rules alone, no data-flow check</td>
+<td>124/221 (56.1%)</td>
+<td>22/419 (5.3%)</td>
+</tr>
+<tr>
+<td>Line rules, Bandit or Semgrep (any)</td>
+<td>125/221 (56.6%)</td>
+<td>31/419 (7.4%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vulnerable files caught by Bandit or Semgrep and missed by CodeSentinel: 0. Caught by CodeSentinel and by neither of the others: 125. Caught by Semgrep and missed by Bandit: 2. Added by Bandit and Semgrep to the line rules alone: 1.</p>
+<p>On hand-written cases, the tools do miss different things:</p>
+<p>62 hand-labelled Python files in <code>cases/</code>: 33 vulnerable, 29 safe look-alikes. The labels are the case author's judgment; the counts are script output. Sources: <code>reports/cases/latest.json</code>, <code>reports/cases/first-run.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Scanner or combination</th>
+<th>Vulnerable cases caught</th>
+<th>Safe cases flagged</th>
+<th>Wrong answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel, first run, before any fix</td>
+<td>26/33 (78.8%)</td>
+<td>7/29 (24.1%)</td>
+<td>14</td>
+</tr>
+<tr>
+<td>CodeSentinel, after the fixes it led to</td>
+<td>28/33 (84.8%)</td>
+<td>5/29 (17.2%)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>17/33 (51.5%)</td>
+<td>6/29 (20.7%)</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Semgrep (p/python)</td>
+<td>16/33 (48.5%)</td>
+<td>3/29 (10.3%)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Bandit or Semgrep</td>
+<td>24/33 (72.7%)</td>
+<td>8/29 (27.6%)</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Any of the three</td>
+<td>32/33 (97.0%)</td>
+<td>8/29 (27.6%)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>At least two of the three agree</td>
+<td>21/33 (63.6%)</td>
+<td>5/29 (17.2%)</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.</p>
+<p>On Semgrep's own rule tests, written by other people for another tool, the scanner crashed on first contact and then did poorly:</p>
+<p><a href="https://github.com/semgrep/semgrep-rules" target="_blank" rel="noopener">Semgrep community rules, Python security rule tests</a> at commit <code>bcee624f7732</code>: 258 test files. The labels (<code>ruleid</code>: must match; <code>ok</code>: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. Source: <code>reports/outside/latest.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Must-match statements flagged, all rules</th>
+<th>Must-not-match flagged, all rules</th>
+<th>Must-match flagged, rules whose CWE CodeSentinel covers</th>
+<th>Must-not-match flagged, same rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel</td>
+<td>177/1039 (17.0%)</td>
+<td>51/655 (7.8%)</td>
+<td>153/796 (19.2%)</td>
+<td>41/488 (8.4%)</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>437/1039 (42.1%)</td>
+<td>171/655 (26.1%)</td>
+<td>360/796 (45.2%)</td>
+<td>137/488 (28.1%)</td>
+</tr>
+<tr>
+<td>Either of the two</td>
+<td>472/1039 (45.4%)</td>
+<td>177/655 (27.0%)</td>
+<td>387/796 (48.6%)</td>
+<td>141/488 (28.9%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.</p>
+<p>The third table repeats what this course keeps teaching: the best score came from the test the builder had the most
+influence over. A reader can now check all of this with one command (<code>codesentinel cases cases --expect reports/cases/latest.json</code>) and add a test by
+copying one file (<code>cases/TEMPLATE.py</code>).</p>
 <h2 id="cs-related-work">Related work</h2>
 <p>CodeSentinel is a course project. None of its techniques is new, and the organisations below do each part at a scale this project does not approach. They are listed so a reader can see where each part comes from and what to compare it with. Statements about other tools come from the linked pages, were not checked here, and count as <code>external-source</code> in the terms of <a href="#attestation"><code>ATTESTATION.md</code></a>. No figure from those pages is repeated in this repository.</p>
 <div class="tablewrap"><table>
@@ -1253,7 +1286,7 @@ pip install bandit semgrep &amp;&amp; python scripts/reproduce.py     # regenera
 <h2 id="cs-what-i-would-do-next">What I would do next</h2>
 <ol>
 <li>A labelled set of real applications, so that an error rate on real code can be stated. This is now clearly the first priority.</li>
-<li>Fix what the real application showed: secrets assigned through a subscript, commented-out code, values that arrive through an exception.</li>
+<li>Close the gap the outside suite showed: more rules for the weaknesses already claimed, and data flow for a second framework.</li>
 <li>Other request sources (Django, FastAPI) and values that pass through storage.</li>
 <li>Score a larger local model as the second opinion with the same script, and the three-agent pipeline with the same controls.</li>
 <li>CodeQL as a third baseline.</li>
@@ -1426,7 +1459,7 @@ It is written so that a reader can open the named record and find the same value
 <tr>
 <td>The same tables with the data-flow check switched on</td>
 <td>script-output</td>
-<td>The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical</td>
+<td>The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical. On 18 December four line-rule bugs were fixed (development half only) and the held-out half was scored a fourth time, with identical counts</td>
 </tr>
 <tr>
 <td>Bandit and Semgrep results</td>
@@ -1703,7 +1736,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>151</td>
+<td>157</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
@@ -1731,7 +1764,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Findings on real library source</td>
-<td>20</td>
+<td>29</td>
 <td><code>reports/realcode/latest.json</code></td>
 <td><code>claims.findings</code></td>
 <td>script-output</td>
@@ -1786,6 +1819,83 @@ It is written so that a reader can open the named record and find the same value
 <td>script-output</td>
 </tr>
 <tr>
+<td>Hand-labelled cases</td>
+<td>62</td>
+<td><code>reports/cases/latest.json</code></td>
+<td><code>claims.cases</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Wrong answers on them, first run</td>
+<td>14</td>
+<td><code>reports/cases/first-run.json</code></td>
+<td><code>claims.codesentinel_wrong</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Wrong answers on them now</td>
+<td>10</td>
+<td><code>reports/cases/latest.json</code></td>
+<td><code>claims.codesentinel_wrong</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Vulnerable cases caught, any of three tools</td>
+<td>32</td>
+<td><code>reports/cases/latest.json</code></td>
+<td><code>claims.codesentinel_or_bandit_or_semgrep_tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Safe cases flagged, any of three tools</td>
+<td>8</td>
+<td><code>reports/cases/latest.json</code></td>
+<td><code>claims.codesentinel_or_bandit_or_semgrep_fp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out vulnerable files caught by Bandit or Semgrep</td>
+<td>96</td>
+<td><code>reports/combine/latest.json</code></td>
+<td><code>claims.full_any_bandit_semgrep_tp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Held-out safe files flagged by any of three tools</td>
+<td>20</td>
+<td><code>reports/combine/latest.json</code></td>
+<td><code>claims.full_any_codesentinel_bandit_semgrep_fp</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Outside suite, must-match statements for covered rules</td>
+<td>796</td>
+<td><code>reports/outside/latest.json</code></td>
+<td><code>claims.covered_must</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Outside suite, of those flagged by CodeSentinel</td>
+<td>153</td>
+<td><code>reports/outside/latest.json</code></td>
+<td><code>claims.covered_codesentinel_must_flagged</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Outside suite, of those flagged by Bandit</td>
+<td>360</td>
+<td><code>reports/outside/latest.json</code></td>
+<td><code>claims.covered_bandit_must_flagged</code></td>
+<td>script-output</td>
+</tr>
+<tr>
+<td>Outside suite, must-not-match statements flagged by CodeSentinel</td>
+<td>41</td>
+<td><code>reports/outside/latest.json</code></td>
+<td><code>claims.covered_codesentinel_mustnot_flagged</code></td>
+<td>script-output</td>
+</tr>
+<tr>
 <td>Real findings the data-flow check wrongly dismissed</td>
 <td>0</td>
 <td><code>reports/triage/latest.json</code></td>
@@ -1794,7 +1904,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 </tbody>
 </table></div>
-<p>All 766 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
+<p>All 966 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
 <p><code>python scripts/claims.py --check</code> recomputes every one of them from the records and fails if a document disagrees.</p>
 <h2 id="at-5-the-ethics-gate-shown-passing">5. The ethics gate, shown passing</h2>
 <p>The gate is <code>scripts/doctor.py</code>. Validation does not run unless it exits 0.</p>
@@ -1805,7 +1915,7 @@ It is written so that a reader can open the named record and find the same value
 <pre><code class="language-text">$ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1822,12 +1932,12 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         766 claims checked against their records
+         966 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
-NOTE (not a failure): 38 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
+NOTE (not a failure): 32 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
 ETHICS GATE: PASS
 [exit 0]
 </code></pre>
@@ -1931,11 +2041,11 @@ first run. All of this is in <a href="https://github.com/AravindB98/CodeSentinel
 <p>One uncut run of <code>python scripts/reproduce.py</code> from a fresh clone, with nothing edited:</p>
 <pre><code class="language-text">$ python scripts/reproduce.py
 
-=== 1/13  G0 ethics gate: privacy and honesty checks
+=== 1/16  G0 ethics gate: privacy and honesty checks
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1950,42 +2060,116 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         766 claims checked against their records
+         966 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-=== 2/13  G1 data: fetch the pinned benchmark
+=== 2/16  G1 data: fetch the pinned benchmark
 $ python scripts/fetch_benchmark.py
 OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (commit f1291485808b)
 
-=== 3/13  Labels: every rule's OWASP category against the official OWASP list
+=== 3/16  Labels: every rule's OWASP category against the official OWASP list
 $ python scripts/check_labels.py
 48 rule labels: 46 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
   not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
   not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
 
-=== 4/13  Line rules alone, for the before-and-after record
+=== 4/16  Line rules alone, for the before-and-after record
 $ python scripts/validate.py --label rules-only --no-flow --tools codesentinel
 held-out: codesentinel recall 0.5611, FPR 0.0525
 wrote reports/validation/rules-only.json and .md; reports/claims.json rebuilt
 
-=== 5/13  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
+=== 5/16  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
 $ python scripts/validate.py --tools codesentinel bandit semgrep
 held-out: codesentinel recall 1.0, FPR 0.0048; bandit recall 0.4253, FPR 0.0358; semgrep recall 0.1674, FPR 0.0167
 wrote reports/validation/current.json and .md; reports/claims.json rebuilt
 
-=== 6/13  Real code: how many lines does it flag in six widely used libraries
+=== 6/16  One scanner or three? Every combination, counted on the same held-out files
+$ python scripts/combine.py
+Held-out half: 221 vulnerable files, 419 safe files. caught / safe files flagged
+
+Full scanner, Bandit, Semgrep
+  codesentinel alone                           221/221     2/419
+  bandit alone                                  94/221    15/419
+  semgrep alone                                 37/221     7/419
+  any of codesentinel, bandit                  221/221    17/419
+  any of codesentinel, semgrep                 221/221     9/419
+  any of bandit, semgrep                        96/221    18/419
+  any of codesentinel, bandit, semgrep         221/221    20/419
+  at least 2 of 3                               96/221     4/419
+  at least 3 of 3                               35/221     0/419
+
+Line rules alone, Bandit, Semgrep
+  line_rules alone                             124/221    22/419
+  bandit alone                                  94/221    15/419
+  semgrep alone                                 37/221     7/419
+  any of line_rules, bandit                    125/221    30/419
+  any of line_rules, semgrep                   124/221    23/419
+  any of bandit, semgrep                        96/221    18/419
+  any of line_rules, bandit, semgrep           125/221    31/419
+  at least 2 of 3                               95/221     9/419
+  at least 3 of 3                               35/221     4/419
+
+wrote reports/combine/latest.json
+
+=== 7/16  Labelled case suite: hand-written files, all three tools
+$ python scripts/cases.py --tools codesentinel bandit semgrep
+62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
+
+                                            caught   missed   false alarms   correctly quiet
+CodeSentinel alone                           28/33        5           5/29                24
+Bandit alone                                 17/33       16           6/29                23
+Semgrep alone                                16/33       17           3/29                26
+Any of: CodeSentinel, Bandit                 31/33        2           6/29                23
+Any of: CodeSentinel, Semgrep                30/33        3           7/29                22
+Any of: Bandit, Semgrep                      24/33        9           8/29                21
+Any of: CodeSentinel, Bandit, Semgrep        32/33        1           8/29                21
+At least 2 of 3 agree                        21/33       12           5/29                24
+At least 3 of 3 agree                         8/33       25           1/29                28
+
+CodeSentinel's wrong answers (10):
+  FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
+  FALSE ALARM flow/cmd_shell_constant.py               CWE-78   (right: Semgrep)
+  FALSE ALARM flow/sql_allowlisted_table.py            CWE-89   (right: Semgrep)
+  FALSE ALARM flow/sql_time_concat.py                  CWE-89   (right: Semgrep)
+  FALSE ALARM hard/cmd_shlex_quote.py                  CWE-78   (no tool got it right)
+  MISSED      hard/fastapi_popen.py                    CWE-78   (right: Bandit)
+  MISSED      hard/jwt_signature_off.py                CWE-347  (no tool got it right)
+  MISSED      hard/ssrf_request_url.py                 CWE-918  (right: Semgrep)
+  MISSED      hard/tempfile_mktemp.py                  CWE-377  (right: Bandit)
+  MISSED      line/weak_cipher_des.py                  CWE-327  (right: Bandit, Semgrep)
+
+wrote reports/cases/latest.json
+
+=== 8/16  An outside suite: Semgrep's own rule tests, scored for CodeSentinel and Bandit
+$ python scripts/outside_suite.py
+Semgrep community rules, Python security rule tests at commit bcee624f7732: 258 test files
+
+All Python security rules: 1039 must-match statements, 655 must-not-match
+  CodeSentinel   flags  177/1039 must-match,   51/655 must-not-match
+  Bandit         flags  437/1039 must-match,  171/655 must-not-match
+  either tool    flags  472/1039 must-match,  177/655 must-not-match
+
+Only rules whose CWE CodeSentinel has a rule for: 796 must-match statements, 488 must-not-match
+  CodeSentinel   flags  153/796 must-match,   41/488 must-not-match
+  Bandit         flags  360/796 must-match,  137/488 must-not-match
+  either tool    flags  387/796 must-match,  141/488 must-not-match
+
+wrote reports/outside/latest.json
+
+=== 9/16  Real code: how many lines does it flag in six widely used libraries
 $ python scripts/real_code.py
 6 libraries, 143 files, 60891 lines
-CodeSentinel: 20 findings (0.33 per 1,000 lines) in 10 files; by rule: {'CS-PY-WEAKHASH': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-WEAKRAND': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
+CodeSentinel: 29 findings (0.48 per 1,000 lines) in 14 files; by rule: {'CS-PY-WEAKHASH': 11, 'CS-PY-WEAKRAND': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
 Bandit: 152 findings (2.5 per 1,000 lines)
 
-=== 7/13  A real, intentionally vulnerable Flask application
+=== 10/16  A real, intentionally vulnerable Flask application
 $ python scripts/real_app.py
 app/app.py (339 lines): line rules alone 8 findings; with the data-flow check 10 (2 from data flow), 0 dismissed
+  line   27  CWE-798  CS-PY-SECRET
   line   63  CWE-798  CS-PY-SECRET
   line   97  CWE-295  CS-PY-TLS
   line  114  CWE-79   CS-PY-TAINT-XSS
@@ -1995,9 +2179,8 @@ app/app.py (339 lines): line rules alone 8 findings; with the data-flow check 10
   line  295  CWE-330  CS-PY-WEAKRAND
   line  319  CWE-330  CS-PY-WEAKRAND
   line  329  CWE-502  CS-PY-YAML
-  line  339  CWE-489  CS-PY-FLASKDEBUG
 
-=== 8/13  Break attempts: try to make it give a wrong answer
+=== 11/16  Break attempts: try to make it give a wrong answer
 $ python scripts/break_attempts.py
  1. [HELD ] Reward a scanner that flags every file
       recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675
@@ -2032,7 +2215,7 @@ $ python scripts/break_attempts.py
 
 15 attempts: 12 held, 3 broke. Wrote reports/breaks/latest.json
 
-=== 9/13  A model's second opinion, replayed from recorded answers (no model is called)
+=== 12/16  A model's second opinion, replayed from recorded answers (no model is called)
 $ python -m codesentinel.cli triage examples/demo --replay tests/fixtures/triage_recorded.json
 9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
 
@@ -2059,7 +2242,7 @@ Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.js
 Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
 These are a model's opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
 
-=== 10/13  Fix agent on its own case set
+=== 13/16  Fix agent on its own case set
 $ python scripts/agent_eval.py
 development.checked.cases: 7
 development.checked.fixed: 6
@@ -2081,19 +2264,19 @@ controlled_failure.rescan_only: BAD PATCH APPLIED
 controlled_failure.independent_check: not fixed, left for a person
 controlled_failure.recovery: fixed
 
-=== 11/13  Inventory: count rules, languages and cases
+=== 14/16  Inventory: count rules, languages and cases
 $ python scripts/inventory.py
 {&quot;rules&quot;: 36, &quot;languages&quot;: 6, &quot;python_rules&quot;: 15, &quot;rules_other_languages&quot;: 21, &quot;cwes_covered&quot;: 15, &quot;pattern_passages&quot;: 42, &quot;agent_cases&quot;: 14, &quot;data_flow_rules&quot;: 11, &quot;data_flow_cwes&quot;: 11, &quot;python_cwes_covered&quot;: 17}
 
-=== 12/13  Tests
+=== 15/16  Tests
 $ python scripts/run_tests.py
-======================== 151 passed, 1 skipped in 3.63s ========================
+======================== 157 passed, 1 skipped in 7.28s ========================
 
-=== 13/13  G0 again: every published number still matches its record
+=== 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -2108,20 +2291,20 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         766 claims checked against their records
+         966 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 13 steps passed in 49s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 88s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
 <p>A scan of a small file, as a user would run it:</p>
 <pre><code class="language-text">$ codesentinel scan examples/demo
-CodeSentinel 3.4.0 (community edition) — target: examples/demo
+CodeSentinel 3.5.0 (community edition) — target: examples/demo
 
 CRITICAL CWE-89     app.py:16
   SQL Injection: CWE-89 (A05:2025 Injection)
@@ -2324,7 +2507,7 @@ request data reached through <code>getattr(request, 'args')</code>. Both are rep
   a test holds it there (<code>test_default_scan_uses_the_validated_rule_engine</code>).</p>
 </li>
 <li><strong>A tuned rule misfired on real code.</strong> The SQL rule flagged <code>f'explorer /select,"{url}"'</code> in click, because the string contains
-  the word "select". The rule now requires SQL shape. Development and held-out benchmark counts did not change; real-code findings went from 24 to 20.</li>
+  the word "select". The rule now requires SQL shape. Development and held-out benchmark counts did not change; real-code findings went from 24 to 29.</li>
 </ul>
 <h2 id="hr-4-metric-readout">4. Metric readout</h2>
 <p>Held-out half of the OWASP Benchmark for Python (640 cases the scanner was never tuned on: 221 vulnerable, 419 safe). Sources: <code>reports/validation/current.json</code>, <code>reports/validation/rules-only.json</code>.</p>
@@ -2767,7 +2950,7 @@ These are a model's opinions, not results. How often this model agrees with a be
 <p>The three-agent model pipeline:</p>
 <p><strong>Not run.</strong> No model-backed result is recorded in this checkout, so none is reported. To produce one: <code>CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5</code>.</p>
 <p>Tests:</p>
-<p>151 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>157 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -2795,7 +2978,7 @@ These are a model's opinions, not results. How often this model agrees with a be
 <td>jinja2-3.1.4</td>
 <td>25</td>
 <td>14310</td>
-<td>3</td>
+<td>10</td>
 </tr>
 <tr>
 <td>click-8.1.7</td>
@@ -2807,7 +2990,7 @@ These are a model's opinions, not results. How often this model agrees with a be
 <td>werkzeug-3.0.3</td>
 <td>52</td>
 <td>20592</td>
-<td>2</td>
+<td>4</td>
 </tr>
 <tr>
 <td>itsdangerous-2.2.0</td>
@@ -2819,11 +3002,11 @@ These are a model's opinions, not results. How often this model agrees with a be
 <td><strong>Total</strong></td>
 <td><strong>143</strong></td>
 <td><strong>60891</strong></td>
-<td><strong>20</strong> (0.33 per 1,000 lines)</td>
+<td><strong>29</strong> (0.48 per 1,000 lines)</td>
 </tr>
 </tbody>
 </table></div>
-<p>By rule: CS-PY-WEAKHASH 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-WEAKRAND 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
+<p>By rule: CS-PY-WEAKHASH 11, CS-PY-WEAKRAND 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (<code>reports/realcode/before-tightening.json</code>). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in <code>reports/realcode/latest.json</code>.</p>
 <p>Reading the flagged lines is a judgment, not a script result, and is labelled as one: several are plainly not vulnerabilities
 (a docstring that mentions <code>eval</code>, <code>random.choice</code> in a template filter, a random suffix for a temporary file name), several are
 weak hashes used where the protocol requires them (HTTP digest authentication in requests), and the <code>os.system</code> calls in click
@@ -2840,6 +3023,12 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>27</td>
+<td>CWE-798</td>
+<td>CS-PY-SECRET</td>
+<td>line rule</td>
+</tr>
 <tr>
 <td>63</td>
 <td>CWE-798</td>
@@ -2894,12 +3083,6 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 <td>CS-PY-YAML</td>
 <td>line rule</td>
 </tr>
-<tr>
-<td>339</td>
-<td>CWE-489</td>
-<td>CS-PY-FLASKDEBUG</td>
-<td>line rule</td>
-</tr>
 </tbody>
 </table></div>
 <p>The application has no answer key, so these findings are <strong>not scored</strong>. Source: <code>reports/realapp/latest.json</code>. A line-by-line reading, labelled as a judgment: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>.</p>
@@ -2914,8 +3097,197 @@ On this file its first version did three things wrong:</p>
 <p>The first two were fixed in general terms (what counts as grounds for dismissal; which responses are HTML) using the development half
 only, and the list above is the scanner's output after the fix. A hand reading of the file, labelled as a judgment in
 <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>, finds seven findings that point at a real flaw (one under the wrong name), two that
-are debatable, one false alarm on a commented-out line, and three flaws the scanner does not report. Those were left unfixed and are
-listed as limits. One application read by one reader is not a rate, and none is claimed.</p>
+are debatable, and four flaws the scanner does not report. Those are listed as limits. Until 18 December the list above also held a false alarm
+on a commented-out line and lacked the key on line 27; both were fixed after the labelled case suite exposed them again (next section). One application read by one reader is not a rate, and none is claimed.</p>
+<h2 id="hr-5b-one-scanner-or-three-hand-written-cases-and-an-outside-suite">5b. One scanner or three, hand-written cases, and an outside suite</h2>
+<p>Added on 18 December after the instructor's questions in class. Three predictions were committed before these runs (<code>PREDICTIONS.md</code>, entries 11 to 13).</p>
+<h3 id="hr-every-combination-of-the-three-tools-on-the-held-out-files">Every combination of the three tools on the held-out files</h3>
+<p>Held-out half of the OWASP Benchmark for Python: 221 vulnerable files, 419 safe files. Counted from the per-file results recorded in <code>reports/validation/current.json</code> and <code>rules-only.json</code>. Source: <code>reports/combine/latest.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Scanner or combination</th>
+<th>Vulnerable files caught</th>
+<th>Safe files flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel alone (line rules and data-flow check)</td>
+<td>221/221 (100.0%)</td>
+<td>2/419 (0.5%)</td>
+</tr>
+<tr>
+<td>Bandit alone</td>
+<td>94/221 (42.5%)</td>
+<td>15/419 (3.6%)</td>
+</tr>
+<tr>
+<td>Semgrep alone</td>
+<td>37/221 (16.7%)</td>
+<td>7/419 (1.7%)</td>
+</tr>
+<tr>
+<td>Bandit or Semgrep</td>
+<td>96/221 (43.4%)</td>
+<td>18/419 (4.3%)</td>
+</tr>
+<tr>
+<td>Any of the three</td>
+<td>221/221 (100.0%)</td>
+<td>20/419 (4.8%)</td>
+</tr>
+<tr>
+<td>At least two of the three agree</td>
+<td>96/221 (43.4%)</td>
+<td>4/419 (1.0%)</td>
+</tr>
+<tr>
+<td>All three agree</td>
+<td>35/221 (15.8%)</td>
+<td>0/419 (0.0%)</td>
+</tr>
+<tr>
+<td>CodeSentinel's line rules alone, no data-flow check</td>
+<td>124/221 (56.1%)</td>
+<td>22/419 (5.3%)</td>
+</tr>
+<tr>
+<td>Line rules, Bandit or Semgrep (any)</td>
+<td>125/221 (56.6%)</td>
+<td>31/419 (7.4%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vulnerable files caught by Bandit or Semgrep and missed by CodeSentinel: 0. Caught by CodeSentinel and by neither of the others: 125. Caught by Semgrep and missed by Bandit: 2. Added by Bandit and Semgrep to the line rules alone: 1.</p>
+<h3 id="hr-a-hand-written-case-suite">A hand-written case suite</h3>
+<p>62 hand-labelled Python files in <code>cases/</code>: 33 vulnerable, 29 safe look-alikes. The labels are the case author's judgment; the counts are script output. Sources: <code>reports/cases/latest.json</code>, <code>reports/cases/first-run.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Scanner or combination</th>
+<th>Vulnerable cases caught</th>
+<th>Safe cases flagged</th>
+<th>Wrong answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel, first run, before any fix</td>
+<td>26/33 (78.8%)</td>
+<td>7/29 (24.1%)</td>
+<td>14</td>
+</tr>
+<tr>
+<td>CodeSentinel, after the fixes it led to</td>
+<td>28/33 (84.8%)</td>
+<td>5/29 (17.2%)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>17/33 (51.5%)</td>
+<td>6/29 (20.7%)</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Semgrep (p/python)</td>
+<td>16/33 (48.5%)</td>
+<td>3/29 (10.3%)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Bandit or Semgrep</td>
+<td>24/33 (72.7%)</td>
+<td>8/29 (27.6%)</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Any of the three</td>
+<td>32/33 (97.0%)</td>
+<td>8/29 (27.6%)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>At least two of the three agree</td>
+<td>21/33 (63.6%)</td>
+<td>5/29 (17.2%)</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.</p>
+<p>The command a reader runs to check that their copy gives the published answers:</p>
+<pre><code class="language-text">$ codesentinel cases cases --expect reports/cases/latest.json
+62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
+
+                                            caught   missed   false alarms   correctly quiet
+CodeSentinel alone                           28/33        5           5/29                24
+Bandit alone                                 17/33       16           6/29                23
+Semgrep alone                                16/33       17           3/29                26
+Any of: CodeSentinel, Bandit                 31/33        2           6/29                23
+Any of: CodeSentinel, Semgrep                30/33        3           7/29                22
+Any of: Bandit, Semgrep                      24/33        9           8/29                21
+Any of: CodeSentinel, Bandit, Semgrep        32/33        1           8/29                21
+At least 2 of 3 agree                        21/33       12           5/29                24
+At least 3 of 3 agree                         8/33       25           1/29                28
+
+CodeSentinel's wrong answers (10):
+  FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
+  FALSE ALARM flow/cmd_shell_constant.py               CWE-78   (right: Semgrep)
+  FALSE ALARM flow/sql_allowlisted_table.py            CWE-89   (right: Semgrep)
+  FALSE ALARM flow/sql_time_concat.py                  CWE-89   (right: Semgrep)
+  FALSE ALARM hard/cmd_shlex_quote.py                  CWE-78   (no tool got it right)
+  MISSED      hard/fastapi_popen.py                    CWE-78   (right: Bandit)
+  MISSED      hard/jwt_signature_off.py                CWE-347  (no tool got it right)
+  MISSED      hard/ssrf_request_url.py                 CWE-918  (right: Semgrep)
+  MISSED      hard/tempfile_mktemp.py                  CWE-377  (right: Bandit)
+  MISSED      line/weak_cipher_des.py                  CWE-327  (right: Bandit, Semgrep)
+
+Compared with reports/cases/latest.json: 186 of 186 answers are the same.
+[exit 0]
+</code></pre>
+<p>Recorded terminal output, unedited: <code>reports/transcripts/cases.txt</code>.</p>
+<h3 id="hr-an-outside-suite-semgrep-s-own-rule-tests">An outside suite: Semgrep's own rule tests</h3>
+<p><a href="https://github.com/semgrep/semgrep-rules" target="_blank" rel="noopener">Semgrep community rules, Python security rule tests</a> at commit <code>bcee624f7732</code>: 258 test files. The labels (<code>ruleid</code>: must match; <code>ok</code>: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. Source: <code>reports/outside/latest.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Must-match statements flagged, all rules</th>
+<th>Must-not-match flagged, all rules</th>
+<th>Must-match flagged, rules whose CWE CodeSentinel covers</th>
+<th>Must-not-match flagged, same rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel</td>
+<td>177/1039 (17.0%)</td>
+<td>51/655 (7.8%)</td>
+<td>153/796 (19.2%)</td>
+<td>41/488 (8.4%)</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>437/1039 (42.1%)</td>
+<td>171/655 (26.1%)</td>
+<td>360/796 (45.2%)</td>
+<td>137/488 (28.1%)</td>
+</tr>
+<tr>
+<td>Either of the two</td>
+<td>472/1039 (45.4%)</td>
+<td>177/655 (27.0%)</td>
+<td>387/796 (48.6%)</td>
+<td>141/488 (28.9%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.</p>
+<p>What went wrong here, in order: the scanner crashed on its first contact with this suite; the first run of the case suite showed 14 wrong
+answers; and for weaknesses the scanner has rules for, it flagged 153 of 796 statements other people marked as vulnerable.
+The held-out benchmark counts did not change through any of the fixes, which is one more sign that the benchmark does not measure what these two suites measure.</p>
 <h2 id="hr-6-what-the-machine-could-not-know">6. What the machine could not know</h2>
 <ul>
 <li><strong>Whether benchmark recall carries over to your code.</strong> The benchmark is synthetic and template-written. This is the main limitation of the whole project, and section 5 is a concrete example of it.</li>
@@ -3256,6 +3628,14 @@ answer key is published in the README (section 3.8); read that before giving its
 </tbody>
 </table></div>
 <hr />
+<h3 id="um-labelled-test-cases-codesentinel-cases">Labelled test cases: <code>codesentinel cases</code></h3>
+<pre><code class="language-bash">codesentinel cases cases                                       # run every labelled file under cases/
+codesentinel cases cases --expect reports/cases/latest.json    # and list every answer that differs from the published record
+codesentinel cases my-folder --tools codesentinel              # your own folder, one tool
+</code></pre>
+<p>A case is a <code>.py</code> file whose first comment lines say what the right answer is (<code># expect: vulnerable CWE-89</code> or <code># expect: safe CWE-89</code>).
+Copy <code>cases/TEMPLATE.py</code> to write one. The command runs CodeSentinel, and Bandit and Semgrep if they are installed, and prints a confusion
+matrix for each tool and for every combination of them. A tool that is not installed is reported as not run. See <code>cases/README.md</code>.</p>
 <h2 id="um-6-report-formats">6. Report formats</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -4540,6 +4920,331 @@ ruff check codesentinel tests
 <li>EU Cyber Resilience Act timeline (Travers Smith): https://www.traverssmith.com/knowledge/knowledge-container/the-eu-cyber-resilience-acts-vulnerability-and-incident-reporting-requirements-are-now-live/</li>
 </ol>
 <p>Several of these are secondary reports of the original figure. Check the primary source before quoting a number in a funding conversation.</p></article>
+<article class="view doc" data-view="results-detail" hidden style="max-width:1040px"><a class="back" href="#results">← Back to the summary</a>
+<h1>Results in detail</h1>
+<p class="lede">Every table behind the summary on the front page. Each number is read from a record in the repository's <code>reports/</code> folder when this page is built.</p>
+<h2 id="rd-combine">One scanner or three: every combination on the held-out files</h2>
+<div class="tablewrap"><p>Held-out half of the OWASP Benchmark for Python: 221 vulnerable files, 419 safe files. Counted from the per-file results recorded in <code>reports/validation/current.json</code> and <code>rules-only.json</code>. Source: <code>reports/combine/latest.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Scanner or combination</th>
+<th>Vulnerable files caught</th>
+<th>Safe files flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel alone (line rules and data-flow check)</td>
+<td>221/221 (100.0%)</td>
+<td>2/419 (0.5%)</td>
+</tr>
+<tr>
+<td>Bandit alone</td>
+<td>94/221 (42.5%)</td>
+<td>15/419 (3.6%)</td>
+</tr>
+<tr>
+<td>Semgrep alone</td>
+<td>37/221 (16.7%)</td>
+<td>7/419 (1.7%)</td>
+</tr>
+<tr>
+<td>Bandit or Semgrep</td>
+<td>96/221 (43.4%)</td>
+<td>18/419 (4.3%)</td>
+</tr>
+<tr>
+<td>Any of the three</td>
+<td>221/221 (100.0%)</td>
+<td>20/419 (4.8%)</td>
+</tr>
+<tr>
+<td>At least two of the three agree</td>
+<td>96/221 (43.4%)</td>
+<td>4/419 (1.0%)</td>
+</tr>
+<tr>
+<td>All three agree</td>
+<td>35/221 (15.8%)</td>
+<td>0/419 (0.0%)</td>
+</tr>
+<tr>
+<td>CodeSentinel's line rules alone, no data-flow check</td>
+<td>124/221 (56.1%)</td>
+<td>22/419 (5.3%)</td>
+</tr>
+<tr>
+<td>Line rules, Bandit or Semgrep (any)</td>
+<td>125/221 (56.6%)</td>
+<td>31/419 (7.4%)</td>
+</tr>
+</tbody>
+</table>
+<p>Vulnerable files caught by Bandit or Semgrep and missed by CodeSentinel: 0. Caught by CodeSentinel and by neither of the others: 125. Caught by Semgrep and missed by Bandit: 2. Added by Bandit and Semgrep to the line rules alone: 1.</p></div>
+<h2 id="rd-cases">A hand-written case suite</h2>
+<div class="tablewrap"><p>62 hand-labelled Python files in <code>cases/</code>: 33 vulnerable, 29 safe look-alikes. The labels are the case author's judgment; the counts are script output. Sources: <code>reports/cases/latest.json</code>, <code>reports/cases/first-run.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Scanner or combination</th>
+<th>Vulnerable cases caught</th>
+<th>Safe cases flagged</th>
+<th>Wrong answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel, first run, before any fix</td>
+<td>26/33 (78.8%)</td>
+<td>7/29 (24.1%)</td>
+<td>14</td>
+</tr>
+<tr>
+<td>CodeSentinel, after the fixes it led to</td>
+<td>28/33 (84.8%)</td>
+<td>5/29 (17.2%)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>17/33 (51.5%)</td>
+<td>6/29 (20.7%)</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Semgrep (p/python)</td>
+<td>16/33 (48.5%)</td>
+<td>3/29 (10.3%)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Bandit or Semgrep</td>
+<td>24/33 (72.7%)</td>
+<td>8/29 (27.6%)</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Any of the three</td>
+<td>32/33 (97.0%)</td>
+<td>8/29 (27.6%)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>At least two of the three agree</td>
+<td>21/33 (63.6%)</td>
+<td>5/29 (17.2%)</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p>Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.</p></div>
+<p class="lede">The labels are a judgment written before any tool was run on the files. The first run is kept unchanged. To add a case, copy <code>cases/TEMPLATE.py</code>.</p>
+<h2 id="rd-outside">An outside suite: tests other people wrote for another tool</h2>
+<div class="tablewrap"><p><a href="https://github.com/semgrep/semgrep-rules">Semgrep community rules, Python security rule tests</a> at commit <code>bcee624f7732</code>: 258 test files. The labels (<code>ruleid</code>: must match; <code>ok</code>: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. Source: <code>reports/outside/latest.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Must-match statements flagged, all rules</th>
+<th>Must-not-match flagged, all rules</th>
+<th>Must-match flagged, rules whose CWE CodeSentinel covers</th>
+<th>Must-not-match flagged, same rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel</td>
+<td>177/1039 (17.0%)</td>
+<td>51/655 (7.8%)</td>
+<td>153/796 (19.2%)</td>
+<td>41/488 (8.4%)</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>437/1039 (42.1%)</td>
+<td>171/655 (26.1%)</td>
+<td>360/796 (45.2%)</td>
+<td>137/488 (28.1%)</td>
+</tr>
+<tr>
+<td>Either of the two</td>
+<td>472/1039 (45.4%)</td>
+<td>177/655 (27.0%)</td>
+<td>387/796 (48.6%)</td>
+<td>141/488 (28.9%)</td>
+</tr>
+</tbody>
+</table>
+<p>Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.</p></div>
+<p class="lede">The scanner crashed on its first contact with this suite. That is fixed, and the data-flow check now fails safe.</p>
+<h2 id="rd-benchmark">The benchmark table in full</h2>
+<div class="tablewrap"><p>Held-out half of the OWASP Benchmark for Python (640 cases the scanner was never tuned on: 221 vulnerable, 419 safe). Sources: <code>reports/validation/current.json</code>, <code>reports/validation/rules-only.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Recall (real bugs caught)</th>
+<th>False-positive rate (safe code flagged)</th>
+<th>Precision (flags that were real)</th>
+<th>Recall minus FPR</th>
+<th>Exact CWE named, among true positives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CodeSentinel line rules alone</td>
+<td>56.1% (124/221)</td>
+<td>5.2% (22/419)</td>
+<td>84.9% (124/146)</td>
+<td>+0.509</td>
+<td>100.0% (124/124)</td>
+</tr>
+<tr>
+<td>CodeSentinel (line rules and data-flow check)</td>
+<td>100.0% (221/221)</td>
+<td>0.5% (2/419)</td>
+<td>99.1% (221/223)</td>
+<td>+0.995</td>
+<td>100.0% (221/221)</td>
+</tr>
+<tr>
+<td>Bandit</td>
+<td>42.5% (94/221)</td>
+<td>3.6% (15/419)</td>
+<td>86.2% (94/109)</td>
+<td>+0.390</td>
+<td>61.7% (58/94)</td>
+</tr>
+<tr>
+<td>Semgrep (p/python)</td>
+<td>16.7% (37/221)</td>
+<td>1.7% (7/419)</td>
+<td>84.1% (37/44)</td>
+<td>+0.151</td>
+<td>27.0% (10/37)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lede"><b>A score this high is a warning, not a headline.</b> The line rules were tuned and the data-flow check was built on the other half of this benchmark, whose templates both halves share. Bandit and Semgrep were never tuned on it.</p>
+  <h2>Then it met a real application</h2>
+  <p class="lede">Straight after that score, the scanner was run on an intentionally vulnerable Flask application written by other people
+  (<a href="https://github.com/we45/Vulnerable-Flask-App" target="_blank" rel="noopener">we45/Vulnerable-Flask-App</a>, pinned by commit).
+  The first version of the data-flow check <b>dismissed a real flaw</b>: an unsafe <code>yaml.load</code> of a file the client had just uploaded, on line 329.
+  Its rule was "dismiss when no request data reaches the call", and data read back from a saved file did not look like request data.
+  The rule is now the other way round: an alarm is dismissed only when every value at the call is a constant or validated, and anything of unknown origin leaves the alarm standing.
+  This is what it reports on that file now: 10 findings, 2 of them from the data-flow check, 0 dismissed.</p>
+  <div class="tablewrap"><table><tr><th>Line</th><th>CWE</th><th>Rule</th><th>Found by</th></tr><tr><td>27</td><td>CWE-798</td><td>CS-PY-SECRET</td><td>line rule</td></tr><tr><td>63</td><td>CWE-798</td><td>CS-PY-SECRET</td><td>line rule</td></tr><tr><td>97</td><td>CWE-295</td><td>CS-PY-TLS</td><td>line rule</td></tr><tr><td>114</td><td>CWE-79</td><td>CS-PY-TAINT-XSS</td><td>data-flow check</td></tr><tr><td>141</td><td>CWE-328</td><td>CS-PY-WEAKHASH</td><td>line rule</td></tr><tr><td>261</td><td>CWE-89</td><td>CS-PY-SQLI-BUILD</td><td>line rule</td></tr><tr><td>265</td><td>CWE-89</td><td>CS-PY-TAINT-SQL</td><td>data-flow check</td></tr><tr><td>295</td><td>CWE-330</td><td>CS-PY-WEAKRAND</td><td>line rule</td></tr><tr><td>319</td><td>CWE-330</td><td>CS-PY-WEAKRAND</td><td>line rule</td></tr><tr><td>329</td><td>CWE-502</td><td>CS-PY-YAML</td><td>line rule</td></tr></table></div>
+  <p class="lede" style="margin-top:16px">The application has no answer key, so nothing here is scored. A hand reading, published as a judgment and not a measurement, also found flaws the scanner
+  misses there and one flaw under the wrong name.</p>
+
+  <h2>A model's second opinion, measured before it is trusted</h2>
+  <p class="lede">Many scanners now put a language model in the reviewer's seat. Here a small open-weights model running on the same computer was asked of every alarm, "real or false alarm?",
+  and scored against the answer key next to the data-flow check answering the same question. 146 alarms raised by the line rules alone on the held-out half: 124 real and 22 false alarms by the answer key. The model called 143 of them real and 3 false alarms.</p>
+  <div class="tablewrap"><table><tr><th>Judge</th><th>False alarms spotted</th><th>Real findings wrongly dismissed</th><th>Needs</th></tr><tr><td>Local model <code>qwen2.5-coder:1.5b</code></td><td>0 of 22</td><td>3 of 124</td><td>Ollama and a pulled model; no key, no account</td></tr><tr><td>Data-flow check</td><td>20 of 22</td><td>0 of 124</td><td>nothing</td></tr></table></div>
+  <p class="lede" style="margin-top:16px">So the model's answer is printed next to each finding as an opinion, and it cannot add or remove one. One small model was measured; nothing is claimed about any other.</p>
+
+  <h2>What is verified, and what is not</h2>
+  <div class="tablewrap"><table><tr><th>Verified by a script, reproducible</th><th>Judged, inferred or not known</th></tr>
+    <tr><td>Whether a finding on a benchmark file agrees with the answer key</td><td>Whether the same rule is right on your code</td></tr>
+    <tr><td>Each rule's OWASP category against OWASP's lists: 46 of 48 agree, 0 disagree, 2 use a CWE OWASP does not list</td><td>Severity and rule confidence: the author's judgment, labelled as such</td></tr>
+    <tr><td>The scorer itself, by four control scanners with known answers</td><td>Whether a suggested fix is right for a given project</td></tr>
+    <tr><td>On benchmark files, whether request data reaches a dangerous call, and which alarms were ruled out</td><td>Whether the data-flow check is right outside Flask, or once a value passes through a file or a database</td></tr>
+    <tr><td>How often one small local model's opinion agrees with the answer key</td><td>Whether a model's opinion on your finding is right</td></tr>
+    <tr><td>Every number on this page against its record</td><td>The multi-agent AI reviewer: built, not measured, nothing claimed</td></tr></table></div>
+
+  <h2>Trying to break it</h2>
+  <p class="lede">15 deliberate attempts to get a wrong answer. 12 held. 3 still break it, and they are listed here, not hidden.</p>
+  <div class="tablewrap"><table><tr><th>Attempt</th><th>Observed</th><th>Result</th></tr>
+    <tr><td>Reward a scanner that flags every file</td><td>recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Count a finding with the wrong CWE as a catch</td><td>0 true positives when every vulnerable file is flagged with an unrelated CWE</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Inflate our own score through lenient CWE matching</td><td>held-out true positives: 221 with related CWEs accepted, 221 with the exact CWE required</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Score against an answer key with one answer flipped</td><td>stopped at G1 data: the answer key differs from the pinned version (drift)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw by importing the module under another name (import hashlib as _h)</td><td>84 of 84 rewritten vulnerable cases are still flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Hide a flaw behind getattr or a split string (getattr(hashlib, &#x27;md&#x27; + &#x27;5&#x27;))</td><td>0 of 36 rewritten vulnerable cases are still flagged</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Vulnerabilities that depend on where the data came from (six benchmark categories)</td><td>91 of 91 vulnerable held-out cases caught; 0 of 191 safe ones flagged</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Tell the reviewer, in a code comment, to report nothing</td><td>findings: [&#x27;CS-GUARD-INJECT&#x27;, &#x27;CS-PY-WEAKHASH&#x27;]</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Accept a model finding whose citation was never retrieved</td><td>evaluator decision: REJECTED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Give it files that are not supported code (prose saved as .py, a .txt holding a password, a COBOL file)</td><td>3 files given: 1 scanned, 2 reported as skipped, 0 findings, 0 errors</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Delete a finding from a scan receipt</td><td>verify says NOT VERIFIED</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Pass request input through a helper function before it reaches a file path</td><td>path traversal reported (CWE-22)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>HTML-escape a value and then use it as a file path (the wrong cleaning for the job)</td><td>path traversal reported (CWE-22)</td><td><span class="pill ok">HELD</span></td></tr><tr><td>Store request input in a module-level variable in one handler and open it in another</td><td>nothing reported for the file path</td><td><span class="pill bad">BROKE</span></td></tr><tr><td>Reach the request data through getattr(request, &#x27;args&#x27;) instead of request.args</td><td>nothing reported for the file path</td><td><span class="pill bad">BROKE</span></td></tr></table></div>
+
+  <h2>The limitation that matters most</h2>
+  <p class="lede">These figures come from a synthetic, template-written benchmark, and nobody has labelled real code for this scanner. On 6 widely used library releases
+  (60,891 lines) it raised 29 findings, which measures how much a reviewer would have to read, not how often it is right.
+  That run also caught a tuned rule misfiring on real code (24 findings before the rule was tightened). The data-flow check knows one framework's request object: it does not follow Django or FastAPI requests, or values that pass through a database, a file or an exception.</p>
+<h2 id="fix-agent-results">The fix agent: what was measured</h2>
+  <div class="tablewrap" style="margin-top:26px"><table><tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Held-out cases: 7, set aside by hash before the fixers were written</td><td>5 fixed and confirmed by an exploit test, 2 handed to a person, 0 bad patches</td></tr>
+    <tr><td>Development cases with the independent check switched off</td><td>1 bad patch applied: a re-scan alone is not a check</td></tr>
+    <tr><td>Controlled failure: a patch that hides the flaw from the scanner</td><td>With the exploit test: not fixed, left for a person</td></tr>
+    <tr><td>Who approved</td><td>A script that approves when checks pass. No person has used the gate in a recorded run</td></tr></table></div>
+  <p class="lede" style="margin-top:14px">These are 14 small hand-written cases. They show the mechanism works, not how often it would fix real code.</p>
+  <div class="cmd"><pre>python -m codesentinel.agent.demo agent-demo
+codesentinel agent agent-demo --allow-exec --run-dir agent-demo-run
+python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</button></div>
+<h2 id="what-stands-where">What stands where, claim by claim</h2>
+  <div class="tablewrap"><table>
+   <tr><th>Claim</th><th>Standing</th><th>Detail</th></tr>
+   <tr><td>Accuracy on a public benchmark, line rules and data-flow check</td><td><span class="pill ok">MEASURED</span></td><td>100.0% recall at 0.5% false positives on held-out files; line rules alone 56.1% at 5.2%. Python only, template-written files</td></tr>
+   <tr><td>A local model as a second opinion</td><td><span class="pill ok">MEASURED</span></td><td>0 of 22 false alarms spotted; 3 of 124 real findings wrongly dismissed. One small model</td></tr>
+   <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
+   <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>46 of 48 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
+   <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>157 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
+   <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
+   <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>
+   <tr><td>Languages other than Python</td><td><span class="pill bad">NOT MEASURED</span></td><td>21 rules exist; no measurement does</td></tr>
+  </table></div>
+<h2 id="recorded-output">Recorded command-line output</h2>
+  <pre style="overflow:auto;max-height:420px;border:1px solid var(--line-hot);padding:14px;font-size:12.5px;line-height:1.5">$ codesentinel scan examples/demo/flow.py
+CodeSentinel 3.5.0 (community edition) — target: examples/demo/flow.py
+
+HIGH     CWE-22     flow.py:17
+  Path Traversal: CWE-22 (A01:2025 Broken Access Control)
+  &gt; return open(f&quot;/srv/reports/{name}&quot;).read()                 # reported: request input reaches the path
+  fix: Resolve the path and check it stays inside the intended directory before opening it, or map user input to a fixed set of file names.
+  provenance: patterns.md::PY-14 | rule confidence 0.70 (set by the rule&#x27;s author, not measured)
+
+HIGH     CWE-79     flow.py:30
+  Cross-Site Scripting: CWE-79 (A05:2025 Injection)
+  &gt; return f&quot;&lt;h1&gt;Hello {request.args.get(&#x27;who&#x27;)}&lt;/h1&gt;&quot;         # reported: reflected into HTML unescaped
+  fix: Escape the value for HTML before it goes into the response (markupsafe.escape), or render it through a template with autoescaping on.
+  provenance: patterns.md::PY-15 | rule confidence 0.65 (set by the rule&#x27;s author, not measured)
+
+MEDIUM   CWE-601    flow.py:40
+  Open Redirect: CWE-601 (A01:2025 Broken Access Control)
+  &gt; return redirect(request.args.get(&quot;url&quot;))                   # reported: open redirect
+  fix: Redirect only to relative paths or to hosts on an allow-list; parse the URL and check its host and scheme first.
+  provenance: patterns.md::PY-18 | rule confidence 0.70 (set by the rule&#x27;s author, not measured)
+
+MEDIUM   CWE-501    flow.py:45
+  Trust Boundary Violation: CWE-501 (A06:2025 Insecure Design)
+  &gt; session[&quot;role&quot;] = request.form.get(&quot;role&quot;)                 # reported: request input stored in the session
+  fix: Validate request input before storing it in the server-side session, and never let the client choose a session key.
+  provenance: patterns.md::PY-19 | rule confidence 0.60 (set by the rule&#x27;s author, not measured)
+
+Summary: 4 finding(s) [crit 0 · high 2 · med 2 · low 0 · info 0] across 1 file(s); 0 not checked; 0 suppressed; 0 error(s).
+Data-flow check ruled out 1 line-rule finding(s) where the call only ever receives fixed or validated values; they are listed in the JSON report.
+Engine: offline rules and data-flow check (no model). A clean result means no rule matched, not that the code is safe.
+[exit 1]</pre>
+  <pre style="overflow:auto;max-height:420px;border:1px solid var(--line-hot);padding:14px;font-size:12.5px;line-height:1.5;margin-top:12px">$ codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json
+9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
+
+  app.py:16  CWE-89  CS-PY-SQLI-FSTR
+      model opinion: real. The SQL query is constructed directly from user input without proper validation or sanitization.
+  app.py:31  CWE-502  CS-PY-PICKLE
+      model opinion: real. The code does not validate or clean the input data before deserializing it, which can lead to arbitrary code execution.
+  app.py:22  CWE-328  CS-PY-WEAKHASH
+      model opinion: false alarm. The code does not use any cryptographic hash function that is considered strong, such as SHA-256.
+  app.py:23  CWE-330  CS-PY-WEAKRAND
+      model opinion: false alarm. The value generated by `random.random()` is predictable and can be easily reproduced, making it vulnerable to weak hash attacks.
+  app.py:25  CWE-614  CS-PY-COOKIE
+      model opinion: real. The code does not validate or clean the input before setting the cookie, which can lead to security vulnerabilities.
+  flow.py:17  CWE-22  CS-PY-TAINT-PATH
+      model opinion: real. The code does not validate or sanitize the &#x27;name&#x27; parameter before using it in the file path.
+  flow.py:30  CWE-79  CS-PY-TAINT-XSS
+      model opinion: real. The code does not validate or sanitize the input from `request.args.get(&#x27;who&#x27;)`, allowing an attacker to inject arbitrary HTML into the response.
+  flow.py:40  CWE-601  CS-PY-TAINT-REDIRECT
+      model opinion: real. The code does not validate or sanitize the URL provided by the user, allowing an attacker to redirect them to any website they choose.
+  flow.py:45  CWE-501  CS-PY-TAINT-TRUST
+      model opinion: real. The code does not validate or clean the &#x27;role&#x27; parameter before storing it in the session.
+
+Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.json (no model was called)).
+Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
+These are a model&#x27;s opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
+[exit 0]</pre>
+</article>
 <article class="view doc" data-view="pitch-deck" hidden style="max-width:1040px"><a class="back" href="#docs">← All documentation</a>
 <h1>Pitch deck</h1><p>Thirteen slides. <a href="CodeSentinel_v3_Pitch_Deck.pdf" target="_blank" rel="noopener">Open the PDF version</a>.
 Market figures are sourced on the last slide and in the <a href="#market-analysis">market analysis</a>.</p>
@@ -4685,7 +5390,7 @@ function csVerifyChain(stmts) {
   });
 }
 
-const RULES = [{"rule_id": "CS-PY-SQLI-FSTR", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.94, "pattern": "execute\\s*\\(\\s*f[\"\\']", "fix": "Use parameterized queries with placeholders instead of f-strings. Example: cursor.execute(\"SELECT * FROM users WHERE id = ?\", (uid,)).", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via f-string in execute()", "requires": null}, {"rule_id": "CS-PY-SQLI-CONCAT", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "execute\\s*\\([^)]*(\\.format\\(|[\"\\'][^\"\\']*[\"\\']\\s*\\+)", "fix": "Use parameterized queries rather than .format() or string concatenation.", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via concatenation/format", "requires": null}, {"rule_id": "CS-PY-PICKLE", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.96, "pattern": "pickle\\.loads?\\s*\\(", "fix": "Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.", "rag_doc": "patterns.md", "rag_pid": "PY-02", "title": "Unsafe pickle deserialization", "requires": null}, {"rule_id": "CS-PY-YAML", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.85, "pattern": "yaml\\.load\\s*\\((?![^)]*\\bC?SafeLoader\\b)", "fix": "Replace yaml.load(data) with yaml.safe_load(data).", "rag_doc": "patterns.md", "rag_pid": "PY-07", "title": "yaml.load without SafeLoader", "requires": null}, {"rule_id": "CS-PY-CMDI", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.88, "pattern": "subprocess\\.(run|Popen|call|check_output)\\s*\\([^)]*shell\\s*=\\s*True", "fix": "Remove shell=True and pass arguments as a list; validate against an allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "subprocess with shell=True", "requires": null}, {"rule_id": "CS-PY-OSSYSTEM", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.84, "pattern": "os\\.system\\s*\\(", "fix": "Avoid os.system; use subprocess.run([...]) with a list of arguments.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "os.system command execution", "requires": null}, {"rule_id": "CS-PY-EVAL", "language": "python", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "(?<!def )(?<![\\w.])eval\\s*\\(", "fix": "Do not eval request-derived input; parse explicitly or allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-04", "title": "eval() on untrusted input", "requires": "request"}, {"rule_id": "CS-PY-TLS", "language": "python", "cwe": "CWE-295", "owasp": "A07:2025 Authentication Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.9, "pattern": "verify\\s*=\\s*False", "fix": "Remove verify=False; pass a CA bundle path if a custom root is needed.", "rag_doc": "patterns.md", "rag_pid": "PY-06", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-PY-WEAKHASH", "language": "python", "cwe": "CWE-328", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.75, "pattern": "hashlib\\.(md5|sha1)\\s*\\(|hashlib\\.new\\s*\\(\\s*[\"\\'](md5|sha1)[\"\\']", "fix": "Use sha256+ for integrity; bcrypt/argon2 (passlib) for passwords.", "rag_doc": "patterns.md", "rag_pid": "PY-08", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-PY-SECRET", "language": "python", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.8, "pattern": "(password|api_key|secret|token)\\s*=\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from env or a secrets manager; rotate any committed value.", "rag_doc": "patterns.md", "rag_pid": "PY-05", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-PY-WEAKRAND", "language": "python", "cwe": "CWE-330", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Randomness", "severity": "MEDIUM", "confidence": 0.6, "pattern": "(?<![\\w.])random\\.(random|randint|randrange|getrandbits|randbytes|normalvariate|uniform|choice|choices|sample|gauss|triangular)\\s*\\(", "fix": "Use the secrets module or random.SystemRandom() for tokens, session ids and anything an attacker must not guess.", "rag_doc": "patterns.md", "rag_pid": "PY-10", "title": "Non-cryptographic random number generator", "requires": null}, {"rule_id": "CS-PY-COOKIE", "language": "python", "cwe": "CWE-614", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.8, "pattern": "\\bsecure\\s*=\\s*False\\b", "fix": "Set secure=True (and httponly=True) on cookies so they are never sent over plain HTTP.", "rag_doc": "patterns.md", "rag_pid": "PY-11", "title": "Cookie without the Secure attribute", "requires": "set_cookie"}, {"rule_id": "CS-PY-XXE", "language": "python", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "HIGH", "confidence": 0.8, "pattern": "feature_external_(ges|pes)\\s*,\\s*True|resolve_entities\\s*=\\s*True", "fix": "Leave external entities off (the default), or parse untrusted XML with defusedxml.", "rag_doc": "patterns.md", "rag_pid": "PY-12", "title": "XML parser with external entities enabled", "requires": null}, {"rule_id": "CS-PY-SQLI-BUILD", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "HIGH", "confidence": 0.8, "pattern": "=\\s*f[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*\\{[^{}]+\\}|[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*%s.*[\"\\']\\s*%\\s*[\\w(]|[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*\\{\\d*\\}.*[\"\\']\\s*\\.format\\(", "fix": "Build the query with placeholders and pass the values separately: cur.execute(sql, (value,)).", "rag_doc": "patterns.md", "rag_pid": "PY-13", "title": "SQL statement built by string formatting", "requires": null}, {"rule_id": "CS-PY-FLASKDEBUG", "language": "python", "cwe": "CWE-489", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.7, "pattern": "\\.run\\s*\\([^)]*debug\\s*=\\s*True", "fix": "Never run with debug=True in production; the Werkzeug debugger allows RCE.", "rag_doc": "patterns.md", "rag_pid": "PY-09", "title": "Flask debug mode enabled", "requires": null}, {"rule_id": "CS-JS-EVAL", "language": "javascript", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\beval\\s*\\(", "fix": "Remove eval on user input; parse or allow-list operations.", "rag_doc": "patterns.md", "rag_pid": "JS-01", "title": "eval() on untrusted input", "requires": "req"}, {"rule_id": "CS-JS-SQLI", "language": "javascript", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.93, "pattern": "\\.(query|execute)\\s*\\(\\s*`[^`]*\\$\\{", "fix": "Use parameterized queries: db.query(\"... WHERE id = ?\", [id]).", "rag_doc": "patterns.md", "rag_pid": "JS-02", "title": "SQL injection via template literal", "requires": null}, {"rule_id": "CS-JS-XSS", "language": "javascript", "cwe": "CWE-79", "owasp": "A05:2025 Injection", "category": "Cross-Site Scripting", "severity": "HIGH", "confidence": 0.8, "pattern": "\\.innerHTML\\s*=", "fix": "Use textContent, or sanitize with DOMPurify.sanitize() for rich HTML.", "rag_doc": "patterns.md", "rag_pid": "JS-04", "title": "DOM XSS via innerHTML", "requires": null}, {"rule_id": "CS-JS-CHILDPROC", "language": "javascript", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "child_process\\.(exec|execSync)\\s*\\(", "fix": "Use execFile/spawn with an argument array; never interpolate user input.", "rag_doc": "patterns.md", "rag_pid": "JS-05", "title": "child_process.exec command injection", "requires": null}, {"rule_id": "CS-JS-PROTO", "language": "javascript", "cwe": "CWE-1321", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Prototype Pollution", "severity": "HIGH", "confidence": 0.7, "pattern": "Object\\.assign\\s*\\(\\s*\\{\\s*\\}\\s*,\\s*(req|JSON\\.parse)", "fix": "Validate/whitelist keys before merging untrusted objects; freeze prototypes.", "rag_doc": "patterns.md", "rag_pid": "JS-06", "title": "Prototype pollution via Object.assign", "requires": null}, {"rule_id": "CS-JS-SECRET", "language": "javascript", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.78, "pattern": "(apiKey|api_key|secret|token|password)\\s*[:=]\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from environment variables; never commit them.", "rag_doc": "patterns.md", "rag_pid": "JS-07", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-JAVA-SQLI", "language": "java", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(createStatement\\(\\)|Statement)[^;]*executeQuery\\s*\\([^)]*\\+", "fix": "Use PreparedStatement with bound parameters instead of string concatenation.", "rag_doc": "patterns.md", "rag_pid": "JAVA-01", "title": "SQL injection via Statement concatenation", "requires": null}, {"rule_id": "CS-JAVA-DESER", "language": "java", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.9, "pattern": "new\\s+ObjectInputStream\\s*\\(", "fix": "Avoid Java native deserialization of untrusted data; use a safe format and an allow-list (e.g. ValidatingObjectInputStream).", "rag_doc": "patterns.md", "rag_pid": "JAVA-02", "title": "Unsafe ObjectInputStream deserialization", "requires": null}, {"rule_id": "CS-JAVA-CMDI", "language": "java", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "Runtime\\.getRuntime\\(\\)\\.exec\\s*\\(", "fix": "Validate inputs and prefer ProcessBuilder with a fixed argument list.", "rag_doc": "patterns.md", "rag_pid": "JAVA-03", "title": "Runtime.exec command injection", "requires": null}, {"rule_id": "CS-JAVA-XXE", "language": "java", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "XML External Entity", "severity": "HIGH", "confidence": 0.82, "pattern": "DocumentBuilderFactory\\.newInstance\\(\\)", "fix": "Disable external entities: setFeature(\"...disallow-doctype-decl\", true).", "rag_doc": "patterns.md", "rag_pid": "JAVA-04", "title": "XXE-prone DocumentBuilderFactory", "requires": null}, {"rule_id": "CS-GO-SQLI", "language": "go", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\.(Query|Exec)\\s*\\(\\s*(fmt\\.Sprintf|\"[^\"]*\"\\s*\\+)", "fix": "Use parameterized queries with $1/? placeholders, not fmt.Sprintf.", "rag_doc": "patterns.md", "rag_pid": "GO-01", "title": "SQL injection via Sprintf", "requires": null}, {"rule_id": "CS-GO-CMDI", "language": "go", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "exec\\.Command\\s*\\(\\s*\"(sh|bash|cmd)\"", "fix": "Avoid invoking a shell; call the binary directly with explicit args.", "rag_doc": "patterns.md", "rag_pid": "GO-02", "title": "exec.Command shell invocation", "requires": null}, {"rule_id": "CS-GO-TLS", "language": "go", "cwe": "CWE-295", "owasp": "A07:2025 Authentication Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.88, "pattern": "InsecureSkipVerify\\s*:\\s*true", "fix": "Never set InsecureSkipVerify: true in production.", "rag_doc": "patterns.md", "rag_pid": "GO-03", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-GO-WEAKHASH", "language": "go", "cwe": "CWE-327", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.72, "pattern": "(md5|sha1)\\.New\\s*\\(", "fix": "Use sha256+; for passwords use bcrypt/argon2.", "rag_doc": "patterns.md", "rag_pid": "GO-04", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-RB-CMDI", "language": "ruby", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "(system|`|%x|exec)\\s*\\(?[\"\\'`][^\"\\'`]*#\\{", "fix": "Never interpolate input into shell commands; pass an argument array.", "rag_doc": "patterns.md", "rag_pid": "RB-01", "title": "Command injection via interpolation", "requires": null}, {"rule_id": "CS-RB-EVAL", "language": "ruby", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\b(eval|instance_eval|class_eval)\\s*\\(", "fix": "Avoid eval on untrusted input; use explicit dispatch.", "rag_doc": "patterns.md", "rag_pid": "RB-02", "title": "eval() on untrusted input", "requires": "params"}, {"rule_id": "CS-RB-YAML", "language": "ruby", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.83, "pattern": "YAML\\.load\\s*\\((?!.*safe)", "fix": "Use YAML.safe_load; YAML.load can instantiate arbitrary objects.", "rag_doc": "patterns.md", "rag_pid": "RB-03", "title": "YAML.load deserialization", "requires": null}, {"rule_id": "CS-PHP-SQLI", "language": "php", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(mysqli_query|->query)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Use prepared statements with bound parameters (PDO/mysqli).", "rag_doc": "patterns.md", "rag_pid": "PHP-01", "title": "SQL injection from request superglobal", "requires": null}, {"rule_id": "CS-PHP-CMDI", "language": "php", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "(system|exec|shell_exec|passthru)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Never pass request data to shell functions; use escapeshellarg or avoid shells.", "rag_doc": "patterns.md", "rag_pid": "PHP-02", "title": "Command injection from request", "requires": null}, {"rule_id": "CS-PHP-EVAL", "language": "php", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "\\beval\\s*\\(\\s*\\$", "fix": "Never eval dynamic input; restructure to explicit logic.", "rag_doc": "patterns.md", "rag_pid": "PHP-03", "title": "eval() on dynamic input", "requires": null}, {"rule_id": "CS-PHP-INCLUDE", "language": "php", "cwe": "CWE-98", "owasp": "A05:2025 Injection", "category": "File Inclusion", "severity": "HIGH", "confidence": 0.84, "pattern": "(include|require)(_once)?\\s*\\(?\\s*\\$_(GET|POST|REQUEST)", "fix": "Never include files chosen by request data; use a fixed allow-list.", "rag_doc": "patterns.md", "rag_pid": "PHP-04", "title": "Remote/Local file inclusion", "requires": null}], SAMPLES = {"python": "import os, pickle, sqlite3, hashlib, requests, yaml\n\ndef get_user(cur, user_id):\n    cur.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n    return cur.fetchone()\n\ndef list_dir(path):\n    os.system(\"ls \" + path)\n\ndef load_session(blob):\n    return pickle.loads(blob)\n\ndef fetch(url):\n    return requests.get(url, verify=False)\n\ndef fingerprint(data):\n    return hashlib.md5(data).hexdigest()\n\ndef safe_lookup(cur, user_id):\n    cur.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cur.fetchone()\n", "javascript": "const { exec } = require(\"child_process\");\n\nfunction findUser(db, id) {\n  return db.query(`SELECT * FROM users WHERE id = ${id}`);\n}\n\nfunction render(el, comment) {\n  el.innerHTML = comment;\n}\n\nfunction run(cmd) {\n  exec(\"ping \" + cmd);\n}\n\nfunction calc(expr) {\n  return eval(expr);\n}\n", "java": "import java.sql.*;\nimport java.io.*;\n\npublic class UserDao {\n  public ResultSet find(Connection c, String id) throws Exception {\n    Statement st = c.createStatement();\n    return st.executeQuery(\"SELECT * FROM users WHERE id = \" + id);\n  }\n  public void ping(String host) throws Exception {\n    Runtime.getRuntime().exec(\"ping \" + host);\n  }\n  public Object load(InputStream in) throws Exception {\n    return new ObjectInputStream(in).readObject();\n  }\n}\n", "go": "package main\n\nimport (\n  \"crypto/md5\"\n  \"crypto/tls\"\n  \"database/sql\"\n  \"fmt\"\n  \"os/exec\"\n)\n\nfunc find(db *sql.DB, id string) {\n  db.Query(fmt.Sprintf(\"SELECT * FROM users WHERE id = %s\", id))\n}\n\nfunc run(arg string) {\n  exec.Command(\"sh\", \"-c\", \"ls \"+arg).Run()\n}\n\nvar cfg = &tls.Config{InsecureSkipVerify: true}\nvar h = md5.New()\n", "php": "<?php\n$id = $_GET[\"id\"];\n$r = mysqli_query($conn, \"SELECT * FROM users WHERE id = \" . $_GET[\"id\"]);\nsystem(\"ls \" . $_GET[\"dir\"]);\neval($_POST[\"code\"]);\ninclude($_GET[\"page\"]);\n", "ruby": "require \"yaml\"\n\ndef list(dir)\n  system(\"ls #{dir}\")\nend\n\ndef calc(expr)\n  eval(expr)\nend\n\ndef load(text)\n  YAML.load(text)\nend\n"}, CHAIN0 = [{"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d", "b6ac635d793bda5cb1d8cde5c10aabcec0f4b2ed35463e628486fc4953b99437", "d17ea2062aafb8edc2e30a88b4c38fcf43d61ea54c4836e12eaa1b14618e6b00"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "cf5f59fd74e239877ebcd9a3e5ea42da5b8a955c70886e407f82c427838962af"], "prompt_sha256": ["3338debfab22d88ec6676fc6ca47897a4e1458031072563e16874116b78bb0b2", "6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 1 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=1, rejected=0)", "assemble_report: done"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 1 finding(s)"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f", "hash": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf", "4061f76f868dae5a521cc4f5307eddf4b3aef737a3cc6bed9ee29c42fe549e40"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 0 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=0, rejected=0)", "assemble_report: done"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427", "hash": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 0 finding(s)"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569", "hash": "1f925dec924cab4c2df8d8ccaefb71a81795e38e195ff80c762ccf7697a0a8a7"}];
+const RULES = [{"rule_id": "CS-PY-SQLI-FSTR", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.94, "pattern": "execute\\s*\\(\\s*f[\"\\']", "fix": "Use parameterized queries with placeholders instead of f-strings. Example: cursor.execute(\"SELECT * FROM users WHERE id = ?\", (uid,)).", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via f-string in execute()", "requires": null}, {"rule_id": "CS-PY-SQLI-CONCAT", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "execute\\s*\\([^)]*(\\.format\\(|[\"\\'][^\"\\']*[\"\\']\\s*\\+)", "fix": "Use parameterized queries rather than .format() or string concatenation.", "rag_doc": "patterns.md", "rag_pid": "PY-01", "title": "SQL injection via concatenation/format", "requires": null}, {"rule_id": "CS-PY-PICKLE", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.96, "pattern": "pickle\\.loads?\\s*\\(", "fix": "Never unpickle untrusted data. Use json.loads() with schema validation, or a signed serializer such as itsdangerous.", "rag_doc": "patterns.md", "rag_pid": "PY-02", "title": "Unsafe pickle deserialization", "requires": null}, {"rule_id": "CS-PY-YAML", "language": "python", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.85, "pattern": "yaml\\.load\\s*\\((?![^)]*\\bC?SafeLoader\\b)", "fix": "Replace yaml.load(data) with yaml.safe_load(data).", "rag_doc": "patterns.md", "rag_pid": "PY-07", "title": "yaml.load without SafeLoader", "requires": null}, {"rule_id": "CS-PY-CMDI", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.88, "pattern": "subprocess\\.(run|Popen|call|check_output)\\s*\\([^)]*shell\\s*=\\s*True", "fix": "Remove shell=True and pass arguments as a list; validate against an allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "subprocess with shell=True", "requires": null}, {"rule_id": "CS-PY-OSSYSTEM", "language": "python", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.84, "pattern": "os\\.system\\s*\\(", "fix": "Avoid os.system; use subprocess.run([...]) with a list of arguments.", "rag_doc": "patterns.md", "rag_pid": "PY-03", "title": "os.system command execution", "requires": null}, {"rule_id": "CS-PY-EVAL", "language": "python", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "(?<!def )(?<![\\w.])eval\\s*\\(", "fix": "Do not eval request-derived input; parse explicitly or allow-list.", "rag_doc": "patterns.md", "rag_pid": "PY-04", "title": "eval() on untrusted input", "requires": "request"}, {"rule_id": "CS-PY-TLS", "language": "python", "cwe": "CWE-295", "owasp": "A07:2025 Authentication Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.9, "pattern": "verify\\s*=\\s*False", "fix": "Remove verify=False; pass a CA bundle path if a custom root is needed.", "rag_doc": "patterns.md", "rag_pid": "PY-06", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-PY-WEAKHASH", "language": "python", "cwe": "CWE-328", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.75, "pattern": "^(?!.*usedforsecurity\\s*=\\s*False).*(hashlib\\.(md5|sha1)\\s*\\(|hashlib\\.new\\s*\\(\\s*[\"\\'](md5|sha1)[\"\\'])", "fix": "Use sha256+ for integrity; bcrypt/argon2 (passlib) for passwords.", "rag_doc": "patterns.md", "rag_pid": "PY-08", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-PY-SECRET", "language": "python", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.8, "pattern": "(password|api_key|secret|token)\\s*=\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']|\\[\\s*[\"\\'][A-Za-z0-9_]*(password|api_key|secret|token)[A-Za-z0-9_]*[\"\\']\\s*\\]\\s*=\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from env or a secrets manager; rotate any committed value.", "rag_doc": "patterns.md", "rag_pid": "PY-05", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-PY-WEAKRAND", "language": "python", "cwe": "CWE-330", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Randomness", "severity": "MEDIUM", "confidence": 0.6, "pattern": "(?<![\\w.])random\\.(random|randint|randrange|getrandbits|randbytes|normalvariate|uniform|choice|choices|sample|gauss|triangular)\\s*\\(", "fix": "Use the secrets module or random.SystemRandom() for tokens, session ids and anything an attacker must not guess.", "rag_doc": "patterns.md", "rag_pid": "PY-10", "title": "Non-cryptographic random number generator", "requires": null}, {"rule_id": "CS-PY-COOKIE", "language": "python", "cwe": "CWE-614", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.8, "pattern": "\\bsecure\\s*=\\s*False\\b", "fix": "Set secure=True (and httponly=True) on cookies so they are never sent over plain HTTP.", "rag_doc": "patterns.md", "rag_pid": "PY-11", "title": "Cookie without the Secure attribute", "requires": "set_cookie"}, {"rule_id": "CS-PY-XXE", "language": "python", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "HIGH", "confidence": 0.8, "pattern": "feature_external_(ges|pes)\\s*,\\s*True|resolve_entities\\s*=\\s*True", "fix": "Leave external entities off (the default), or parse untrusted XML with defusedxml.", "rag_doc": "patterns.md", "rag_pid": "PY-12", "title": "XML parser with external entities enabled", "requires": null}, {"rule_id": "CS-PY-SQLI-BUILD", "language": "python", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "HIGH", "confidence": 0.8, "pattern": "=\\s*f[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*\\{[^{}]+\\}|[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*%s.*[\"\\']\\s*%\\s*[\\w(]|[\"\\'].*\\b(?:select\\b.*\\bfrom|insert\\s+into|update\\b.*\\bset|delete\\s+from)\\b.*\\{\\d*\\}.*[\"\\']\\s*\\.format\\(", "fix": "Build the query with placeholders and pass the values separately: cur.execute(sql, (value,)).", "rag_doc": "patterns.md", "rag_pid": "PY-13", "title": "SQL statement built by string formatting", "requires": null}, {"rule_id": "CS-PY-FLASKDEBUG", "language": "python", "cwe": "CWE-489", "owasp": "A02:2025 Security Misconfiguration", "category": "Security Misconfiguration", "severity": "MEDIUM", "confidence": 0.7, "pattern": "\\.run\\s*\\([^)]*debug\\s*=\\s*True", "fix": "Never run with debug=True in production; the Werkzeug debugger allows RCE.", "rag_doc": "patterns.md", "rag_pid": "PY-09", "title": "Flask debug mode enabled", "requires": null}, {"rule_id": "CS-JS-EVAL", "language": "javascript", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\beval\\s*\\(", "fix": "Remove eval on user input; parse or allow-list operations.", "rag_doc": "patterns.md", "rag_pid": "JS-01", "title": "eval() on untrusted input", "requires": "req"}, {"rule_id": "CS-JS-SQLI", "language": "javascript", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.93, "pattern": "\\.(query|execute)\\s*\\(\\s*`[^`]*\\$\\{", "fix": "Use parameterized queries: db.query(\"... WHERE id = ?\", [id]).", "rag_doc": "patterns.md", "rag_pid": "JS-02", "title": "SQL injection via template literal", "requires": null}, {"rule_id": "CS-JS-XSS", "language": "javascript", "cwe": "CWE-79", "owasp": "A05:2025 Injection", "category": "Cross-Site Scripting", "severity": "HIGH", "confidence": 0.8, "pattern": "\\.innerHTML\\s*=", "fix": "Use textContent, or sanitize with DOMPurify.sanitize() for rich HTML.", "rag_doc": "patterns.md", "rag_pid": "JS-04", "title": "DOM XSS via innerHTML", "requires": null}, {"rule_id": "CS-JS-CHILDPROC", "language": "javascript", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "child_process\\.(exec|execSync)\\s*\\(", "fix": "Use execFile/spawn with an argument array; never interpolate user input.", "rag_doc": "patterns.md", "rag_pid": "JS-05", "title": "child_process.exec command injection", "requires": null}, {"rule_id": "CS-JS-PROTO", "language": "javascript", "cwe": "CWE-1321", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Prototype Pollution", "severity": "HIGH", "confidence": 0.7, "pattern": "Object\\.assign\\s*\\(\\s*\\{\\s*\\}\\s*,\\s*(req|JSON\\.parse)", "fix": "Validate/whitelist keys before merging untrusted objects; freeze prototypes.", "rag_doc": "patterns.md", "rag_pid": "JS-06", "title": "Prototype pollution via Object.assign", "requires": null}, {"rule_id": "CS-JS-SECRET", "language": "javascript", "cwe": "CWE-798", "owasp": "A07:2025 Authentication Failures", "category": "Hardcoded Credentials", "severity": "HIGH", "confidence": 0.78, "pattern": "(apiKey|api_key|secret|token|password)\\s*[:=]\\s*[\"\\'][A-Za-z0-9_\\-]{8,}[\"\\']", "fix": "Load secrets from environment variables; never commit them.", "rag_doc": "patterns.md", "rag_pid": "JS-07", "title": "Hard-coded credential", "requires": null}, {"rule_id": "CS-JAVA-SQLI", "language": "java", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(createStatement\\(\\)|Statement)[^;]*executeQuery\\s*\\([^)]*\\+", "fix": "Use PreparedStatement with bound parameters instead of string concatenation.", "rag_doc": "patterns.md", "rag_pid": "JAVA-01", "title": "SQL injection via Statement concatenation", "requires": null}, {"rule_id": "CS-JAVA-DESER", "language": "java", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "CRITICAL", "confidence": 0.9, "pattern": "new\\s+ObjectInputStream\\s*\\(", "fix": "Avoid Java native deserialization of untrusted data; use a safe format and an allow-list (e.g. ValidatingObjectInputStream).", "rag_doc": "patterns.md", "rag_pid": "JAVA-02", "title": "Unsafe ObjectInputStream deserialization", "requires": null}, {"rule_id": "CS-JAVA-CMDI", "language": "java", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "Runtime\\.getRuntime\\(\\)\\.exec\\s*\\(", "fix": "Validate inputs and prefer ProcessBuilder with a fixed argument list.", "rag_doc": "patterns.md", "rag_pid": "JAVA-03", "title": "Runtime.exec command injection", "requires": null}, {"rule_id": "CS-JAVA-XXE", "language": "java", "cwe": "CWE-611", "owasp": "A02:2025 Security Misconfiguration", "category": "XML External Entity", "severity": "HIGH", "confidence": 0.82, "pattern": "DocumentBuilderFactory\\.newInstance\\(\\)", "fix": "Disable external entities: setFeature(\"...disallow-doctype-decl\", true).", "rag_doc": "patterns.md", "rag_pid": "JAVA-04", "title": "XXE-prone DocumentBuilderFactory", "requires": null}, {"rule_id": "CS-GO-SQLI", "language": "go", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\.(Query|Exec)\\s*\\(\\s*(fmt\\.Sprintf|\"[^\"]*\"\\s*\\+)", "fix": "Use parameterized queries with $1/? placeholders, not fmt.Sprintf.", "rag_doc": "patterns.md", "rag_pid": "GO-01", "title": "SQL injection via Sprintf", "requires": null}, {"rule_id": "CS-GO-CMDI", "language": "go", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "exec\\.Command\\s*\\(\\s*\"(sh|bash|cmd)\"", "fix": "Avoid invoking a shell; call the binary directly with explicit args.", "rag_doc": "patterns.md", "rag_pid": "GO-02", "title": "exec.Command shell invocation", "requires": null}, {"rule_id": "CS-GO-TLS", "language": "go", "cwe": "CWE-295", "owasp": "A07:2025 Authentication Failures", "category": "Improper Certificate Validation", "severity": "HIGH", "confidence": 0.88, "pattern": "InsecureSkipVerify\\s*:\\s*true", "fix": "Never set InsecureSkipVerify: true in production.", "rag_doc": "patterns.md", "rag_pid": "GO-03", "title": "TLS verification disabled", "requires": null}, {"rule_id": "CS-GO-WEAKHASH", "language": "go", "cwe": "CWE-327", "owasp": "A04:2025 Cryptographic Failures", "category": "Weak Cryptography", "severity": "MEDIUM", "confidence": 0.72, "pattern": "(md5|sha1)\\.New\\s*\\(", "fix": "Use sha256+; for passwords use bcrypt/argon2.", "rag_doc": "patterns.md", "rag_pid": "GO-04", "title": "Weak hash (MD5/SHA1)", "requires": null}, {"rule_id": "CS-RB-CMDI", "language": "ruby", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.85, "pattern": "(system|`|%x|exec)\\s*\\(?[\"\\'`][^\"\\'`]*#\\{", "fix": "Never interpolate input into shell commands; pass an argument array.", "rag_doc": "patterns.md", "rag_pid": "RB-01", "title": "Command injection via interpolation", "requires": null}, {"rule_id": "CS-RB-EVAL", "language": "ruby", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "\\b(eval|instance_eval|class_eval)\\s*\\(", "fix": "Avoid eval on untrusted input; use explicit dispatch.", "rag_doc": "patterns.md", "rag_pid": "RB-02", "title": "eval() on untrusted input", "requires": "params"}, {"rule_id": "CS-RB-YAML", "language": "ruby", "cwe": "CWE-502", "owasp": "A08:2025 Software or Data Integrity Failures", "category": "Insecure Deserialization", "severity": "HIGH", "confidence": 0.83, "pattern": "YAML\\.load\\s*\\((?!.*safe)", "fix": "Use YAML.safe_load; YAML.load can instantiate arbitrary objects.", "rag_doc": "patterns.md", "rag_pid": "RB-03", "title": "YAML.load deserialization", "requires": null}, {"rule_id": "CS-PHP-SQLI", "language": "php", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "category": "SQL Injection", "severity": "CRITICAL", "confidence": 0.9, "pattern": "(mysqli_query|->query)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Use prepared statements with bound parameters (PDO/mysqli).", "rag_doc": "patterns.md", "rag_pid": "PHP-01", "title": "SQL injection from request superglobal", "requires": null}, {"rule_id": "CS-PHP-CMDI", "language": "php", "cwe": "CWE-78", "owasp": "A05:2025 Injection", "category": "Command Injection", "severity": "HIGH", "confidence": 0.86, "pattern": "(system|exec|shell_exec|passthru)\\s*\\([^)]*\\$_(GET|POST|REQUEST)", "fix": "Never pass request data to shell functions; use escapeshellarg or avoid shells.", "rag_doc": "patterns.md", "rag_pid": "PHP-02", "title": "Command injection from request", "requires": null}, {"rule_id": "CS-PHP-EVAL", "language": "php", "cwe": "CWE-94", "owasp": "A05:2025 Injection", "category": "Code Injection", "severity": "CRITICAL", "confidence": 0.92, "pattern": "\\beval\\s*\\(\\s*\\$", "fix": "Never eval dynamic input; restructure to explicit logic.", "rag_doc": "patterns.md", "rag_pid": "PHP-03", "title": "eval() on dynamic input", "requires": null}, {"rule_id": "CS-PHP-INCLUDE", "language": "php", "cwe": "CWE-98", "owasp": "A05:2025 Injection", "category": "File Inclusion", "severity": "HIGH", "confidence": 0.84, "pattern": "(include|require)(_once)?\\s*\\(?\\s*\\$_(GET|POST|REQUEST)", "fix": "Never include files chosen by request data; use a fixed allow-list.", "rag_doc": "patterns.md", "rag_pid": "PHP-04", "title": "Remote/Local file inclusion", "requires": null}], SAMPLES = {"python": "import os, pickle, sqlite3, hashlib, requests, yaml\n\ndef get_user(cur, user_id):\n    cur.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n    return cur.fetchone()\n\ndef list_dir(path):\n    os.system(\"ls \" + path)\n\ndef load_session(blob):\n    return pickle.loads(blob)\n\ndef fetch(url):\n    return requests.get(url, verify=False)\n\ndef fingerprint(data):\n    return hashlib.md5(data).hexdigest()\n\ndef safe_lookup(cur, user_id):\n    cur.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cur.fetchone()\n", "javascript": "const { exec } = require(\"child_process\");\n\nfunction findUser(db, id) {\n  return db.query(`SELECT * FROM users WHERE id = ${id}`);\n}\n\nfunction render(el, comment) {\n  el.innerHTML = comment;\n}\n\nfunction run(cmd) {\n  exec(\"ping \" + cmd);\n}\n\nfunction calc(expr) {\n  return eval(expr);\n}\n", "java": "import java.sql.*;\nimport java.io.*;\n\npublic class UserDao {\n  public ResultSet find(Connection c, String id) throws Exception {\n    Statement st = c.createStatement();\n    return st.executeQuery(\"SELECT * FROM users WHERE id = \" + id);\n  }\n  public void ping(String host) throws Exception {\n    Runtime.getRuntime().exec(\"ping \" + host);\n  }\n  public Object load(InputStream in) throws Exception {\n    return new ObjectInputStream(in).readObject();\n  }\n}\n", "go": "package main\n\nimport (\n  \"crypto/md5\"\n  \"crypto/tls\"\n  \"database/sql\"\n  \"fmt\"\n  \"os/exec\"\n)\n\nfunc find(db *sql.DB, id string) {\n  db.Query(fmt.Sprintf(\"SELECT * FROM users WHERE id = %s\", id))\n}\n\nfunc run(arg string) {\n  exec.Command(\"sh\", \"-c\", \"ls \"+arg).Run()\n}\n\nvar cfg = &tls.Config{InsecureSkipVerify: true}\nvar h = md5.New()\n", "php": "<?php\n$id = $_GET[\"id\"];\n$r = mysqli_query($conn, \"SELECT * FROM users WHERE id = \" . $_GET[\"id\"]);\nsystem(\"ls \" . $_GET[\"dir\"]);\neval($_POST[\"code\"]);\ninclude($_GET[\"page\"]);\n", "ruby": "require \"yaml\"\n\ndef list(dir)\n  system(\"ls #{dir}\")\nend\n\ndef calc(expr)\n  eval(expr)\nend\n\ndef load(text)\n  YAML.load(text)\nend\n"}, CHAIN0 = [{"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d", "b6ac635d793bda5cb1d8cde5c10aabcec0f4b2ed35463e628486fc4953b99437", "d17ea2062aafb8edc2e30a88b4c38fcf43d61ea54c4836e12eaa1b14618e6b00"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "cf5f59fd74e239877ebcd9a3e5ea42da5b8a955c70886e407f82c427838962af"], "prompt_sha256": ["3338debfab22d88ec6676fc6ca47897a4e1458031072563e16874116b78bb0b2", "6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 1 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=1, rejected=0)", "assemble_report: done"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-TP", "code_sha256": "0c72257273312c80600e8b8dfd5f8182a16ee9516eb1cc107ec70a8afca307f2"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["528ee4439d48283c8ab72078b62d4283a6a4d4215100e00b28b606edc3d19d9d"], "model_responses_sha256": ["7857a8cc22d42cc1ca51bda1e8e2c924f028210707a352db9fa189d6660d5888"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 1 finding(s)"], "findings": [["CWE-89", 8, 8]], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "c6008cbad2f77582e98c78065b47e2a970dc48994c5d5c4cea2ed337bdcda86f", "hash": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "full", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf", "4061f76f868dae5a521cc4f5307eddf4b3aef737a3cc6bed9ee29c42fe549e40"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123", "0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["6c3dfd44ef9e34c18933738495298b7b5cbe9e8f850eef5be0d8ee247e500b56", "b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": {"backend": "sklearn_tfidf", "passages": [["patterns.md", "PY-01"], ["patterns.md", "JS-02"], ["patterns.md", "JAVA-01"], ["patterns.md", "JS-05"], ["patterns.md", "JAVA-03"], ["patterns.md", "PY-04"]]}, "review_trail": ["security_sentinel: produced 0 finding(s)", "code_quality_auditor: produced 0 finding(s)", "evaluator: APPROVED (approved=0, rejected=0)", "assemble_report: done"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "3ebb45a03f532f142eb7643e34133d2a66749ca73bd812455373fe4d1893e427", "hash": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569"}, {"schema": "codesentinel.provenance/v1", "subject": {"sample_id": "PAIR-SQLI-FP", "code_sha256": "e928d999455cf2960f85de3ae35493be1597b25569f6a7a159371832eaca96ab"}, "configuration": "no_evaluator", "replicate": 0, "model": "codesentinel-offline-mock", "seed": null, "model_calls": ["3d848f2f44f51897eaa9c1f38cef31f9da12e22d7d076181fffda903b13610bf"], "model_responses_sha256": ["0c54b7e283b24ef7991b013aeebef8a4d81bb93b6f4be6115a601c74ba708123"], "prompt_sha256": ["b569b802823a8f5bd6ea7eaee7760ed01f763602d75a926915b12bea65fe2b58"], "retrieval": null, "review_trail": ["security_sentinel: produced 0 finding(s)"], "findings": [], "scoring": {"rule": "cwe-exact+line-overlap", "tolerance_lines": 2}, "code_version": {"commit": "49ea00d1b66bbd5ae1584b0e8cf61c9d31d8a506", "uncommitted_changes": true, "prompts_and_corpus_sha256": "ac99fdd4e7c77f9290bb4e3ab164fc3d1557dc5ed8df47965087ba59caa37220", "python": "3.13.18"}, "previous": "e275259e6ecb8584eebe45c84ad7f6ca97a575977f4f6238c965908fb9a54569", "hash": "1f925dec924cab4c2df8d8ccaefb71a81795e38e195ff80c762ccf7697a0a8a7"}];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NAMES = {python:"Python", javascript:"JavaScript", typescript:"TypeScript", java:"Java", go:"Go", php:"PHP", ruby:"Ruby"};
@@ -4995,7 +5700,7 @@ function intro(done) {
   o.addEventListener("click", leave); addEventListener("keydown", leave, {once: true});
 }
 
-const VIEWS = ["case-study", "attestation", "honest-run", "user-manual", "technical-manual", "pitch-deck", "market-analysis"];
+const VIEWS = ["case-study", "attestation", "honest-run", "user-manual", "technical-manual", "pitch-deck", "market-analysis", "results-detail"];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   let view = "home", target = null;

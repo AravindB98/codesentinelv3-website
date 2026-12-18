@@ -44,7 +44,7 @@ It is written so that a reader can open the named record and find the same value
 |---|---|---|
 | Recall, false-positive rate, precision, per-category tables | script-output | external-source: the benchmark's answer key, pinned by SHA-256. The key itself is trusted, not checked |
 | Wilson 95% intervals | script-output | A formula in `codesentinel/rig/stats.py` |
-| The same tables with the data-flow check switched on | script-output | The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical |
+| The same tables with the data-flow check switched on | script-output | The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical. On 18 December four line-rule bugs were fixed (development half only) and the held-out half was scored a fourth time, with identical counts |
 | Bandit and Semgrep results | script-output | external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules and the data-flow check were |
 | Label agreement | script-output | external-source: OWASP Top 10:2025 pages at a pinned commit |
 | Findings on six real libraries | script-output | external-source: PyPI releases pinned by SHA-256. Unlabelled: the count is noise to review, not an error rate |
@@ -92,11 +92,11 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 151 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 157 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
-| Findings on real library source | 20 | `reports/realcode/latest.json` | `claims.findings` | script-output |
+| Findings on real library source | 29 | `reports/realcode/latest.json` | `claims.findings` | script-output |
 | Findings on the real vulnerable application | 10 | `reports/realapp/latest.json` | `claims.findings` | script-output |
 | Findings dismissed on that application | 0 | `reports/realapp/latest.json` | `claims.dismissed` | script-output |
 | Line-rule alarms shown to the local model | 146 | `reports/triage/latest.json` | `claims.alarms` | script-output |
@@ -104,9 +104,20 @@ It is written so that a reader can open the named record and find the same value
 | False alarms the local model spotted | 0 | `reports/triage/latest.json` | `claims.model_false_alarms_spotted` | script-output |
 | Real findings the local model wrongly dismissed | 3 | `reports/triage/latest.json` | `claims.model_real_wrongly_dismissed` | script-output |
 | False alarms the data-flow check spotted | 20 | `reports/triage/latest.json` | `claims.flow_false_alarms_spotted` | script-output |
+| Hand-labelled cases | 62 | `reports/cases/latest.json` | `claims.cases` | script-output |
+| Wrong answers on them, first run | 14 | `reports/cases/first-run.json` | `claims.codesentinel_wrong` | script-output |
+| Wrong answers on them now | 10 | `reports/cases/latest.json` | `claims.codesentinel_wrong` | script-output |
+| Vulnerable cases caught, any of three tools | 32 | `reports/cases/latest.json` | `claims.codesentinel_or_bandit_or_semgrep_tp` | script-output |
+| Safe cases flagged, any of three tools | 8 | `reports/cases/latest.json` | `claims.codesentinel_or_bandit_or_semgrep_fp` | script-output |
+| Held-out vulnerable files caught by Bandit or Semgrep | 96 | `reports/combine/latest.json` | `claims.full_any_bandit_semgrep_tp` | script-output |
+| Held-out safe files flagged by any of three tools | 20 | `reports/combine/latest.json` | `claims.full_any_codesentinel_bandit_semgrep_fp` | script-output |
+| Outside suite, must-match statements for covered rules | 796 | `reports/outside/latest.json` | `claims.covered_must` | script-output |
+| Outside suite, of those flagged by CodeSentinel | 153 | `reports/outside/latest.json` | `claims.covered_codesentinel_must_flagged` | script-output |
+| Outside suite, of those flagged by Bandit | 360 | `reports/outside/latest.json` | `claims.covered_bandit_must_flagged` | script-output |
+| Outside suite, must-not-match statements flagged by CodeSentinel | 41 | `reports/outside/latest.json` | `claims.covered_codesentinel_mustnot_flagged` | script-output |
 | Real findings the data-flow check wrongly dismissed | 0 | `reports/triage/latest.json` | `claims.flow_real_wrongly_dismissed` | script-output |
 
-All 766 published numbers are listed in `reports/claims.json` with the same four fields.
+All 966 published numbers are listed in `reports/claims.json` with the same four fields.
 <!-- /claims -->
 
 `python scripts/claims.py --check` recomputes every one of them from the records and fails if a document disagrees.
@@ -123,7 +134,7 @@ The gate is `scripts/doctor.py`. Validation does not run unless it exits 0.
 $ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         391 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         464 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -140,12 +151,12 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         766 claims checked against their records
+         966 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
-NOTE (not a failure): 38 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
+NOTE (not a failure): 32 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
 ETHICS GATE: PASS
 [exit 0]
 ```

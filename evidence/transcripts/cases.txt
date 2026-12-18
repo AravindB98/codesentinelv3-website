@@ -1,0 +1,28 @@
+$ codesentinel cases cases --expect reports/cases/latest.json
+62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
+
+                                            caught   missed   false alarms   correctly quiet
+CodeSentinel alone                           28/33        5           5/29                24
+Bandit alone                                 17/33       16           6/29                23
+Semgrep alone                                16/33       17           3/29                26
+Any of: CodeSentinel, Bandit                 31/33        2           6/29                23
+Any of: CodeSentinel, Semgrep                30/33        3           7/29                22
+Any of: Bandit, Semgrep                      24/33        9           8/29                21
+Any of: CodeSentinel, Bandit, Semgrep        32/33        1           8/29                21
+At least 2 of 3 agree                        21/33       12           5/29                24
+At least 3 of 3 agree                         8/33       25           1/29                28
+
+CodeSentinel's wrong answers (10):
+  FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
+  FALSE ALARM flow/cmd_shell_constant.py               CWE-78   (right: Semgrep)
+  FALSE ALARM flow/sql_allowlisted_table.py            CWE-89   (right: Semgrep)
+  FALSE ALARM flow/sql_time_concat.py                  CWE-89   (right: Semgrep)
+  FALSE ALARM hard/cmd_shlex_quote.py                  CWE-78   (no tool got it right)
+  MISSED      hard/fastapi_popen.py                    CWE-78   (right: Bandit)
+  MISSED      hard/jwt_signature_off.py                CWE-347  (no tool got it right)
+  MISSED      hard/ssrf_request_url.py                 CWE-918  (right: Semgrep)
+  MISSED      hard/tempfile_mktemp.py                  CWE-377  (right: Bandit)
+  MISSED      line/weak_cipher_des.py                  CWE-327  (right: Bandit, Semgrep)
+
+Compared with reports/cases/latest.json: 186 of 186 answers are the same.
+[exit 0]

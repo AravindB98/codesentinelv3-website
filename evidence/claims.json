@@ -5371,7 +5371,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 151,
+  "value": 157,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -5779,7 +5779,7 @@
   "id": "realcode.findings",
   "record": "reports/realcode/latest.json",
   "path": "claims.findings",
-  "value": 20,
+  "value": 29,
   "label": "realcode findings",
   "kind": "script-output"
  },
@@ -5787,7 +5787,7 @@
   "id": "realcode.files_with_a_finding",
   "record": "reports/realcode/latest.json",
   "path": "claims.files_with_a_finding",
-  "value": 10,
+  "value": 14,
   "label": "realcode files_with_a_finding",
   "kind": "script-output"
  },
@@ -5795,7 +5795,7 @@
   "id": "realcode.findings_per_1000_lines",
   "record": "reports/realcode/latest.json",
   "path": "claims.findings_per_1000_lines",
-  "value": 0.33,
+  "value": 0.48,
   "label": "realcode findings_per_1000_lines",
   "kind": "script-output"
  },
@@ -6125,6 +6125,1606 @@
   "path": "claims.bandit_findings_per_1000_lines",
   "value": 2.5,
   "label": "realcode_before bandit_findings_per_1000_lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.cases",
+  "record": "reports/cases/latest.json",
+  "path": "claims.cases",
+  "value": 62,
+  "label": "cases cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.vulnerable",
+  "record": "reports/cases/latest.json",
+  "path": "claims.vulnerable",
+  "value": 33,
+  "label": "cases vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.safe",
+  "record": "reports/cases/latest.json",
+  "path": "claims.safe",
+  "value": 29,
+  "label": "cases safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_tp",
+  "value": 28,
+  "label": "cases codesentinel_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_fn",
+  "value": 5,
+  "label": "cases codesentinel_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_fp",
+  "value": 5,
+  "label": "cases codesentinel_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_tn",
+  "value": 24,
+  "label": "cases codesentinel_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_wrong",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_wrong",
+  "value": 10,
+  "label": "cases codesentinel_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_tp",
+  "value": 17,
+  "label": "cases bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_fn",
+  "value": 16,
+  "label": "cases bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_fp",
+  "value": 6,
+  "label": "cases bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_tn",
+  "value": 23,
+  "label": "cases bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_wrong",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_wrong",
+  "value": 22,
+  "label": "cases bandit_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_tp",
+  "value": 16,
+  "label": "cases semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_fn",
+  "value": 17,
+  "label": "cases semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_fp",
+  "value": 3,
+  "label": "cases semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_tn",
+  "value": 26,
+  "label": "cases semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_wrong",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_wrong",
+  "value": 20,
+  "label": "cases semgrep_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_tp",
+  "value": 31,
+  "label": "cases codesentinel_or_bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_fn",
+  "value": 2,
+  "label": "cases codesentinel_or_bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_fp",
+  "value": 6,
+  "label": "cases codesentinel_or_bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_tn",
+  "value": 23,
+  "label": "cases codesentinel_or_bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_semgrep_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_semgrep_tp",
+  "value": 30,
+  "label": "cases codesentinel_or_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_semgrep_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_semgrep_fn",
+  "value": 3,
+  "label": "cases codesentinel_or_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_semgrep_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_semgrep_fp",
+  "value": 7,
+  "label": "cases codesentinel_or_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_semgrep_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_semgrep_tn",
+  "value": 22,
+  "label": "cases codesentinel_or_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_or_semgrep_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_or_semgrep_tp",
+  "value": 24,
+  "label": "cases bandit_or_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_or_semgrep_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_or_semgrep_fn",
+  "value": 9,
+  "label": "cases bandit_or_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_or_semgrep_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_or_semgrep_fp",
+  "value": 8,
+  "label": "cases bandit_or_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_or_semgrep_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_or_semgrep_tn",
+  "value": 21,
+  "label": "cases bandit_or_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_or_semgrep_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_tp",
+  "value": 32,
+  "label": "cases codesentinel_or_bandit_or_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_or_semgrep_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_fn",
+  "value": 1,
+  "label": "cases codesentinel_or_bandit_or_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_or_semgrep_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_fp",
+  "value": 8,
+  "label": "cases codesentinel_or_bandit_or_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_or_bandit_or_semgrep_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_tn",
+  "value": 21,
+  "label": "cases codesentinel_or_bandit_or_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_2_of_3_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_2_of_3_tp",
+  "value": 21,
+  "label": "cases at_least_2_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_2_of_3_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_2_of_3_fn",
+  "value": 12,
+  "label": "cases at_least_2_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_2_of_3_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_2_of_3_fp",
+  "value": 5,
+  "label": "cases at_least_2_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_2_of_3_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_2_of_3_tn",
+  "value": 24,
+  "label": "cases at_least_2_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_3_of_3_tp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_3_of_3_tp",
+  "value": 8,
+  "label": "cases at_least_3_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_3_of_3_fn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_3_of_3_fn",
+  "value": 25,
+  "label": "cases at_least_3_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_3_of_3_fp",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_3_of_3_fp",
+  "value": 1,
+  "label": "cases at_least_3_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.at_least_3_of_3_tn",
+  "record": "reports/cases/latest.json",
+  "path": "claims.at_least_3_of_3_tn",
+  "value": 28,
+  "label": "cases at_least_3_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.others_catch_what_codesentinel_misses",
+  "record": "reports/cases/latest.json",
+  "path": "claims.others_catch_what_codesentinel_misses",
+  "value": 4,
+  "label": "cases others_catch_what_codesentinel_misses",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_catches_what_others_miss",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_catches_what_others_miss",
+  "value": 8,
+  "label": "cases codesentinel_catches_what_others_miss",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.missed_by_every_tool",
+  "record": "reports/cases/latest.json",
+  "path": "claims.missed_by_every_tool",
+  "value": 1,
+  "label": "cases missed_by_every_tool",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.cases",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.cases",
+  "value": 62,
+  "label": "cases_first cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.vulnerable",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.vulnerable",
+  "value": 33,
+  "label": "cases_first vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.safe",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.safe",
+  "value": 29,
+  "label": "cases_first safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_tp",
+  "value": 26,
+  "label": "cases_first codesentinel_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_fn",
+  "value": 7,
+  "label": "cases_first codesentinel_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_fp",
+  "value": 7,
+  "label": "cases_first codesentinel_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_tn",
+  "value": 22,
+  "label": "cases_first codesentinel_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_wrong",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_wrong",
+  "value": 14,
+  "label": "cases_first codesentinel_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_tp",
+  "value": 17,
+  "label": "cases_first bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_fn",
+  "value": 16,
+  "label": "cases_first bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_fp",
+  "value": 6,
+  "label": "cases_first bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_tn",
+  "value": 23,
+  "label": "cases_first bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_wrong",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_wrong",
+  "value": 22,
+  "label": "cases_first bandit_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.semgrep_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.semgrep_tp",
+  "value": 16,
+  "label": "cases_first semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.semgrep_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.semgrep_fn",
+  "value": 17,
+  "label": "cases_first semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.semgrep_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.semgrep_fp",
+  "value": 3,
+  "label": "cases_first semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.semgrep_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.semgrep_tn",
+  "value": 26,
+  "label": "cases_first semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.semgrep_wrong",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.semgrep_wrong",
+  "value": 20,
+  "label": "cases_first semgrep_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_tp",
+  "value": 30,
+  "label": "cases_first codesentinel_or_bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_fn",
+  "value": 3,
+  "label": "cases_first codesentinel_or_bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_fp",
+  "value": 8,
+  "label": "cases_first codesentinel_or_bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_tn",
+  "value": 21,
+  "label": "cases_first codesentinel_or_bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_semgrep_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_semgrep_tp",
+  "value": 29,
+  "label": "cases_first codesentinel_or_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_semgrep_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_semgrep_fn",
+  "value": 4,
+  "label": "cases_first codesentinel_or_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_semgrep_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_semgrep_fp",
+  "value": 9,
+  "label": "cases_first codesentinel_or_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_semgrep_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_semgrep_tn",
+  "value": 20,
+  "label": "cases_first codesentinel_or_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_or_semgrep_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_or_semgrep_tp",
+  "value": 24,
+  "label": "cases_first bandit_or_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_or_semgrep_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_or_semgrep_fn",
+  "value": 9,
+  "label": "cases_first bandit_or_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_or_semgrep_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_or_semgrep_fp",
+  "value": 8,
+  "label": "cases_first bandit_or_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.bandit_or_semgrep_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.bandit_or_semgrep_tn",
+  "value": 21,
+  "label": "cases_first bandit_or_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_or_semgrep_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_tp",
+  "value": 31,
+  "label": "cases_first codesentinel_or_bandit_or_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_or_semgrep_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_fn",
+  "value": 2,
+  "label": "cases_first codesentinel_or_bandit_or_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_or_semgrep_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_fp",
+  "value": 10,
+  "label": "cases_first codesentinel_or_bandit_or_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_or_bandit_or_semgrep_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_or_bandit_or_semgrep_tn",
+  "value": 19,
+  "label": "cases_first codesentinel_or_bandit_or_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_2_of_3_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_2_of_3_tp",
+  "value": 21,
+  "label": "cases_first at_least_2_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_2_of_3_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_2_of_3_fn",
+  "value": 12,
+  "label": "cases_first at_least_2_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_2_of_3_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_2_of_3_fp",
+  "value": 5,
+  "label": "cases_first at_least_2_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_2_of_3_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_2_of_3_tn",
+  "value": 24,
+  "label": "cases_first at_least_2_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_3_of_3_tp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_3_of_3_tp",
+  "value": 7,
+  "label": "cases_first at_least_3_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_3_of_3_fn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_3_of_3_fn",
+  "value": 26,
+  "label": "cases_first at_least_3_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_3_of_3_fp",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_3_of_3_fp",
+  "value": 1,
+  "label": "cases_first at_least_3_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.at_least_3_of_3_tn",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.at_least_3_of_3_tn",
+  "value": 28,
+  "label": "cases_first at_least_3_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.others_catch_what_codesentinel_misses",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.others_catch_what_codesentinel_misses",
+  "value": 5,
+  "label": "cases_first others_catch_what_codesentinel_misses",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.codesentinel_catches_what_others_miss",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.codesentinel_catches_what_others_miss",
+  "value": 7,
+  "label": "cases_first codesentinel_catches_what_others_miss",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases_first.missed_by_every_tool",
+  "record": "reports/cases/first-run.json",
+  "path": "claims.missed_by_every_tool",
+  "value": 2,
+  "label": "cases_first missed_by_every_tool",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.vulnerable",
+  "record": "reports/combine/latest.json",
+  "path": "claims.vulnerable",
+  "value": 221,
+  "label": "combine vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.safe",
+  "record": "reports/combine/latest.json",
+  "path": "claims.safe",
+  "value": 419,
+  "label": "combine safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_codesentinel_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_codesentinel_tp",
+  "value": 221,
+  "label": "combine full_codesentinel_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_codesentinel_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_codesentinel_fn",
+  "value": 0,
+  "label": "combine full_codesentinel_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_codesentinel_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_codesentinel_fp",
+  "value": 2,
+  "label": "combine full_codesentinel_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_codesentinel_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_codesentinel_tn",
+  "value": 417,
+  "label": "combine full_codesentinel_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_bandit_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_bandit_tp",
+  "value": 94,
+  "label": "combine full_bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_bandit_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_bandit_fn",
+  "value": 127,
+  "label": "combine full_bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_bandit_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_bandit_fp",
+  "value": 15,
+  "label": "combine full_bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_bandit_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_bandit_tn",
+  "value": 404,
+  "label": "combine full_bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_semgrep_tp",
+  "value": 37,
+  "label": "combine full_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_semgrep_fn",
+  "value": 184,
+  "label": "combine full_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_semgrep_fp",
+  "value": 7,
+  "label": "combine full_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_semgrep_tn",
+  "value": 412,
+  "label": "combine full_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_tp",
+  "value": 221,
+  "label": "combine full_any_codesentinel_bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_fn",
+  "value": 0,
+  "label": "combine full_any_codesentinel_bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_fp",
+  "value": 17,
+  "label": "combine full_any_codesentinel_bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_tn",
+  "value": 402,
+  "label": "combine full_any_codesentinel_bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_semgrep_tp",
+  "value": 221,
+  "label": "combine full_any_codesentinel_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_semgrep_fn",
+  "value": 0,
+  "label": "combine full_any_codesentinel_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_semgrep_fp",
+  "value": 9,
+  "label": "combine full_any_codesentinel_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_semgrep_tn",
+  "value": 410,
+  "label": "combine full_any_codesentinel_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_bandit_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_bandit_semgrep_tp",
+  "value": 96,
+  "label": "combine full_any_bandit_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_bandit_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_bandit_semgrep_fn",
+  "value": 125,
+  "label": "combine full_any_bandit_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_bandit_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_bandit_semgrep_fp",
+  "value": 18,
+  "label": "combine full_any_bandit_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_bandit_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_bandit_semgrep_tn",
+  "value": 401,
+  "label": "combine full_any_bandit_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_semgrep_tp",
+  "value": 221,
+  "label": "combine full_any_codesentinel_bandit_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_semgrep_fn",
+  "value": 0,
+  "label": "combine full_any_codesentinel_bandit_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_semgrep_fp",
+  "value": 20,
+  "label": "combine full_any_codesentinel_bandit_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_any_codesentinel_bandit_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_any_codesentinel_bandit_semgrep_tn",
+  "value": 399,
+  "label": "combine full_any_codesentinel_bandit_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_2_of_3_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_2_of_3_tp",
+  "value": 96,
+  "label": "combine full_at_least_2_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_2_of_3_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_2_of_3_fn",
+  "value": 125,
+  "label": "combine full_at_least_2_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_2_of_3_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_2_of_3_fp",
+  "value": 4,
+  "label": "combine full_at_least_2_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_2_of_3_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_2_of_3_tn",
+  "value": 415,
+  "label": "combine full_at_least_2_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_3_of_3_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_3_of_3_tp",
+  "value": 35,
+  "label": "combine full_at_least_3_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_3_of_3_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_3_of_3_fn",
+  "value": 186,
+  "label": "combine full_at_least_3_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_3_of_3_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_3_of_3_fp",
+  "value": 0,
+  "label": "combine full_at_least_3_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_at_least_3_of_3_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_at_least_3_of_3_tn",
+  "value": 419,
+  "label": "combine full_at_least_3_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_none",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_none",
+  "value": 0,
+  "label": "combine full_exactly_none",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_codesentinel",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_codesentinel",
+  "value": 125,
+  "label": "combine full_exactly_codesentinel",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_bandit",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_bandit",
+  "value": 0,
+  "label": "combine full_exactly_bandit",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_semgrep",
+  "value": 0,
+  "label": "combine full_exactly_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_codesentinel_bandit",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_codesentinel_bandit",
+  "value": 59,
+  "label": "combine full_exactly_codesentinel_bandit",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_codesentinel_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_codesentinel_semgrep",
+  "value": 2,
+  "label": "combine full_exactly_codesentinel_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_bandit_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_bandit_semgrep",
+  "value": 0,
+  "label": "combine full_exactly_bandit_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.full_exactly_codesentinel_bandit_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.full_exactly_codesentinel_bandit_semgrep",
+  "value": 35,
+  "label": "combine full_exactly_codesentinel_bandit_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_line_rules_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_line_rules_tp",
+  "value": 124,
+  "label": "combine lines_line_rules_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_line_rules_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_line_rules_fn",
+  "value": 97,
+  "label": "combine lines_line_rules_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_line_rules_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_line_rules_fp",
+  "value": 22,
+  "label": "combine lines_line_rules_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_line_rules_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_line_rules_tn",
+  "value": 397,
+  "label": "combine lines_line_rules_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_bandit_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_bandit_tp",
+  "value": 94,
+  "label": "combine lines_bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_bandit_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_bandit_fn",
+  "value": 127,
+  "label": "combine lines_bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_bandit_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_bandit_fp",
+  "value": 15,
+  "label": "combine lines_bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_bandit_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_bandit_tn",
+  "value": 404,
+  "label": "combine lines_bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_semgrep_tp",
+  "value": 37,
+  "label": "combine lines_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_semgrep_fn",
+  "value": 184,
+  "label": "combine lines_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_semgrep_fp",
+  "value": 7,
+  "label": "combine lines_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_semgrep_tn",
+  "value": 412,
+  "label": "combine lines_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_tp",
+  "value": 125,
+  "label": "combine lines_any_line_rules_bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_fn",
+  "value": 96,
+  "label": "combine lines_any_line_rules_bandit_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_fp",
+  "value": 30,
+  "label": "combine lines_any_line_rules_bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_tn",
+  "value": 389,
+  "label": "combine lines_any_line_rules_bandit_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_semgrep_tp",
+  "value": 124,
+  "label": "combine lines_any_line_rules_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_semgrep_fn",
+  "value": 97,
+  "label": "combine lines_any_line_rules_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_semgrep_fp",
+  "value": 23,
+  "label": "combine lines_any_line_rules_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_semgrep_tn",
+  "value": 396,
+  "label": "combine lines_any_line_rules_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_bandit_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_bandit_semgrep_tp",
+  "value": 96,
+  "label": "combine lines_any_bandit_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_bandit_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_bandit_semgrep_fn",
+  "value": 125,
+  "label": "combine lines_any_bandit_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_bandit_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_bandit_semgrep_fp",
+  "value": 18,
+  "label": "combine lines_any_bandit_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_bandit_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_bandit_semgrep_tn",
+  "value": 401,
+  "label": "combine lines_any_bandit_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_semgrep_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_semgrep_tp",
+  "value": 125,
+  "label": "combine lines_any_line_rules_bandit_semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_semgrep_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_semgrep_fn",
+  "value": 96,
+  "label": "combine lines_any_line_rules_bandit_semgrep_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_semgrep_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_semgrep_fp",
+  "value": 31,
+  "label": "combine lines_any_line_rules_bandit_semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_any_line_rules_bandit_semgrep_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_any_line_rules_bandit_semgrep_tn",
+  "value": 388,
+  "label": "combine lines_any_line_rules_bandit_semgrep_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_2_of_3_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_2_of_3_tp",
+  "value": 95,
+  "label": "combine lines_at_least_2_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_2_of_3_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_2_of_3_fn",
+  "value": 126,
+  "label": "combine lines_at_least_2_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_2_of_3_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_2_of_3_fp",
+  "value": 9,
+  "label": "combine lines_at_least_2_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_2_of_3_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_2_of_3_tn",
+  "value": 410,
+  "label": "combine lines_at_least_2_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_3_of_3_tp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_3_of_3_tp",
+  "value": 35,
+  "label": "combine lines_at_least_3_of_3_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_3_of_3_fn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_3_of_3_fn",
+  "value": 186,
+  "label": "combine lines_at_least_3_of_3_fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_3_of_3_fp",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_3_of_3_fp",
+  "value": 4,
+  "label": "combine lines_at_least_3_of_3_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_at_least_3_of_3_tn",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_at_least_3_of_3_tn",
+  "value": 415,
+  "label": "combine lines_at_least_3_of_3_tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_none",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_none",
+  "value": 96,
+  "label": "combine lines_exactly_none",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_line_rules",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_line_rules",
+  "value": 29,
+  "label": "combine lines_exactly_line_rules",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_bandit",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_bandit",
+  "value": 1,
+  "label": "combine lines_exactly_bandit",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_semgrep",
+  "value": 0,
+  "label": "combine lines_exactly_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_line_rules_bandit",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_line_rules_bandit",
+  "value": 58,
+  "label": "combine lines_exactly_line_rules_bandit",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_line_rules_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_line_rules_semgrep",
+  "value": 2,
+  "label": "combine lines_exactly_line_rules_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_bandit_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_bandit_semgrep",
+  "value": 0,
+  "label": "combine lines_exactly_bandit_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "combine.lines_exactly_line_rules_bandit_semgrep",
+  "record": "reports/combine/latest.json",
+  "path": "claims.lines_exactly_line_rules_bandit_semgrep",
+  "value": 35,
+  "label": "combine lines_exactly_line_rules_bandit_semgrep",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.files",
+  "record": "reports/outside/latest.json",
+  "path": "claims.files",
+  "value": 258,
+  "label": "outside files",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.files_not_parsed",
+  "record": "reports/outside/latest.json",
+  "path": "claims.files_not_parsed",
+  "value": 0,
+  "label": "outside files_not_parsed",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_must",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_must",
+  "value": 1039,
+  "label": "outside all_must",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_mustnot",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_mustnot",
+  "value": 655,
+  "label": "outside all_mustnot",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_codesentinel_must_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_codesentinel_must_flagged",
+  "value": 177,
+  "label": "outside all_codesentinel_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_codesentinel_mustnot_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_codesentinel_mustnot_flagged",
+  "value": 51,
+  "label": "outside all_codesentinel_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_bandit_must_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_bandit_must_flagged",
+  "value": 437,
+  "label": "outside all_bandit_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_bandit_mustnot_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_bandit_mustnot_flagged",
+  "value": 171,
+  "label": "outside all_bandit_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_any_must_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_any_must_flagged",
+  "value": 472,
+  "label": "outside all_any_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_any_mustnot_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_any_mustnot_flagged",
+  "value": 177,
+  "label": "outside all_any_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_only_codesentinel",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_only_codesentinel",
+  "value": 35,
+  "label": "outside all_only_codesentinel",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.all_only_bandit",
+  "record": "reports/outside/latest.json",
+  "path": "claims.all_only_bandit",
+  "value": 295,
+  "label": "outside all_only_bandit",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_must",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_must",
+  "value": 796,
+  "label": "outside covered_must",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_mustnot",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_mustnot",
+  "value": 488,
+  "label": "outside covered_mustnot",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_codesentinel_must_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_codesentinel_must_flagged",
+  "value": 153,
+  "label": "outside covered_codesentinel_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_codesentinel_mustnot_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_codesentinel_mustnot_flagged",
+  "value": 41,
+  "label": "outside covered_codesentinel_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_bandit_must_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_bandit_must_flagged",
+  "value": 360,
+  "label": "outside covered_bandit_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_bandit_mustnot_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_bandit_mustnot_flagged",
+  "value": 137,
+  "label": "outside covered_bandit_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_any_must_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_any_must_flagged",
+  "value": 387,
+  "label": "outside covered_any_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "outside.covered_any_mustnot_flagged",
+  "record": "reports/outside/latest.json",
+  "path": "claims.covered_any_mustnot_flagged",
+  "value": 141,
+  "label": "outside covered_any_mustnot_flagged",
   "kind": "script-output"
  }
 ]
