@@ -5,7 +5,7 @@ Kind: `model-inference`. This file is a judgment written by Claude after reading
 script and none of it counts as a measured result. The author should open the file and check each line before relying on it.
 The list of findings itself is a script output: `reports/realapp/latest.json`, from `python scripts/real_app.py`.
 
-## The ten findings, line by line (`app/app.py`)
+## The findings, line by line (`app/app.py`)
 
 | Line | Rule | What the line does | Reading |
 |---|---|---|---|
@@ -14,6 +14,7 @@ The list of findings itself is a script output: `reports/realapp/latest.json`, f
 | 97 | CS-PY-TLS | decodes a login token with verification switched off | real flaw, wrong name: this is a signature check (CWE-347), not a certificate check (CWE-295) |
 | 114 | CS-PY-TAINT-XSS | puts the request address into a template string that is then rendered | real |
 | 141 | CS-PY-WEAKHASH | hashes a password with MD5 | real |
+| 184 | CS-PY-JWT-SECRET | signs a login token with `jwt.encode`; the key is `app.config['SECRET_KEY_HMAC']`, which line 26 sets to a literal | right in effect, wrong reason. Added to this list on 19 December with the new rules. The rule is meant to match a key written as a literal in the call. Here it matched the text `, 'exp'` inside the token's payload, not the key. A pattern fault, left visible and not yet fixed |
 | 261 | CS-PY-SQLI-BUILD | builds a SQL query with string formatting | real |
 | 265 | CS-PY-TAINT-SQL | runs that query; the search term comes from the request body | real, the same flaw as line 261 reported a second time |
 | 295 | CS-PY-WEAKRAND | uses `random` to prefix an uploaded file name | debatable: predictable, but not a secret |
@@ -31,7 +32,7 @@ The list of findings itself is a script output: `reports/realapp/latest.json`, f
 
 ## What this says
 
-On the benchmark the scanner misses nothing. On one small real application it misses four flaws and names one flaw wrongly.
+On the benchmark the scanner misses nothing. On one small real application it misses four flaws, names one flaw wrongly, and reports one for the wrong reason.
 Until 18 December it also flagged a commented-out line (339) and missed the key on line 27; the labelled case suite exposed both again
 and they were fixed then (`reports/cases/first-run.json`). This table is one program read by one reader, so it is not a rate. It is the reason the
 benchmark score in the README is described as a score on that benchmark and nothing more.
