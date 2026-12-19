@@ -505,24 +505,24 @@ Sources: `reports/validation/baseline.json`, `reports/validation/rules-only.json
 Per category, held-out half:
 
 <!-- claims:percwe -->
-| Category | CWE | Vulnerable / safe | CodeSentinel recall | CodeSentinel FPR | Bandit recall | Bandit FPR | Semgrep recall | Semgrep FPR |
-|---|---|---|---|---|---|---|---|---|
-| cmdi | CWE-78 | 6 / 3 | 100.0% (6/6) | 0.0% (0/3) | 100.0% (6/6) | 100.0% (3/3) | 83.3% (5/6) | 100.0% (3/3) |
-| codeinj | CWE-94 | 10 / 17 | 100.0% (10/10) | 11.8% (2/17) | 0.0% (0/10) | 0.0% (0/17) | 0.0% (0/10) | 0.0% (0/17) |
-| deserialization | CWE-502 | 12 / 22 | 100.0% (12/12) | 0.0% (0/22) | 83.3% (10/12) | 18.2% (4/22) | 41.7% (5/12) | 13.6% (3/22) |
-| hash | CWE-328 | 36 / 41 | 100.0% (36/36) | 0.0% (0/41) | 100.0% (36/36) | 0.0% (0/41) | 75.0% (27/36) | 0.0% (0/41) |
-| ldapi | CWE-90 | 8 / 7 | 100.0% (8/8) | 0.0% (0/7) | 0.0% (0/8) | 0.0% (0/7) | 0.0% (0/8) | 0.0% (0/7) |
-| pathtraver | CWE-22 | 31 / 64 | 100.0% (31/31) | 0.0% (0/64) | 0.0% (0/31) | 0.0% (0/64) | 0.0% (0/31) | 1.6% (1/64) |
-| redirect | CWE-601 | 6 / 10 | 100.0% (6/6) | 0.0% (0/10) | 0.0% (0/6) | 0.0% (0/10) | 0.0% (0/6) | 0.0% (0/10) |
-| securecookie | CWE-614 | 13 / 8 | 100.0% (13/13) | 0.0% (0/8) | 0.0% (0/13) | 0.0% (0/8) | 0.0% (0/13) | 0.0% (0/8) |
-| sqli | CWE-89 | 2 / 8 | 100.0% (2/2) | 0.0% (0/8) | 100.0% (2/2) | 100.0% (8/8) | 0.0% (0/2) | 0.0% (0/8) |
-| trustbound | CWE-501 | 8 / 10 | 100.0% (8/8) | 0.0% (0/10) | 0.0% (0/8) | 0.0% (0/10) | 0.0% (0/8) | 0.0% (0/10) |
-| weakrand | CWE-330 | 48 / 115 | 100.0% (48/48) | 0.0% (0/115) | 83.3% (40/48) | 0.0% (0/115) | 0.0% (0/48) | 0.0% (0/115) |
-| xpathi | CWE-643 | 24 / 73 | 100.0% (24/24) | 0.0% (0/73) | 0.0% (0/24) | 0.0% (0/73) | 0.0% (0/24) | 0.0% (0/73) |
-| xss | CWE-79 | 14 / 27 | 100.0% (14/14) | 0.0% (0/27) | 0.0% (0/14) | 0.0% (0/27) | 0.0% (0/14) | 0.0% (0/27) |
-| xxe | CWE-611 | 3 / 14 | 100.0% (3/3) | 0.0% (0/14) | 0.0% (0/3) | 0.0% (0/14) | 0.0% (0/3) | 0.0% (0/14) |
+| Category | CWE | Vulnerable / safe | CodeSentinel recall | CodeSentinel FPR | CodeSentinel precision | Bandit recall | Bandit FPR | Bandit precision | Semgrep recall | Semgrep FPR | Semgrep precision |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| cmdi | CWE-78 | 6 / 3 | 100.0% (6/6) | 0.0% (0/3) | 100.0% (6/6) | 100.0% (6/6) | 100.0% (3/3) | 66.7% (6/9) | 83.3% (5/6) | 100.0% (3/3) | 62.5% (5/8) |
+| codeinj | CWE-94 | 10 / 17 | 100.0% (10/10) | 11.8% (2/17) | 83.3% (10/12) | 0.0% (0/10) | 0.0% (0/17) | n/a | 0.0% (0/10) | 0.0% (0/17) | n/a |
+| deserialization | CWE-502 | 12 / 22 | 100.0% (12/12) | 0.0% (0/22) | 100.0% (12/12) | 83.3% (10/12) | 18.2% (4/22) | 71.4% (10/14) | 41.7% (5/12) | 13.6% (3/22) | 62.5% (5/8) |
+| hash | CWE-328 | 36 / 41 | 100.0% (36/36) | 0.0% (0/41) | 100.0% (36/36) | 100.0% (36/36) | 0.0% (0/41) | 100.0% (36/36) | 75.0% (27/36) | 0.0% (0/41) | 100.0% (27/27) |
+| ldapi | CWE-90 | 8 / 7 | 100.0% (8/8) | 0.0% (0/7) | 100.0% (8/8) | 0.0% (0/8) | 0.0% (0/7) | n/a | 0.0% (0/8) | 0.0% (0/7) | n/a |
+| pathtraver | CWE-22 | 31 / 64 | 100.0% (31/31) | 0.0% (0/64) | 100.0% (31/31) | 0.0% (0/31) | 0.0% (0/64) | n/a | 0.0% (0/31) | 1.6% (1/64) | 0.0% (0/1) |
+| redirect | CWE-601 | 6 / 10 | 100.0% (6/6) | 0.0% (0/10) | 100.0% (6/6) | 0.0% (0/6) | 0.0% (0/10) | n/a | 0.0% (0/6) | 0.0% (0/10) | n/a |
+| securecookie | CWE-614 | 13 / 8 | 100.0% (13/13) | 0.0% (0/8) | 100.0% (13/13) | 0.0% (0/13) | 0.0% (0/8) | n/a | 0.0% (0/13) | 0.0% (0/8) | n/a |
+| sqli | CWE-89 | 2 / 8 | 100.0% (2/2) | 0.0% (0/8) | 100.0% (2/2) | 100.0% (2/2) | 100.0% (8/8) | 20.0% (2/10) | 0.0% (0/2) | 0.0% (0/8) | n/a |
+| trustbound | CWE-501 | 8 / 10 | 100.0% (8/8) | 0.0% (0/10) | 100.0% (8/8) | 0.0% (0/8) | 0.0% (0/10) | n/a | 0.0% (0/8) | 0.0% (0/10) | n/a |
+| weakrand | CWE-330 | 48 / 115 | 100.0% (48/48) | 0.0% (0/115) | 100.0% (48/48) | 83.3% (40/48) | 0.0% (0/115) | 100.0% (40/40) | 0.0% (0/48) | 0.0% (0/115) | n/a |
+| xpathi | CWE-643 | 24 / 73 | 100.0% (24/24) | 0.0% (0/73) | 100.0% (24/24) | 0.0% (0/24) | 0.0% (0/73) | n/a | 0.0% (0/24) | 0.0% (0/73) | n/a |
+| xss | CWE-79 | 14 / 27 | 100.0% (14/14) | 0.0% (0/27) | 100.0% (14/14) | 0.0% (0/14) | 0.0% (0/27) | n/a | 0.0% (0/14) | 0.0% (0/27) | n/a |
+| xxe | CWE-611 | 3 / 14 | 100.0% (3/3) | 0.0% (0/14) | 100.0% (3/3) | 0.0% (0/3) | 0.0% (0/14) | n/a | 0.0% (0/3) | 0.0% (0/14) | n/a |
 
-Source: `reports/validation/current.json`, held-out split, family matching.
+Recall is the share of vulnerable files caught, FPR the share of safe files flagged, and precision the share of a tool's flags that were on vulnerable files. Where a tool flagged nothing in a category its precision has no value. Source: `reports/validation/current.json`, held-out split, family matching.
 <!-- /claims -->
 
 Where the tools disagree:
@@ -625,7 +625,7 @@ Every completed run that `RUN_LOG.md` records, in order. These are **model-infer
 Tests:
 
 <!-- claims:tests -->
-252 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+254 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code

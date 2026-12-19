@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 252,
+  "value": 254,
   "label": "tests passed",
   "kind": "script-output"
  },

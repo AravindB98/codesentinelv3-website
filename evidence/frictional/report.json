@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "skill_version": "0.2.0",
-  "created_at": "2026-12-19T12:57:56+00:00",
+  "created_at": "2026-12-19T13:13:30+00:00",
   "mode": "student",
   "target": {
     "name": "codesentinel-v3",
     "kind": "folder",
-    "revision": "3bf62dff575d765aed6176c7d59a5749c05a0614",
+    "revision": "07e5249e51d090081d05912bfd5b315a5eab43c0",
     "snapshot": "Working directory; may differ from Git HEAD.",
-    "inventoried_files": 539,
+    "inventoried_files": 541,
     "inventory_capped": false,
     "omissions": {
       "excluded_entries": 24,
@@ -28,7 +28,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "539 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
+          "observation": "541 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "The project may document its intended outcome outside conventional README or documentation paths."
@@ -231,7 +231,7 @@
         },
         {
           "observation": "Possible setup instructions; inspect before use.",
-          "locator": "README.md:67",
+          "locator": "README.md:22",
           "alternative_explanations": [
             "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
           ]
@@ -368,14 +368,21 @@
         },
         {
           "observation": "Possible test command; inspect before use.",
-          "locator": "README.md:193",
+          "locator": "README.md:22",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
           ]
         },
         {
           "observation": "Possible test command; inspect before use.",
-          "locator": "README.md:218",
+          "locator": "README.md:216",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Possible test command; inspect before use.",
+          "locator": "README.md:241",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
           ]
@@ -421,14 +428,14 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "65 verified HEAD first-parent commit object(s); coverage: partial; 14 with multiple parents. Side branches were not traversed.",
+          "observation": "66 verified HEAD first-parent commit object(s); coverage: partial; 15 with multiple parents. Side branches were not traversed.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Squash merges, rebases, alternate branches or work outside Git can change the visible record."
           ]
         },
         {
-          "observation": "Author-date span 5825.31 h; committer-date span 5825.31 h; 2 author/committer timestamp difference(s); 12 distinct UTC author calendar day(s); 15 author-date cluster(s) separated by gaps greater than 90 minutes.",
+          "observation": "Author-date span 5825.72 h; committer-date span 5825.72 h; 2 author/committer timestamp difference(s); 12 distinct UTC author calendar day(s); 15 author-date cluster(s) separated by gaps greater than 90 minutes.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times.",
@@ -502,7 +509,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "14/243 inspected Python file basenames did not match a lowercase/underscore convention.",
+          "observation": "14/244 inspected Python file basenames did not match a lowercase/underscore convention.",
           "locator": "worktree:python-filenames",
           "alternative_explanations": [
             "Conventions may vary; generated files and externally imposed names can be exceptions."
@@ -518,7 +525,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Inspected a bounded worktree inventory (655 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 7; common generated/cache directory names skipped: 23; regular files at least 5,000,000 bytes: 1; root .gitignore observed: yes.",
+          "observation": "Inspected a bounded worktree inventory (657 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 7; common generated/cache directory names skipped: 23; regular files at least 5,000,000 bytes: 1; root .gitignore observed: yes.",
           "locator": "worktree:metadata",
           "alternative_explanations": [
             "Worktree observations do not establish a tracked file, a live secret, or a build artifact.",
@@ -543,7 +550,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "4 distinct exact author metadata value(s); largest bucket 49/65 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
+          "observation": "4 distinct exact author metadata value(s); largest bucket 50/66 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Author metadata can differ for the same person or be shared; pair work, co-authorship and offline work are not resolved.",
@@ -577,7 +584,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "28 entries (28 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 28/28; Friction and response 28/28; Human and AI contributions 28/28; Learning and uncertainty 28/28; Traceable process 28/28. Entries naming what was done next: 28/28. Commit references: 14, 2 found in this folder's history. No log text retained.",
+          "observation": "29 entries (29 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 29/29; Friction and response 29/29; Human and AI contributions 29/29; Learning and uncertainty 29/29; Traceable process 29/29. Entries naming what was done next: 29/29. Commit references: 14, 2 found in this folder's history. No log text retained.",
           "locator": "FRICTIONAL.md",
           "alternative_explanations": [
             "A filled field is not necessarily a specific one; the course rubric's specific (2), vague (1), absent (0) judgment needs a reader.",

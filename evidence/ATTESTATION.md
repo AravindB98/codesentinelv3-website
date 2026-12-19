@@ -97,7 +97,7 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 252 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 254 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |

@@ -282,7 +282,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="stats rv">
   <div><b data-n="57">57</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
   <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
-  <div><b data-n="252">252</b><span>automated tests</span></div>
+  <div><b data-n="254">254</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
@@ -314,7 +314,8 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 </section>
 
 <section class="sec" id="results">
-  <p class="eyebrow">Results</p><h2 class="rv">How often is it right?</h2>
+  <p class="eyebrow">Results · why believe its output?</p><h2 class="rv">How often is it right?</h2>
+  <p class="lede rv"><b>Why do you believe its output?</b> That is the question the course asks of every project. The answer here: the scanner was scored on tests with known answers, beside two established scanners on the same files, and every result is published, including the ones where it does worse.</p>
   <p class="lede rv">Three test sets, three different answers. All three are published.</p>
   <div class="grid3">
     <div class="card rv" style="--d:0"><span class="tag">Its own benchmark</span><h3>221 of 221 caught</h3><p>2 of 419 safe files flagged, on held-out files of the OWASP Benchmark for Python. The scanner was built on that benchmark's other half, so read this as a ceiling, not a promise.</p></div>
@@ -381,7 +382,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <section class="sec" id="architecture">
   <p class="eyebrow">Architecture</p><h2 class="rv">One system, from code to an approved fix</h2>
   <p class="lede rv">The top row runs offline with no model: line rules, then a data-flow check, produce labelled findings. The AI layer is optional and needs no API key. Underneath, a validation harness measures how often the scanner is right.</p>
-  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 700" role="img" aria-label="CodeSentinel architecture: input goes through line rules and a data-flow check to findings; an optional AI layer adds a second opinion and three agents; findings go to reports, receipts and a fix agent; a validation harness measures the scanner"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="196" y="16" width="480" height="300" rx="10"/><text x="210" y="38" class="g">SCANNER · OFFLINE · NO MODEL</text></g><g class="gp"><rect x="696" y="16" width="468" height="300" rx="10"/><text x="710" y="38" class="g">AI LAYER · OPTIONAL · NO API KEY</text></g><g class="gp"><rect x="196" y="336" width="968" height="150" rx="10"/><text x="210" y="358" class="g">WHAT COMES OUT</text></g><g class="gp"><rect x="16" y="516" width="1148" height="168" rx="10"/><text x="30" y="538" class="g">VALIDATION HARNESS · HOW OFTEN IS IT RIGHT?</text></g><g class="bx in"><rect x="16" y="110" width="150" height="112" rx="6"/><text x="91.0" y="139.0" class="t">Your code</text><text x="91.0" y="158.0" class="s">a file, a folder,</text><text x="91.0" y="174.0" class="s">or a repository</text><text x="91.0" y="190.0" class="s">address</text></g><g class="bx "><rect x="216" y="56" width="200" height="96" rx="6"/><text x="316.0" y="86.0" class="t">Line rules</text><text x="316.0" y="105.0" class="s">57 rules, 6 language groups</text><text x="316.0" y="121.0" class="s">one line at a time</text></g><g class="bx "><rect x="216" y="184" width="200" height="112" rx="6"/><text x="316.0" y="213.0" class="t">Data-flow check</text><text x="316.0" y="232.0" class="s">Python: follows web-request</text><text x="316.0" y="248.0" class="s">data to the dangerous call;</text><text x="316.0" y="264.0" class="s">rules out fixed values</text></g><g class="bx out"><rect x="456" y="110" width="200" height="112" rx="6"/><text x="556.0" y="139.0" class="t">Findings</text><text x="556.0" y="158.0" class="s">line · CWE number</text><text x="556.0" y="174.0" class="s">OWASP Top 10 category</text><text x="556.0" y="190.0" class="s">fix · citation</text></g><g class="bx pr"><rect x="716" y="56" width="428" height="84" rx="6"/><text x="930.0" y="80.0" class="t">AI second opinion</text><text x="930.0" y="99.0" class="s">a local open-weights model says real or false alarm;</text><text x="930.0" y="115.0" class="s">shown as an opinion, cannot remove a finding</text></g><g class="bx ag"><rect x="716" y="176" width="134" height="120" rx="6"/><text x="783.0" y="218.0" class="t">Security</text><text x="783.0" y="237.0" class="s">Sentinel</text><text x="783.0" y="253.0" class="s">finds flaws</text></g><g class="bx ag"><rect x="863" y="176" width="134" height="120" rx="6"/><text x="930.0" y="218.0" class="t">Quality</text><text x="930.0" y="237.0" class="s">Auditor</text><text x="930.0" y="253.0" class="s">reviews the code</text></g><g class="bx ag"><rect x="1010" y="176" width="134" height="120" rx="6"/><text x="1077.0" y="209.0" class="t">Evaluator</text><text x="1077.0" y="228.0" class="s">Guardian</text><text x="1077.0" y="244.0" class="s">approves or rejects</text><text x="1077.0" y="260.0" class="s">each finding</text></g><g class="bx "><rect x="216" y="376" width="290" height="90" rx="6"/><text x="361.0" y="403.0" class="t">Reports</text><text x="361.0" y="422.0" class="s">text · JSON · SARIF · Markdown · HTML</text><text x="361.0" y="438.0" class="s">build gate: fail on HIGH</text></g><g class="bx "><rect x="536" y="376" width="290" height="90" rx="6"/><text x="681.0" y="403.0" class="t">Receipts</text><text x="681.0" y="422.0" class="s">a hash-chained record of each scan</text><text x="681.0" y="438.0" class="s">anyone can verify it later</text></g><g class="bx gate"><rect x="856" y="376" width="288" height="90" rx="6"/><text x="1000.0" y="403.0" class="t">Fix agent</text><text x="1000.0" y="422.0" class="s">proposes a patch, tests it in a copy,</text><text x="1000.0" y="438.0" class="s">writes only what a person approved</text></g><g class="bx gate"><rect x="36" y="558" width="200" height="104" rx="6"/><text x="136.0" y="583.0" class="t">Five gates</text><text x="136.0" y="602.0" class="s">ethics · data · tools</text><text x="136.0" y="618.0" class="s">plausibility · report</text><text x="136.0" y="634.0" class="s">each stops on failure</text></g><g class="bx "><rect x="266" y="558" width="300" height="104" rx="6"/><text x="416.0" y="583.0" class="t">Three test sets</text><text x="416.0" y="602.0" class="s">OWASP Benchmark for Python</text><text x="416.0" y="618.0" class="s">labelled cases anyone can extend</text><text x="416.0" y="634.0" class="s">tests other people wrote</text></g><g class="bx "><rect x="596" y="558" width="250" height="104" rx="6"/><text x="721.0" y="592.0" class="t">Compared with</text><text x="721.0" y="611.0" class="s">Bandit and Semgrep,</text><text x="721.0" y="627.0" class="s">alone and in every combination</text></g><g class="bx out"><rect x="876" y="558" width="268" height="104" rx="6"/><text x="1010.0" y="583.0" class="t">Records</text><text x="1010.0" y="602.0" class="s">reports/*.json</text><text x="1010.0" y="618.0" class="s">every published number</text><text x="1010.0" y="634.0" class="s">is read from one</text></g><path class="ar" d="M166 150 L214 110" marker-end="url(#ah)"/><path class="ar" d="M166 186 L214 236" marker-end="url(#ah)"/><path class="ar" d="M416 104 L454 146" marker-end="url(#ah)"/><path class="ar" d="M416 240 L454 190" marker-end="url(#ah)"/><path class="ar" d="M656 150 L714 104" marker-end="url(#ah)"/><path class="ar" d="M656 186 L714 232" marker-end="url(#ah)"/><path class="ar" d="M850 236 L861 236" marker-end="url(#ah)"/><path class="ar" d="M997 236 L1008 236" marker-end="url(#ah)"/><path class="ar" d="M556 222 L556 334" marker-end="url(#ah)"/><path class="ar" d="M236 558 L264 600" marker-end="url(#ah)"/><path class="ar" d="M566 610 L594 610" marker-end="url(#ah)"/><path class="ar" d="M846 610 L874 610" marker-end="url(#ah)"/><path class="ar lp" d="M316 316 L316 334 M136 516 L136 240" marker-end="url(#ah)"/><text x="930" y="166" class="s" style="fill:#b45309;font-weight:600">three agents · each has an on/off switch · measured one against three</text><text x="24" y="506" class="s" style="text-anchor:start">the scanner is measured by the harness below</text></svg></div></div>
+  <div class="archwrap rv"><div class="arch"><svg viewBox="0 0 1180 700" role="img" aria-label="CodeSentinel architecture: input goes through line rules and a data-flow check to findings; an optional AI layer adds a second opinion and three agents; findings go to reports, receipts and a fix agent; a validation harness measures the scanner"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="gp"><rect x="196" y="16" width="480" height="300" rx="10"/><text x="210" y="38" class="g">SCANNER · OFFLINE · NO MODEL</text></g><g class="gp"><rect x="696" y="16" width="468" height="300" rx="10"/><text x="710" y="38" class="g">AI LAYER · OPTIONAL · NO API KEY</text></g><g class="gp"><rect x="196" y="336" width="968" height="150" rx="10"/><text x="210" y="358" class="g">WHAT COMES OUT</text></g><g class="gp"><rect x="16" y="516" width="1148" height="168" rx="10"/><text x="30" y="538" class="g">VALIDATION HARNESS · HOW OFTEN IS IT RIGHT?</text></g><g class="bx in"><rect x="16" y="110" width="150" height="112" rx="6"/><text x="91.0" y="139.0" class="t">Your code</text><text x="91.0" y="158.0" class="s">a file, a folder,</text><text x="91.0" y="174.0" class="s">or a repository</text><text x="91.0" y="190.0" class="s">address</text></g><g class="bx "><rect x="216" y="56" width="200" height="96" rx="6"/><text x="316.0" y="86.0" class="t">Line rules</text><text x="316.0" y="105.0" class="s">57 rules, 6 language groups</text><text x="316.0" y="121.0" class="s">one line at a time</text></g><g class="bx "><rect x="216" y="184" width="200" height="112" rx="6"/><text x="316.0" y="213.0" class="t">Data-flow check</text><text x="316.0" y="232.0" class="s">Python: follows web-request</text><text x="316.0" y="248.0" class="s">data to the dangerous call;</text><text x="316.0" y="264.0" class="s">rules out fixed values</text></g><g class="bx out"><rect x="456" y="110" width="200" height="112" rx="6"/><text x="556.0" y="139.0" class="t">Findings</text><text x="556.0" y="158.0" class="s">line · CWE number</text><text x="556.0" y="174.0" class="s">OWASP Top 10 category</text><text x="556.0" y="190.0" class="s">fix · citation</text></g><g class="bx pr"><rect x="716" y="56" width="428" height="84" rx="6"/><text x="930.0" y="80.0" class="t">AI second opinion</text><text x="930.0" y="99.0" class="s">a local open-weights model says real or false alarm;</text><text x="930.0" y="115.0" class="s">shown as an opinion, cannot remove a finding</text></g><g class="bx ag"><rect x="716" y="176" width="134" height="120" rx="6"/><text x="783.0" y="218.0" class="t">Security</text><text x="783.0" y="237.0" class="s">Sentinel</text><text x="783.0" y="253.0" class="s">finds flaws</text></g><g class="bx ag"><rect x="863" y="176" width="134" height="120" rx="6"/><text x="930.0" y="218.0" class="t">Quality</text><text x="930.0" y="237.0" class="s">Auditor</text><text x="930.0" y="253.0" class="s">reviews the code</text></g><g class="bx ag"><rect x="1010" y="176" width="134" height="120" rx="6"/><text x="1077.0" y="209.0" class="t">Evaluator</text><text x="1077.0" y="228.0" class="s">Guardian</text><text x="1077.0" y="244.0" class="s">approves or rejects</text><text x="1077.0" y="260.0" class="s">each finding</text></g><g class="bx "><rect x="216" y="376" width="290" height="90" rx="6"/><text x="361.0" y="403.0" class="t">Reports</text><text x="361.0" y="422.0" class="s">text · JSON · SARIF · Markdown · HTML</text><text x="361.0" y="438.0" class="s">build gate: fail on HIGH</text></g><g class="bx "><rect x="536" y="376" width="290" height="90" rx="6"/><text x="681.0" y="403.0" class="t">Receipts</text><text x="681.0" y="422.0" class="s">a hash-chained record of each scan</text><text x="681.0" y="438.0" class="s">anyone can verify it later</text></g><g class="bx gate"><rect x="856" y="376" width="288" height="90" rx="6"/><text x="1000.0" y="403.0" class="t">Fix agent</text><text x="1000.0" y="422.0" class="s">proposes a patch, tests it in a copy,</text><text x="1000.0" y="438.0" class="s">writes only what a person approved</text></g><g class="bx gate"><rect x="36" y="558" width="200" height="104" rx="6"/><text x="136.0" y="583.0" class="t">Five gates</text><text x="136.0" y="602.0" class="s">ethics · data · tools</text><text x="136.0" y="618.0" class="s">plausibility · report</text><text x="136.0" y="634.0" class="s">each stops on failure</text></g><g class="bx "><rect x="266" y="558" width="300" height="104" rx="6"/><text x="416.0" y="583.0" class="t">Three test sets</text><text x="416.0" y="602.0" class="s">OWASP Benchmark for Python</text><text x="416.0" y="618.0" class="s">labelled cases anyone can extend</text><text x="416.0" y="634.0" class="s">tests other people wrote</text></g><g class="bx "><rect x="596" y="558" width="250" height="104" rx="6"/><text x="721.0" y="592.0" class="t">Compared with</text><text x="721.0" y="611.0" class="s">Bandit and Semgrep,</text><text x="721.0" y="627.0" class="s">alone and in every combination</text></g><g class="bx out"><rect x="876" y="558" width="268" height="104" rx="6"/><text x="1010.0" y="583.0" class="t">Records</text><text x="1010.0" y="602.0" class="s">reports/*.json</text><text x="1010.0" y="618.0" class="s">every published number</text><text x="1010.0" y="634.0" class="s">is read from one</text></g><path class="ar" d="M166 150 L214 110" marker-end="url(#ah)"/><path class="ar" d="M166 186 L214 236" marker-end="url(#ah)"/><path class="ar" d="M416 104 L454 146" marker-end="url(#ah)"/><path class="ar" d="M416 240 L454 190" marker-end="url(#ah)"/><path class="ar" d="M656 150 L714 104" marker-end="url(#ah)"/><path class="ar" d="M656 186 L714 232" marker-end="url(#ah)"/><path class="ar" d="M850 236 L861 236" marker-end="url(#ah)"/><path class="ar" d="M997 236 L1008 236" marker-end="url(#ah)"/><path class="ar" d="M556 222 L556 334" marker-end="url(#ah)"/><path class="ar" d="M236 558 L264 600" marker-end="url(#ah)"/><path class="ar" d="M566 610 L594 610" marker-end="url(#ah)"/><path class="ar" d="M846 610 L874 610" marker-end="url(#ah)"/><path class="ar lp" d="M316 316 L316 334 M136 516 L136 240" marker-end="url(#ah)"/><text x="930" y="166" class="s" style="fill:#b45309;font-weight:600">three agents · each has an on/off switch · measured one against three</text><text x="150" y="508" class="s" style="text-anchor:start">the scanner is measured by the harness below</text></svg></div></div>
   <div class="grid3" style="margin-top:18px">
     <div class="card rv" style="--d:0"><span class="tag">Agent 1</span><h3>Security Sentinel</h3><p>Reads the code and raises findings, each with a CWE number, a line and a fix, citing a passage from the knowledge base.</p></div>
     <div class="card rv" style="--d:1"><span class="tag">Agent 2</span><h3>Quality Auditor</h3><p>Reviews the same code for quality problems, so the security findings are read in context.</p></div>
@@ -503,7 +504,7 @@ python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button
   <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
   <div class="grid3">
     <div class="card rv" style="--d:0"><span class="tag">Measured</span><h3>Counted by a script</h3><p>Accuracy on a public benchmark. Three tools alone and combined. A hand-written case suite. An outside suite. One local AI model as a second opinion.</p></div>
-    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 252 tests pass with no model and no key.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 254 tests pass with no model and no key.</p></div>
     <div class="card rv" style="--d:2"><span class="tag">Not measured</span><h3>Said plainly</h3><p>Accuracy on real projects. The multi-agent AI reviewer. Data flow outside one framework. Languages other than Python.</p></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#what-stands-where">Claim by claim</a><a class="btn" href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">The records</a><a class="btn" href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">Pull request</a></div>
@@ -1363,7 +1364,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>252</td>
+<td>254</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
@@ -2308,10 +2309,13 @@ development-half results only. The harness prints both halves on every run, and 
 <th>Vulnerable / safe</th>
 <th>CodeSentinel recall</th>
 <th>CodeSentinel FPR</th>
+<th>CodeSentinel precision</th>
 <th>Bandit recall</th>
 <th>Bandit FPR</th>
+<th>Bandit precision</th>
 <th>Semgrep recall</th>
 <th>Semgrep FPR</th>
+<th>Semgrep precision</th>
 </tr>
 </thead>
 <tbody>
@@ -2322,9 +2326,12 @@ development-half results only. The harness prints both halves on every run, and 
 <td>100.0% (6/6)</td>
 <td>0.0% (0/3)</td>
 <td>100.0% (6/6)</td>
+<td>100.0% (6/6)</td>
 <td>100.0% (3/3)</td>
+<td>66.7% (6/9)</td>
 <td>83.3% (5/6)</td>
 <td>100.0% (3/3)</td>
+<td>62.5% (5/8)</td>
 </tr>
 <tr>
 <td>codeinj</td>
@@ -2332,10 +2339,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>10 / 17</td>
 <td>100.0% (10/10)</td>
 <td>11.8% (2/17)</td>
+<td>83.3% (10/12)</td>
 <td>0.0% (0/10)</td>
 <td>0.0% (0/17)</td>
+<td>n/a</td>
 <td>0.0% (0/10)</td>
 <td>0.0% (0/17)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>deserialization</td>
@@ -2343,10 +2353,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>12 / 22</td>
 <td>100.0% (12/12)</td>
 <td>0.0% (0/22)</td>
+<td>100.0% (12/12)</td>
 <td>83.3% (10/12)</td>
 <td>18.2% (4/22)</td>
+<td>71.4% (10/14)</td>
 <td>41.7% (5/12)</td>
 <td>13.6% (3/22)</td>
+<td>62.5% (5/8)</td>
 </tr>
 <tr>
 <td>hash</td>
@@ -2355,9 +2368,12 @@ development-half results only. The harness prints both halves on every run, and 
 <td>100.0% (36/36)</td>
 <td>0.0% (0/41)</td>
 <td>100.0% (36/36)</td>
+<td>100.0% (36/36)</td>
 <td>0.0% (0/41)</td>
+<td>100.0% (36/36)</td>
 <td>75.0% (27/36)</td>
 <td>0.0% (0/41)</td>
+<td>100.0% (27/27)</td>
 </tr>
 <tr>
 <td>ldapi</td>
@@ -2365,10 +2381,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>8 / 7</td>
 <td>100.0% (8/8)</td>
 <td>0.0% (0/7)</td>
+<td>100.0% (8/8)</td>
 <td>0.0% (0/8)</td>
 <td>0.0% (0/7)</td>
+<td>n/a</td>
 <td>0.0% (0/8)</td>
 <td>0.0% (0/7)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>pathtraver</td>
@@ -2376,10 +2395,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>31 / 64</td>
 <td>100.0% (31/31)</td>
 <td>0.0% (0/64)</td>
+<td>100.0% (31/31)</td>
 <td>0.0% (0/31)</td>
 <td>0.0% (0/64)</td>
+<td>n/a</td>
 <td>0.0% (0/31)</td>
 <td>1.6% (1/64)</td>
+<td>0.0% (0/1)</td>
 </tr>
 <tr>
 <td>redirect</td>
@@ -2387,10 +2409,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>6 / 10</td>
 <td>100.0% (6/6)</td>
 <td>0.0% (0/10)</td>
+<td>100.0% (6/6)</td>
 <td>0.0% (0/6)</td>
 <td>0.0% (0/10)</td>
+<td>n/a</td>
 <td>0.0% (0/6)</td>
 <td>0.0% (0/10)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>securecookie</td>
@@ -2398,10 +2423,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>13 / 8</td>
 <td>100.0% (13/13)</td>
 <td>0.0% (0/8)</td>
+<td>100.0% (13/13)</td>
 <td>0.0% (0/13)</td>
 <td>0.0% (0/8)</td>
+<td>n/a</td>
 <td>0.0% (0/13)</td>
 <td>0.0% (0/8)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>sqli</td>
@@ -2410,9 +2438,12 @@ development-half results only. The harness prints both halves on every run, and 
 <td>100.0% (2/2)</td>
 <td>0.0% (0/8)</td>
 <td>100.0% (2/2)</td>
+<td>100.0% (2/2)</td>
 <td>100.0% (8/8)</td>
+<td>20.0% (2/10)</td>
 <td>0.0% (0/2)</td>
 <td>0.0% (0/8)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>trustbound</td>
@@ -2420,10 +2451,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>8 / 10</td>
 <td>100.0% (8/8)</td>
 <td>0.0% (0/10)</td>
+<td>100.0% (8/8)</td>
 <td>0.0% (0/8)</td>
 <td>0.0% (0/10)</td>
+<td>n/a</td>
 <td>0.0% (0/8)</td>
 <td>0.0% (0/10)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>weakrand</td>
@@ -2431,10 +2465,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>48 / 115</td>
 <td>100.0% (48/48)</td>
 <td>0.0% (0/115)</td>
+<td>100.0% (48/48)</td>
 <td>83.3% (40/48)</td>
 <td>0.0% (0/115)</td>
+<td>100.0% (40/40)</td>
 <td>0.0% (0/48)</td>
 <td>0.0% (0/115)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>xpathi</td>
@@ -2442,10 +2479,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>24 / 73</td>
 <td>100.0% (24/24)</td>
 <td>0.0% (0/73)</td>
+<td>100.0% (24/24)</td>
 <td>0.0% (0/24)</td>
 <td>0.0% (0/73)</td>
+<td>n/a</td>
 <td>0.0% (0/24)</td>
 <td>0.0% (0/73)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>xss</td>
@@ -2453,10 +2493,13 @@ development-half results only. The harness prints both halves on every run, and 
 <td>14 / 27</td>
 <td>100.0% (14/14)</td>
 <td>0.0% (0/27)</td>
+<td>100.0% (14/14)</td>
 <td>0.0% (0/14)</td>
 <td>0.0% (0/27)</td>
+<td>n/a</td>
 <td>0.0% (0/14)</td>
 <td>0.0% (0/27)</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>xxe</td>
@@ -2464,14 +2507,17 @@ development-half results only. The harness prints both halves on every run, and 
 <td>3 / 14</td>
 <td>100.0% (3/3)</td>
 <td>0.0% (0/14)</td>
+<td>100.0% (3/3)</td>
 <td>0.0% (0/3)</td>
 <td>0.0% (0/14)</td>
+<td>n/a</td>
 <td>0.0% (0/3)</td>
 <td>0.0% (0/14)</td>
+<td>n/a</td>
 </tr>
 </tbody>
 </table></div>
-<p>Source: <code>reports/validation/current.json</code>, held-out split, family matching.</p>
+<p>Recall is the share of vulnerable files caught, FPR the share of safe files flagged, and precision the share of a tool's flags that were on vulnerable files. Where a tool flagged nothing in a category its precision has no value. Source: <code>reports/validation/current.json</code>, held-out split, family matching.</p>
 <p>Where the tools disagree:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -2669,7 +2715,7 @@ These are a model's opinions, not results. How often this model agrees with a be
 </table></div>
 <p>20 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: <code>reports/model/runs.json</code>, built from <code>RUN_LOG.md</code> by <code>scripts/model_runs.py</code>.</p>
 <p>Tests:</p>
-<p>252 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>254 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -5293,7 +5339,7 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
    <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
    <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>67 of 69 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
    <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>252 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>254 automated tests pass in a new environment with no model and no key</td></tr>
    <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
    <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
    <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>
