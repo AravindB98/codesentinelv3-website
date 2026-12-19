@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 251,
+  "value": 252,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -10475,7 +10475,7 @@
   "id": "modelruns.stopped",
   "record": "reports/model/runs.json",
   "path": "claims.stopped",
-  "value": 18,
+  "value": 20,
   "label": "modelruns stopped",
   "kind": "script-output"
  },

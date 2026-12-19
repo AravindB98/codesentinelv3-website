@@ -282,7 +282,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="stats rv">
   <div><b data-n="57">57</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
   <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
-  <div><b data-n="251">251</b><span>automated tests</span></div>
+  <div><b data-n="252">252</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
@@ -503,7 +503,7 @@ python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button
   <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
   <div class="grid3">
     <div class="card rv" style="--d:0"><span class="tag">Measured</span><h3>Counted by a script</h3><p>Accuracy on a public benchmark. Three tools alone and combined. A hand-written case suite. An outside suite. One local AI model as a second opinion.</p></div>
-    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 251 tests pass with no model and no key.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 252 tests pass with no model and no key.</p></div>
     <div class="card rv" style="--d:2"><span class="tag">Not measured</span><h3>Said plainly</h3><p>Accuracy on real projects. The multi-agent AI reviewer. Data flow outside one framework. Languages other than Python.</p></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#what-stands-where">Claim by claim</a><a class="btn" href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">The records</a><a class="btn" href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">Pull request</a></div>
@@ -1363,7 +1363,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>251</td>
+<td>252</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
@@ -1570,7 +1570,7 @@ It is written so that a reader can open the named record and find the same value
 <pre><code class="language-text">$ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1587,11 +1587,11 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1278 claims checked against their records
+         1374 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
-         UNSIGNED: a person must sign it before submission
+         signed by a person
 NOTE (not a failure): 32 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
 ETHICS GATE: PASS
 [exit 0]
@@ -1700,7 +1700,7 @@ first run. All of this is in <a href="https://github.com/AravindB98/CodeSentinel
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1715,11 +1715,11 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1278 claims checked against their records
+         1374 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
-         UNSIGNED: a person must sign it before submission
+         signed by a person
 ETHICS GATE: PASS
 
 === 2/16  G1 data: fetch the pinned benchmark
@@ -1932,13 +1932,13 @@ $ python scripts/inventory.py
 
 === 15/16  Tests
 $ python scripts/run_tests.py
-============================= 245 passed in 10.49s =============================
+============================= 252 passed in 10.93s =============================
 
 === 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1953,14 +1953,14 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1278 claims checked against their records
+         1374 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
-         UNSIGNED: a person must sign it before submission
+         signed by a person
 ETHICS GATE: PASS
 
-All 16 steps passed in 97s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 121s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
@@ -2667,9 +2667,9 @@ These are a model's opinions, not results. How often this model agrees with a be
 </tr>
 </tbody>
 </table></div>
-<p>18 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: <code>reports/model/runs.json</code>, built from <code>RUN_LOG.md</code> by <code>scripts/model_runs.py</code>.</p>
+<p>20 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: <code>reports/model/runs.json</code>, built from <code>RUN_LOG.md</code> by <code>scripts/model_runs.py</code>.</p>
 <p>Tests:</p>
-<p>251 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>252 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -5293,7 +5293,7 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
    <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
    <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>67 of 69 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
    <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>251 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>252 automated tests pass in a new environment with no model and no key</td></tr>
    <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
    <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
    <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>

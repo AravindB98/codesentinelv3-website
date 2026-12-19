@@ -97,7 +97,7 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 251 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 252 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
@@ -143,7 +143,7 @@ The gate is `scripts/doctor.py`. Validation does not run unless it exits 0.
 $ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -160,11 +160,11 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1278 claims checked against their records
+         1374 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
-         UNSIGNED: a person must sign it before submission
+         signed by a person
 NOTE (not a failure): 32 author or committer entries on older commits use 3 personal address(es) of the repository owner, in git metadata only, not in any file. The owner decides whether to rewrite history.
 ETHICS GATE: PASS
 [exit 0]

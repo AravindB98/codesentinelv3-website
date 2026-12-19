@@ -67,7 +67,7 @@ $ python scripts/reproduce.py
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -82,11 +82,11 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1278 claims checked against their records
+         1374 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
-         UNSIGNED: a person must sign it before submission
+         signed by a person
 ETHICS GATE: PASS
 
 === 2/16  G1 data: fetch the pinned benchmark
@@ -299,13 +299,13 @@ $ python scripts/inventory.py
 
 === 15/16  Tests
 $ python scripts/run_tests.py
-============================= 245 passed in 10.49s =============================
+============================= 252 passed in 10.93s =============================
 
 === 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -320,14 +320,14 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1278 claims checked against their records
+         1374 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
-         UNSIGNED: a person must sign it before submission
+         signed by a person
 ETHICS GATE: PASS
 
-All 16 steps passed in 97s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 121s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 ```
 
@@ -619,13 +619,13 @@ Every completed run that `RUN_LOG.md` records, in order. These are **model-infer
 | 2026-12-19 11:46 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 1 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7.json` |
 | 2026-12-19 11:57 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 0 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7-rag.json` |
 
-18 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
+20 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
 <!-- /claims -->
 
 Tests:
 
 <!-- claims:tests -->
-251 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+252 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
