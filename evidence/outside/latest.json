@@ -6,7 +6,7 @@
   "license": "Semgrep Rules License v1.0",
   "docs": "https://semgrep.dev/docs/writing-rules/testing-rules"
  },
- "code_commit": "3f2bcb8+uncommitted",
+ "code_commit": "6ffdfd2+uncommitted",
  "tools_meta": {
   "codesentinel": {
    "tool": "CodeSentinel",
@@ -21,6 +21,7 @@
  "scoring": "a tool flags an annotated statement if it reports any finding on a line inside that statement, whatever the finding is called",
  "labels": "ruleid and todoruleid count as must-match; ok and todook as must-not-match; written by the rule authors",
  "covered_means": "the rule beside the test file names a CWE that CodeSentinel has a Python rule for (same CWE families as the benchmark scorer)",
+ "split": "each test file is in the development half or the held-out half by a hash of its path (scripts/outside_suite.py, half()); new rules are written from the development half only",
  "by_folder": {
   "airflow": {
    "must": 4,
@@ -34,13 +35,13 @@
   },
   "aws-lambda": {
    "must": 39,
-   "codesentinel_must_flagged": 9,
+   "codesentinel_must_flagged": 24,
    "bandit_must_flagged": 20,
-   "any_must_flagged": 22,
+   "any_must_flagged": 24,
    "mustnot": 35,
-   "codesentinel_mustnot_flagged": 9,
+   "codesentinel_mustnot_flagged": 18,
    "bandit_mustnot_flagged": 19,
-   "any_mustnot_flagged": 22
+   "any_mustnot_flagged": 26
   },
   "boto3": {
    "must": 5,
@@ -54,7 +55,7 @@
   },
   "cryptography": {
    "must": 38,
-   "codesentinel_must_flagged": 0,
+   "codesentinel_must_flagged": 10,
    "bandit_must_flagged": 12,
    "any_must_flagged": 12,
    "mustnot": 34,
@@ -64,13 +65,13 @@
   },
   "django": {
    "mustnot": 90,
-   "codesentinel_mustnot_flagged": 4,
+   "codesentinel_mustnot_flagged": 8,
    "bandit_mustnot_flagged": 13,
-   "any_mustnot_flagged": 13,
+   "any_mustnot_flagged": 14,
    "must": 202,
-   "codesentinel_must_flagged": 21,
+   "codesentinel_must_flagged": 42,
    "bandit_must_flagged": 45,
-   "any_must_flagged": 48
+   "any_must_flagged": 60
   },
   "docker": {
    "must": 2,
@@ -94,29 +95,29 @@
   },
   "flask": {
    "must": 203,
-   "codesentinel_must_flagged": 77,
+   "codesentinel_must_flagged": 106,
    "bandit_must_flagged": 71,
-   "any_must_flagged": 98,
+   "any_must_flagged": 122,
    "mustnot": 101,
-   "codesentinel_mustnot_flagged": 9,
+   "codesentinel_mustnot_flagged": 16,
    "bandit_mustnot_flagged": 19,
-   "any_mustnot_flagged": 22
+   "any_mustnot_flagged": 25
   },
   "jinja2": {
    "mustnot": 24,
-   "codesentinel_mustnot_flagged": 0,
+   "codesentinel_mustnot_flagged": 4,
    "bandit_mustnot_flagged": 8,
    "any_mustnot_flagged": 8,
    "must": 10,
-   "codesentinel_must_flagged": 0,
+   "codesentinel_must_flagged": 2,
    "bandit_must_flagged": 5,
    "any_must_flagged": 5
   },
   "jwt": {
    "must": 16,
-   "codesentinel_must_flagged": 0,
+   "codesentinel_must_flagged": 7,
    "bandit_must_flagged": 1,
-   "any_must_flagged": 1,
+   "any_must_flagged": 8,
    "mustnot": 11,
    "codesentinel_mustnot_flagged": 0,
    "bandit_mustnot_flagged": 0,
@@ -124,17 +125,17 @@
   },
   "lang": {
    "must": 417,
-   "codesentinel_must_flagged": 57,
+   "codesentinel_must_flagged": 189,
    "bandit_must_flagged": 234,
-   "any_must_flagged": 237,
+   "any_must_flagged": 267,
    "mustnot": 294,
-   "codesentinel_mustnot_flagged": 27,
+   "codesentinel_mustnot_flagged": 54,
    "bandit_mustnot_flagged": 105,
-   "any_mustnot_flagged": 105
+   "any_mustnot_flagged": 110
   },
   "pycryptodome": {
    "must": 35,
-   "codesentinel_must_flagged": 0,
+   "codesentinel_must_flagged": 4,
    "bandit_must_flagged": 26,
    "any_must_flagged": 26,
    "mustnot": 15,
@@ -154,13 +155,13 @@
   },
   "pyramid": {
    "must": 9,
-   "codesentinel_must_flagged": 0,
+   "codesentinel_must_flagged": 5,
    "bandit_must_flagged": 0,
-   "any_must_flagged": 0,
+   "any_must_flagged": 5,
    "mustnot": 7,
-   "codesentinel_mustnot_flagged": 0,
+   "codesentinel_mustnot_flagged": 1,
    "bandit_mustnot_flagged": 0,
-   "any_mustnot_flagged": 0
+   "any_mustnot_flagged": 1
   },
   "requests": {
    "mustnot": 8,
@@ -168,7 +169,7 @@
    "bandit_mustnot_flagged": 3,
    "any_mustnot_flagged": 3,
    "must": 10,
-   "codesentinel_must_flagged": 3,
+   "codesentinel_must_flagged": 4,
    "bandit_must_flagged": 6,
    "any_must_flagged": 6
   },
@@ -208,21 +209,53 @@
   "files_not_parsed": 0,
   "all_must": 1039,
   "all_mustnot": 655,
-  "all_codesentinel_must_flagged": 177,
-  "all_codesentinel_mustnot_flagged": 51,
+  "all_codesentinel_must_flagged": 403,
+  "all_codesentinel_mustnot_flagged": 103,
   "all_bandit_must_flagged": 437,
   "all_bandit_mustnot_flagged": 171,
-  "all_any_must_flagged": 472,
-  "all_any_mustnot_flagged": 177,
-  "all_only_codesentinel": 35,
-  "all_only_bandit": 295,
-  "covered_must": 796,
-  "covered_mustnot": 488,
-  "covered_codesentinel_must_flagged": 153,
-  "covered_codesentinel_mustnot_flagged": 41,
-  "covered_bandit_must_flagged": 360,
-  "covered_bandit_mustnot_flagged": 137,
-  "covered_any_must_flagged": 387,
-  "covered_any_mustnot_flagged": 141
+  "all_any_must_flagged": 552,
+  "all_any_mustnot_flagged": 191,
+  "all_only_codesentinel": 115,
+  "all_only_bandit": 149,
+  "covered_must": 845,
+  "covered_mustnot": 507,
+  "covered_codesentinel_must_flagged": 367,
+  "covered_codesentinel_mustnot_flagged": 89,
+  "covered_bandit_must_flagged": 376,
+  "covered_bandit_mustnot_flagged": 143,
+  "covered_any_must_flagged": 482,
+  "covered_any_mustnot_flagged": 163,
+  "dev_all_must": 534,
+  "dev_all_mustnot": 345,
+  "dev_all_codesentinel_must_flagged": 210,
+  "dev_all_codesentinel_mustnot_flagged": 59,
+  "dev_all_bandit_must_flagged": 197,
+  "dev_all_bandit_mustnot_flagged": 88,
+  "dev_all_any_must_flagged": 273,
+  "dev_all_any_mustnot_flagged": 106,
+  "dev_covered_must": 415,
+  "dev_covered_mustnot": 255,
+  "dev_covered_codesentinel_must_flagged": 186,
+  "dev_covered_codesentinel_mustnot_flagged": 52,
+  "dev_covered_bandit_must_flagged": 157,
+  "dev_covered_bandit_mustnot_flagged": 72,
+  "dev_covered_any_must_flagged": 225,
+  "dev_covered_any_mustnot_flagged": 90,
+  "held_all_must": 505,
+  "held_all_mustnot": 310,
+  "held_all_codesentinel_must_flagged": 193,
+  "held_all_codesentinel_mustnot_flagged": 44,
+  "held_all_bandit_must_flagged": 240,
+  "held_all_bandit_mustnot_flagged": 83,
+  "held_all_any_must_flagged": 279,
+  "held_all_any_mustnot_flagged": 85,
+  "held_covered_must": 430,
+  "held_covered_mustnot": 252,
+  "held_covered_codesentinel_must_flagged": 181,
+  "held_covered_codesentinel_mustnot_flagged": 37,
+  "held_covered_bandit_must_flagged": 219,
+  "held_covered_bandit_mustnot_flagged": 71,
+  "held_covered_any_must_flagged": 257,
+  "held_covered_any_mustnot_flagged": 73
  }
 }

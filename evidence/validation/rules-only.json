@@ -1,7 +1,7 @@
 {
  "label": "rules-only",
- "utc": "2026-12-18T09:49:59Z",
- "code_commit": "3f2bcb8+uncommitted",
+ "utc": "2026-12-19T07:10:36Z",
+ "code_commit": "6ffdfd2+uncommitted",
  "benchmark": {
   "name": "OWASP Benchmark for Python",
   "version": "0.1",
@@ -18,8 +18,8 @@
  "tools_meta": {
   "codesentinel": {
    "tool": "CodeSentinel line rules",
-   "python_rules": 15,
-   "rules_sha256": "47f7938d87352cca0c2c2fc27680a83ca7b33fc586415d13ad400534da43f11c",
+   "python_rules": 36,
+   "rules_sha256": "2b3ccd502e66da57f8702039f25136fe8b8dce697931d402c5d5732f7b8f1c61",
    "data_flow": false
   }
  },
@@ -100,7 +100,7 @@
   {
    "gate": "G4 report",
    "status": "pass",
-   "detail": "1018 published numbers match their records"
+   "detail": "1278 published numbers match their records"
   }
  ],
  "splits": {

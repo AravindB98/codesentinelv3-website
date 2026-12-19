@@ -1,23 +1,23 @@
 {
- "code_commit": "3f2bcb8+uncommitted",
+ "code_commit": "6ffdfd2+uncommitted",
  "rules_by_language": {
   "go": 4,
   "java": 4,
   "javascript": 6,
   "php": 4,
-  "python": 15,
+  "python": 36,
   "ruby": 3
  },
  "claims": {
-  "rules": 36,
+  "rules": 57,
   "languages": 6,
-  "python_rules": 15,
+  "python_rules": 36,
   "rules_other_languages": 21,
-  "cwes_covered": 15,
-  "pattern_passages": 42,
+  "cwes_covered": 22,
+  "pattern_passages": 52,
   "agent_cases": 14,
   "data_flow_rules": 11,
   "data_flow_cwes": 11,
-  "python_cwes_covered": 17
+  "python_cwes_covered": 25
  }
 }

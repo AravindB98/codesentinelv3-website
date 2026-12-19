@@ -1,6 +1,6 @@
 {
- "utc": "2026-12-18T09:50:47Z",
- "code_commit": "3f2bcb8+uncommitted",
+ "utc": "2026-12-19T07:11:19Z",
+ "code_commit": "6ffdfd2+uncommitted",
  "kind": "script-output",
  "corpus": {
   "requests-2.32.3.tar.gz": {
@@ -32,17 +32,17 @@
   "requests-2.32.3": {
    "files": 18,
    "lines": 5642,
-   "codesentinel_findings": 3
+   "codesentinel_findings": 6
   },
   "flask-3.0.3": {
    "files": 24,
    "lines": 9024,
-   "codesentinel_findings": 2
+   "codesentinel_findings": 3
   },
   "jinja2-3.1.4": {
    "files": 25,
    "lines": 14310,
-   "codesentinel_findings": 10
+   "codesentinel_findings": 15
   },
   "click-8.1.7": {
    "files": 16,
@@ -86,12 +86,44 @@
    "snippet": "cnonce = hashlib.sha1(s).hexdigest()[:16]"
   },
   {
+   "library": "requests-2.32.3",
+   "file": "requests/cookies.py",
+   "line": 222,
+   "rule": "CS-PY-COOKIEFLAGS",
+   "cwe": "CWE-614",
+   "snippet": "self.set_cookie(c)"
+  },
+  {
+   "library": "requests-2.32.3",
+   "file": "requests/cookies.py",
+   "line": 356,
+   "rule": "CS-PY-COOKIEFLAGS",
+   "cwe": "CWE-614",
+   "snippet": "return super().set_cookie(cookie, *args, **kwargs)"
+  },
+  {
+   "library": "requests-2.32.3",
+   "file": "requests/cookies.py",
+   "line": 559,
+   "rule": "CS-PY-COOKIEFLAGS",
+   "cwe": "CWE-614",
+   "snippet": "cookiejar.set_cookie(cookie_in_jar)"
+  },
+  {
    "library": "flask-3.0.3",
    "file": "flask/cli.py",
    "line": 1005,
    "rule": "CS-PY-EVAL",
    "cwe": "CWE-94",
    "snippet": "eval(compile(f.read(), startup, \"exec\"), ctx)"
+  },
+  {
+   "library": "flask-3.0.3",
+   "file": "flask/config.py",
+   "line": 212,
+   "rule": "CS-PY-EXEC",
+   "cwe": "CWE-94",
+   "snippet": "exec(compile(config_file.read(), filename, \"exec\"), d.__dict__)"
   },
   {
    "library": "flask-3.0.3",
@@ -112,6 +144,14 @@
   {
    "library": "jinja2-3.1.4",
    "file": "jinja2/bccache.py",
+   "line": 79,
+   "rule": "CS-PY-UNPICKLE",
+   "cwe": "CWE-502",
+   "snippet": "self.code = marshal.load(f)"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/bccache.py",
    "line": 156,
    "rule": "CS-PY-WEAKHASH",
    "cwe": "CWE-328",
@@ -124,6 +164,22 @@
    "rule": "CS-PY-WEAKHASH",
    "cwe": "CWE-328",
    "snippet": "return sha1(source.encode(\"utf-8\")).hexdigest()"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/environment.py",
+   "line": 782,
+   "rule": "CS-PY-AUTOESCAPE",
+   "cwe": "CWE-79",
+   "snippet": ">>> env = Environment()"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/ext.py",
+   "line": 676,
+   "rule": "CS-PY-AUTOESCAPE",
+   "cwe": "CWE-79",
+   "snippet": ">>> env = Environment()"
   },
   {
    "library": "jinja2-3.1.4",
@@ -140,6 +196,22 @@
    "rule": "CS-PY-WEAKHASH",
    "cwe": "CWE-328",
    "snippet": "return \"tmpl_\" + sha1(name.encode(\"utf-8\")).hexdigest()"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/meta.py",
+   "line": 41,
+   "rule": "CS-PY-AUTOESCAPE",
+   "cwe": "CWE-79",
+   "snippet": ">>> env = Environment()"
+  },
+  {
+   "library": "jinja2-3.1.4",
+   "file": "jinja2/meta.py",
+   "line": 69,
+   "rule": "CS-PY-AUTOESCAPE",
+   "cwe": "CWE-79",
+   "snippet": ">>> env = Environment()"
   },
   {
    "library": "jinja2-3.1.4",
@@ -298,9 +370,9 @@
   "libraries": 6,
   "files": 143,
   "lines": 60891,
-  "findings": 29,
-  "files_with_a_finding": 14,
-  "findings_per_1000_lines": 0.48,
+  "findings": 38,
+  "files_with_a_finding": 19,
+  "findings_per_1000_lines": 0.62,
   "dismissed_by_data_flow": 0,
   "data_flow_findings": 0,
   "bandit_findings": 152,
@@ -310,9 +382,13 @@
   "CS-PY-WEAKHASH": 11,
   "CS-PY-WEAKRAND": 7,
   "CS-PY-OSSYSTEM": 6,
+  "CS-PY-AUTOESCAPE": 4,
+  "CS-PY-COOKIEFLAGS": 3,
   "CS-PY-EVAL": 2,
   "CS-PY-CMDI": 2,
-  "CS-PY-PICKLE": 1
+  "CS-PY-EXEC": 1,
+  "CS-PY-PICKLE": 1,
+  "CS-PY-UNPICKLE": 1
  },
  "bandit": {
   "findings": 152,

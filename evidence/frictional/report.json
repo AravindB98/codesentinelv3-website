@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "skill_version": "0.2.0",
-  "created_at": "2026-12-18T10:28:16+00:00",
+  "created_at": "2026-12-19T07:18:18+00:00",
   "mode": "student",
   "target": {
     "name": "codesentinel-v3",
     "kind": "folder",
-    "revision": "56cc96d0451123f9e65390ba2d5eef2dcd1b0761",
+    "revision": "897371cf936eee8a2b5a9abd7f02bfa55d169a36",
     "snapshot": "Working directory; may differ from Git HEAD.",
-    "inventoried_files": 494,
+    "inventoried_files": 508,
     "inventory_capped": false,
     "omissions": {
-      "excluded_entries": 22,
+      "excluded_entries": 23,
       "links_or_special_files": 0,
       "unreadable_entries": 0
     }
@@ -28,7 +28,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "494 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
+          "observation": "508 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "The project may document its intended outcome outside conventional README or documentation paths."
@@ -262,7 +262,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Found 26 test-path candidates and 5 CI configuration candidates. Naming and presence do not prove coverage or execution.",
+          "observation": "Found 29 test-path candidates and 5 CI configuration candidates. Naming and presence do not prove coverage or execution.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
@@ -421,14 +421,14 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "90 verified HEAD first-parent commit object(s); coverage: partial; 1 with multiple parents. Side branches were not traversed.",
+          "observation": "111 verified HEAD first-parent commit object(s); coverage: partial; 6 with multiple parents. Side branches were not traversed.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Squash merges, rebases, alternate branches or work outside Git can change the visible record."
           ]
         },
         {
-          "observation": "Author-date span 5799.19 h; committer-date span 5799.19 h; 2 author/committer timestamp difference(s); 13 distinct UTC author calendar day(s); 15 author-date cluster(s) separated by gaps greater than 90 minutes.",
+          "observation": "Author-date span 5820.02 h; committer-date span 5820.02 h; 2 author/committer timestamp difference(s); 14 distinct UTC author calendar day(s); 16 author-date cluster(s) separated by gaps greater than 90 minutes.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times.",
@@ -502,7 +502,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "14/236 inspected Python file basenames did not match a lowercase/underscore convention.",
+          "observation": "14/239 inspected Python file basenames did not match a lowercase/underscore convention.",
           "locator": "worktree:python-filenames",
           "alternative_explanations": [
             "Conventions may vary; generated files and externally imposed names can be exceptions."
@@ -518,7 +518,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Inspected a bounded worktree inventory (601 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 7; common generated/cache directory names skipped: 21; regular files at least 5,000,000 bytes: 0; root .gitignore observed: yes.",
+          "observation": "Inspected a bounded worktree inventory (620 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 7; common generated/cache directory names skipped: 22; regular files at least 5,000,000 bytes: 1; root .gitignore observed: yes.",
           "locator": "worktree:metadata",
           "alternative_explanations": [
             "Worktree observations do not establish a tracked file, a live secret, or a build artifact.",
@@ -543,7 +543,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "4 distinct exact author metadata value(s); largest bucket 74/90 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
+          "observation": "4 distinct exact author metadata value(s); largest bucket 95/111 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Author metadata can differ for the same person or be shared; pair work, co-authorship and offline work are not resolved.",
@@ -560,7 +560,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Bounded log present; 3 distinct valid date-heading cue(s); 9/9 distinct commit-reference cue(s) uniquely matched in the inspected first-parent history (partial). No log text retained.",
+          "observation": "Bounded log present; 3 distinct valid date-heading cue(s); 10/10 distinct commit-reference cue(s) uniquely matched in the inspected first-parent history (partial). No log text retained.",
           "locator": "worktree:FRICTIONAL.md",
           "alternative_explanations": [
             "Unmatched references may point to other branches, rebased history, abbreviation collisions or unavailable objects.",
@@ -577,7 +577,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "20 entries (20 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 20/20; Friction and response 20/20; Human and AI contributions 20/20; Learning and uncertainty 20/20; Traceable process 20/20. Entries naming what was done next: 20/20. Commit references: 10, 10 found in this folder's history. No log text retained.",
+          "observation": "23 entries (23 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 23/23; Friction and response 23/23; Human and AI contributions 23/23; Learning and uncertainty 23/23; Traceable process 23/23. Entries naming what was done next: 23/23. Commit references: 13, 13 found in this folder's history. No log text retained.",
           "locator": "FRICTIONAL.md",
           "alternative_explanations": [
             "A filled field is not necessarily a specific one; the course rubric's specific (2), vague (1), absent (0) judgment needs a reader.",
@@ -594,7 +594,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Log dates within one day of a commit to this folder: 5/5. Commit days within one day of a log entry: 7/13. Span of log dates 2026-11-16 to 2026-12-18; span of commit days 2026-04-20 to 2026-12-18.",
+          "observation": "Log dates within one day of a commit to this folder: 6/6. Commit days within one day of a log entry: 8/14. Span of log dates 2026-11-16 to 2026-12-19; span of commit days 2026-04-20 to 2026-12-19.",
           "locator": "FRICTIONAL.md",
           "alternative_explanations": [
             "Work happens without commits, and commits happen without log-worthy events.",
@@ -611,7 +611,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "14 prediction(s). Confidence stated in 14 (7 as a number). After-run notes filled in 13. Outcome marked (held: yes, partly, no) in 7.",
+          "observation": "15 prediction(s). Confidence stated in 15 (8 as a number). After-run notes filled in 14. Outcome marked (held: yes, partly, no) in 7.",
           "locator": "PREDICTIONS.md",
           "alternative_explanations": [
             "A few predictions are too few to measure calibration; these numbers are descriptive.",
@@ -828,7 +828,7 @@
       "dimension": "prediction-log",
       "locator": "PREDICTIONS.md",
       "change": "Fill in the after-run section for 1 prediction(s): what actually happened and how it differed.",
-      "check": "Rerun the audit: after-run notes filled in 14 of 14."
+      "check": "Rerun the audit: after-run notes filled in 15 of 15."
     }
   ],
   "run": null,

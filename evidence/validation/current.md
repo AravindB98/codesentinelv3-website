@@ -1,6 +1,6 @@
 # Validation report: current
 
-Run 2026-12-18T09:50:34Z at code commit `3f2bcb8+uncommitted`. Benchmark: OWASP Benchmark for Python 0.1, commit `f1291485808b`, 1230 cases. Every number below is counted by `scripts/validate.py` from tool output and the benchmark's answer key.
+Run 2026-12-19T07:11:07Z at code commit `6ffdfd2+uncommitted`. Benchmark: OWASP Benchmark for Python 0.1, commit `f1291485808b`, 1230 cases. Every number below is counted by `scripts/validate.py` from tool output and the benchmark's answer key.
 
 ## Gates
 
@@ -11,7 +11,7 @@ Run 2026-12-18T09:50:34Z at code commit `3f2bcb8+uncommitted`. Benchmark: OWASP 
 
 ## Tools
 
-- codesentinel: python_rules=15, rules_sha256=47f7938d87352cca0c2c2fc27680a83ca7b33fc586415d13ad400534da43f11c, data_flow=True, data_flow_rules=11, dismissed_by_data_flow=39, taint_sha256=1d1e3bcbbcaa20fca5be0ce11bcd54f146c4bc5348d6fc03d47aecb99767fe6d
+- codesentinel: python_rules=36, rules_sha256=2b3ccd502e66da57f8702039f25136fe8b8dce697931d402c5d5732f7b8f1c61, data_flow=True, data_flow_rules=11, dismissed_by_data_flow=39, taint_sha256=1d1e3bcbbcaa20fca5be0ce11bcd54f146c4bc5348d6fc03d47aecb99767fe6d
 - bandit: version=bandit 1.9.4, config=defaults, all severities, findings=533
 - semgrep: version=1.190.0, config=p/python, findings=184
 

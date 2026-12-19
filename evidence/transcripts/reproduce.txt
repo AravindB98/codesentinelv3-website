@@ -4,7 +4,7 @@ $ python scripts/reproduce.py
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -19,7 +19,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1018 claims checked against their records
+         1278 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -32,7 +32,7 @@ OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (com
 
 === 3/16  Labels: every rule's OWASP category against the official OWASP list
 $ python scripts/check_labels.py
-48 rule labels: 46 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
+69 rule labels: 67 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
   not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
   not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
 
@@ -79,27 +79,23 @@ $ python scripts/cases.py --tools codesentinel bandit semgrep
 62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
 
                                             caught   missed   false alarms   correctly quiet
-CodeSentinel alone                           28/33        5           5/29                24
+CodeSentinel alone                           32/33        1           5/29                24
 Bandit alone                                 17/33       16           6/29                23
 Semgrep alone                                16/33       17           3/29                26
-Any of: CodeSentinel, Bandit                 31/33        2           6/29                23
-Any of: CodeSentinel, Semgrep                30/33        3           7/29                22
+Any of: CodeSentinel, Bandit                 32/33        1           6/29                23
+Any of: CodeSentinel, Semgrep                33/33        0           7/29                22
 Any of: Bandit, Semgrep                      24/33        9           8/29                21
-Any of: CodeSentinel, Bandit, Semgrep        32/33        1           8/29                21
-At least 2 of 3 agree                        21/33       12           5/29                24
-At least 3 of 3 agree                         8/33       25           1/29                28
+Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                21
+At least 2 of 3 agree                        23/33       10           5/29                24
+At least 3 of 3 agree                         9/33       24           1/29                28
 
-CodeSentinel's wrong answers (10):
+CodeSentinel's wrong answers (6):
   FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
   FALSE ALARM flow/cmd_shell_constant.py               CWE-78   (right: Semgrep)
   FALSE ALARM flow/sql_allowlisted_table.py            CWE-89   (right: Semgrep)
   FALSE ALARM flow/sql_time_concat.py                  CWE-89   (right: Semgrep)
   FALSE ALARM hard/cmd_shlex_quote.py                  CWE-78   (no tool got it right)
-  MISSED      hard/fastapi_popen.py                    CWE-78   (right: Bandit)
-  MISSED      hard/jwt_signature_off.py                CWE-347  (no tool got it right)
   MISSED      hard/ssrf_request_url.py                 CWE-918  (right: Semgrep)
-  MISSED      hard/tempfile_mktemp.py                  CWE-377  (right: Bandit)
-  MISSED      line/weak_cipher_des.py                  CWE-327  (right: Bandit, Semgrep)
 
 wrote reports/cases/latest.json
 
@@ -108,31 +104,42 @@ $ python scripts/outside_suite.py
 Semgrep community rules, Python security rule tests at commit bcee624f7732: 258 test files
 
 All Python security rules: 1039 must-match statements, 655 must-not-match
-  CodeSentinel   flags  177/1039 must-match,   51/655 must-not-match
+  CodeSentinel   flags  403/1039 must-match,  103/655 must-not-match
   Bandit         flags  437/1039 must-match,  171/655 must-not-match
-  either tool    flags  472/1039 must-match,  177/655 must-not-match
+  either tool    flags  552/1039 must-match,  191/655 must-not-match
 
-Only rules whose CWE CodeSentinel has a rule for: 796 must-match statements, 488 must-not-match
-  CodeSentinel   flags  153/796 must-match,   41/488 must-not-match
-  Bandit         flags  360/796 must-match,  137/488 must-not-match
-  either tool    flags  387/796 must-match,  141/488 must-not-match
+Only rules whose CWE CodeSentinel has a rule for: 845 must-match statements, 507 must-not-match
+  CodeSentinel   flags  367/845 must-match,   89/507 must-not-match
+  Bandit         flags  376/845 must-match,  143/507 must-not-match
+  either tool    flags  482/845 must-match,  163/507 must-not-match
+
+Development half, all rules: 534 must-match statements, 345 must-not-match
+  CodeSentinel   flags  210/534 must-match,   59/345 must-not-match
+  Bandit         flags  197/534 must-match,   88/345 must-not-match
+  either tool    flags  273/534 must-match,  106/345 must-not-match
+
+Held-out half, all rules: 505 must-match statements, 310 must-not-match
+  CodeSentinel   flags  193/505 must-match,   44/310 must-not-match
+  Bandit         flags  240/505 must-match,   83/310 must-not-match
+  either tool    flags  279/505 must-match,   85/310 must-not-match
 
 wrote reports/outside/latest.json
 
 === 9/16  Real code: how many lines does it flag in six widely used libraries
 $ python scripts/real_code.py
 6 libraries, 143 files, 60891 lines
-CodeSentinel: 29 findings (0.48 per 1,000 lines) in 14 files; by rule: {'CS-PY-WEAKHASH': 11, 'CS-PY-WEAKRAND': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
+CodeSentinel: 38 findings (0.62 per 1,000 lines) in 19 files; by rule: {'CS-PY-WEAKHASH': 11, 'CS-PY-WEAKRAND': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-AUTOESCAPE': 4, 'CS-PY-COOKIEFLAGS': 3, 'CS-PY-EVAL': 2, 'CS-PY-CMDI': 2, 'CS-PY-EXEC': 1, 'CS-PY-PICKLE': 1, 'CS-PY-UNPICKLE': 1}
 Bandit: 152 findings (2.5 per 1,000 lines)
 
 === 10/16  A real, intentionally vulnerable Flask application
 $ python scripts/real_app.py
-app/app.py (339 lines): line rules alone 8 findings; with the data-flow check 10 (2 from data flow), 0 dismissed
+app/app.py (339 lines): line rules alone 9 findings; with the data-flow check 11 (2 from data flow), 0 dismissed
   line   27  CWE-798  CS-PY-SECRET
   line   63  CWE-798  CS-PY-SECRET
   line   97  CWE-295  CS-PY-TLS
   line  114  CWE-79   CS-PY-TAINT-XSS
   line  141  CWE-328  CS-PY-WEAKHASH
+  line  184  CWE-798  CS-PY-JWT-SECRET
   line  261  CWE-89   CS-PY-SQLI-BUILD
   line  265  CWE-89   CS-PY-TAINT-SQL
   line  295  CWE-330  CS-PY-WEAKRAND
@@ -225,17 +232,17 @@ controlled_failure.recovery: fixed
 
 === 14/16  Inventory: count rules, languages and cases
 $ python scripts/inventory.py
-{"rules": 36, "languages": 6, "python_rules": 15, "rules_other_languages": 21, "cwes_covered": 15, "pattern_passages": 42, "agent_cases": 14, "data_flow_rules": 11, "data_flow_cwes": 11, "python_cwes_covered": 17}
+{"rules": 57, "languages": 6, "python_rules": 36, "rules_other_languages": 21, "cwes_covered": 22, "pattern_passages": 52, "agent_cases": 14, "data_flow_rules": 11, "data_flow_cwes": 11, "python_cwes_covered": 25}
 
 === 15/16  Tests
 $ python scripts/run_tests.py
-======================== 170 passed, 1 skipped in 8.97s ========================
+============================= 245 passed in 10.49s =============================
 
 === 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -250,12 +257,12 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1018 claims checked against their records
+         1278 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 16 steps passed in 99s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 97s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]

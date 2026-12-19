@@ -1,10 +1,10 @@
 {
- "code_commit": "3f2bcb8+uncommitted",
+ "code_commit": "6ffdfd2+uncommitted",
  "source_records": [
   "reports/validation/current.json",
   "reports/validation/rules-only.json"
  ],
- "validation_run_utc": "2026-12-18T09:50:34Z",
+ "validation_run_utc": "2026-12-19T07:11:07Z",
  "split": "held_out",
  "cases": {
   "total": 640,

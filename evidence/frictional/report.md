@@ -2,12 +2,12 @@
 
 Missing or inaccessible evidence does not imply an absence of learning. This report does not assign grades or scores.
 
-Created: 2026\-12\-18T10\:28\:16\+00\:00
+Created: 2026\-12\-19T07\:18\:18\+00\:00
 Skill version: 0\.2\.0
 
 Target kind: folder
-Recorded Git revision: `56cc96d0451123f9e65390ba2d5eef2dcd1b0761`
-Files seen in bounded scan: 494
+Recorded Git revision: `897371cf936eee8a2b5a9abd7f02bfa55d169a36`
+Files seen in bounded scan: 508
 Snapshot scope: Working directory; may differ from Git HEAD\.
 Report for: the student
 
@@ -16,7 +16,7 @@ Report for: the student
 ### P2 — clarity and traceability
 
 - Fill in the after\-run section for 1 prediction\(s\)\: what actually happened and how it differed\. (where: PREDICTIONS\.md; from: prediction\-log)
-  - How you will know it worked: Rerun the audit\: after\-run notes filled in 14 of 14\.
+  - How you will know it worked: Rerun the audit\: after\-run notes filled in 15 of 15\.
 
 
 ## Container run
@@ -78,7 +78,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### purpose\-scope
 
-- 494 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
+- 508 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Looked for a root README and setup/test cues in common documentation; did not validate the instructions\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
@@ -137,7 +137,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### verification
 
-- Found 26 test\-path candidates and 5 CI configuration candidates\. Naming and presence do not prove coverage or execution\. (locator: STEM static intake)
+- Found 29 test\-path candidates and 5 CI configuration candidates\. Naming and presence do not prove coverage or execution\. (locator: STEM static intake)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Test\-path candidate\. (locator: reports/tests/latest\.json)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
@@ -181,9 +181,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### commit\-history
 
-- 90 verified HEAD first\-parent commit object\(s\); coverage\: partial; 1 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
+- 111 verified HEAD first\-parent commit object\(s\); coverage\: partial; 6 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Squash merges, rebases, alternate branches or work outside Git can change the visible record\.
-- Author\-date span 5799\.19 h; committer\-date span 5799\.19 h; 2 author/committer timestamp difference\(s\); 13 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
+- Author\-date span 5820\.02 h; committer\-date span 5820\.02 h; 2 author/committer timestamp difference\(s\); 14 distinct UTC author calendar day\(s\); 16 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times\.
   - Alternative explanation: Offline work, rebases and clock differences can alter these patterns\.
 
@@ -195,42 +195,42 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### naming\-conventions
 
-- 14/236 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
+- 14/239 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
   - Alternative explanation: Conventions may vary; generated files and externally imposed names can be exceptions\.
 
 ### repo\-hygiene
 
-- Inspected a bounded worktree inventory \(601 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 21; regular files at least 5,000,000 bytes\: 0; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
+- Inspected a bounded worktree inventory \(620 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 22; regular files at least 5,000,000 bytes\: 1; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
   - Alternative explanation: Worktree observations do not establish a tracked file, a live secret, or a build artifact\.
   - Alternative explanation: Credential\-like filenames may be ordinary files; contents were not read\.
 
 ### contribution\-distribution
 
-- 4 distinct exact author metadata value\(s\); largest bucket 74/90 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
+- 4 distinct exact author metadata value\(s\); largest bucket 95/111 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Author metadata can differ for the same person or be shared; pair work, co\-authorship and offline work are not resolved\.
   - Alternative explanation: This count is not an individual contribution, effort or authorship estimate\.
 
 ### process\-log
 
-- Bounded log present; 3 distinct valid date\-heading cue\(s\); 9/9 distinct commit\-reference cue\(s\) uniquely matched in the inspected first\-parent history \(partial\)\. No log text retained\. (locator: worktree\:FRICTIONAL\.md)
+- Bounded log present; 3 distinct valid date\-heading cue\(s\); 10/10 distinct commit\-reference cue\(s\) uniquely matched in the inspected first\-parent history \(partial\)\. No log text retained\. (locator: worktree\:FRICTIONAL\.md)
   - Alternative explanation: Unmatched references may point to other branches, rebased history, abbreviation collisions or unavailable objects\.
   - Alternative explanation: Log cues are not proof of timing, completeness, authorship or learning\.
 
 ### log\-rubric\-rows
 
-- 20 entries \(20 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 20/20; Friction and response 20/20; Human and AI contributions 20/20; Learning and uncertainty 20/20; Traceable process 20/20\. Entries naming what was done next\: 20/20\. Commit references\: 10, 10 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
+- 23 entries \(23 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 23/23; Friction and response 23/23; Human and AI contributions 23/23; Learning and uncertainty 23/23; Traceable process 23/23\. Entries naming what was done next\: 23/23\. Commit references\: 13, 13 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
   - Alternative explanation: A filled field is not necessarily a specific one; the course rubric's specific \(2\), vague \(1\), absent \(0\) judgment needs a reader\.
   - Alternative explanation: Entries without template labels can still meet the rubric; a reader has to judge them\.
 
 ### log\-commit\-consistency
 
-- Log dates within one day of a commit to this folder\: 5/5\. Commit days within one day of a log entry\: 7/13\. Span of log dates 2026\-11\-16 to 2026\-12\-18; span of commit days 2026\-04\-20 to 2026\-12\-18\. (locator: FRICTIONAL\.md)
+- Log dates within one day of a commit to this folder\: 6/6\. Commit days within one day of a log entry\: 8/14\. Span of log dates 2026\-11\-16 to 2026\-12\-19; span of commit days 2026\-04\-20 to 2026\-12\-19\. (locator: FRICTIONAL\.md)
   - Alternative explanation: Work happens without commits, and commits happen without log\-worthy events\.
   - Alternative explanation: Commit dates are editable and use UTC here, which can shift a date by a day\.
 
 ### prediction\-log
 
-- 14 prediction\(s\)\. Confidence stated in 14 \(7 as a number\)\. After\-run notes filled in 13\. Outcome marked \(held\: yes, partly, no\) in 7\. (locator: PREDICTIONS\.md)
+- 15 prediction\(s\)\. Confidence stated in 15 \(8 as a number\)\. After\-run notes filled in 14\. Outcome marked \(held\: yes, partly, no\) in 7\. (locator: PREDICTIONS\.md)
   - Alternative explanation: A few predictions are too few to measure calibration; these numbers are descriptive\.
   - Alternative explanation: Students choose which predictions to write down, and outcome marks are their own\.
 

@@ -1,0 +1,228 @@
+{
+ "suite": {
+  "name": "Semgrep community rules, Python security rule tests",
+  "repo": "https://github.com/semgrep/semgrep-rules",
+  "commit": "bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3",
+  "license": "Semgrep Rules License v1.0",
+  "docs": "https://semgrep.dev/docs/writing-rules/testing-rules"
+ },
+ "code_commit": "3f2bcb8+uncommitted",
+ "tools_meta": {
+  "codesentinel": {
+   "tool": "CodeSentinel",
+   "config": "line rules and data-flow check"
+  },
+  "bandit": {
+   "tool": "Bandit",
+   "version": "bandit 1.9.4",
+   "config": "defaults, all severities"
+  }
+ },
+ "scoring": "a tool flags an annotated statement if it reports any finding on a line inside that statement, whatever the finding is called",
+ "labels": "ruleid and todoruleid count as must-match; ok and todook as must-not-match; written by the rule authors",
+ "covered_means": "the rule beside the test file names a CWE that CodeSentinel has a Python rule for (same CWE families as the benchmark scorer)",
+ "by_folder": {
+  "airflow": {
+   "must": 4,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 0,
+   "any_must_flagged": 0,
+   "mustnot": 2,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "aws-lambda": {
+   "must": 39,
+   "codesentinel_must_flagged": 9,
+   "bandit_must_flagged": 20,
+   "any_must_flagged": 22,
+   "mustnot": 35,
+   "codesentinel_mustnot_flagged": 9,
+   "bandit_mustnot_flagged": 19,
+   "any_mustnot_flagged": 22
+  },
+  "boto3": {
+   "must": 5,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 2,
+   "any_must_flagged": 2,
+   "mustnot": 6,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 2,
+   "any_mustnot_flagged": 2
+  },
+  "cryptography": {
+   "must": 38,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 12,
+   "any_must_flagged": 12,
+   "mustnot": 34,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "django": {
+   "mustnot": 90,
+   "codesentinel_mustnot_flagged": 4,
+   "bandit_mustnot_flagged": 13,
+   "any_mustnot_flagged": 13,
+   "must": 202,
+   "codesentinel_must_flagged": 21,
+   "bandit_must_flagged": 45,
+   "any_must_flagged": 48
+  },
+  "docker": {
+   "must": 2,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 0,
+   "any_must_flagged": 0,
+   "mustnot": 2,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "fastapi": {
+   "must": 2,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 0,
+   "any_must_flagged": 0,
+   "mustnot": 2,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "flask": {
+   "must": 203,
+   "codesentinel_must_flagged": 77,
+   "bandit_must_flagged": 71,
+   "any_must_flagged": 98,
+   "mustnot": 101,
+   "codesentinel_mustnot_flagged": 9,
+   "bandit_mustnot_flagged": 19,
+   "any_mustnot_flagged": 22
+  },
+  "jinja2": {
+   "mustnot": 24,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 8,
+   "any_mustnot_flagged": 8,
+   "must": 10,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 5,
+   "any_must_flagged": 5
+  },
+  "jwt": {
+   "must": 16,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 1,
+   "any_must_flagged": 1,
+   "mustnot": 11,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "lang": {
+   "must": 417,
+   "codesentinel_must_flagged": 57,
+   "bandit_must_flagged": 234,
+   "any_must_flagged": 237,
+   "mustnot": 294,
+   "codesentinel_mustnot_flagged": 27,
+   "bandit_mustnot_flagged": 105,
+   "any_mustnot_flagged": 105
+  },
+  "pycryptodome": {
+   "must": 35,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 26,
+   "any_must_flagged": 26,
+   "mustnot": 15,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "pymongo": {
+   "mustnot": 2,
+   "codesentinel_mustnot_flagged": 2,
+   "bandit_mustnot_flagged": 2,
+   "any_mustnot_flagged": 2,
+   "must": 1,
+   "codesentinel_must_flagged": 1,
+   "bandit_must_flagged": 1,
+   "any_must_flagged": 1
+  },
+  "pyramid": {
+   "must": 9,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 0,
+   "any_must_flagged": 0,
+   "mustnot": 7,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "requests": {
+   "mustnot": 8,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 3,
+   "any_mustnot_flagged": 3,
+   "must": 10,
+   "codesentinel_must_flagged": 3,
+   "bandit_must_flagged": 6,
+   "any_must_flagged": 6
+  },
+  "sh": {
+   "must": 3,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 0,
+   "any_must_flagged": 0,
+   "mustnot": 3,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  },
+  "sqlalchemy": {
+   "mustnot": 15,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0,
+   "must": 38,
+   "codesentinel_must_flagged": 9,
+   "bandit_must_flagged": 14,
+   "any_must_flagged": 14
+  },
+  "twilio": {
+   "must": 5,
+   "codesentinel_must_flagged": 0,
+   "bandit_must_flagged": 0,
+   "any_must_flagged": 0,
+   "mustnot": 4,
+   "codesentinel_mustnot_flagged": 0,
+   "bandit_mustnot_flagged": 0,
+   "any_mustnot_flagged": 0
+  }
+ },
+ "claims": {
+  "files": 258,
+  "files_not_parsed": 0,
+  "all_must": 1039,
+  "all_mustnot": 655,
+  "all_codesentinel_must_flagged": 177,
+  "all_codesentinel_mustnot_flagged": 51,
+  "all_bandit_must_flagged": 437,
+  "all_bandit_mustnot_flagged": 171,
+  "all_any_must_flagged": 472,
+  "all_any_mustnot_flagged": 177,
+  "all_only_codesentinel": 35,
+  "all_only_bandit": 295,
+  "covered_must": 796,
+  "covered_mustnot": 488,
+  "covered_codesentinel_must_flagged": 153,
+  "covered_codesentinel_mustnot_flagged": 41,
+  "covered_bandit_must_flagged": 360,
+  "covered_bandit_mustnot_flagged": 137,
+  "covered_any_must_flagged": 387,
+  "covered_any_mustnot_flagged": 141
+ }
+}

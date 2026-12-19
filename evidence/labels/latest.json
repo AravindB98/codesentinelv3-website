@@ -142,6 +142,195 @@
    "status": "agrees"
   },
   {
+   "rule": "CS-PY-CHMOD",
+   "cwe": "CWE-732",
+   "rule_names": "A01:2025 Broken Access Control",
+   "owasp_lists_cwe_under": [
+    "A01:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-OSEXEC",
+   "cwe": "CWE-78",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-SUBPROC",
+   "cwe": "CWE-78",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-SSRF",
+   "cwe": "CWE-918",
+   "rule_names": "A01:2025 Broken Access Control",
+   "owasp_lists_cwe_under": [
+    "A01:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-CLEARTEXT",
+   "cwe": "CWE-319",
+   "rule_names": "A04:2025 Cryptographic Failures",
+   "owasp_lists_cwe_under": [
+    "A04:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-CERT",
+   "cwe": "CWE-295",
+   "rule_names": "A07:2025 Authentication Failures",
+   "owasp_lists_cwe_under": [
+    "A07:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TEMPLATE-EXT",
+   "cwe": "CWE-79",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-KEYSIZE",
+   "cwe": "CWE-326",
+   "rule_names": "A04:2025 Cryptographic Failures",
+   "owasp_lists_cwe_under": [
+    "A04:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-COOKIEFLAGS",
+   "cwe": "CWE-614",
+   "rule_names": "A02:2025 Security Misconfiguration",
+   "owasp_lists_cwe_under": [
+    "A02:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-EXEC",
+   "cwe": "CWE-94",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-HTMLFORMAT",
+   "cwe": "CWE-79",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-AUTOESCAPE",
+   "cwe": "CWE-79",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-SQLI-ORM",
+   "cwe": "CWE-89",
+   "rule_names": "A05:2025 Injection",
+   "owasp_lists_cwe_under": [
+    "A05:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-JWT",
+   "cwe": "CWE-347",
+   "rule_names": "A04:2025 Cryptographic Failures",
+   "owasp_lists_cwe_under": [
+    "A04:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-JWT-SECRET",
+   "cwe": "CWE-798",
+   "rule_names": "A07:2025 Authentication Failures",
+   "owasp_lists_cwe_under": [
+    "A07:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-WEAKCIPHER",
+   "cwe": "CWE-327",
+   "rule_names": "A04:2025 Cryptographic Failures",
+   "owasp_lists_cwe_under": [
+    "A04:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-CSRF",
+   "cwe": "CWE-352",
+   "rule_names": "A01:2025 Broken Access Control",
+   "owasp_lists_cwe_under": [
+    "A01:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-TESTCONFIG",
+   "cwe": "CWE-489",
+   "rule_names": "A02:2025 Security Misconfiguration",
+   "owasp_lists_cwe_under": [
+    "A02:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-MKTEMP",
+   "cwe": "CWE-377",
+   "rule_names": "A01:2025 Broken Access Control",
+   "owasp_lists_cwe_under": [
+    "A01:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-UNPICKLE",
+   "cwe": "CWE-502",
+   "rule_names": "A08:2025 Software or Data Integrity Failures",
+   "owasp_lists_cwe_under": [
+    "A08:2025"
+   ],
+   "status": "agrees"
+  },
+  {
+   "rule": "CS-PY-UUID1",
+   "cwe": "CWE-330",
+   "rule_names": "A04:2025 Cryptographic Failures",
+   "owasp_lists_cwe_under": [
+    "A04:2025"
+   ],
+   "status": "agrees"
+  },
+  {
    "rule": "CS-JS-EVAL",
    "cwe": "CWE-94",
    "rule_names": "A05:2025 Injection",
@@ -436,8 +625,8 @@
   }
  ],
  "claims": {
-  "rules_checked": 48,
-  "agree": 46,
+  "rules_checked": 69,
+  "agree": 67,
   "disagree": 0,
   "cwe_not_listed": 2
  }

@@ -1,6 +1,6 @@
 {
- "utc": "2026-12-18T09:50:59Z",
- "code_commit": "3f2bcb8+uncommitted",
+ "utc": "2026-12-19T07:11:30Z",
+ "code_commit": "6ffdfd2+uncommitted",
  "application": {
   "repo": "https://github.com/we45/Vulnerable-Flask-App",
   "commit": "b6a4f97afd466e83e1f60781494252dec1c37039",
@@ -28,6 +28,11 @@
    "line": 141,
    "rule": "CS-PY-WEAKHASH",
    "cwe": "CWE-328"
+  },
+  {
+   "line": 184,
+   "rule": "CS-PY-JWT-SECRET",
+   "cwe": "CWE-798"
   },
   {
    "line": 261,
@@ -77,6 +82,11 @@
    "cwe": "CWE-328"
   },
   {
+   "line": 184,
+   "rule": "CS-PY-JWT-SECRET",
+   "cwe": "CWE-798"
+  },
+  {
    "line": 261,
    "rule": "CS-PY-SQLI-BUILD",
    "cwe": "CWE-89"
@@ -105,8 +115,8 @@
  "dismissed_by_data_flow": [],
  "claims": {
   "lines": 339,
-  "line_rule_findings": 8,
-  "findings": 10,
+  "line_rule_findings": 9,
+  "findings": 11,
   "data_flow_findings": 2,
   "dismissed": 0,
   "yaml_line": 329

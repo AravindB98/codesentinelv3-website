@@ -24,8 +24,8 @@
  "combined": {
   "single": {
    "codesentinel": {
-    "tp": 28,
-    "fn": 5,
+    "tp": 32,
+    "fn": 1,
     "fp": 5,
     "tn": 24
    },
@@ -44,14 +44,14 @@
   },
   "any_of": {
    "codesentinel+bandit": {
-    "tp": 31,
-    "fn": 2,
+    "tp": 32,
+    "fn": 1,
     "fp": 6,
     "tn": 23
    },
    "codesentinel+semgrep": {
-    "tp": 30,
-    "fn": 3,
+    "tp": 33,
+    "fn": 0,
     "fp": 7,
     "tn": 22
    },
@@ -62,35 +62,35 @@
     "tn": 21
    },
    "codesentinel+bandit+semgrep": {
-    "tp": 32,
-    "fn": 1,
+    "tp": 33,
+    "fn": 0,
     "fp": 8,
     "tn": 21
    }
   },
   "votes": {
    "at_least_2_of_3": {
-    "tp": 21,
-    "fn": 12,
+    "tp": 23,
+    "fn": 10,
     "fp": 5,
     "tn": 24
    },
    "at_least_3_of_3": {
-    "tp": 8,
-    "fn": 25,
+    "tp": 9,
+    "fn": 24,
     "fp": 1,
     "tn": 28
    }
   },
   "vulnerable_caught_by_exactly": {
-   "none": 1,
-   "codesentinel": 8,
-   "bandit": 2,
+   "none": 0,
+   "codesentinel": 9,
+   "bandit": 0,
    "semgrep": 1,
-   "codesentinel+bandit": 6,
+   "codesentinel+bandit": 8,
    "codesentinel+semgrep": 6,
-   "bandit+semgrep": 1,
-   "codesentinel+bandit+semgrep": 8
+   "bandit+semgrep": 0,
+   "codesentinel+bandit+semgrep": 9
   }
  },
  "answers": {
@@ -921,9 +921,11 @@
    "expect": "vulnerable CWE-78",
    "why": "a FastAPI path parameter is joined into a shell command",
    "codesentinel": {
-    "reported": false,
-    "right": false,
-    "cwes": []
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-78"
+    ]
    },
    "bandit": {
     "reported": true,
@@ -942,9 +944,11 @@
    "expect": "vulnerable CWE-347",
    "why": "the token is decoded with signature checking switched off (a weak spot this project already admits)",
    "codesentinel": {
-    "reported": false,
-    "right": false,
-    "cwes": []
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-347"
+    ]
    },
    "bandit": {
     "reported": false,
@@ -1097,9 +1101,11 @@
    "expect": "vulnerable CWE-377",
    "why": "mktemp returns a name another process can claim first",
    "codesentinel": {
-    "reported": false,
-    "right": false,
-    "cwes": []
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-377"
+    ]
    },
    "bandit": {
     "reported": true,
@@ -1381,9 +1387,11 @@
    "expect": "vulnerable CWE-327",
    "why": "DES is a broken cipher",
    "codesentinel": {
-    "reported": false,
-    "right": false,
-    "cwes": []
+    "reported": true,
+    "right": true,
+    "cwes": [
+     "CWE-327"
+    ]
    },
    "bandit": {
     "reported": true,
@@ -1453,11 +1461,11 @@
   "cases": 62,
   "vulnerable": 33,
   "safe": 29,
-  "codesentinel_tp": 28,
-  "codesentinel_fn": 5,
+  "codesentinel_tp": 32,
+  "codesentinel_fn": 1,
   "codesentinel_fp": 5,
   "codesentinel_tn": 24,
-  "codesentinel_wrong": 10,
+  "codesentinel_wrong": 6,
   "bandit_tp": 17,
   "bandit_fn": 16,
   "bandit_fp": 6,
@@ -1468,33 +1476,33 @@
   "semgrep_fp": 3,
   "semgrep_tn": 26,
   "semgrep_wrong": 20,
-  "codesentinel_or_bandit_tp": 31,
-  "codesentinel_or_bandit_fn": 2,
+  "codesentinel_or_bandit_tp": 32,
+  "codesentinel_or_bandit_fn": 1,
   "codesentinel_or_bandit_fp": 6,
   "codesentinel_or_bandit_tn": 23,
-  "codesentinel_or_semgrep_tp": 30,
-  "codesentinel_or_semgrep_fn": 3,
+  "codesentinel_or_semgrep_tp": 33,
+  "codesentinel_or_semgrep_fn": 0,
   "codesentinel_or_semgrep_fp": 7,
   "codesentinel_or_semgrep_tn": 22,
   "bandit_or_semgrep_tp": 24,
   "bandit_or_semgrep_fn": 9,
   "bandit_or_semgrep_fp": 8,
   "bandit_or_semgrep_tn": 21,
-  "codesentinel_or_bandit_or_semgrep_tp": 32,
-  "codesentinel_or_bandit_or_semgrep_fn": 1,
+  "codesentinel_or_bandit_or_semgrep_tp": 33,
+  "codesentinel_or_bandit_or_semgrep_fn": 0,
   "codesentinel_or_bandit_or_semgrep_fp": 8,
   "codesentinel_or_bandit_or_semgrep_tn": 21,
-  "at_least_2_of_3_tp": 21,
-  "at_least_2_of_3_fn": 12,
+  "at_least_2_of_3_tp": 23,
+  "at_least_2_of_3_fn": 10,
   "at_least_2_of_3_fp": 5,
   "at_least_2_of_3_tn": 24,
-  "at_least_3_of_3_tp": 8,
-  "at_least_3_of_3_fn": 25,
+  "at_least_3_of_3_tp": 9,
+  "at_least_3_of_3_fn": 24,
   "at_least_3_of_3_fp": 1,
   "at_least_3_of_3_tn": 28,
-  "others_catch_what_codesentinel_misses": 4,
-  "codesentinel_catches_what_others_miss": 8,
-  "missed_by_every_tool": 1
+  "others_catch_what_codesentinel_misses": 1,
+  "codesentinel_catches_what_others_miss": 9,
+  "missed_by_every_tool": 0
  },
- "code_commit": "3f2bcb8+uncommitted"
+ "code_commit": "6ffdfd2+uncommitted"
 }

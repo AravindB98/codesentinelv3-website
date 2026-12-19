@@ -57,10 +57,10 @@ before its code. The prediction was that it would catch more than half and raise
 |---|---|---|---|---|---|---|---|
 | 1. Baseline | 11 | 0 | development | 13.4% (31/231) | 5.3% (19/359) | 62.0% (31/50) | +0.081 |
 | 1. Baseline | 11 | 0 | held-out | 18.6% (41/221) | 3.8% (16/419) | 71.9% (41/57) | +0.147 |
-| 2. Four line rules added or tuned | 15 | 0 | development | 51.1% (118/231) | 5.6% (20/359) | 85.5% (118/138) | +0.455 |
-| 2. Four line rules added or tuned | 15 | 0 | held-out | 56.1% (124/221) | 5.2% (22/419) | 84.9% (124/146) | +0.509 |
-| 3. Data-flow check added | 15 | 11 | development | 100.0% (231/231) | 0.3% (1/359) | 99.6% (231/232) | +0.997 |
-| 3. Data-flow check added | 15 | 11 | held-out | 100.0% (221/221) | 0.5% (2/419) | 99.1% (221/223) | +0.995 |
+| 2. Four line rules added or tuned | 36 | 0 | development | 51.1% (118/231) | 5.6% (20/359) | 85.5% (118/138) | +0.455 |
+| 2. Four line rules added or tuned | 36 | 0 | held-out | 56.1% (124/221) | 5.2% (22/419) | 84.9% (124/146) | +0.509 |
+| 3. Data-flow check added | 36 | 11 | development | 100.0% (231/231) | 0.3% (1/359) | 99.6% (231/232) | +0.997 |
+| 3. Data-flow check added | 36 | 11 | held-out | 100.0% (221/221) | 0.5% (2/419) | 99.1% (221/223) | +0.995 |
 
 Sources: `reports/validation/baseline.json`, `reports/validation/rules-only.json`, `reports/validation/current.json`.
 <!-- /claims -->
@@ -110,7 +110,7 @@ request data. A real flaw, removed from the list, with a confident reason attach
 is now the opposite way round: an alarm is dismissed only when every value at the call is known to be a constant or validated, and
 anything of unknown origin leaves the alarm standing. The benchmark could never have shown this, because the benchmark has no programs like that.
 
-On that file the scanner now reports <!--c:realapp.findings-->10<!--/c--> findings and dismisses <!--c:realapp.dismissed-->0<!--/c-->. The application has no answer key, so nothing there is scored; a line-by-line reading, labelled as a judgment, is in [`reports/realapp/reading.md`](../reports/realapp/reading.md).
+On that file the scanner now reports <!--c:realapp.findings-->11<!--/c--> findings and dismisses <!--c:realapp.dismissed-->0<!--/c-->. The application has no answer key, so nothing there is scored; a line-by-line reading, labelled as a judgment, is in [`reports/realapp/reading.md`](../reports/realapp/reading.md).
 
 **The second opinion.** Products in this field put a language model in the reviewer's seat. Before doing the same, the idea was measured:
 
@@ -146,7 +146,7 @@ Deliberate attempts to make the project give a wrong answer:
 real application above, a hand reading (a judgment, written up in [`reports/realapp/reading.md`](../reports/realapp/reading.md)) found
 flaws the scanner missed and one flaw given the wrong name. On six real libraries
 it was run and its findings counted, which measures how much a reviewer would have to read, not how often it is right
-(<!--c:realcode.lines-->60,891<!--/c--> lines, <!--c:realcode.findings-->29<!--/c--> findings; the per-library table is in the [honest run](../reports/HONEST_RUN.md)).
+(<!--c:realcode.lines-->60,891<!--/c--> lines, <!--c:realcode.findings-->38<!--/c--> findings; the per-library table is in the [honest run](../reports/HONEST_RUN.md)).
 
 The data-flow check knows one framework's request object and one handler at a time. It does not follow Django or FastAPI requests, values
 stored in a database, a file or a module-level variable, or values that arrive through an exception. When it cannot tell, it says nothing
@@ -169,19 +169,19 @@ On hand-written cases, the tools do miss different things:
 | Scanner or combination | Vulnerable cases caught | Safe cases flagged | Wrong answers |
 |---|---|---|---|
 | CodeSentinel, first run, before any fix | 26/33 (78.8%) | 7/29 (24.1%) | 14 |
-| CodeSentinel, after the fixes it led to | 28/33 (84.8%) | 5/29 (17.2%) | 10 |
+| CodeSentinel, after the fixes it led to | 32/33 (97.0%) | 5/29 (17.2%) | 6 |
 | Bandit | 17/33 (51.5%) | 6/29 (20.7%) | 22 |
 | Semgrep (p/python) | 16/33 (48.5%) | 3/29 (10.3%) | 20 |
 | Bandit or Semgrep | 24/33 (72.7%) | 8/29 (27.6%) | 17 |
-| Any of the three | 32/33 (97.0%) | 8/29 (27.6%) | 9 |
-| At least two of the three agree | 21/33 (63.6%) | 5/29 (17.2%) | 17 |
+| Any of the three | 33/33 (100.0%) | 8/29 (27.6%) | 8 |
+| At least two of the three agree | 23/33 (69.7%) | 5/29 (17.2%) | 15 |
 
-Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.
+Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 1. Cases CodeSentinel catches and neither of the others does: 9. Missed by all three: 0.
 <!-- /claims -->
 
 On Semgrep's own rule tests, written by other people for another tool, the scanner crashed on first contact and then did poorly:
 
-For weaknesses it has rules for, it flagged <!--c:outside.covered_codesentinel_must_flagged-->153<!--/c--> of <!--c:outside.covered_must-->796<!--/c--> statements the rule authors marked as vulnerable, against Bandit's <!--c:outside.covered_bandit_must_flagged-->360<!--/c-->, and <!--c:outside.covered_codesentinel_mustnot_flagged-->41<!--/c--> of <!--c:outside.covered_mustnot-->488<!--/c--> they marked as safe, against Bandit's <!--c:outside.covered_bandit_mustnot_flagged-->137<!--/c-->.
+On the first run, for weaknesses it had rules for, it flagged <!--c:outside_first.covered_codesentinel_must_flagged-->153<!--/c--> of <!--c:outside_first.covered_must-->796<!--/c--> statements the rule authors marked as vulnerable, against Bandit's <!--c:outside_first.covered_bandit_must_flagged-->360<!--/c-->, and <!--c:outside_first.covered_codesentinel_mustnot_flagged-->41<!--/c--> of <!--c:outside_first.covered_mustnot-->488<!--/c--> they marked as safe, against Bandit's <!--c:outside_first.covered_bandit_mustnot_flagged-->137<!--/c-->. New rules were then written from one half of that suite only. On the other half, CodeSentinel went from <!--c:outside_before.held_all_codesentinel_must_flagged-->104<!--/c--> to <!--c:outside.held_all_codesentinel_must_flagged-->193<!--/c--> of <!--c:outside.held_all_must-->505<!--/c--> must-match statements flagged, against Bandit's <!--c:outside.held_all_bandit_must_flagged-->240<!--/c-->, and flags <!--c:outside.held_all_codesentinel_mustnot_flagged-->44<!--/c--> of <!--c:outside.held_all_mustnot-->310<!--/c--> statements marked safe, against Bandit's <!--c:outside.held_all_bandit_mustnot_flagged-->83<!--/c-->.
 
 The third result repeats what this course keeps teaching: the best score came from the test the builder had the most
 influence over. Every table is in the README (section 3.9) and on the website's results page. A reader can check all of this with one command (`codesentinel cases cases --expect reports/cases/latest.json`) and add a test by

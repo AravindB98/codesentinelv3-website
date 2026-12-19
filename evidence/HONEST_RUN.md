@@ -67,7 +67,7 @@ $ python scripts/reproduce.py
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -82,7 +82,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1018 claims checked against their records
+         1278 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -95,7 +95,7 @@ OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (com
 
 === 3/16  Labels: every rule's OWASP category against the official OWASP list
 $ python scripts/check_labels.py
-48 rule labels: 46 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
+69 rule labels: 67 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
   not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
   not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
 
@@ -142,27 +142,23 @@ $ python scripts/cases.py --tools codesentinel bandit semgrep
 62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
 
                                             caught   missed   false alarms   correctly quiet
-CodeSentinel alone                           28/33        5           5/29                24
+CodeSentinel alone                           32/33        1           5/29                24
 Bandit alone                                 17/33       16           6/29                23
 Semgrep alone                                16/33       17           3/29                26
-Any of: CodeSentinel, Bandit                 31/33        2           6/29                23
-Any of: CodeSentinel, Semgrep                30/33        3           7/29                22
+Any of: CodeSentinel, Bandit                 32/33        1           6/29                23
+Any of: CodeSentinel, Semgrep                33/33        0           7/29                22
 Any of: Bandit, Semgrep                      24/33        9           8/29                21
-Any of: CodeSentinel, Bandit, Semgrep        32/33        1           8/29                21
-At least 2 of 3 agree                        21/33       12           5/29                24
-At least 3 of 3 agree                         8/33       25           1/29                28
+Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                21
+At least 2 of 3 agree                        23/33       10           5/29                24
+At least 3 of 3 agree                         9/33       24           1/29                28
 
-CodeSentinel's wrong answers (10):
+CodeSentinel's wrong answers (6):
   FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
   FALSE ALARM flow/cmd_shell_constant.py               CWE-78   (right: Semgrep)
   FALSE ALARM flow/sql_allowlisted_table.py            CWE-89   (right: Semgrep)
   FALSE ALARM flow/sql_time_concat.py                  CWE-89   (right: Semgrep)
   FALSE ALARM hard/cmd_shlex_quote.py                  CWE-78   (no tool got it right)
-  MISSED      hard/fastapi_popen.py                    CWE-78   (right: Bandit)
-  MISSED      hard/jwt_signature_off.py                CWE-347  (no tool got it right)
   MISSED      hard/ssrf_request_url.py                 CWE-918  (right: Semgrep)
-  MISSED      hard/tempfile_mktemp.py                  CWE-377  (right: Bandit)
-  MISSED      line/weak_cipher_des.py                  CWE-327  (right: Bandit, Semgrep)
 
 wrote reports/cases/latest.json
 
@@ -171,31 +167,42 @@ $ python scripts/outside_suite.py
 Semgrep community rules, Python security rule tests at commit bcee624f7732: 258 test files
 
 All Python security rules: 1039 must-match statements, 655 must-not-match
-  CodeSentinel   flags  177/1039 must-match,   51/655 must-not-match
+  CodeSentinel   flags  403/1039 must-match,  103/655 must-not-match
   Bandit         flags  437/1039 must-match,  171/655 must-not-match
-  either tool    flags  472/1039 must-match,  177/655 must-not-match
+  either tool    flags  552/1039 must-match,  191/655 must-not-match
 
-Only rules whose CWE CodeSentinel has a rule for: 796 must-match statements, 488 must-not-match
-  CodeSentinel   flags  153/796 must-match,   41/488 must-not-match
-  Bandit         flags  360/796 must-match,  137/488 must-not-match
-  either tool    flags  387/796 must-match,  141/488 must-not-match
+Only rules whose CWE CodeSentinel has a rule for: 845 must-match statements, 507 must-not-match
+  CodeSentinel   flags  367/845 must-match,   89/507 must-not-match
+  Bandit         flags  376/845 must-match,  143/507 must-not-match
+  either tool    flags  482/845 must-match,  163/507 must-not-match
+
+Development half, all rules: 534 must-match statements, 345 must-not-match
+  CodeSentinel   flags  210/534 must-match,   59/345 must-not-match
+  Bandit         flags  197/534 must-match,   88/345 must-not-match
+  either tool    flags  273/534 must-match,  106/345 must-not-match
+
+Held-out half, all rules: 505 must-match statements, 310 must-not-match
+  CodeSentinel   flags  193/505 must-match,   44/310 must-not-match
+  Bandit         flags  240/505 must-match,   83/310 must-not-match
+  either tool    flags  279/505 must-match,   85/310 must-not-match
 
 wrote reports/outside/latest.json
 
 === 9/16  Real code: how many lines does it flag in six widely used libraries
 $ python scripts/real_code.py
 6 libraries, 143 files, 60891 lines
-CodeSentinel: 29 findings (0.48 per 1,000 lines) in 14 files; by rule: {'CS-PY-WEAKHASH': 11, 'CS-PY-WEAKRAND': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-EVAL': 2, 'CS-PY-CMDI': 2, 'CS-PY-PICKLE': 1}
+CodeSentinel: 38 findings (0.62 per 1,000 lines) in 19 files; by rule: {'CS-PY-WEAKHASH': 11, 'CS-PY-WEAKRAND': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-AUTOESCAPE': 4, 'CS-PY-COOKIEFLAGS': 3, 'CS-PY-EVAL': 2, 'CS-PY-CMDI': 2, 'CS-PY-EXEC': 1, 'CS-PY-PICKLE': 1, 'CS-PY-UNPICKLE': 1}
 Bandit: 152 findings (2.5 per 1,000 lines)
 
 === 10/16  A real, intentionally vulnerable Flask application
 $ python scripts/real_app.py
-app/app.py (339 lines): line rules alone 8 findings; with the data-flow check 10 (2 from data flow), 0 dismissed
+app/app.py (339 lines): line rules alone 9 findings; with the data-flow check 11 (2 from data flow), 0 dismissed
   line   27  CWE-798  CS-PY-SECRET
   line   63  CWE-798  CS-PY-SECRET
   line   97  CWE-295  CS-PY-TLS
   line  114  CWE-79   CS-PY-TAINT-XSS
   line  141  CWE-328  CS-PY-WEAKHASH
+  line  184  CWE-798  CS-PY-JWT-SECRET
   line  261  CWE-89   CS-PY-SQLI-BUILD
   line  265  CWE-89   CS-PY-TAINT-SQL
   line  295  CWE-330  CS-PY-WEAKRAND
@@ -288,17 +295,17 @@ controlled_failure.recovery: fixed
 
 === 14/16  Inventory: count rules, languages and cases
 $ python scripts/inventory.py
-{"rules": 36, "languages": 6, "python_rules": 15, "rules_other_languages": 21, "cwes_covered": 15, "pattern_passages": 42, "agent_cases": 14, "data_flow_rules": 11, "data_flow_cwes": 11, "python_cwes_covered": 17}
+{"rules": 57, "languages": 6, "python_rules": 36, "rules_other_languages": 21, "cwes_covered": 22, "pattern_passages": 52, "agent_cases": 14, "data_flow_rules": 11, "data_flow_cwes": 11, "python_cwes_covered": 25}
 
 === 15/16  Tests
 $ python scripts/run_tests.py
-======================== 170 passed, 1 skipped in 8.97s ========================
+============================= 245 passed in 10.49s =============================
 
 === 16/16  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         475 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         483 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -313,14 +320,14 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1018 claims checked against their records
+         1278 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          UNSIGNED: a person must sign it before submission
 ETHICS GATE: PASS
 
-All 16 steps passed in 99s. Records are in reports/; each run is logged in RUN_LOG.md.
+All 16 steps passed in 97s. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 ```
 
@@ -332,7 +339,7 @@ A scan of a small file, as a user would run it:
 <!-- claims:t_scan -->
 ```text
 $ codesentinel scan examples/demo
-CodeSentinel 3.5.0 (community edition) — target: examples/demo
+CodeSentinel 3.6.0 (community edition) — target: examples/demo
 
 CRITICAL CWE-89     app.py:16
   SQL Injection: CWE-89 (A05:2025 Injection)
@@ -463,7 +470,7 @@ Five more failures were found by running the tool rather than by the script:
   stand-in that has its own patterns. The default now uses the rule engine, every report prints which engine produced it, and
   a test holds it there (`test_default_scan_uses_the_validated_rule_engine`).
 - **A tuned rule misfired on real code.** The SQL rule flagged `f'explorer /select,"{url}"'` in click, because the string contains
-  the word "select". The rule now requires SQL shape. Development and held-out benchmark counts did not change; real-code findings went from <!--c:realcode_before.findings-->24<!--/c--> to <!--c:realcode.findings-->29<!--/c-->.
+  the word "select". The rule now requires SQL shape. Development and held-out benchmark counts did not change; real-code findings went from <!--c:realcode_before.findings-->24<!--/c--> to <!--c:realcode.findings-->38<!--/c-->.
 
 ## 4. Metric readout
 
@@ -487,10 +494,10 @@ development-half results only. The harness prints both halves on every run, and 
 |---|---|---|---|---|---|---|---|
 | 1. Baseline | 11 | 0 | development | 13.4% (31/231) | 5.3% (19/359) | 62.0% (31/50) | +0.081 |
 | 1. Baseline | 11 | 0 | held-out | 18.6% (41/221) | 3.8% (16/419) | 71.9% (41/57) | +0.147 |
-| 2. Four line rules added or tuned | 15 | 0 | development | 51.1% (118/231) | 5.6% (20/359) | 85.5% (118/138) | +0.455 |
-| 2. Four line rules added or tuned | 15 | 0 | held-out | 56.1% (124/221) | 5.2% (22/419) | 84.9% (124/146) | +0.509 |
-| 3. Data-flow check added | 15 | 11 | development | 100.0% (231/231) | 0.3% (1/359) | 99.6% (231/232) | +0.997 |
-| 3. Data-flow check added | 15 | 11 | held-out | 100.0% (221/221) | 0.5% (2/419) | 99.1% (221/223) | +0.995 |
+| 2. Four line rules added or tuned | 36 | 0 | development | 51.1% (118/231) | 5.6% (20/359) | 85.5% (118/138) | +0.455 |
+| 2. Four line rules added or tuned | 36 | 0 | held-out | 56.1% (124/221) | 5.2% (22/419) | 84.9% (124/146) | +0.509 |
+| 3. Data-flow check added | 36 | 11 | development | 100.0% (231/231) | 0.3% (1/359) | 99.6% (231/232) | +0.997 |
+| 3. Data-flow check added | 36 | 11 | held-out | 100.0% (221/221) | 0.5% (2/419) | 99.1% (221/223) | +0.995 |
 
 Sources: `reports/validation/baseline.json`, `reports/validation/rules-only.json`, `reports/validation/current.json`.
 <!-- /claims -->
@@ -532,7 +539,7 @@ Source: `reports/validation/current.json`, held-out split. "Right" means agreein
 Are the labels right, not just the flags?
 
 <!-- claims:labels -->
-48 rule labels checked against the official OWASP Top 10:2025 CWE lists: 46 agree, 0 disagree, 2 name a CWE that OWASP does not list under any 2025 category. Before the fix: 33 labels, 29 agreed, 2 disagreed (`reports/labels/baseline.json`). Source: `reports/labels/latest.json`.
+69 rule labels checked against the official OWASP Top 10:2025 CWE lists: 67 agree, 0 disagree, 2 name a CWE that OWASP does not list under any 2025 category. Before the fix: 33 labels, 29 agreed, 2 disagreed (`reports/labels/baseline.json`). Source: `reports/labels/latest.json`.
 <!-- /claims -->
 
 The fix agent, on its own small case set:
@@ -609,7 +616,7 @@ The three-agent model pipeline:
 Tests:
 
 <!-- claims:tests -->
-170 tests passed, 0 failed, 1 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+245 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
@@ -617,15 +624,15 @@ Tests:
 <!-- claims:realcode -->
 | Library release | Files | Lines | CodeSentinel findings |
 |---|---|---|---|
-| requests-2.32.3 | 18 | 5642 | 3 |
-| flask-3.0.3 | 24 | 9024 | 2 |
-| jinja2-3.1.4 | 25 | 14310 | 10 |
+| requests-2.32.3 | 18 | 5642 | 6 |
+| flask-3.0.3 | 24 | 9024 | 3 |
+| jinja2-3.1.4 | 25 | 14310 | 15 |
 | click-8.1.7 | 16 | 10124 | 9 |
 | werkzeug-3.0.3 | 52 | 20592 | 4 |
 | itsdangerous-2.2.0 | 8 | 1199 | 1 |
-| **Total** | **143** | **60891** | **29** (0.48 per 1,000 lines) |
+| **Total** | **143** | **60891** | **38** (0.62 per 1,000 lines) |
 
-By rule: CS-PY-WEAKHASH 11, CS-PY-WEAKRAND 7, CS-PY-OSSYSTEM 6, CS-PY-EVAL 2, CS-PY-CMDI 2, CS-PY-PICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (`reports/realcode/before-tightening.json`). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in `reports/realcode/latest.json`.
+By rule: CS-PY-WEAKHASH 11, CS-PY-WEAKRAND 7, CS-PY-OSSYSTEM 6, CS-PY-AUTOESCAPE 4, CS-PY-COOKIEFLAGS 3, CS-PY-EVAL 2, CS-PY-CMDI 2, CS-PY-EXEC 1, CS-PY-PICKLE 1, CS-PY-UNPICKLE 1. Bandit with defaults on the same files: 152 findings (2.5 per 1,000 lines). Before two rules were tightened: 24 findings (`reports/realcode/before-tightening.json`). These files are unlabelled: a finding here is a line a reviewer would have to read, not automatically a false positive. Every finding is listed with its file and line in `reports/realcode/latest.json`.
 <!-- /claims -->
 
 Reading the flagged lines is a judgment, not a script result, and is labelled as one: several are plainly not vulnerabilities
@@ -636,7 +643,7 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 ### A real vulnerable application
 
 <!-- claims:realapp -->
-`app/app.py` of [we45/Vulnerable-Flask-App](https://github.com/we45/Vulnerable-Flask-App) at commit `b6a4f97afd46`: 339 lines, 10 findings (2 from the data-flow check), 0 dismissed.
+`app/app.py` of [we45/Vulnerable-Flask-App](https://github.com/we45/Vulnerable-Flask-App) at commit `b6a4f97afd46`: 339 lines, 11 findings (2 from the data-flow check), 0 dismissed.
 
 | Line | CWE | Rule | Found by |
 |---|---|---|---|
@@ -645,6 +652,7 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 | 97 | CWE-295 | CS-PY-TLS | line rule |
 | 114 | CWE-79 | CS-PY-TAINT-XSS | data-flow check |
 | 141 | CWE-328 | CS-PY-WEAKHASH | line rule |
+| 184 | CWE-798 | CS-PY-JWT-SECRET | line rule |
 | 261 | CWE-89 | CS-PY-SQLI-BUILD | line rule |
 | 265 | CWE-89 | CS-PY-TAINT-SQL | data-flow check |
 | 295 | CWE-330 | CS-PY-WEAKRAND | line rule |
@@ -700,14 +708,14 @@ Vulnerable files caught by Bandit or Semgrep and missed by CodeSentinel: 0. Caug
 | Scanner or combination | Vulnerable cases caught | Safe cases flagged | Wrong answers |
 |---|---|---|---|
 | CodeSentinel, first run, before any fix | 26/33 (78.8%) | 7/29 (24.1%) | 14 |
-| CodeSentinel, after the fixes it led to | 28/33 (84.8%) | 5/29 (17.2%) | 10 |
+| CodeSentinel, after the fixes it led to | 32/33 (97.0%) | 5/29 (17.2%) | 6 |
 | Bandit | 17/33 (51.5%) | 6/29 (20.7%) | 22 |
 | Semgrep (p/python) | 16/33 (48.5%) | 3/29 (10.3%) | 20 |
 | Bandit or Semgrep | 24/33 (72.7%) | 8/29 (27.6%) | 17 |
-| Any of the three | 32/33 (97.0%) | 8/29 (27.6%) | 9 |
-| At least two of the three agree | 21/33 (63.6%) | 5/29 (17.2%) | 17 |
+| Any of the three | 33/33 (100.0%) | 8/29 (27.6%) | 8 |
+| At least two of the three agree | 23/33 (69.7%) | 5/29 (17.2%) | 15 |
 
-Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 4. Cases CodeSentinel catches and neither of the others does: 8. Missed by all three: 1.
+Vulnerable cases CodeSentinel misses and Bandit or Semgrep catches: 1. Cases CodeSentinel catches and neither of the others does: 9. Missed by all three: 0.
 <!-- /claims -->
 
 The command a reader runs to check that their copy gives the published answers:
@@ -718,27 +726,23 @@ $ codesentinel cases cases --expect reports/cases/latest.json
 62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
 
                                             caught   missed   false alarms   correctly quiet
-CodeSentinel alone                           28/33        5           5/29                24
+CodeSentinel alone                           32/33        1           5/29                24
 Bandit alone                                 17/33       16           6/29                23
 Semgrep alone                                16/33       17           3/29                26
-Any of: CodeSentinel, Bandit                 31/33        2           6/29                23
-Any of: CodeSentinel, Semgrep                30/33        3           7/29                22
+Any of: CodeSentinel, Bandit                 32/33        1           6/29                23
+Any of: CodeSentinel, Semgrep                33/33        0           7/29                22
 Any of: Bandit, Semgrep                      24/33        9           8/29                21
-Any of: CodeSentinel, Bandit, Semgrep        32/33        1           8/29                21
-At least 2 of 3 agree                        21/33       12           5/29                24
-At least 3 of 3 agree                         8/33       25           1/29                28
+Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                21
+At least 2 of 3 agree                        23/33       10           5/29                24
+At least 3 of 3 agree                         9/33       24           1/29                28
 
-CodeSentinel's wrong answers (10):
+CodeSentinel's wrong answers (6):
   FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
   FALSE ALARM flow/cmd_shell_constant.py               CWE-78   (right: Semgrep)
   FALSE ALARM flow/sql_allowlisted_table.py            CWE-89   (right: Semgrep)
   FALSE ALARM flow/sql_time_concat.py                  CWE-89   (right: Semgrep)
   FALSE ALARM hard/cmd_shlex_quote.py                  CWE-78   (no tool got it right)
-  MISSED      hard/fastapi_popen.py                    CWE-78   (right: Bandit)
-  MISSED      hard/jwt_signature_off.py                CWE-347  (no tool got it right)
   MISSED      hard/ssrf_request_url.py                 CWE-918  (right: Semgrep)
-  MISSED      hard/tempfile_mktemp.py                  CWE-377  (right: Bandit)
-  MISSED      line/weak_cipher_des.py                  CWE-327  (right: Bandit, Semgrep)
 
 Compared with reports/cases/latest.json: 186 of 186 answers are the same.
 [exit 0]
@@ -750,20 +754,32 @@ Recorded terminal output, unedited: `reports/transcripts/cases.txt`.
 ### An outside suite: Semgrep's own rule tests
 
 <!-- claims:outside -->
-[Semgrep community rules, Python security rule tests](https://github.com/semgrep/semgrep-rules) at commit `bcee624f7732`: 258 test files. The labels (`ruleid`: must match; `ok`: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. Source: `reports/outside/latest.json`.
+[Semgrep community rules, Python security rule tests](https://github.com/semgrep/semgrep-rules) at commit `bcee624f7732`: 258 test files. The labels (`ruleid`: must match; `ok`: must not) were written by the rule authors. A tool is counted as flagging a statement if it reports anything on a line inside it. A must-not-match statement is safe for the rule it tests; another rule may still be right to flag it. Source: `reports/outside/latest.json`.
 
-| Tool | Must-match statements flagged, all rules | Must-not-match flagged, all rules | Must-match flagged, rules whose CWE CodeSentinel covers | Must-not-match flagged, same rules |
+The test files are split in two by a hash of each file's path. New rules were written from the development half's misses only; the held-out half was scored only after the rules were committed, and no rule's pattern has changed since (later runs repeat the same count). Before: `reports/outside/before-new-rules.json`.
+
+| Half of the suite, all Python security rules | CodeSentinel before the new rules | CodeSentinel now | Bandit | Either tool |
 |---|---|---|---|---|
-| CodeSentinel | 177/1039 (17.0%) | 51/655 (7.8%) | 153/796 (19.2%) | 41/488 (8.4%) |
-| Bandit | 437/1039 (42.1%) | 171/655 (26.1%) | 360/796 (45.2%) | 137/488 (28.1%) |
-| Either of the two | 472/1039 (45.4%) | 177/655 (27.0%) | 387/796 (48.6%) | 141/488 (28.9%) |
+| Development half, must-match statements flagged | 73/534 (13.7%) | 210/534 (39.3%) | 197/534 (36.9%) | 273/534 (51.1%) |
+| Development half, must-not-match statements flagged | 31/345 (9.0%) | 59/345 (17.1%) | 88/345 (25.5%) | 106/345 (30.7%) |
+| Held-out half, must-match statements flagged | 104/505 (20.6%) | 193/505 (38.2%) | 240/505 (47.5%) | 279/505 (55.2%) |
+| Held-out half, must-not-match statements flagged | 20/310 (6.5%) | 44/310 (14.2%) | 83/310 (26.8%) | 85/310 (27.4%) |
 
-Must-match statements only CodeSentinel flags: 35. Only Bandit: 295. Semgrep is not scored here: these are its own tests, written to pass.
+| Whole suite | Must-match statements flagged, all rules | Must-not-match flagged, all rules |
+|---|---|---|
+| CodeSentinel, first run (`reports/outside/first-run.json`) | 177/1039 (17.0%) | 51/655 (7.8%) |
+| CodeSentinel now | 403/1039 (38.8%) | 103/655 (15.7%) |
+| Bandit | 437/1039 (42.1%) | 171/655 (26.1%) |
+| Either of the two | 552/1039 (53.1%) | 191/655 (29.2%) |
+
+Must-match statements only CodeSentinel flags: 115. Only Bandit: 149. Semgrep is not scored here: these are its own tests, written to pass.
 <!-- /claims -->
 
 What went wrong here, in order: the scanner crashed on its first contact with this suite; the first run of the case suite showed <!--c:cases_first.codesentinel_wrong-->14<!--/c--> wrong
-answers; and for weaknesses the scanner has rules for, it flagged <!--c:outside.covered_codesentinel_must_flagged-->153<!--/c--> of <!--c:outside.covered_must-->796<!--/c--> statements other people marked as vulnerable.
+answers; and on its first run, for weaknesses the scanner had rules for, it flagged <!--c:outside_first.covered_codesentinel_must_flagged-->153<!--/c--> of <!--c:outside_first.covered_must-->796<!--/c--> statements other people marked as vulnerable.
 The held-out benchmark counts did not change through any of the fixes, which is one more sign that the benchmark does not measure what these two suites measure.
+
+That first result is kept in `reports/outside/first-run.json`. It was not good enough, so on 19 December the suite's files were split in two by a hash of each path, the scanner was scored on both halves, and new line rules were written from the development half's misses only. On the held-out half, which was not read while the rules were written, CodeSentinel went from <!--c:outside_before.held_all_codesentinel_must_flagged-->104<!--/c--> to <!--c:outside.held_all_codesentinel_must_flagged-->193<!--/c--> of <!--c:outside.held_all_must-->505<!--/c--> must-match statements flagged, and from <!--c:outside_before.held_all_codesentinel_mustnot_flagged-->20<!--/c--> to <!--c:outside.held_all_codesentinel_mustnot_flagged-->44<!--/c--> of <!--c:outside.held_all_mustnot-->310<!--/c--> must-not-match statements flagged. Bandit flags <!--c:outside.held_all_bandit_must_flagged-->240<!--/c--> and <!--c:outside.held_all_bandit_mustnot_flagged-->83<!--/c--> on the same half. So the scanner still catches fewer of these than Bandit, with about half as many flags on statements marked safe. The gain on the development half was larger (<!--c:outside_before.dev_all_codesentinel_must_flagged-->73<!--/c--> to <!--c:outside.dev_all_codesentinel_must_flagged-->210<!--/c--> of <!--c:outside.dev_all_must-->534<!--/c-->), which is what rules written from those files should be expected to show; the held-out row is the one to quote.
 
 ## 5c. The three AI agents, alone and together
 

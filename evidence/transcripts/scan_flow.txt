@@ -1,5 +1,5 @@
 $ codesentinel scan examples/demo/flow.py
-CodeSentinel 3.5.0 (community edition) — target: examples/demo/flow.py
+CodeSentinel 3.6.0 (community edition) — target: examples/demo/flow.py
 
 HIGH     CWE-22     flow.py:17
   Path Traversal: CWE-22 (A01:2025 Broken Access Control)

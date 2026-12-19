@@ -1,10 +1,10 @@
 {
- "code_commit": "3f2bcb8+uncommitted",
+ "code_commit": "6ffdfd2+uncommitted",
  "approver": "script:approve-if-checks-pass (not a person)",
  "model_used": false,
  "development": {
   "split": "development",
-  "utc": "2026-12-18T09:51:07Z",
+  "utc": "2026-12-19T07:11:39Z",
   "approver": "script:approve-if-checks-pass",
   "proposer": "RuleProposer (offline, no model)",
   "arms": {
@@ -293,7 +293,7 @@
  },
  "held_out": {
   "split": "held_out",
-  "utc": "2026-12-18T09:51:08Z",
+  "utc": "2026-12-19T07:11:40Z",
   "approver": "script:approve-if-checks-pass",
   "proposer": "RuleProposer (offline, no model)",
   "arms": {
@@ -582,7 +582,7 @@
   }
  },
  "controlled_failure": {
-  "utc": "2026-12-18T09:51:09Z",
+  "utc": "2026-12-19T07:11:41Z",
   "case": "sqli_fstr_1",
   "approver": "script:approve-if-checks-pass",
   "1_triggered_rescan_only": {

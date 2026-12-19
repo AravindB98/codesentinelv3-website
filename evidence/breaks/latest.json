@@ -1,6 +1,6 @@
 {
  "label": "latest",
- "code_commit": "3f2bcb8+uncommitted",
+ "code_commit": "6ffdfd2+uncommitted",
  "benchmark_commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
  "attempts": [
   {
@@ -114,5 +114,5 @@
   "dataflow_safe": 191,
   "dataflow_safe_flagged": 0
  },
- "rules_sha256": "bb6a1cdf4d74b3fea930b0e5f5a3c90432c278fe31c5f41a8066ad595ded9d62"
+ "rules_sha256": "a1548c5839c45216f91cdf05b2c09dd7a83d599e2a83c18fc0d0551128d78d2e"
 }
