@@ -2,11 +2,11 @@
 
 Missing or inaccessible evidence does not imply an absence of learning. This report does not assign grades or scores.
 
-Created: 2026\-12\-19T12\:33\:41\+00\:00
+Created: 2026\-12\-19T12\:57\:56\+00\:00
 Skill version: 0\.2\.0
 
 Target kind: folder
-Recorded Git revision: `51e0d0fc2d12a692174db24f6a69e4c9a2721a9b`
+Recorded Git revision: `3bf62dff575d765aed6176c7d59a5749c05a0614`
 Files seen in bounded scan: 539
 Snapshot scope: Working directory; may differ from Git HEAD\.
 Report for: the student
@@ -128,7 +128,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
 - Possible setup instructions; inspect before use\. (locator: CONTRIBUTING\.md\:21)
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
-- Possible setup instructions; inspect before use\. (locator: README\.md\:96)
+- Possible setup instructions; inspect before use\. (locator: README\.md\:67)
   - Alternative explanation: A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction\.
 
 ### verification
@@ -163,9 +163,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Possible test command; inspect before use\. (locator: CONTRIBUTING\.md\:22)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:126)
+- Possible test command; inspect before use\. (locator: README\.md\:193)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:151)
+- Possible test command; inspect before use\. (locator: README\.md\:218)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 
 ### documentation\-licensing
@@ -177,9 +177,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### commit\-history
 
-- 64 verified HEAD first\-parent commit object\(s\); coverage\: partial; 13 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
+- 65 verified HEAD first\-parent commit object\(s\); coverage\: partial; 14 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Squash merges, rebases, alternate branches or work outside Git can change the visible record\.
-- Author\-date span 5825\.13 h; committer\-date span 5825\.13 h; 2 author/committer timestamp difference\(s\); 12 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
+- Author\-date span 5825\.31 h; committer\-date span 5825\.31 h; 2 author/committer timestamp difference\(s\); 12 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times\.
   - Alternative explanation: Offline work, rebases and clock differences can alter these patterns\.
 
@@ -202,7 +202,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### contribution\-distribution
 
-- 4 distinct exact author metadata value\(s\); largest bucket 48/64 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
+- 4 distinct exact author metadata value\(s\); largest bucket 49/65 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Author metadata can differ for the same person or be shared; pair work, co\-authorship and offline work are not resolved\.
   - Alternative explanation: This count is not an individual contribution, effort or authorship estimate\.
 

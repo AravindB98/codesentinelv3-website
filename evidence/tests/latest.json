@@ -1,11 +1,11 @@
 {
- "utc": "2026-12-19T12:33:35Z",
- "code_commit": "51e0d0f+uncommitted",
+ "utc": "2026-12-19T12:56:47Z",
+ "code_commit": "3bf62df+uncommitted",
  "command": "python -m pytest -o addopts= --tb=short",
  "python": "3.13.18",
  "exit_code": 0,
- "summary_line": "============================= 252 passed in 10.92s =============================",
- "seconds": 12.7,
+ "summary_line": "============================= 252 passed in 13.75s =============================",
+ "seconds": 16.9,
  "model_used": false,
  "network_used": false,
  "claims": {
