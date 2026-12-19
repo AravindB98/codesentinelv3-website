@@ -1502,7 +1502,13 @@
   "at_least_3_of_3_tn": 28,
   "others_catch_what_codesentinel_misses": 1,
   "codesentinel_catches_what_others_miss": 9,
-  "missed_by_every_tool": 0
+  "missed_by_every_tool": 0,
+  "codesentinel_safe_any_warning": 9,
+  "codesentinel_safe_silent": 20,
+  "bandit_safe_any_warning": 6,
+  "bandit_safe_silent": 23,
+  "semgrep_safe_any_warning": 4,
+  "semgrep_safe_silent": 25
  },
- "code_commit": "51e0d0f+uncommitted"
+ "code_commit": "e5c8fb1+uncommitted"
 }

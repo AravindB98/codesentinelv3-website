@@ -16,7 +16,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1374 claims checked against their records
+         1380 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI

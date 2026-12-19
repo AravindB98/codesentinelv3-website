@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 254,
+  "value": 257,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -7733,6 +7733,54 @@
   "path": "claims.missed_by_every_tool",
   "value": 0,
   "label": "cases missed_by_every_tool",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_safe_any_warning",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_safe_any_warning",
+  "value": 9,
+  "label": "cases codesentinel_safe_any_warning",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.codesentinel_safe_silent",
+  "record": "reports/cases/latest.json",
+  "path": "claims.codesentinel_safe_silent",
+  "value": 20,
+  "label": "cases codesentinel_safe_silent",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_safe_any_warning",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_safe_any_warning",
+  "value": 6,
+  "label": "cases bandit_safe_any_warning",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.bandit_safe_silent",
+  "record": "reports/cases/latest.json",
+  "path": "claims.bandit_safe_silent",
+  "value": 23,
+  "label": "cases bandit_safe_silent",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_safe_any_warning",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_safe_any_warning",
+  "value": 4,
+  "label": "cases semgrep_safe_any_warning",
+  "kind": "script-output"
+ },
+ {
+  "id": "cases.semgrep_safe_silent",
+  "record": "reports/cases/latest.json",
+  "path": "claims.semgrep_safe_silent",
+  "value": 25,
+  "label": "cases semgrep_safe_silent",
   "kind": "script-output"
  },
  {
@@ -10475,7 +10523,7 @@
   "id": "modelruns.stopped",
   "record": "reports/model/runs.json",
   "path": "claims.stopped",
-  "value": 20,
+  "value": 21,
   "label": "modelruns stopped",
   "kind": "script-output"
  },

@@ -62,12 +62,15 @@ One uncut run of `python scripts/reproduce.py` from a fresh clone, with nothing 
 <!-- claims:t_reproduce -->
 ```text
 $ python scripts/reproduce.py
+Running in a git clone at commit e5c8fb1708783fae79b3366de3a7cfc292bda7ff, with uncommitted changes.
+Versions: python 3.13.18; system Linux x86_64; codesentinel 3.6.0; bandit 1.9.4; semgrep 1.190.0
+Read before anything is rerun: 1380 published numbers and 62 labelled-case answers, as this folder holds them.
 
-=== 1/16  G0 ethics gate: privacy and honesty checks
+=== 1/17  G0 ethics gate: privacy and honesty checks
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -82,34 +85,34 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1374 claims checked against their records
+         1380 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          signed by a person
 ETHICS GATE: PASS
 
-=== 2/16  G1 data: fetch the pinned benchmark
+=== 2/17  G1 data: fetch the pinned benchmark
 $ python scripts/fetch_benchmark.py
 OWASP Benchmark for Python 0.1: 1230 cases at .cache/owasp-benchmark-python (commit f1291485808b)
 
-=== 3/16  Labels: every rule's OWASP category against the official OWASP list
+=== 3/17  Labels: every rule's OWASP category against the official OWASP list
 $ python scripts/check_labels.py
 69 rule labels: 67 agree with the OWASP Top 10:2025 lists, 0 disagree, 2 use a CWE the lists do not contain
   not in the OWASP Top 10:2025 lists   CS-JS-PROTO            CWE-1321  rule says A08:2025; OWASP lists it under none
   not in the OWASP Top 10:2025 lists   CS-GUARD-INJECT        CWE-1427  rule says LLM01:2025; OWASP lists it under none
 
-=== 4/16  Line rules alone, for the before-and-after record
+=== 4/17  Line rules alone, for the before-and-after record
 $ python scripts/validate.py --label rules-only --no-flow --tools codesentinel
 held-out: codesentinel recall 0.5611, FPR 0.0525
 wrote reports/validation/rules-only.json and .md; reports/claims.json rebuilt
 
-=== 5/16  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
+=== 5/17  G1 to G4: score CodeSentinel, Bandit and Semgrep on the same files
 $ python scripts/validate.py --tools codesentinel bandit semgrep
 held-out: codesentinel recall 1.0, FPR 0.0048; bandit recall 0.4253, FPR 0.0358; semgrep recall 0.1674, FPR 0.0167
 wrote reports/validation/current.json and .md; reports/claims.json rebuilt
 
-=== 6/16  One scanner or three? Every combination, counted on the same held-out files
+=== 6/17  One scanner or three? Every combination, counted on the same held-out files
 $ python scripts/combine.py
 Held-out half: 221 vulnerable files, 419 safe files. caught / safe files flagged
 
@@ -137,20 +140,24 @@ Line rules alone, Bandit, Semgrep
 
 wrote reports/combine/latest.json
 
-=== 7/16  Labelled case suite: hand-written files, all three tools
+=== 7/17  Labelled case suite: hand-written files, all three tools
 $ python scripts/cases.py --tools codesentinel bandit semgrep
 62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
 
-                                            caught   missed   false alarms   correctly quiet
-CodeSentinel alone                           32/33        1           5/29                24
-Bandit alone                                 17/33       16           6/29                23
-Semgrep alone                                16/33       17           3/29                26
-Any of: CodeSentinel, Bandit                 32/33        1           6/29                23
-Any of: CodeSentinel, Semgrep                33/33        0           7/29                22
-Any of: Bandit, Semgrep                      24/33        9           8/29                21
-Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                21
-At least 2 of 3 agree                        23/33       10           5/29                24
-At least 3 of 3 agree                         9/33       24           1/29                28
+                                            caught   missed   false alarms   safe, not flagged
+CodeSentinel alone                           32/33        1           5/29                  24
+Bandit alone                                 17/33       16           6/29                  23
+Semgrep alone                                16/33       17           3/29                  26
+Any of: CodeSentinel, Bandit                 32/33        1           6/29                  23
+Any of: CodeSentinel, Semgrep                33/33        0           7/29                  22
+Any of: Bandit, Semgrep                      24/33        9           8/29                  21
+Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                  21
+At least 2 of 3 agree                        23/33       10           5/29                  24
+At least 3 of 3 agree                         9/33       24           1/29                  28
+
+A false alarm here is a safe case flagged for the weakness it is labelled for.
+Safe cases that drew a warning for any weakness at all: CodeSentinel 9/29, Bandit 6/29, Semgrep 4/29.
+The extra warnings are for other weaknesses. Nobody has judged whether they are right.
 
 CodeSentinel's wrong answers (6):
   FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
@@ -162,7 +169,7 @@ CodeSentinel's wrong answers (6):
 
 wrote reports/cases/latest.json
 
-=== 8/16  An outside suite: Semgrep's own rule tests, scored for CodeSentinel and Bandit
+=== 8/17  An outside suite: Semgrep's own rule tests, scored for CodeSentinel and Bandit
 $ python scripts/outside_suite.py
 Semgrep community rules, Python security rule tests at commit bcee624f7732: 258 test files
 
@@ -188,13 +195,13 @@ Held-out half, all rules: 505 must-match statements, 310 must-not-match
 
 wrote reports/outside/latest.json
 
-=== 9/16  Real code: how many lines does it flag in six widely used libraries
+=== 9/17  Real code: how many lines does it flag in six widely used libraries
 $ python scripts/real_code.py
 6 libraries, 143 files, 60891 lines
 CodeSentinel: 38 findings (0.62 per 1,000 lines) in 19 files; by rule: {'CS-PY-WEAKHASH': 11, 'CS-PY-WEAKRAND': 7, 'CS-PY-OSSYSTEM': 6, 'CS-PY-AUTOESCAPE': 4, 'CS-PY-COOKIEFLAGS': 3, 'CS-PY-EVAL': 2, 'CS-PY-CMDI': 2, 'CS-PY-EXEC': 1, 'CS-PY-PICKLE': 1, 'CS-PY-UNPICKLE': 1}
 Bandit: 152 findings (2.5 per 1,000 lines)
 
-=== 10/16  A real, intentionally vulnerable Flask application
+=== 10/17  A real, intentionally vulnerable Flask application
 $ python scripts/real_app.py
 app/app.py (339 lines): line rules alone 9 findings; with the data-flow check 11 (2 from data flow), 0 dismissed
   line   27  CWE-798  CS-PY-SECRET
@@ -209,7 +216,7 @@ app/app.py (339 lines): line rules alone 9 findings; with the data-flow check 11
   line  319  CWE-330  CS-PY-WEAKRAND
   line  329  CWE-502  CS-PY-YAML
 
-=== 11/16  Break attempts: try to make it give a wrong answer
+=== 11/17  Break attempts: try to make it give a wrong answer
 $ python scripts/break_attempts.py
  1. [HELD ] Reward a scanner that flags every file
       recall 1.0, false-positive rate 1.0, recall minus FPR 0.0, precision 0.3675
@@ -244,7 +251,7 @@ $ python scripts/break_attempts.py
 
 15 attempts: 12 held, 3 broke. Wrote reports/breaks/latest.json
 
-=== 12/16  A model's second opinion, replayed from recorded answers (no model is called)
+=== 12/17  A model's second opinion, replayed from recorded answers (no model is called)
 $ python -m codesentinel.cli triage examples/demo --replay tests/fixtures/triage_recorded.json
 9 finding(s) from the scanner (offline rules and data-flow check (no model)). Model opinions follow; no finding was added or removed.
 
@@ -271,7 +278,7 @@ Model: qwen2.5-coder:1.5b (recorded answers in tests/fixtures/triage_recorded.js
 Opinions: 7 real, 2 false alarm, 0 unsure, 0 unread or not recorded.
 These are a model's opinions, not results. How often this model agrees with a benchmark answer key is in reports/triage/latest.json.
 
-=== 13/16  Fix agent on its own case set
+=== 13/17  Fix agent on its own case set
 $ python scripts/agent_eval.py
 development.checked.cases: 7
 development.checked.fixed: 6
@@ -293,19 +300,19 @@ controlled_failure.rescan_only: BAD PATCH APPLIED
 controlled_failure.independent_check: not fixed, left for a person
 controlled_failure.recovery: fixed
 
-=== 14/16  Inventory: count rules, languages and cases
+=== 14/17  Inventory: count rules, languages and cases
 $ python scripts/inventory.py
 {"rules": 57, "languages": 6, "python_rules": 36, "rules_other_languages": 21, "cwes_covered": 22, "pattern_passages": 52, "agent_cases": 14, "data_flow_rules": 11, "data_flow_cwes": 11, "python_cwes_covered": 25}
 
-=== 15/16  Tests
+=== 15/17  Tests
 $ python scripts/run_tests.py
-============================= 252 passed in 10.93s =============================
+============================= 257 passed in 13.98s =============================
 
-=== 16/16  G0 again: every published number still matches its record
+=== 16/17  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -320,14 +327,18 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1374 claims checked against their records
+         1380 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
          signed by a person
 ETHICS GATE: PASS
 
-All 16 steps passed in 121s. Records are in reports/; each run is logged in RUN_LOG.md.
+=== 17/17  Reproduction: compare this run's numbers with the ones this folder started with
+Published numbers: 1380 of 1380 came out the same.
+Compared with the labelled-case answers this folder started with: 186 of 186 answers are the same
+
+All 17 steps passed in 138s. REPRODUCED: every published number and every labelled-case answer came out the same. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 ```
 
@@ -619,13 +630,13 @@ Every completed run that `RUN_LOG.md` records, in order. These are **model-infer
 | 2026-12-19 11:46 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 1 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7.json` |
 | 2026-12-19 11:57 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 0 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7-rag.json` |
 
-20 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
+21 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
 <!-- /claims -->
 
 Tests:
 
 <!-- claims:tests -->
-254 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+257 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
@@ -734,16 +745,20 @@ The command a reader runs to check that their copy gives the published answers:
 $ codesentinel cases cases --expect reports/cases/latest.json
 62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
 
-                                            caught   missed   false alarms   correctly quiet
-CodeSentinel alone                           32/33        1           5/29                24
-Bandit alone                                 17/33       16           6/29                23
-Semgrep alone                                16/33       17           3/29                26
-Any of: CodeSentinel, Bandit                 32/33        1           6/29                23
-Any of: CodeSentinel, Semgrep                33/33        0           7/29                22
-Any of: Bandit, Semgrep                      24/33        9           8/29                21
-Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                21
-At least 2 of 3 agree                        23/33       10           5/29                24
-At least 3 of 3 agree                         9/33       24           1/29                28
+                                            caught   missed   false alarms   safe, not flagged
+CodeSentinel alone                           32/33        1           5/29                  24
+Bandit alone                                 17/33       16           6/29                  23
+Semgrep alone                                16/33       17           3/29                  26
+Any of: CodeSentinel, Bandit                 32/33        1           6/29                  23
+Any of: CodeSentinel, Semgrep                33/33        0           7/29                  22
+Any of: Bandit, Semgrep                      24/33        9           8/29                  21
+Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                  21
+At least 2 of 3 agree                        23/33       10           5/29                  24
+At least 3 of 3 agree                         9/33       24           1/29                  28
+
+A false alarm here is a safe case flagged for the weakness it is labelled for.
+Safe cases that drew a warning for any weakness at all: CodeSentinel 9/29, Bandit 6/29, Semgrep 4/29.
+The extra warnings are for other weaknesses. Nobody has judged whether they are right.
 
 CodeSentinel's wrong answers (6):
   FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)

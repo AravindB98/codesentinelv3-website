@@ -94,7 +94,7 @@ A result this clean is a reason to go looking for where it fails. The next secti
 | That the scorer itself is sound (four controls, plus a deliberately broken scorer that the gate rejects) | Whether the suggested fix is correct for a given project |
 | On benchmark files, whether request data reaches a dangerous call, and which alarms were ruled out and why | Whether the data-flow check is right on other frameworks, or once a value passes through a file or a database |
 | How often one small local model's opinion agrees with the answer key | Whether any model's opinion on your finding is right. It is printed as an opinion |
-| That every published number equals its record | Anything about the three-agent AI pipeline: built, not measured, so nothing is claimed |
+| That every published number equals its record | How accurate the three-agent AI pipeline is: it was tried on a handful of files, which is too few to measure, so no accuracy is claimed |
 | That no key, credential or private file is in the repository | Anything about languages other than Python |
 
 The full field-by-field table is in [ATTESTATION.md](../ATTESTATION.md).
@@ -205,7 +205,7 @@ git clone https://github.com/AravindB98/CodeSentinel-v3.git && cd CodeSentinel-v
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]" && codesentinel scan examples/demo --exit-zero
 codesentinel triage examples/demo --replay tests/fixtures/triage_recorded.json   # a model's opinions, replayed with no model
-pip install bandit semgrep && python scripts/reproduce.py     # regenerates every number on this page
+pip install -r requirements-baselines.txt && python scripts/reproduce.py     # reruns every measurement, then says whether the same numbers came out
 ```
 
 ## What I would do next

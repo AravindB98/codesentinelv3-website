@@ -1,6 +1,6 @@
 # Validation report: rules-only
 
-Run 2026-12-19T12:31:18Z at code commit `51e0d0f+uncommitted`. Benchmark: OWASP Benchmark for Python 0.1, commit `f1291485808b`, 1230 cases. Every number below is counted by `scripts/validate.py` from tool output and the benchmark's answer key.
+Run 2026-12-19T14:08:22Z at code commit `e5c8fb1+uncommitted`. Benchmark: OWASP Benchmark for Python 0.1, commit `f1291485808b`, 1230 cases. Every number below is counted by `scripts/validate.py` from tool output and the benchmark's answer key.
 
 ## Gates
 

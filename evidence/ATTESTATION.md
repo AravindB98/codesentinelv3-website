@@ -97,7 +97,7 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 254 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 257 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
@@ -126,7 +126,7 @@ It is written so that a reader can open the named record and find the same value
 | Outside suite, must-not-match statements flagged by CodeSentinel | 89 | `reports/outside/latest.json` | `claims.covered_codesentinel_mustnot_flagged` | script-output |
 | Real findings the data-flow check wrongly dismissed | 0 | `reports/triage/latest.json` | `claims.flow_real_wrongly_dismissed` | script-output |
 
-All 1374 published numbers are listed in `reports/claims.json` with the same four fields.
+All 1380 published numbers are listed in `reports/claims.json` with the same four fields.
 <!-- /claims -->
 
 `python scripts/claims.py --check` recomputes every one of them from the records and fails if a document disagrees.
@@ -143,7 +143,7 @@ The gate is `scripts/doctor.py`. Validation does not run unless it exits 0.
 $ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         515 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -160,7 +160,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1374 claims checked against their records
+         1380 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI

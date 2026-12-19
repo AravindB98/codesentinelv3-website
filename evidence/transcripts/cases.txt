@@ -1,16 +1,20 @@
 $ codesentinel cases cases --expect reports/cases/latest.json
 62 labelled cases in cases: 33 vulnerable, 29 safe look-alikes
 
-                                            caught   missed   false alarms   correctly quiet
-CodeSentinel alone                           32/33        1           5/29                24
-Bandit alone                                 17/33       16           6/29                23
-Semgrep alone                                16/33       17           3/29                26
-Any of: CodeSentinel, Bandit                 32/33        1           6/29                23
-Any of: CodeSentinel, Semgrep                33/33        0           7/29                22
-Any of: Bandit, Semgrep                      24/33        9           8/29                21
-Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                21
-At least 2 of 3 agree                        23/33       10           5/29                24
-At least 3 of 3 agree                         9/33       24           1/29                28
+                                            caught   missed   false alarms   safe, not flagged
+CodeSentinel alone                           32/33        1           5/29                  24
+Bandit alone                                 17/33       16           6/29                  23
+Semgrep alone                                16/33       17           3/29                  26
+Any of: CodeSentinel, Bandit                 32/33        1           6/29                  23
+Any of: CodeSentinel, Semgrep                33/33        0           7/29                  22
+Any of: Bandit, Semgrep                      24/33        9           8/29                  21
+Any of: CodeSentinel, Bandit, Semgrep        33/33        0           8/29                  21
+At least 2 of 3 agree                        23/33       10           5/29                  24
+At least 3 of 3 agree                         9/33       24           1/29                  28
+
+A false alarm here is a safe case flagged for the weakness it is labelled for.
+Safe cases that drew a warning for any weakness at all: CodeSentinel 9/29, Bandit 6/29, Semgrep 4/29.
+The extra warnings are for other weaknesses. Nobody has judged whether they are right.
 
 CodeSentinel's wrong answers (6):
   FALSE ALARM flow/cmd_allowlisted_host.py             CWE-78   (right: Semgrep)
