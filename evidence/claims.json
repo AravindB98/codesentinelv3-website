@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 257,
+  "value": 258,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -7373,6 +7373,94 @@
   "path": "claims.bandit_findings_per_1000_lines",
   "value": 2.5,
   "label": "realcode_before bandit_findings_per_1000_lines",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.steps_passed",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.steps_passed",
+  "value": 16,
+  "label": "ownerclone steps_passed",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.steps",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.steps",
+  "value": 17,
+  "label": "ownerclone steps",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.seconds",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.seconds",
+  "value": 87,
+  "label": "ownerclone seconds",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.numbers_compared",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.numbers_compared",
+  "value": 1380,
+  "label": "ownerclone numbers_compared",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.numbers_same",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.numbers_same",
+  "value": 1380,
+  "label": "ownerclone numbers_same",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.case_answers_compared",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.case_answers_compared",
+  "value": 186,
+  "label": "ownerclone case_answers_compared",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.case_answers_same",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.case_answers_same",
+  "value": 186,
+  "label": "ownerclone case_answers_same",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.numbers_differing",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.numbers_differing",
+  "value": 0,
+  "label": "ownerclone numbers_differing",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.python",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.python",
+  "value": "3.12",
+  "label": "ownerclone python",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.semgrep_version",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.semgrep_version",
+  "value": "1.190.0",
+  "label": "ownerclone semgrep_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "ownerclone.bandit_version",
+  "record": "reports/reproduce/owner-clone.json",
+  "path": "claims.bandit_version",
+  "value": "1.9.4",
+  "label": "ownerclone bandit_version",
   "kind": "script-output"
  },
  {

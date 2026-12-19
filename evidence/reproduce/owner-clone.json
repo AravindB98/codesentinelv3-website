@@ -1,0 +1,47 @@
+{
+ "label": "owner-clone",
+ "utc": "2026-12-19T14:24:22Z",
+ "who": "Aravind Balaji, on his own Mac, from a git clone",
+ "git": {
+  "clone": true,
+  "head": "169a306309f6ec3b65f6896da97e2190e239ccbf",
+  "clean_at_start": true
+ },
+ "versions": {
+  "python": "3.12.7",
+  "system": "Darwin arm64",
+  "codesentinel": "3.6.0",
+  "bandit": "1.9.4",
+  "semgrep": "1.190.0"
+ },
+ "offline": false,
+ "exit_code": 0,
+ "transcript": "reports/transcripts/reproduce-owner-clone.txt",
+ "result": {
+  "steps_passed": 16,
+  "steps": 17,
+  "seconds": 87,
+  "numbers_compared": 1380,
+  "numbers_same": 1380,
+  "numbers_changed": [],
+  "numbers_missing": [],
+  "numbers_new": [],
+  "case_answers_compared": 186,
+  "case_answers_same": 186,
+  "case_answer_differences": []
+ },
+ "claims": {
+  "steps_passed": 16,
+  "steps": 17,
+  "seconds": 87,
+  "numbers_compared": 1380,
+  "numbers_same": 1380,
+  "case_answers_compared": 186,
+  "case_answers_same": 186,
+  "numbers_differing": 0,
+  "python": "3.12",
+  "semgrep_version": "1.190.0",
+  "bandit_version": "1.9.4"
+ },
+ "note": "Written by scripts/reproduce.py on the machine that made the run. The comparison is with the values the folder held when the run started."
+}
