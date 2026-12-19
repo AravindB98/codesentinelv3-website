@@ -1091,7 +1091,7 @@ It is written so that a reader can open the named record and find the same value
 <tr>
 <td>"Seven real, two debatable, one false alarm, three missed" on that application</td>
 <td>model-inference</td>
-<td><code>reports/realapp/reading.md</code>: Claude's reading of the source. Not checked by a script. The author should confirm it line by line before repeating it</td>
+<td><code>reports/realapp/reading.md</code>: Claude's reading of the source. Not checked by a script. The owner checked it on 19 December and recorded his own verdicts in the same file; they differ from the reading on how some lines should be counted, and both are judgments</td>
 </tr>
 <tr>
 <td>How often a local model's opinion agrees with the answer key</td>
@@ -1610,9 +1610,9 @@ ETHICS GATE: PASS
 the numbers in this repository are the ones my run produced; no API key, credential or private data is in this repository or its history;
 and the parts of this work produced with AI assistance are named in <code>CONTRIBUTIONS.md</code>.</p>
 <ul>
-<li>Commit I ran:</li>
-<li>Date:</li>
-<li>Signed by:</li>
+<li>Commit I ran:ae0e9cd5d7e6948273adb634b39d4ea7861dec80 (downloaded as a ZIP)</li>
+<li>Date:2026-12-19</li>
+<li>Signed by:Aravind Balaji</li>
 </ul></article><article class="view doc" data-view="honest-run" hidden><a class="back" href="#docs">← All documentation</a><h1>Honest run</h1><p>One complete run of the validation, what it printed, what I tried in order to break it, and what it cannot tell anyone.
 Every table and every measured number below is placed from a record by <code>python scripts/claims.py --write</code>.</p>
 <h2 id="hr-1-plausibility-audit-could-these-numbers-be-an-artefact">1. Plausibility audit: could these numbers be an artefact?</h2>
@@ -2753,7 +2753,7 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 </tr>
 </tbody>
 </table></div>
-<p>The application has no answer key, so these findings are <strong>not scored</strong>. Source: <code>reports/realapp/latest.json</code>. A line-by-line reading, labelled as a judgment: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>.</p>
+<p>The application has no answer key, so these findings are <strong>not scored</strong>. Source: <code>reports/realapp/latest.json</code>. A line-by-line reading, labelled as a judgment: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/reports/realapp/reading.md" target="_blank" rel="noopener"><code>reports/realapp/reading.md</code></a>. The owner's own check of that reading is at the end of the same file, and his assessment of the lines flagged in the six libraries is in <code>reports/realcode/owner-assessment-2026-12-19.md</code>.</p>
 <p>This is the run that mattered most. An hour earlier the same engine had caught every vulnerable file in the held-out half of the benchmark.
 On this file its first version did three things wrong:</p>
 <ol>

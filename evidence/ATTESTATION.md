@@ -50,7 +50,7 @@ It is written so that a reader can open the named record and find the same value
 | Label agreement | script-output | external-source: OWASP Top 10:2025 pages at a pinned commit |
 | Findings on six real libraries | script-output | external-source: PyPI releases pinned by SHA-256. Unlabelled: the count is noise to review, not an error rate |
 | Findings on one real vulnerable application | script-output | external-source: the application at a pinned commit. It has no answer key, so nothing is scored |
-| "Seven real, two debatable, one false alarm, three missed" on that application | model-inference | `reports/realapp/reading.md`: Claude's reading of the source. Not checked by a script. The author should confirm it line by line before repeating it |
+| "Seven real, two debatable, one false alarm, three missed" on that application | model-inference | `reports/realapp/reading.md`: Claude's reading of the source. Not checked by a script. The owner checked it on 19 December and recorded his own verdicts in the same file; they differ from the reading on how some lines should be counted, and both are judgments |
 | How often a local model's opinion agrees with the answer key | script-output, about model-inference | The verdicts are the model's. The counts are a script's, against the same answer key. One model (`qwen2.5-coder:1.5b`), one prompt, line-rule alarms on the held-out half |
 | Break-attempt results, test counts, fix-agent results | script-output | The fix agent's approver is a script, not a person |
 | The split seed; the CWE families accepted as a match | your-input | Committed with the baseline (`851f002`), before any rule was tuned |
@@ -188,6 +188,6 @@ By signing I state that: I ran `python scripts/reproduce.py` on my own machine f
 the numbers in this repository are the ones my run produced; no API key, credential or private data is in this repository or its history;
 and the parts of this work produced with AI assistance are named in `CONTRIBUTIONS.md`.
 
-- Commit I ran:
-- Date:
-- Signed by:
+- Commit I ran:ae0e9cd5d7e6948273adb634b39d4ea7861dec80 (downloaded as a ZIP)
+- Date:2026-12-19
+- Signed by:Aravind Balaji

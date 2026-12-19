@@ -659,7 +659,7 @@ are real shell use that a reviewer would want to see. Nobody has labelled these 
 | 319 | CWE-330 | CS-PY-WEAKRAND | line rule |
 | 329 | CWE-502 | CS-PY-YAML | line rule |
 
-The application has no answer key, so these findings are **not scored**. Source: `reports/realapp/latest.json`. A line-by-line reading, labelled as a judgment: [`reports/realapp/reading.md`](./reports/realapp/reading.md).
+The application has no answer key, so these findings are **not scored**. Source: `reports/realapp/latest.json`. A line-by-line reading, labelled as a judgment: [`reports/realapp/reading.md`](./reports/realapp/reading.md). The owner's own check of that reading is at the end of the same file, and his assessment of the lines flagged in the six libraries is in `reports/realcode/owner-assessment-2026-12-19.md`.
 <!-- /claims -->
 
 This is the run that mattered most. An hour earlier the same engine had caught every vulnerable file in the held-out half of the benchmark.
