@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "skill_version": "0.2.0",
-  "created_at": "2026-12-19T12:07:14+00:00",
+  "created_at": "2026-12-19T12:19:51+00:00",
   "mode": "student",
   "target": {
     "name": "codesentinel-v3",
     "kind": "folder",
-    "revision": "f9d1598d6008a5dc7364ce9621bc0d24ad568b93",
+    "revision": "a8b73545d24a273b204543db9dbed3d5eb79720f",
     "snapshot": "Working directory; may differ from Git HEAD.",
     "inventoried_files": 539,
     "inventory_capped": false,
@@ -421,14 +421,14 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "62 verified HEAD first-parent commit object(s); coverage: partial; 11 with multiple parents. Side branches were not traversed.",
+          "observation": "63 verified HEAD first-parent commit object(s); coverage: partial; 12 with multiple parents. Side branches were not traversed.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Squash merges, rebases, alternate branches or work outside Git can change the visible record."
           ]
         },
         {
-          "observation": "Author-date span 5823.28 h; committer-date span 5823.28 h; 2 author/committer timestamp difference(s); 12 distinct UTC author calendar day(s); 14 author-date cluster(s) separated by gaps greater than 90 minutes.",
+          "observation": "Author-date span 5824.88 h; committer-date span 5824.88 h; 2 author/committer timestamp difference(s); 12 distinct UTC author calendar day(s); 15 author-date cluster(s) separated by gaps greater than 90 minutes.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times.",
@@ -543,7 +543,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "4 distinct exact author metadata value(s); largest bucket 46/62 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
+          "observation": "4 distinct exact author metadata value(s); largest bucket 47/63 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Author metadata can differ for the same person or be shared; pair work, co-authorship and offline work are not resolved.",
@@ -611,7 +611,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "15 prediction(s). Confidence stated in 15 (8 as a number). After-run notes filled in 15. Outcome marked (held: yes, partly, no) in 7.",
+          "observation": "15 prediction(s). Confidence stated in 15 (8 as a number). After-run notes filled in 15. Outcome marked (held: yes, partly, no) in 15.",
           "locator": "PREDICTIONS.md",
           "alternative_explanations": [
             "A few predictions are too few to measure calibration; these numbers are descriptive.",
