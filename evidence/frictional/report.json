@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "skill_version": "0.2.0",
-  "created_at": "2026-12-19T14:35:24+00:00",
+  "created_at": "2026-12-19T15:20:42+00:00",
   "mode": "student",
   "target": {
     "name": "codesentinel-v3",
     "kind": "folder",
-    "revision": "b01b6241f585e135d308da329857781aa628fbb6",
+    "revision": "9485fff170f9a4f34fccd98697f6ca7b0c875e81",
     "snapshot": "Working directory; may differ from Git HEAD.",
-    "inventoried_files": 551,
+    "inventoried_files": 553,
     "inventory_capped": false,
     "omissions": {
       "excluded_entries": 24,
@@ -28,7 +28,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "551 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
+          "observation": "553 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "The project may document its intended outcome outside conventional README or documentation paths."
@@ -87,7 +87,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Found 49 conventionally named artifacts. No methodological or empirical claim verified.",
+          "observation": "Found 50 conventionally named artifacts. No methodological or empirical claim verified.",
           "locator": "STEM static intake",
           "alternative_explanations": [
             "A result file may be illustrative or stale, and relevant methods may live outside the project."
@@ -382,7 +382,7 @@
         },
         {
           "observation": "Possible test command; inspect before use.",
-          "locator": "README.md:244",
+          "locator": "README.md:246",
           "alternative_explanations": [
             "A named test may not exercise the main claim, and CI files do not show that a run completed."
           ]
@@ -428,14 +428,14 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "71 verified HEAD first-parent commit object(s); coverage: partial; 19 with multiple parents. Side branches were not traversed.",
+          "observation": "74 verified HEAD first-parent commit object(s); coverage: partial; 20 with multiple parents. Side branches were not traversed.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Squash merges, rebases, alternate branches or work outside Git can change the visible record."
           ]
         },
         {
-          "observation": "Author-date span 5827.26 h; committer-date span 5827.26 h; 2 author/committer timestamp difference(s); 12 distinct UTC author calendar day(s); 15 author-date cluster(s) separated by gaps greater than 90 minutes.",
+          "observation": "Author-date span 5827.95 h; committer-date span 5827.95 h; 2 author/committer timestamp difference(s); 12 distinct UTC author calendar day(s); 15 author-date cluster(s) separated by gaps greater than 90 minutes.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times.",
@@ -525,7 +525,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "Inspected a bounded worktree inventory (668 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 7; common generated/cache directory names skipped: 23; regular files at least 5,000,000 bytes: 1; root .gitignore observed: yes.",
+          "observation": "Inspected a bounded worktree inventory (670 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 7; common generated/cache directory names skipped: 23; regular files at least 5,000,000 bytes: 1; root .gitignore observed: yes.",
           "locator": "worktree:metadata",
           "alternative_explanations": [
             "Worktree observations do not establish a tracked file, a live secret, or a build artifact.",
@@ -550,7 +550,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "4 distinct exact author metadata value(s); largest bucket 55/71 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
+          "observation": "4 distinct exact author metadata value(s); largest bucket 58/74 first-parent commit object(s); coverage: partial. Files, lines and co-author trailers are not counted.",
           "locator": "git:HEAD:first-parent",
           "alternative_explanations": [
             "Author metadata can differ for the same person or be shared; pair work, co-authorship and offline work are not resolved.",
@@ -584,7 +584,7 @@
       "status": "reported",
       "facts": [
         {
-          "observation": "31 entries (31 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 31/31; Friction and response 31/31; Human and AI contributions 31/31; Learning and uncertainty 31/31; Traceable process 31/31. Entries naming what was done next: 31/31. Commit references: 14, 2 found in this folder's history. No log text retained.",
+          "observation": "32 entries (32 dated, 3 marked retrospective, 0 without template labels). Template rows filled: Attempts 32/32; Friction and response 32/32; Human and AI contributions 32/32; Learning and uncertainty 32/32; Traceable process 32/32. Entries naming what was done next: 32/32. Commit references: 14, 2 found in this folder's history. No log text retained.",
           "locator": "FRICTIONAL.md",
           "alternative_explanations": [
             "A filled field is not necessarily a specific one; the course rubric's specific (2), vague (1), absent (0) judgment needs a reader.",

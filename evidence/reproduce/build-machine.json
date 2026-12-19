@@ -1,0 +1,83 @@
+{
+ "label": "build-machine",
+ "utc": "2026-12-19T15:15:57Z",
+ "who": "the AI assistant, on the build machine (Linux)",
+ "git": {
+  "clone": true,
+  "head": "9485fff170f9a4f34fccd98697f6ca7b0c875e81",
+  "clean_at_start": true
+ },
+ "versions": {
+  "python": "3.13.18",
+  "system": "Linux x86_64",
+  "codesentinel": "3.6.0",
+  "bandit": "1.9.4",
+  "semgrep": "1.190.0"
+ },
+ "offline": false,
+ "exit_code": 0,
+ "transcript": "reports/transcripts/reproduce-build-machine.txt",
+ "result": {
+  "steps_passed": 16,
+  "steps": 17,
+  "seconds": 122,
+  "numbers_compared": 1391,
+  "numbers_same": 1391,
+  "numbers_remeasured": 540,
+  "numbers_remeasured_same": 540,
+  "numbers_carried_over": 851,
+  "records_rewritten": [
+   "reports/agent/latest.json",
+   "reports/breaks/latest.json",
+   "reports/cases/latest.json",
+   "reports/combine/latest.json",
+   "reports/inventory/latest.json",
+   "reports/labels/latest.json",
+   "reports/outside/latest.json",
+   "reports/realapp/latest.json",
+   "reports/realcode/latest.json",
+   "reports/tests/latest.json",
+   "reports/validation/current.json",
+   "reports/validation/rules-only.json"
+  ],
+  "records_kept": [
+   "reports/agents/latest.json",
+   "reports/breaks/before-fix.json",
+   "reports/cases/first-run.json",
+   "reports/labels/baseline.json",
+   "reports/model/runs.json",
+   "reports/outside/before-new-rules.json",
+   "reports/outside/first-run.json",
+   "reports/owner/latest.json",
+   "reports/realcode/before-tightening.json",
+   "reports/reproduce/owner-clone.json",
+   "reports/triage/latest.json",
+   "reports/validation/baseline.json",
+   "reports/validation/flow-first-run.json",
+   "reports/validation/flow-second-run.json"
+  ],
+  "numbers_changed": [],
+  "numbers_missing": [],
+  "numbers_new": [],
+  "case_answers_compared": 186,
+  "case_answers_same": 186,
+  "case_answer_differences": []
+ },
+ "claims": {
+  "steps_passed": 16,
+  "steps": 17,
+  "seconds": 122,
+  "numbers_compared": 1391,
+  "numbers_same": 1391,
+  "numbers_remeasured": 540,
+  "numbers_remeasured_same": 540,
+  "numbers_carried_over": 851,
+  "case_answers_compared": 186,
+  "case_answers_same": 186,
+  "numbers_differing": 0,
+  "python": "3.13",
+  "semgrep_version": "1.190.0",
+  "bandit_version": "1.9.4"
+ },
+ "note": "Written by scripts/reproduce.py on the machine that made the run. The comparison is with the values the folder held when the run started."
+}

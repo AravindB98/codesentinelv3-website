@@ -6,7 +6,7 @@
   "license": "Semgrep Rules License v1.0",
   "docs": "https://semgrep.dev/docs/writing-rules/testing-rules"
  },
- "code_commit": "e5c8fb1+uncommitted",
+ "code_commit": "9485fff+uncommitted",
  "tools_meta": {
   "codesentinel": {
    "tool": "CodeSentinel",

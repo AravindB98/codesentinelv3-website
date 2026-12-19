@@ -2,12 +2,12 @@
 
 Missing or inaccessible evidence does not imply an absence of learning. This report does not assign grades or scores.
 
-Created: 2026\-12\-19T14\:35\:24\+00\:00
+Created: 2026\-12\-19T15\:20\:42\+00\:00
 Skill version: 0\.2\.0
 
 Target kind: folder
-Recorded Git revision: `b01b6241f585e135d308da329857781aa628fbb6`
-Files seen in bounded scan: 551
+Recorded Git revision: `9485fff170f9a4f34fccd98697f6ca7b0c875e81`
+Files seen in bounded scan: 553
 Snapshot scope: Working directory; may differ from Git HEAD\.
 Report for: the student
 
@@ -74,7 +74,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### purpose\-scope
 
-- 551 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
+- 553 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Looked for a root README and setup/test cues in common documentation; did not validate the instructions\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
@@ -89,7 +89,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### scientific\-validity
 
-- Found 49 conventionally named artifacts\. No methodological or empirical claim verified\. (locator: STEM static intake)
+- Found 50 conventionally named artifacts\. No methodological or empirical claim verified\. (locator: STEM static intake)
   - Alternative explanation: A result file may be illustrative or stale, and relevant methods may live outside the project\.
 - Potential scientific or reproducibility artifact\. (locator: codesentinel/rag/data/cwe\_subset\.csv)
   - Alternative explanation: A result file may be illustrative or stale, and relevant methods may live outside the project\.
@@ -167,7 +167,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 - Possible test command; inspect before use\. (locator: README\.md\:216)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
-- Possible test command; inspect before use\. (locator: README\.md\:244)
+- Possible test command; inspect before use\. (locator: README\.md\:246)
   - Alternative explanation: A named test may not exercise the main claim, and CI files do not show that a run completed\.
 
 ### documentation\-licensing
@@ -179,9 +179,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### commit\-history
 
-- 71 verified HEAD first\-parent commit object\(s\); coverage\: partial; 19 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
+- 74 verified HEAD first\-parent commit object\(s\); coverage\: partial; 20 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Squash merges, rebases, alternate branches or work outside Git can change the visible record\.
-- Author\-date span 5827\.26 h; committer\-date span 5827\.26 h; 2 author/committer timestamp difference\(s\); 12 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
+- Author\-date span 5827\.95 h; committer\-date span 5827\.95 h; 2 author/committer timestamp difference\(s\); 12 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times\.
   - Alternative explanation: Offline work, rebases and clock differences can alter these patterns\.
 
@@ -198,13 +198,13 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### repo\-hygiene
 
-- Inspected a bounded worktree inventory \(668 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 23; regular files at least 5,000,000 bytes\: 1; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
+- Inspected a bounded worktree inventory \(670 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 23; regular files at least 5,000,000 bytes\: 1; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
   - Alternative explanation: Worktree observations do not establish a tracked file, a live secret, or a build artifact\.
   - Alternative explanation: Credential\-like filenames may be ordinary files; contents were not read\.
 
 ### contribution\-distribution
 
-- 4 distinct exact author metadata value\(s\); largest bucket 55/71 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
+- 4 distinct exact author metadata value\(s\); largest bucket 58/74 first\-parent commit object\(s\); coverage\: partial\. Files, lines and co\-author trailers are not counted\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Author metadata can differ for the same person or be shared; pair work, co\-authorship and offline work are not resolved\.
   - Alternative explanation: This count is not an individual contribution, effort or authorship estimate\.
 
@@ -216,7 +216,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### log\-rubric\-rows
 
-- 31 entries \(31 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 31/31; Friction and response 31/31; Human and AI contributions 31/31; Learning and uncertainty 31/31; Traceable process 31/31\. Entries naming what was done next\: 31/31\. Commit references\: 14, 2 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
+- 32 entries \(32 dated, 3 marked retrospective, 0 without template labels\)\. Template rows filled\: Attempts 32/32; Friction and response 32/32; Human and AI contributions 32/32; Learning and uncertainty 32/32; Traceable process 32/32\. Entries naming what was done next\: 32/32\. Commit references\: 14, 2 found in this folder's history\. No log text retained\. (locator: FRICTIONAL\.md)
   - Alternative explanation: A filled field is not necessarily a specific one; the course rubric's specific \(2\), vague \(1\), absent \(0\) judgment needs a reader\.
   - Alternative explanation: Entries without template labels can still meet the rubric; a reader has to judge them\.
 

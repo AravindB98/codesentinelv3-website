@@ -45,7 +45,7 @@ It is written so that a reader can open the named record and find the same value
 | Recall, false-positive rate, precision, per-category tables | script-output | external-source: the benchmark's answer key, pinned by SHA-256. The key itself is trusted, not checked |
 | Wilson 95% intervals | script-output | A formula in `codesentinel/rig/stats.py` |
 | The owner's run on his own machine, 19 December (<!--c:owner.steps_passed-->16<!--/c--> steps passed; Semgrep <!--c:owner.semgrep_tp-->36<!--/c--> and <!--c:owner.semgrep_fp-->6<!--/c--> there against <!--c:current.held_out.semgrep.tp-->37<!--/c--> and <!--c:current.held_out.semgrep.fp-->7<!--/c--> published) | your-input, then script-output | The terminal output is the owner's, pasted by him and saved unedited in `reports/transcripts/owner-run-2026-12-19.txt`. `scripts/owner_run.py` reads the numbers out of it; it does not rerun anything. That he read the output is his statement to make, in the signature below |
-| The owner's second run, 19 December, from a git clone at commit `169a306` (<!--c:ownerclone.numbers_same-->1,380<!--/c--> of <!--c:ownerclone.numbers_compared-->1,380<!--/c--> published numbers and <!--c:ownerclone.case_answers_same-->186<!--/c--> of <!--c:ownerclone.case_answers_compared-->186<!--/c--> case answers came out the same) | script-output | Written on his Mac by `scripts/reproduce.py --label owner-clone`: `reports/reproduce/owner-clone.json` and `reports/transcripts/reproduce-owner-clone.txt`, copied here unedited through the session's link to that computer. The commands were run by a Claude Code session there at his direction. That he read the output is his statement to make, in the signature below |
+| The owner's second run, 19 December, from a git clone at commit `169a306` (<!--c:ownerclone.numbers_same-->1,380<!--/c--> of <!--c:ownerclone.numbers_compared-->1,380<!--/c--> published numbers and <!--c:ownerclone.case_answers_same-->186<!--/c--> of <!--c:ownerclone.case_answers_compared-->186<!--/c--> case answers came out the same; that count includes numbers the script carries over from records it does not rerun) | script-output | Written on his Mac by `scripts/reproduce.py --label owner-clone`: `reports/reproduce/owner-clone.json` and `reports/transcripts/reproduce-owner-clone.txt`, copied here unedited through the session's link to that computer. The commands were run by a Claude Code session there at his direction. That he read the output is his statement to make, in the signature below |
 | The same tables with the data-flow check switched on | script-output | The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical. On 18 December four line-rule bugs were fixed (development half only) and the held-out half was scored a fourth time, with identical counts. On 19 December new line rules written from the outside suite's development half were added and the held-out half was scored a fifth time, with identical counts |
 | Bandit and Semgrep results | script-output | external-source: each tool at the version named in the report, default rules. Neither was tuned on this benchmark; four CodeSentinel rules and the data-flow check were |
 | Label agreement | script-output | external-source: OWASP Top 10:2025 pages at a pinned commit |
@@ -98,7 +98,7 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 258 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 259 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
@@ -127,7 +127,7 @@ It is written so that a reader can open the named record and find the same value
 | Outside suite, must-not-match statements flagged by CodeSentinel | 89 | `reports/outside/latest.json` | `claims.covered_codesentinel_mustnot_flagged` | script-output |
 | Real findings the data-flow check wrongly dismissed | 0 | `reports/triage/latest.json` | `claims.flow_real_wrongly_dismissed` | script-output |
 
-All 1391 published numbers are listed in `reports/claims.json` with the same four fields.
+All 1405 published numbers are listed in `reports/claims.json` with the same four fields.
 <!-- /claims -->
 
 `python scripts/claims.py --check` recomputes every one of them from the records and fails if a document disagrees.
@@ -144,7 +144,7 @@ The gate is `scripts/doctor.py`. Validation does not run unless it exits 0.
 $ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -161,7 +161,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI

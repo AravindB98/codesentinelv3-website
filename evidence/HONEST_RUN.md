@@ -62,15 +62,15 @@ One uncut run of `python scripts/reproduce.py` from a fresh clone, with nothing 
 <!-- claims:t_reproduce -->
 ```text
 $ python scripts/reproduce.py
-Running in a git clone at commit e5c8fb1708783fae79b3366de3a7cfc292bda7ff, with uncommitted changes.
+Running in a git clone at commit 9485fff170f9a4f34fccd98697f6ca7b0c875e81, with uncommitted changes.
 Versions: python 3.13.18; system Linux x86_64; codesentinel 3.6.0; bandit 1.9.4; semgrep 1.190.0
-Read before anything is rerun: 1380 published numbers and 62 labelled-case answers, as this folder holds them.
+Read before anything is rerun: 1405 published numbers and 62 labelled-case answers, as this folder holds them.
 
 === 1/17  G0 ethics gate: privacy and honesty checks
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -85,7 +85,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -306,13 +306,13 @@ $ python scripts/inventory.py
 
 === 15/17  Tests
 $ python scripts/run_tests.py
-============================= 257 passed in 13.98s =============================
+============================= 259 passed in 14.76s =============================
 
 === 16/17  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -327,7 +327,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -335,10 +335,12 @@ HONESTY
 ETHICS GATE: PASS
 
 === 17/17  Reproduction: compare this run's numbers with the ones this folder started with
-Published numbers: 1380 of 1380 came out the same.
+Published numbers: 1405 of 1405 came out the same.
+  Measured again by this run: 540 of them, from 12 record file(s); 540 came out the same.
+  Carried over, not measured again: 865, from 15 record file(s) this script does not rerun (model runs, earlier stages kept for comparison, runs on other machines). For these, "the same" only means nobody changed the record.
 Compared with the labelled-case answers this folder started with: 186 of 186 answers are the same
 
-All 17 steps passed in 138s. REPRODUCED: every published number and every labelled-case answer came out the same. Records are in reports/; each run is logged in RUN_LOG.md.
+All 17 steps passed in 142s. REPRODUCED: all 540 numbers this run measured again and every labelled-case answer came out the same. 865 more published numbers were carried over from records it does not rerun. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 ```
 
@@ -630,13 +632,13 @@ Every completed run that `RUN_LOG.md` records, in order. These are **model-infer
 | 2026-12-19 11:46 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 1 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7.json` |
 | 2026-12-19 11:57 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 0 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7-rag.json` |
 
-21 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
+22 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
 <!-- /claims -->
 
 Tests:
 
 <!-- claims:tests -->
-258 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+259 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
@@ -831,7 +833,7 @@ Every model answer is in the record. Read them before trusting the table: the ge
 
 On 19 December the owner ran these commands on his own Mac, from a copy of `main` downloaded from GitHub as a ZIP (Python <!--c:owner.python-->3.12<!--/c-->, Semgrep <!--c:owner.semgrep_version-->1.160.0<!--/c-->). All <!--c:owner.steps_passed-->16<!--/c--> steps passed in <!--c:owner.seconds-->78<!--/c--> seconds, and <!--c:owner.cases_same-->186<!--/c--> of <!--c:owner.cases_answers-->186<!--/c--> case answers matched the published record. CodeSentinel's and Bandit's counts were the same as the published ones. Semgrep's were not: there it caught <!--c:owner.semgrep_tp-->36<!--/c--> of <!--c:owner.vulnerable-->221<!--/c--> vulnerable files and flagged <!--c:owner.semgrep_fp-->6<!--/c--> of <!--c:owner.safe-->419<!--/c--> safe ones, where the published record, made with Semgrep <!--c:owner.published_semgrep_version-->1.190.0<!--/c-->, has <!--c:current.held_out.semgrep.tp-->37<!--/c--> and <!--c:current.held_out.semgrep.fp-->7<!--/c-->. So Semgrep's row depends on which Semgrep is installed, and the published row names its version. The same run showed the privacy gate reporting <!--c:owner.privacy_files_scanned-->0<!--/c--> files scanned, because a downloaded folder has no git history: a gate that checked nothing and still passed. It now reads every file in such a folder, and its history check says NOT CHECKED there (`tests/test_validation.py`). Transcript, as he pasted it: [`reports/transcripts/owner-run-2026-12-19.txt`](./transcripts/owner-run-2026-12-19.txt). The numbers in this paragraph are read out of it by `scripts/owner_run.py` into `reports/owner/latest.json`.
 
-**From a real clone, with the comparison.** Later the same day the run was repeated on that Mac from a git clone of `main` at commit `169a306`, with nothing changed in the folder when it started (Python <!--c:ownerclone.python-->3.12<!--/c-->, Bandit <!--c:ownerclone.bandit_version-->1.9.4<!--/c-->, Semgrep <!--c:ownerclone.semgrep_version-->1.190.0<!--/c-->, the pinned versions). All <!--c:ownerclone.steps_passed-->16<!--/c--> measuring steps passed in <!--c:ownerclone.seconds-->87<!--/c--> seconds. The comparison step then found <!--c:ownerclone.numbers_same-->1,380<!--/c--> of <!--c:ownerclone.numbers_compared-->1,380<!--/c--> published numbers and <!--c:ownerclone.case_answers_same-->186<!--/c--> of <!--c:ownerclone.case_answers_compared-->186<!--/c--> labelled-case answers the same as the committed values, with <!--c:ownerclone.numbers_differing-->0<!--/c--> differing. With the versions pinned, Semgrep's counts matched too. The commands were typed into a Claude Code session on that Mac, which ran them at the owner's direction. The script's own output is `reports/transcripts/reproduce-owner-clone.txt`, its record is `reports/reproduce/owner-clone.json`, and both are copied here unedited. The session's own transcript is `reports/transcripts/owner-clone-session-2026-12-19.txt`.
+**From a real clone, with the comparison.** Later the same day the run was repeated on that Mac from a git clone of `main` at commit `169a306`, with nothing changed in the folder when it started (Python <!--c:ownerclone.python-->3.12<!--/c-->, Bandit <!--c:ownerclone.bandit_version-->1.9.4<!--/c-->, Semgrep <!--c:ownerclone.semgrep_version-->1.190.0<!--/c-->, the pinned versions). All <!--c:ownerclone.steps_passed-->16<!--/c--> measuring steps passed in <!--c:ownerclone.seconds-->87<!--/c--> seconds. The comparison step then found <!--c:ownerclone.numbers_same-->1,380<!--/c--> of <!--c:ownerclone.numbers_compared-->1,380<!--/c--> published numbers and <!--c:ownerclone.case_answers_same-->186<!--/c--> of <!--c:ownerclone.case_answers_compared-->186<!--/c--> labelled-case answers the same as the committed values, with <!--c:ownerclone.numbers_differing-->0<!--/c--> differing. That count includes numbers the script does not measure again (model runs, earlier stages and earlier runs), which it only carries over from their records; the script did not yet print the two kinds separately when this run was made. By its design the same script rewrites the same records on any machine. With the versions pinned, Semgrep's counts matched too. The commands were typed into a Claude Code session on that Mac, which ran them at the owner's direction. The script's own output is `reports/transcripts/reproduce-owner-clone.txt`, its record is `reports/reproduce/owner-clone.json`, and both are copied here unedited. The session's own transcript is `reports/transcripts/owner-clone-session-2026-12-19.txt`.
 
 ## 5e. Model runs on the owner's machine
 

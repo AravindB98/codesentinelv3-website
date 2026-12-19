@@ -1,13 +1,13 @@
 $ python scripts/reproduce.py
-Running in a git clone at commit e5c8fb1708783fae79b3366de3a7cfc292bda7ff, with uncommitted changes.
+Running in a git clone at commit 9485fff170f9a4f34fccd98697f6ca7b0c875e81, with uncommitted changes.
 Versions: python 3.13.18; system Linux x86_64; codesentinel 3.6.0; bandit 1.9.4; semgrep 1.190.0
-Read before anything is rerun: 1380 published numbers and 62 labelled-case answers, as this folder holds them.
+Read before anything is rerun: 1405 published numbers and 62 labelled-case answers, as this folder holds them.
 
 === 1/17  G0 ethics gate: privacy and honesty checks
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -22,7 +22,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -243,13 +243,13 @@ $ python scripts/inventory.py
 
 === 15/17  Tests
 $ python scripts/run_tests.py
-============================= 257 passed in 13.98s =============================
+============================= 259 passed in 14.76s =============================
 
 === 16/17  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -264,7 +264,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -272,8 +272,10 @@ HONESTY
 ETHICS GATE: PASS
 
 === 17/17  Reproduction: compare this run's numbers with the ones this folder started with
-Published numbers: 1380 of 1380 came out the same.
+Published numbers: 1405 of 1405 came out the same.
+  Measured again by this run: 540 of them, from 12 record file(s); 540 came out the same.
+  Carried over, not measured again: 865, from 15 record file(s) this script does not rerun (model runs, earlier stages kept for comparison, runs on other machines). For these, "the same" only means nobody changed the record.
 Compared with the labelled-case answers this folder started with: 186 of 186 answers are the same
 
-All 17 steps passed in 138s. REPRODUCED: every published number and every labelled-case answer came out the same. Records are in reports/; each run is logged in RUN_LOG.md.
+All 17 steps passed in 142s. REPRODUCED: all 540 numbers this run measured again and every labelled-case answer came out the same. 865 more published numbers were carried over from records it does not rerun. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]

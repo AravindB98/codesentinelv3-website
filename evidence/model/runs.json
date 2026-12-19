@@ -431,11 +431,18 @@
    "completed": false,
    "arms": {},
    "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-19 15:19",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
   }
  ],
  "claims": {
   "completed": 4,
-  "stopped": 21,
+  "stopped": 22,
   "c1.single_prompt.tp": 3,
   "c1.single_prompt.fp": 0,
   "c1.single_prompt.fn": 0,

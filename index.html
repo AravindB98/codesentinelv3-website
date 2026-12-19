@@ -282,7 +282,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="stats rv">
   <div><b data-n="57">57</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
   <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
-  <div><b data-n="258">258</b><span>automated tests</span></div>
+  <div><b data-n="259">259</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
@@ -461,7 +461,7 @@ pip install -e &quot;.[dev]&quot;</pre><button type="button" class="copy">Copy</
 codesentinel scan https://github.com/owner/repo
 codesentinel scan . --fail-on HIGH -f sarif -o results.sarif</pre><button type="button" class="copy">Copy</button></div></div>
     <div class="rv"><h3><span>03</span>Test</h3><div class="cmd"><pre>python -m pytest</pre><button type="button" class="copy">Copy</button></div></div>
-    <div class="rv" style="--d:1"><h3><span>04</span>Reproduce every number</h3><div class="cmd"><pre>pip install -r requirements-baselines.txt
+    <div class="rv" style="--d:1"><h3><span>04</span>Run the measurements again</h3><div class="cmd"><pre>pip install -r requirements-baselines.txt
 python scripts/reproduce.py   # ends with REPRODUCED, or lists what differs</pre><button type="button" class="copy">Copy</button></div></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#user-manual">All commands, including the AI second opinion and the fix agent</a></div>
@@ -504,7 +504,7 @@ python scripts/reproduce.py   # ends with REPRODUCED, or lists what differs</pre
   <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
   <div class="grid3">
     <div class="card rv" style="--d:0"><span class="tag">Measured</span><h3>Counted by a script</h3><p>Accuracy on a public benchmark. Three tools alone and combined. A hand-written case suite. An outside suite. One local AI model as a second opinion.</p></div>
-    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 258 tests pass with no model and no key.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 259 tests pass with no model and no key.</p></div>
     <div class="card rv" style="--d:2"><span class="tag">Not measured</span><h3>Said plainly</h3><p>Accuracy on real projects. The multi-agent AI reviewer. Data flow outside one framework. Languages other than Python.</p></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#what-stands-where">Claim by claim</a><a class="btn" href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">The records</a><a class="btn" href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">Pull request</a></div>
@@ -1065,7 +1065,7 @@ It is written so that a reader can open the named record and find the same value
 <td>The terminal output is the owner's, pasted by him and saved unedited in <code>reports/transcripts/owner-run-2026-12-19.txt</code>. <code>scripts/owner_run.py</code> reads the numbers out of it; it does not rerun anything. That he read the output is his statement to make, in the signature below</td>
 </tr>
 <tr>
-<td>The owner's second run, 19 December, from a git clone at commit <code>169a306</code> (1,380 of 1,380 published numbers and 186 of 186 case answers came out the same)</td>
+<td>The owner's second run, 19 December, from a git clone at commit <code>169a306</code> (1,380 of 1,380 published numbers and 186 of 186 case answers came out the same; that count includes numbers the script carries over from records it does not rerun)</td>
 <td>script-output</td>
 <td>Written on his Mac by <code>scripts/reproduce.py --label owner-clone</code>: <code>reports/reproduce/owner-clone.json</code> and <code>reports/transcripts/reproduce-owner-clone.txt</code>, copied here unedited through the session's link to that computer. The commands were run by a Claude Code session there at his direction. That he read the output is his statement to make, in the signature below</td>
 </tr>
@@ -1369,7 +1369,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>258</td>
+<td>259</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
@@ -1565,7 +1565,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 </tbody>
 </table></div>
-<p>All 1391 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
+<p>All 1405 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
 <p><code>python scripts/claims.py --check</code> recomputes every one of them from the records and fails if a document disagrees.</p>
 <h2 id="at-5-the-ethics-gate-shown-passing">5. The ethics gate, shown passing</h2>
 <p>The gate is <code>scripts/doctor.py</code>. Validation does not run unless it exits 0.</p>
@@ -1576,7 +1576,7 @@ It is written so that a reader can open the named record and find the same value
 <pre><code class="language-text">$ python scripts/doctor.py --history
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1593,7 +1593,7 @@ PRIVACY
          history scanned for 7 patterns
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -1616,7 +1616,7 @@ ETHICS GATE: PASS
 the numbers in this repository are the ones my run produced; no API key, credential or private data is in this repository or its history;
 and the parts of this work produced with AI assistance are named in <code>CONTRIBUTIONS.md</code>.</p>
 <ul>
-<li>Commit I ran:ae0e9cd5d7e6948273adb634b39d4ea7861dec80 (downloaded as a ZIP)</li>
+<li>Commit I ran:169a306309f6ec3b65f6896da97e2190e239ccbf</li>
 <li>Date:2026-12-19</li>
 <li>Signed by:Aravind Balaji</li>
 </ul></article><article class="view doc" data-view="honest-run" hidden><a class="back" href="#docs">← All documentation</a><h1>Honest run</h1><p>One complete run of the validation, what it printed, what I tried in order to break it, and what it cannot tell anyone.
@@ -1701,15 +1701,15 @@ first run. All of this is in <a href="https://github.com/AravindB98/CodeSentinel
 <h2 id="hr-2-real-terminal-output">2. Real terminal output</h2>
 <p>One uncut run of <code>python scripts/reproduce.py</code> from a fresh clone, with nothing edited:</p>
 <pre><code class="language-text">$ python scripts/reproduce.py
-Running in a git clone at commit e5c8fb1708783fae79b3366de3a7cfc292bda7ff, with uncommitted changes.
+Running in a git clone at commit 9485fff170f9a4f34fccd98697f6ca7b0c875e81, with uncommitted changes.
 Versions: python 3.13.18; system Linux x86_64; codesentinel 3.6.0; bandit 1.9.4; semgrep 1.190.0
-Read before anything is rerun: 1380 published numbers and 62 labelled-case answers, as this folder holds them.
+Read before anything is rerun: 1405 published numbers and 62 labelled-case answers, as this folder holds them.
 
 === 1/17  G0 ethics gate: privacy and honesty checks
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1724,7 +1724,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -1945,13 +1945,13 @@ $ python scripts/inventory.py
 
 === 15/17  Tests
 $ python scripts/run_tests.py
-============================= 257 passed in 13.98s =============================
+============================= 259 passed in 14.76s =============================
 
 === 16/17  G0 again: every published number still matches its record
 $ python scripts/doctor.py
 PRIVACY
   [PASS] no credential or key pattern in tracked files
-         517 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
+         527 files scanned, 1 reviewed exception(s) in scripts/doctor_allowlist.json
   [PASS] no private file is tracked
          none; reviewed and allowed: deploy/helm/codesentinel/templates/secret.yaml
   [PASS] .gitignore covers private and generated paths
@@ -1966,7 +1966,7 @@ PRIVACY
          none set
 HONESTY
   [PASS] every published number equals the value in the record it cites
-         1380 claims checked against their records
+         1405 claims checked against their records
   [PASS] generated tables match what the reports regenerate (no drift)
          README and case study blocks are current
   [PASS] the attestation exists and is not signed by an AI
@@ -1974,10 +1974,12 @@ HONESTY
 ETHICS GATE: PASS
 
 === 17/17  Reproduction: compare this run's numbers with the ones this folder started with
-Published numbers: 1380 of 1380 came out the same.
+Published numbers: 1405 of 1405 came out the same.
+  Measured again by this run: 540 of them, from 12 record file(s); 540 came out the same.
+  Carried over, not measured again: 865, from 15 record file(s) this script does not rerun (model runs, earlier stages kept for comparison, runs on other machines). For these, &quot;the same&quot; only means nobody changed the record.
 Compared with the labelled-case answers this folder started with: 186 of 186 answers are the same
 
-All 17 steps passed in 138s. REPRODUCED: every published number and every labelled-case answer came out the same. Records are in reports/; each run is logged in RUN_LOG.md.
+All 17 steps passed in 142s. REPRODUCED: all 540 numbers this run measured again and every labelled-case answer came out the same. 865 more published numbers were carried over from records it does not rerun. Records are in reports/; each run is logged in RUN_LOG.md.
 [exit 0]
 </code></pre>
 <p>Recorded terminal output, unedited: <code>reports/transcripts/reproduce.txt</code>.</p>
@@ -2729,9 +2731,9 @@ These are a model's opinions, not results. How often this model agrees with a be
 </tr>
 </tbody>
 </table></div>
-<p>21 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: <code>reports/model/runs.json</code>, built from <code>RUN_LOG.md</code> by <code>scripts/model_runs.py</code>.</p>
+<p>22 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: <code>reports/model/runs.json</code>, built from <code>RUN_LOG.md</code> by <code>scripts/model_runs.py</code>.</p>
 <p>Tests:</p>
-<p>258 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>259 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -3184,7 +3186,7 @@ then failed on some requests; and the script crashed on a failed call. All three
 Every model answer is in the record. Read them before trusting the table: the generic prompt's CWE numbers include ones that do not exist.</p>
 <h2 id="hr-5d-the-owner-s-run-on-his-own-machine">5d. The owner's run on his own machine</h2>
 <p>On 19 December the owner ran these commands on his own Mac, from a copy of <code>main</code> downloaded from GitHub as a ZIP (Python 3.12, Semgrep 1.160.0). All 16 steps passed in 78 seconds, and 186 of 186 case answers matched the published record. CodeSentinel's and Bandit's counts were the same as the published ones. Semgrep's were not: there it caught 36 of 221 vulnerable files and flagged 6 of 419 safe ones, where the published record, made with Semgrep 1.190.0, has 37 and 7. So Semgrep's row depends on which Semgrep is installed, and the published row names its version. The same run showed the privacy gate reporting 0 files scanned, because a downloaded folder has no git history: a gate that checked nothing and still passed. It now reads every file in such a folder, and its history check says NOT CHECKED there (<code>tests/test_validation.py</code>). Transcript, as he pasted it: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/transcripts/owner-run-2026-12-19.txt" target="_blank" rel="noopener"><code>reports/transcripts/owner-run-2026-12-19.txt</code></a>. The numbers in this paragraph are read out of it by <code>scripts/owner_run.py</code> into <code>reports/owner/latest.json</code>.</p>
-<p><strong>From a real clone, with the comparison.</strong> Later the same day the run was repeated on that Mac from a git clone of <code>main</code> at commit <code>169a306</code>, with nothing changed in the folder when it started (Python 3.12, Bandit 1.9.4, Semgrep 1.190.0, the pinned versions). All 16 measuring steps passed in 87 seconds. The comparison step then found 1,380 of 1,380 published numbers and 186 of 186 labelled-case answers the same as the committed values, with 0 differing. With the versions pinned, Semgrep's counts matched too. The commands were typed into a Claude Code session on that Mac, which ran them at the owner's direction. The script's own output is <code>reports/transcripts/reproduce-owner-clone.txt</code>, its record is <code>reports/reproduce/owner-clone.json</code>, and both are copied here unedited. The session's own transcript is <code>reports/transcripts/owner-clone-session-2026-12-19.txt</code>.</p>
+<p><strong>From a real clone, with the comparison.</strong> Later the same day the run was repeated on that Mac from a git clone of <code>main</code> at commit <code>169a306</code>, with nothing changed in the folder when it started (Python 3.12, Bandit 1.9.4, Semgrep 1.190.0, the pinned versions). All 16 measuring steps passed in 87 seconds. The comparison step then found 1,380 of 1,380 published numbers and 186 of 186 labelled-case answers the same as the committed values, with 0 differing. That count includes numbers the script does not measure again (model runs, earlier stages and earlier runs), which it only carries over from their records; the script did not yet print the two kinds separately when this run was made. By its design the same script rewrites the same records on any machine. With the versions pinned, Semgrep's counts matched too. The commands were typed into a Claude Code session on that Mac, which ran them at the owner's direction. The script's own output is <code>reports/transcripts/reproduce-owner-clone.txt</code>, its record is <code>reports/reproduce/owner-clone.json</code>, and both are copied here unedited. The session's own transcript is <code>reports/transcripts/owner-clone-session-2026-12-19.txt</code>.</p>
 <h2 id="hr-5e-model-runs-on-the-owner-s-machine">5e. Model runs on the owner's machine</h2>
 <p>The table of runs is in README section 3.7, from <code>reports/model/runs.json</code>. These runs were made on the owner's Mac on 19 December through <code>claude -p</code>, by a Claude Code session he directed there. Its transcript is <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/transcripts/owner-model-runs-2026-12-19.txt" target="_blank" rel="noopener"><code>reports/transcripts/owner-model-runs-2026-12-19.txt</code></a>. Four cautions before reading anything into the table. First, the second row is not a new measurement: it replayed the first run's saved answers, which is why it is identical. Second, the record file of the first two rows was overwritten by the third run, because all three used the default label; the run log kept the counts. The script now keeps the old record aside instead of overwriting it. Third, the last two rows are the same files run twice. Between them the passage indexes were rebuilt, and the three agents made different mistakes each time, so the two rows differ by more than one thing. Fourth, each sample is five files, and which model answered <code>claude -p</code> was not recorded.</p>
 <p>What the table can bear: on these files one prompt made no mistake, the three agents were never better than one prompt and were worse on the second sample, and the offline scanner with its data-flow check also made no mistake, at no model cost. Line rules alone caught 2 of 3 and 1 of 3. None of this ranks one approach above another.</p>
@@ -5360,7 +5362,7 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
    <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
    <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>67 of 69 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
    <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>258 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>259 automated tests pass in a new environment with no model and no key</td></tr>
    <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
    <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested, and tried on a handful of files. That is too few to measure, so no accuracy is claimed</td></tr>
    <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>

@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 258,
+  "value": 259,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -7461,6 +7461,118 @@
   "path": "claims.bandit_version",
   "value": "1.9.4",
   "label": "ownerclone bandit_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.steps_passed",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.steps_passed",
+  "value": 16,
+  "label": "repro steps_passed",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.steps",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.steps",
+  "value": 17,
+  "label": "repro steps",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.seconds",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.seconds",
+  "value": 122,
+  "label": "repro seconds",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.numbers_compared",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.numbers_compared",
+  "value": 1391,
+  "label": "repro numbers_compared",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.numbers_same",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.numbers_same",
+  "value": 1391,
+  "label": "repro numbers_same",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.numbers_remeasured",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.numbers_remeasured",
+  "value": 540,
+  "label": "repro numbers_remeasured",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.numbers_remeasured_same",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.numbers_remeasured_same",
+  "value": 540,
+  "label": "repro numbers_remeasured_same",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.numbers_carried_over",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.numbers_carried_over",
+  "value": 851,
+  "label": "repro numbers_carried_over",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.case_answers_compared",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.case_answers_compared",
+  "value": 186,
+  "label": "repro case_answers_compared",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.case_answers_same",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.case_answers_same",
+  "value": 186,
+  "label": "repro case_answers_same",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.numbers_differing",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.numbers_differing",
+  "value": 0,
+  "label": "repro numbers_differing",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.python",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.python",
+  "value": "3.13",
+  "label": "repro python",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.semgrep_version",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.semgrep_version",
+  "value": "1.190.0",
+  "label": "repro semgrep_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "repro.bandit_version",
+  "record": "reports/reproduce/build-machine.json",
+  "path": "claims.bandit_version",
+  "value": "1.9.4",
+  "label": "repro bandit_version",
   "kind": "script-output"
  },
  {
@@ -10611,7 +10723,7 @@
   "id": "modelruns.stopped",
   "record": "reports/model/runs.json",
   "path": "claims.stopped",
-  "value": 21,
+  "value": 22,
   "label": "modelruns stopped",
   "kind": "script-output"
  },
