@@ -2,12 +2,12 @@
 
 Missing or inaccessible evidence does not imply an absence of learning. This report does not assign grades or scores.
 
-Created: 2026\-12\-19T14\:30\:19\+00\:00
+Created: 2026\-12\-19T14\:35\:24\+00\:00
 Skill version: 0\.2\.0
 
 Target kind: folder
-Recorded Git revision: `c3f922266ee76f7eec5caffcc2b2506dc0a9426d`
-Files seen in bounded scan: 546
+Recorded Git revision: `b01b6241f585e135d308da329857781aa628fbb6`
+Files seen in bounded scan: 551
 Snapshot scope: Working directory; may differ from Git HEAD\.
 Report for: the student
 
@@ -74,7 +74,7 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### purpose\-scope
 
-- 546 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
+- 551 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
 - Looked for a root README and setup/test cues in common documentation; did not validate the instructions\. (locator: STEM static intake)
   - Alternative explanation: The project may document its intended outcome outside conventional README or documentation paths\.
@@ -179,9 +179,9 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### commit\-history
 
-- 71 verified HEAD first\-parent commit object\(s\); coverage\: partial; 18 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
+- 71 verified HEAD first\-parent commit object\(s\); coverage\: partial; 19 with multiple parents\. Side branches were not traversed\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Squash merges, rebases, alternate branches or work outside Git can change the visible record\.
-- Author\-date span 5827\.17 h; committer\-date span 5827\.17 h; 2 author/committer timestamp difference\(s\); 12 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
+- Author\-date span 5827\.26 h; committer\-date span 5827\.26 h; 2 author/committer timestamp difference\(s\); 12 distinct UTC author calendar day\(s\); 15 author\-date cluster\(s\) separated by gaps greater than 90 minutes\. (locator: git\:HEAD\:first\-parent)
   - Alternative explanation: Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times\.
   - Alternative explanation: Offline work, rebases and clock differences can alter these patterns\.
 
@@ -193,12 +193,12 @@ Evidence for a component is not a measure of it. No GLP score is computed.
 
 ### naming\-conventions
 
-- 14/245 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
+- 14/246 inspected Python file basenames did not match a lowercase/underscore convention\. (locator: worktree\:python\-filenames)
   - Alternative explanation: Conventions may vary; generated files and externally imposed names can be exceptions\.
 
 ### repo\-hygiene
 
-- Inspected a bounded worktree inventory \(663 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 23; regular files at least 5,000,000 bytes\: 1; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
+- Inspected a bounded worktree inventory \(668 entries; within entry cap; 0 other omissions\)\. Symlinks skipped\: 0; credential\-like names skipped\: 7; common generated/cache directory names skipped\: 23; regular files at least 5,000,000 bytes\: 1; root \.gitignore observed\: yes\. (locator: worktree\:metadata)
   - Alternative explanation: Worktree observations do not establish a tracked file, a live secret, or a build artifact\.
   - Alternative explanation: Credential\-like filenames may be ordinary files; contents were not read\.
 

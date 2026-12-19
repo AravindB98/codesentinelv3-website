@@ -1,0 +1,229 @@
+{
+ "video": "docs/video/CodeSentinel_Explainer.mp4",
+ "total_s": 353.867,
+ "total": "5:53.9",
+ "uncut_recording": {
+  "starts_s": 124.6,
+  "ends_s": 240.6,
+  "starts": "2:04.6",
+  "ends": "4:00.6"
+ },
+ "voice": "synthetic (Kokoro, am_onyx); no human voice was recorded",
+ "beats": [
+  {
+   "beat": "title",
+   "part": "Opening",
+   "kind": "drawn card",
+   "starts_s": 0.4,
+   "starts": "0:00.4",
+   "until_next_s": 14.033,
+   "spoken_s": 13.02,
+   "on_screen": "Title card. An ink frame draws itself; the logo; \"CodeSentinel, by Aravind Balaji\"; the course code and name; Northeastern University; \"Capstone Final Project\".",
+   "narration": "Code Sentinel. By Aravind Balaji. The capstone final project for Info seventy-three seventy-five, Computational Skepticism for AI, at Northeastern University."
+  },
+  {
+   "beat": "what",
+   "part": "1 \u00b7 What it is",
+   "kind": "drawn card",
+   "starts_s": 14.433,
+   "starts": "0:14.4",
+   "until_next_s": 25.634,
+   "spoken_s": 24.63,
+   "on_screen": "Card. A box of source code with one line marked; icons for a file, a folder and a repository address; the languages it has rules for.",
+   "narration": "More software is written every week than people can review, and one unsafe line can let an attacker in. Code Sentinel is a security scanner. It reads source code and points to the exact lines an attacker could use. Give it a file, a folder, or the web address of a repository. It has rules for Python, JavaScript, TypeScript, Java, Go, Ruby and P H P."
+  },
+  {
+   "beat": "features",
+   "part": "2 \u00b7 Features",
+   "kind": "drawn card",
+   "starts_s": 40.067,
+   "starts": "0:40.1",
+   "until_next_s": 28.6,
+   "spoken_s": 27.61,
+   "on_screen": "Card. \"Every finding comes with four things\": the line, the OWASP category, the CWE number and the fix appear one at a time; then the data-flow path, the AI agents and the fix agent.",
+   "narration": "Every finding comes with four things. The line. An Oh-wasp Top Ten category. A C W E number, the standard catalogue entry for that kind of weakness. And a suggested fix. For Python web code it goes further, and follows data from the incoming request to the call where it does harm. Optional AI agents can review the findings, and a fix agent drafts a patch that a person must approve."
+  },
+  {
+   "beat": "arch",
+   "part": "3 \u00b7 How it works",
+   "kind": "drawn card",
+   "starts_s": 68.667,
+   "starts": "1:08.7",
+   "until_next_s": 23.266,
+   "spoken_s": 22.27,
+   "on_screen": "The website's architecture diagram. The camera moves to the part being described: the offline scanner, the AI layer, then the validation harness.",
+   "narration": "Here is the architecture. Your code goes in. Line rules and a data flow check run offline, with no AI model, and produce labelled findings. An optional AI layer adds three agents: Security Sentinel, Quality Auditor, and Evaluator Guardian. Underneath, a validation harness measures how often the scanner is right."
+  },
+  {
+   "beat": "market",
+   "part": "4 \u00b7 Similar tools",
+   "kind": "drawn card",
+   "starts_s": 91.933,
+   "starts": "1:31.9",
+   "until_next_s": 25.734,
+   "spoken_s": 24.73,
+   "on_screen": "Card. \"Others do each part, at far larger scale\": the named tools in three groups; then the question \"How do we know the tool is right?\"",
+   "narration": "Tools like this exist, and they are far larger. Bandit and Sem grep scan with rules. Sonar Cube and Snick follow data flow. Datadog, Anthropic, OpenAI and Google add AI review. What is different here is the question this course asks. How do we know the tool is right? Code Sentinel ships with its own measured error rates."
+  },
+  {
+   "beat": "uncut",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "drawn card",
+   "starts_s": 117.667,
+   "starts": "1:57.7",
+   "until_next_s": 7.733,
+   "spoken_s": 6.34,
+   "on_screen": "Card announcing the uncut screen recording.",
+   "narration": "Next, one uncut screen recording. Real commands, real output, nothing edited."
+  },
+  {
+   "beat": "scan",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 125.4,
+   "starts": "2:05.4",
+   "until_next_s": 26.08,
+   "spoken_s": 24.36,
+   "on_screen": "Uncut terminal recording. Command: codesentinel scan examples/demo/flow.py --exit-zero",
+   "narration": "First, a scan. This small example has web handlers in pairs that look alike. In one, data from the web request reaches a dangerous call. In the other it does not. Code Sentinel reports four findings, each with the line, the C W E number, the Oh-wasp category, and a fix. And it rules out one alarm, where the call only ever receives a fixed value."
+  },
+  {
+   "beat": "url",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 151.48,
+   "starts": "2:31.5",
+   "until_next_s": 16.04,
+   "spoken_s": 14.28,
+   "on_screen": "Uncut terminal recording. Command: codesentinel scan https://github.com/we45/Vulnerable-Flask-App --exit-zero | tail -4",
+   "narration": "It can also scan a repository straight from its web address. Here, a public, deliberately vulnerable application. It is fetched to a temporary folder, scanned, and removed. Nothing in it is run."
+  },
+  {
+   "beat": "cases1",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 167.52,
+   "starts": "2:47.5",
+   "until_next_s": 13.93,
+   "spoken_s": 13.43,
+   "on_screen": "Uncut terminal recording. Command: codesentinel cases cases --expect reports/cases/latest.json",
+   "narration": "Next, the tests. Each test is one small file, with the right answer written in a comment at the top. This command runs three scanners on 62 of them. Code Sentinel, Bandit, and Sem grep."
+  },
+  {
+   "beat": "cases2",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 181.45,
+   "starts": "3:01.4",
+   "until_next_s": 26.63,
+   "spoken_s": 24.68,
+   "on_screen": "Uncut terminal recording. The table of the three tools alone and combined, the scanner's wrong answers, and the comparison with the published record stay on screen.",
+   "narration": "The table counts right and wrong answers, for each tool alone, and for the tools combined. Code Sentinel alone catches 32 of 33. Any of the three together catches 33, with more false alarms. Below the table is every wrong answer Code Sentinel gave. And the last line compares this run with the published record. Every answer is the same."
+  },
+  {
+   "beat": "mine",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 208.08,
+   "starts": "3:28.1",
+   "until_next_s": 9.99,
+   "spoken_s": 6.83,
+   "on_screen": "Uncut terminal recording. Commands: cp cases/TEMPLATE.py cases/mine.py, then codesentinel cases cases --tools codesentinel | head -4",
+   "narration": "Adding a test takes one file. Copy the template, run again, and the count goes up by one."
+  },
+  {
+   "beat": "break1",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 218.07,
+   "starts": "3:38.1",
+   "until_next_s": 11.2,
+   "spoken_s": 6.7,
+   "on_screen": "Uncut terminal recording. One number in README.md is changed with sed; then python scripts/claims.py --check is typed.",
+   "narration": "Last, a test of the honesty check itself. One number in the read me is changed by hand."
+  },
+  {
+   "beat": "break2",
+   "part": "5 \u00b7 One uncut take",
+   "kind": "uncut screen recording",
+   "starts_s": 229.27,
+   "starts": "3:49.3",
+   "until_next_s": 11.73,
+   "spoken_s": 5.66,
+   "on_screen": "Uncut terminal recording. The check fails and names the file; the number is put back and the check passes.",
+   "narration": "The check fails, and names the file. Put the number back, and it passes again."
+  },
+  {
+   "beat": "measured",
+   "part": "6 \u00b7 What was measured",
+   "kind": "drawn card",
+   "starts_s": 241.0,
+   "starts": "4:01.0",
+   "until_next_s": 33.567,
+   "spoken_s": 32.58,
+   "on_screen": "Card. \"What was measured, for Python\": three bars grow to their shares, for the benchmark, the hand-written cases and the outside suite, with Bandit's bar beside the last.",
+   "narration": "Here is what was measured, for Python, on three different sets of tests. On the benchmark the scanner was built on, it catches 221 of 221 vulnerable files. On 62 hand written cases, 32 of 33. And on tests that other people wrote for another tool, on the half never read while the rules were written, it flags 193 of 505. Bandit, an established scanner, flags 240. Same tool. Three very different scores."
+  },
+  {
+   "beat": "combine",
+   "part": "6 \u00b7 What was measured",
+   "kind": "drawn card",
+   "starts_s": 274.567,
+   "starts": "4:34.6",
+   "until_next_s": 21.0,
+   "spoken_s": 20.01,
+   "on_screen": "Card. \"A question from class\": one scanner or three together, as counts.",
+   "narration": "A question from class. Do three scanners together beat one? On the benchmark they flag nearly the same files, so combining adds false alarms and no new catches. On the hand written cases they miss different things, and together catch 33 of 33. The answer depends on the test set."
+  },
+  {
+   "beat": "lesson",
+   "part": "7 \u00b7 One lesson",
+   "kind": "drawn card",
+   "starts_s": 295.567,
+   "starts": "4:55.6",
+   "until_next_s": 25.833,
+   "spoken_s": 24.83,
+   "on_screen": "Card. The lesson, built up line by line.",
+   "narration": "One lesson. The best score came from the test the scanner was built on. The first time it met tests written by someone else, it crashed, then scored far lower. New rules, written from one half of those tests and scored on the other, raised that score from 104 to 193. Still behind the established tool. A perfect score is where the checking starts."
+  },
+  {
+   "beat": "limit",
+   "part": "8 \u00b7 One honest limitation",
+   "kind": "drawn card",
+   "starts_s": 321.4,
+   "starts": "5:21.4",
+   "until_next_s": 15.867,
+   "spoken_s": 14.88,
+   "on_screen": "Card. The one honest limitation.",
+   "narration": "And one honest limitation. Nobody has labelled real code for this scanner, so its error rate on real projects is unknown. Only its Python rules have been measured, and it follows web request data in one framework only."
+  },
+  {
+   "beat": "future",
+   "part": "9 \u00b7 What could be added",
+   "kind": "drawn card",
+   "starts_s": 337.267,
+   "starts": "5:37.3",
+   "until_next_s": 13.133,
+   "spoken_s": 12.13,
+   "on_screen": "Card. \"What could be added next\": the roadmap items appear one at a time.",
+   "narration": "What could be added next. Data flow for more frameworks and languages. Findings posted on a pull request. And real applications with labels checked by people."
+  },
+  {
+   "beat": "end",
+   "part": "Close",
+   "kind": "drawn card",
+   "starts_s": 350.4,
+   "starts": "5:50.4",
+   "until_next_s": 3.467,
+   "spoken_s": 0.88,
+   "on_screen": "Closing card. The logo and \"Thank you\".",
+   "narration": "Thank you."
+  }
+ ],
+ "sources": [
+  "docs/video/narration.py",
+  "docs/video/timeline.json",
+  "docs/video/vo.json",
+  "docs/video/events.json"
+ ]
+}
