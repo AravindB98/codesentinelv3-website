@@ -616,7 +616,7 @@ The three-agent model pipeline:
 Tests:
 
 <!-- claims:tests -->
-245 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+249 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
@@ -802,6 +802,10 @@ Added on 18 December. Prediction 14 was committed before the script existed.
 What went wrong on the way to this small table: the first attempt did not finish one case in ten minutes because the model kept writing after its answer; the model server
 then failed on some requests; and the script crashed on a failed call. All three are fixed and the script now stops, scores nothing from a partial run and resumes.
 Every model answer is in the record. Read them before trusting the table: the generic prompt's CWE numbers include ones that do not exist.
+
+## 5d. The owner's run on his own machine
+
+On 19 December the owner ran these commands on his own Mac, from a copy of `main` downloaded from GitHub as a ZIP (Python <!--c:owner.python-->3.12<!--/c-->, Semgrep <!--c:owner.semgrep_version-->1.160.0<!--/c-->). All <!--c:owner.steps_passed-->16<!--/c--> steps passed in <!--c:owner.seconds-->78<!--/c--> seconds, and <!--c:owner.cases_same-->186<!--/c--> of <!--c:owner.cases_answers-->186<!--/c--> case answers matched the published record. CodeSentinel's and Bandit's counts were the same as the published ones. Semgrep's were not: there it caught <!--c:owner.semgrep_tp-->36<!--/c--> of <!--c:owner.vulnerable-->221<!--/c--> vulnerable files and flagged <!--c:owner.semgrep_fp-->6<!--/c--> of <!--c:owner.safe-->419<!--/c--> safe ones, where the published record, made with Semgrep <!--c:owner.published_semgrep_version-->1.190.0<!--/c-->, has <!--c:current.held_out.semgrep.tp-->37<!--/c--> and <!--c:current.held_out.semgrep.fp-->7<!--/c-->. So Semgrep's row depends on which Semgrep is installed, and the published row names its version. The same run showed the privacy gate reporting <!--c:owner.privacy_files_scanned-->0<!--/c--> files scanned, because a downloaded folder has no git history: a gate that checked nothing and still passed. It now reads every file in such a folder, and its history check says NOT CHECKED there (`tests/test_validation.py`). Transcript, as he pasted it: [`reports/transcripts/owner-run-2026-12-19.txt`](./transcripts/owner-run-2026-12-19.txt). The numbers in this paragraph are read out of it by `scripts/owner_run.py` into `reports/owner/latest.json`.
 
 ## 6. What the machine could not know
 

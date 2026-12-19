@@ -1,0 +1,41 @@
+{
+ "transcript": "reports/transcripts/owner-run-2026-12-19.txt",
+ "transcript_sha256": "6e3cdcf3c3f823bf367f8e3d0bae580a8379d1625e6bf939170805401e51e484",
+ "who": "the owner, on his own machine",
+ "note": "Numbers read from a pasted terminal transcript by scripts/owner_run.py. The scanner was not run by this script.",
+ "claims": {
+  "steps_passed": 16,
+  "seconds": 78,
+  "codesentinel_tp": 221,
+  "vulnerable": 221,
+  "codesentinel_fp": 2,
+  "safe": 419,
+  "bandit_tp": 94,
+  "bandit_fp": 15,
+  "semgrep_tp": 36,
+  "semgrep_fp": 6,
+  "cases_tp": 32,
+  "cases_vulnerable": 33,
+  "cases_fp": 5,
+  "cases_safe": 29,
+  "cases_same": 186,
+  "cases_answers": 186,
+  "outside_held_must_flagged": 193,
+  "outside_held_must": 505,
+  "outside_held_mustnot_flagged": 44,
+  "outside_held_mustnot": 310,
+  "tests_passed": 239,
+  "tests_skipped": 1,
+  "privacy_files_scanned": 0,
+  "semgrep_version": "1.160.0",
+  "bandit_version": "1.9.4",
+  "codesentinel_version": "3.6.0",
+  "python": "3.12",
+  "git_clone": false,
+  "counts_that_differ": 1,
+  "published_semgrep_version": "1.190.0"
+ },
+ "differences": [
+  "semgrep on the benchmark's held-out half: 36 caught and 6 safe files flagged in that run; 37 and 7 in reports/validation/current.json"
+ ]
+}

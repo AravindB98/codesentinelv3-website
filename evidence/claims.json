@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 245,
+  "value": 249,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -10221,6 +10221,246 @@
   "path": "claims.scanner_and_all_three_agents_wrong",
   "value": 2,
   "label": "agents scanner_and_all_three_agents_wrong",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.steps_passed",
+  "record": "reports/owner/latest.json",
+  "path": "claims.steps_passed",
+  "value": 16,
+  "label": "owner steps_passed",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.seconds",
+  "record": "reports/owner/latest.json",
+  "path": "claims.seconds",
+  "value": 78,
+  "label": "owner seconds",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.codesentinel_tp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.codesentinel_tp",
+  "value": 221,
+  "label": "owner codesentinel_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.vulnerable",
+  "record": "reports/owner/latest.json",
+  "path": "claims.vulnerable",
+  "value": 221,
+  "label": "owner vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.codesentinel_fp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.codesentinel_fp",
+  "value": 2,
+  "label": "owner codesentinel_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.safe",
+  "record": "reports/owner/latest.json",
+  "path": "claims.safe",
+  "value": 419,
+  "label": "owner safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.bandit_tp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.bandit_tp",
+  "value": 94,
+  "label": "owner bandit_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.bandit_fp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.bandit_fp",
+  "value": 15,
+  "label": "owner bandit_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.semgrep_tp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.semgrep_tp",
+  "value": 36,
+  "label": "owner semgrep_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.semgrep_fp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.semgrep_fp",
+  "value": 6,
+  "label": "owner semgrep_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.cases_tp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.cases_tp",
+  "value": 32,
+  "label": "owner cases_tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.cases_vulnerable",
+  "record": "reports/owner/latest.json",
+  "path": "claims.cases_vulnerable",
+  "value": 33,
+  "label": "owner cases_vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.cases_fp",
+  "record": "reports/owner/latest.json",
+  "path": "claims.cases_fp",
+  "value": 5,
+  "label": "owner cases_fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.cases_safe",
+  "record": "reports/owner/latest.json",
+  "path": "claims.cases_safe",
+  "value": 29,
+  "label": "owner cases_safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.cases_same",
+  "record": "reports/owner/latest.json",
+  "path": "claims.cases_same",
+  "value": 186,
+  "label": "owner cases_same",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.cases_answers",
+  "record": "reports/owner/latest.json",
+  "path": "claims.cases_answers",
+  "value": 186,
+  "label": "owner cases_answers",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.outside_held_must_flagged",
+  "record": "reports/owner/latest.json",
+  "path": "claims.outside_held_must_flagged",
+  "value": 193,
+  "label": "owner outside_held_must_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.outside_held_must",
+  "record": "reports/owner/latest.json",
+  "path": "claims.outside_held_must",
+  "value": 505,
+  "label": "owner outside_held_must",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.outside_held_mustnot_flagged",
+  "record": "reports/owner/latest.json",
+  "path": "claims.outside_held_mustnot_flagged",
+  "value": 44,
+  "label": "owner outside_held_mustnot_flagged",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.outside_held_mustnot",
+  "record": "reports/owner/latest.json",
+  "path": "claims.outside_held_mustnot",
+  "value": 310,
+  "label": "owner outside_held_mustnot",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.tests_passed",
+  "record": "reports/owner/latest.json",
+  "path": "claims.tests_passed",
+  "value": 239,
+  "label": "owner tests_passed",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.tests_skipped",
+  "record": "reports/owner/latest.json",
+  "path": "claims.tests_skipped",
+  "value": 1,
+  "label": "owner tests_skipped",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.privacy_files_scanned",
+  "record": "reports/owner/latest.json",
+  "path": "claims.privacy_files_scanned",
+  "value": 0,
+  "label": "owner privacy_files_scanned",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.semgrep_version",
+  "record": "reports/owner/latest.json",
+  "path": "claims.semgrep_version",
+  "value": "1.160.0",
+  "label": "owner semgrep_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.bandit_version",
+  "record": "reports/owner/latest.json",
+  "path": "claims.bandit_version",
+  "value": "1.9.4",
+  "label": "owner bandit_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.codesentinel_version",
+  "record": "reports/owner/latest.json",
+  "path": "claims.codesentinel_version",
+  "value": "3.6.0",
+  "label": "owner codesentinel_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.python",
+  "record": "reports/owner/latest.json",
+  "path": "claims.python",
+  "value": "3.12",
+  "label": "owner python",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.git_clone",
+  "record": "reports/owner/latest.json",
+  "path": "claims.git_clone",
+  "value": false,
+  "label": "owner git_clone",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.counts_that_differ",
+  "record": "reports/owner/latest.json",
+  "path": "claims.counts_that_differ",
+  "value": 1,
+  "label": "owner counts_that_differ",
+  "kind": "script-output"
+ },
+ {
+  "id": "owner.published_semgrep_version",
+  "record": "reports/owner/latest.json",
+  "path": "claims.published_semgrep_version",
+  "value": "1.190.0",
+  "label": "owner published_semgrep_version",
   "kind": "script-output"
  }
 ]

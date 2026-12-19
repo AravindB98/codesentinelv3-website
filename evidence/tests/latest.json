@@ -1,15 +1,15 @@
 {
- "utc": "2026-12-19T07:12:34Z",
- "code_commit": "6ffdfd2+uncommitted",
+ "utc": "2026-12-19T08:09:05Z",
+ "code_commit": "ae0e9cd+uncommitted",
  "command": "python -m pytest -o addopts= --tb=short",
  "python": "3.13.18",
  "exit_code": 0,
- "summary_line": "============================= 245 passed in 11.55s =============================",
- "seconds": 13.6,
+ "summary_line": "============================= 249 passed in 11.15s =============================",
+ "seconds": 13.0,
  "model_used": false,
  "network_used": false,
  "claims": {
-  "passed": 245,
+  "passed": 249,
   "failed": 0,
   "skipped": 0
  }

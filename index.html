@@ -282,7 +282,7 @@ footer.site b{color:var(--ink);font:500 12px/1.4 var(--mono);letter-spacing:.1em
 <div class="stats rv">
   <div><b data-n="57">57</b><span>line rules</span></div><div><b data-n="11">11</b><span>data-flow rules</span></div>
   <div><b data-n="1230">1230</b><span>benchmark files scored</span></div><div><b data-n="15">15</b><span>break attempts</span></div>
-  <div><b data-n="245">245</b><span>automated tests</span></div>
+  <div><b data-n="249">249</b><span>automated tests</span></div>
 </div>
 
 <div class="marq" aria-hidden="true"><div><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span><span>Scan</span><span>Label</span><span>Validate</span><span>Compare</span><span>Break</span><span>Record</span><span>Trace</span><span>Fix</span><span>Approve</span></div></div>
@@ -503,7 +503,7 @@ python scripts/reproduce.py</pre><button type="button" class="copy">Copy</button
   <p class="eyebrow">Evidence</p><h2 class="rv">What stands where</h2>
   <div class="grid3">
     <div class="card rv" style="--d:0"><span class="tag">Measured</span><h3>Counted by a script</h3><p>Accuracy on a public benchmark. Three tools alone and combined. A hand-written case suite. An outside suite. One local AI model as a second opinion.</p></div>
-    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 245 tests pass with no model and no key.</p></div>
+    <div class="card rv" style="--d:1"><span class="tag">Verified</span><h3>Checked, pass or fail</h3><p>The scorer itself, by control scanners with known answers. Every rule's OWASP category. Receipts catch tampering. 249 tests pass with no model and no key.</p></div>
     <div class="card rv" style="--d:2"><span class="tag">Not measured</span><h3>Said plainly</h3><p>Accuracy on real projects. The multi-agent AI reviewer. Data flow outside one framework. Languages other than Python.</p></div>
   </div>
   <div class="btns rv" style="margin-top:22px"><a class="btn" href="#what-stands-where">Claim by claim</a><a class="btn" href="https://github.com/AravindB98/codesentinelv3-website/tree/main/evidence" target="_blank" rel="noopener">The records</a><a class="btn" href="https://github.com/AravindB98/CodeSentinel-v3/pull/12" target="_blank" rel="noopener">Pull request</a></div>
@@ -1059,6 +1059,11 @@ It is written so that a reader can open the named record and find the same value
 <td>A formula in <code>codesentinel/rig/stats.py</code></td>
 </tr>
 <tr>
+<td>The owner's run on his own machine, 19 December (16 steps passed; Semgrep 36 and 6 there against 37 and 7 published)</td>
+<td>your-input, then script-output</td>
+<td>The terminal output is the owner's, pasted by him and saved unedited in <code>reports/transcripts/owner-run-2026-12-19.txt</code>. <code>scripts/owner_run.py</code> reads the numbers out of it; it does not rerun anything. That he read the output is his statement to make, in the signature below</td>
+</tr>
+<tr>
 <td>The same tables with the data-flow check switched on</td>
 <td>script-output</td>
 <td>The same answer key. The check was developed on the development half of this benchmark, whose templates the held-out half shares. The held-out half was scored by three versions of the check, each change tuned on the development half only; all three records are kept and their counts are identical. On 18 December four line-rule bugs were fixed (development half only) and the held-out half was scored a fourth time, with identical counts. On 19 December new line rules written from the outside suite's development half were added and the held-out half was scored a fifth time, with identical counts</td>
@@ -1358,7 +1363,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 <tr>
 <td>Tests passed</td>
-<td>245</td>
+<td>249</td>
 <td><code>reports/tests/latest.json</code></td>
 <td><code>claims.passed</code></td>
 <td>script-output</td>
@@ -1554,7 +1559,7 @@ It is written so that a reader can open the named record and find the same value
 </tr>
 </tbody>
 </table></div>
-<p>All 1278 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
+<p>All 1308 published numbers are listed in <code>reports/claims.json</code> with the same four fields.</p>
 <p><code>python scripts/claims.py --check</code> recomputes every one of them from the records and fails if a document disagrees.</p>
 <h2 id="at-5-the-ethics-gate-shown-passing">5. The ethics gate, shown passing</h2>
 <p>The gate is <code>scripts/doctor.py</code>. Validation does not run unless it exits 0.</p>
@@ -2607,7 +2612,7 @@ These are a model's opinions, not results. How often this model agrees with a be
 <p>The three-agent model pipeline:</p>
 <p><strong>Not run.</strong> No model-backed result is recorded in this checkout, so none is reported. To produce one: <code>CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5</code>.</p>
 <p>Tests:</p>
-<p>245 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
+<p>249 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: <code>reports/tests/latest.json</code>.</p>
 <h2 id="hr-5-real-code">5. Real code</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -3054,6 +3059,8 @@ The held-out benchmark counts did not change through any of the fixes, which is 
 <p>What went wrong on the way to this small table: the first attempt did not finish one case in ten minutes because the model kept writing after its answer; the model server
 then failed on some requests; and the script crashed on a failed call. All three are fixed and the script now stops, scores nothing from a partial run and resumes.
 Every model answer is in the record. Read them before trusting the table: the generic prompt's CWE numbers include ones that do not exist.</p>
+<h2 id="hr-5d-the-owner-s-run-on-his-own-machine">5d. The owner's run on his own machine</h2>
+<p>On 19 December the owner ran these commands on his own Mac, from a copy of <code>main</code> downloaded from GitHub as a ZIP (Python 3.12, Semgrep 1.160.0). All 16 steps passed in 78 seconds, and 186 of 186 case answers matched the published record. CodeSentinel's and Bandit's counts were the same as the published ones. Semgrep's were not: there it caught 36 of 221 vulnerable files and flagged 6 of 419 safe ones, where the published record, made with Semgrep 1.190.0, has 37 and 7. So Semgrep's row depends on which Semgrep is installed, and the published row names its version. The same run showed the privacy gate reporting 0 files scanned, because a downloaded folder has no git history: a gate that checked nothing and still passed. It now reads every file in such a folder, and its history check says NOT CHECKED there (<code>tests/test_validation.py</code>). Transcript, as he pasted it: <a href="https://github.com/AravindB98/CodeSentinel-v3/blob/main/reports/transcripts/owner-run-2026-12-19.txt" target="_blank" rel="noopener"><code>reports/transcripts/owner-run-2026-12-19.txt</code></a>. The numbers in this paragraph are read out of it by <code>scripts/owner_run.py</code> into <code>reports/owner/latest.json</code>.</p>
 <h2 id="hr-6-what-the-machine-could-not-know">6. What the machine could not know</h2>
 <ul>
 <li><strong>Whether benchmark recall carries over to your code.</strong> The benchmark is synthetic and template-written. This is the main limitation of the whole project, and section 5 is a concrete example of it.</li>
@@ -5225,7 +5232,7 @@ python scripts/agent_eval.py</pre><button type="button" class="copy">Copy</butto
    <tr><td>The scoring is sound</td><td><span class="pill ok">VERIFIED</span></td><td>Four control scanners give their known answers; a deliberately broken scorer is rejected</td></tr>
    <tr><td>Labels match OWASP</td><td><span class="pill ok">VERIFIED</span></td><td>67 of 69 rule categories agree with the OWASP Top 10:2025 lists; 2 use a CWE OWASP does not list</td></tr>
    <tr><td>Receipts catch tampering</td><td><span class="pill ok">VERIFIED</span></td><td>A removed finding stops verification</td></tr>
-   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>245 automated tests pass in a new environment with no model and no key</td></tr>
+   <tr><td>Runs from a fresh clone</td><td><span class="pill ok">VERIFIED</span></td><td>249 automated tests pass in a new environment with no model and no key</td></tr>
    <tr><td>Accuracy on real projects</td><td><span class="pill bad">NOT MEASURED</span></td><td>Run on six libraries and one vulnerable application; findings listed, nobody has labelled them</td></tr>
    <tr><td>The multi-agent AI reviewer's accuracy</td><td><span class="pill bad">NOT MEASURED</span></td><td>Built and unit-tested. No accuracy is claimed</td></tr>
    <tr><td>Data flow outside one Flask request</td><td><span class="pill bad">NOT FOLLOWED</span></td><td>Other frameworks, databases, files, module-level state and exceptions. 3 of 15 break attempts still succeed</td></tr>
