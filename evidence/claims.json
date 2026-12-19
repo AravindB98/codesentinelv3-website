@@ -6619,7 +6619,7 @@
   "id": "tests.passed",
   "record": "reports/tests/latest.json",
   "path": "claims.passed",
-  "value": 249,
+  "value": 251,
   "label": "tests passed",
   "kind": "script-output"
  },
@@ -10461,6 +10461,534 @@
   "path": "claims.published_semgrep_version",
   "value": "1.190.0",
   "label": "owner published_semgrep_version",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.completed",
+  "record": "reports/model/runs.json",
+  "path": "claims.completed",
+  "value": 4,
+  "label": "modelruns completed",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.stopped",
+  "record": "reports/model/runs.json",
+  "path": "claims.stopped",
+  "value": 18,
+  "label": "modelruns stopped",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.single_prompt.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.single_prompt.tp",
+  "value": 3,
+  "label": "modelruns c1.single_prompt.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.single_prompt.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.single_prompt.fp",
+  "value": 0,
+  "label": "modelruns c1.single_prompt.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.single_prompt.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.single_prompt.fn",
+  "value": 0,
+  "label": "modelruns c1.single_prompt.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.single_prompt.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.single_prompt.tn",
+  "value": 2,
+  "label": "modelruns c1.single_prompt.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.full.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.full.tp",
+  "value": 3,
+  "label": "modelruns c1.full.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.full.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.full.fp",
+  "value": 0,
+  "label": "modelruns c1.full.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.full.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.full.fn",
+  "value": 0,
+  "label": "modelruns c1.full.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.full.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.full.tn",
+  "value": 2,
+  "label": "modelruns c1.full.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.line_rules.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.line_rules.tp",
+  "value": 2,
+  "label": "modelruns c1.line_rules.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.line_rules.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.line_rules.fp",
+  "value": 1,
+  "label": "modelruns c1.line_rules.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.full_scanner.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.full_scanner.tp",
+  "value": 3,
+  "label": "modelruns c1.full_scanner.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.full_scanner.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.full_scanner.fp",
+  "value": 0,
+  "label": "modelruns c1.full_scanner.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.cases",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.cases",
+  "value": 5,
+  "label": "modelruns c1.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.seed",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.seed",
+  "value": 20261214,
+  "label": "modelruns c1.seed",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.vulnerable",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.vulnerable",
+  "value": 3,
+  "label": "modelruns c1.vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c1.safe",
+  "record": "reports/model/runs.json",
+  "path": "claims.c1.safe",
+  "value": 2,
+  "label": "modelruns c1.safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.single_prompt.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.single_prompt.tp",
+  "value": 3,
+  "label": "modelruns c2.single_prompt.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.single_prompt.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.single_prompt.fp",
+  "value": 0,
+  "label": "modelruns c2.single_prompt.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.single_prompt.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.single_prompt.fn",
+  "value": 0,
+  "label": "modelruns c2.single_prompt.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.single_prompt.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.single_prompt.tn",
+  "value": 2,
+  "label": "modelruns c2.single_prompt.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.full.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.full.tp",
+  "value": 3,
+  "label": "modelruns c2.full.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.full.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.full.fp",
+  "value": 0,
+  "label": "modelruns c2.full.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.full.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.full.fn",
+  "value": 0,
+  "label": "modelruns c2.full.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.full.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.full.tn",
+  "value": 2,
+  "label": "modelruns c2.full.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.line_rules.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.line_rules.tp",
+  "value": 2,
+  "label": "modelruns c2.line_rules.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.line_rules.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.line_rules.fp",
+  "value": 1,
+  "label": "modelruns c2.line_rules.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.full_scanner.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.full_scanner.tp",
+  "value": 3,
+  "label": "modelruns c2.full_scanner.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.full_scanner.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.full_scanner.fp",
+  "value": 0,
+  "label": "modelruns c2.full_scanner.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.cases",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.cases",
+  "value": 5,
+  "label": "modelruns c2.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.seed",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.seed",
+  "value": 20261214,
+  "label": "modelruns c2.seed",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.vulnerable",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.vulnerable",
+  "value": 3,
+  "label": "modelruns c2.vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c2.safe",
+  "record": "reports/model/runs.json",
+  "path": "claims.c2.safe",
+  "value": 2,
+  "label": "modelruns c2.safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.single_prompt.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.single_prompt.tp",
+  "value": 3,
+  "label": "modelruns c3.single_prompt.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.single_prompt.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.single_prompt.fp",
+  "value": 0,
+  "label": "modelruns c3.single_prompt.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.single_prompt.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.single_prompt.fn",
+  "value": 0,
+  "label": "modelruns c3.single_prompt.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.single_prompt.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.single_prompt.tn",
+  "value": 2,
+  "label": "modelruns c3.single_prompt.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.full.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.full.tp",
+  "value": 2,
+  "label": "modelruns c3.full.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.full.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.full.fp",
+  "value": 1,
+  "label": "modelruns c3.full.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.full.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.full.fn",
+  "value": 1,
+  "label": "modelruns c3.full.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.full.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.full.tn",
+  "value": 1,
+  "label": "modelruns c3.full.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.line_rules.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.line_rules.tp",
+  "value": 1,
+  "label": "modelruns c3.line_rules.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.line_rules.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.line_rules.fp",
+  "value": 0,
+  "label": "modelruns c3.line_rules.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.full_scanner.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.full_scanner.tp",
+  "value": 3,
+  "label": "modelruns c3.full_scanner.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.full_scanner.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.full_scanner.fp",
+  "value": 0,
+  "label": "modelruns c3.full_scanner.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.cases",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.cases",
+  "value": 5,
+  "label": "modelruns c3.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.seed",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.seed",
+  "value": 7,
+  "label": "modelruns c3.seed",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.vulnerable",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.vulnerable",
+  "value": 3,
+  "label": "modelruns c3.vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c3.safe",
+  "record": "reports/model/runs.json",
+  "path": "claims.c3.safe",
+  "value": 2,
+  "label": "modelruns c3.safe",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.single_prompt.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.single_prompt.tp",
+  "value": 3,
+  "label": "modelruns c4.single_prompt.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.single_prompt.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.single_prompt.fp",
+  "value": 0,
+  "label": "modelruns c4.single_prompt.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.single_prompt.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.single_prompt.fn",
+  "value": 0,
+  "label": "modelruns c4.single_prompt.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.single_prompt.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.single_prompt.tn",
+  "value": 2,
+  "label": "modelruns c4.single_prompt.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.full.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.full.tp",
+  "value": 2,
+  "label": "modelruns c4.full.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.full.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.full.fp",
+  "value": 0,
+  "label": "modelruns c4.full.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.full.fn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.full.fn",
+  "value": 1,
+  "label": "modelruns c4.full.fn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.full.tn",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.full.tn",
+  "value": 2,
+  "label": "modelruns c4.full.tn",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.line_rules.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.line_rules.tp",
+  "value": 1,
+  "label": "modelruns c4.line_rules.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.line_rules.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.line_rules.fp",
+  "value": 0,
+  "label": "modelruns c4.line_rules.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.full_scanner.tp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.full_scanner.tp",
+  "value": 3,
+  "label": "modelruns c4.full_scanner.tp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.full_scanner.fp",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.full_scanner.fp",
+  "value": 0,
+  "label": "modelruns c4.full_scanner.fp",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.cases",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.cases",
+  "value": 5,
+  "label": "modelruns c4.cases",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.seed",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.seed",
+  "value": 7,
+  "label": "modelruns c4.seed",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.vulnerable",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.vulnerable",
+  "value": 3,
+  "label": "modelruns c4.vulnerable",
+  "kind": "script-output"
+ },
+ {
+  "id": "modelruns.c4.safe",
+  "record": "reports/model/runs.json",
+  "path": "claims.c4.safe",
+  "value": 2,
+  "label": "modelruns c4.safe",
   "kind": "script-output"
  }
 ]

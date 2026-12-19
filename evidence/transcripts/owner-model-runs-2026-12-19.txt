@@ -1,0 +1,451 @@
+# Transcript of the Claude Code session on the owner's Mac, 19 December 2026 (about 05:20 to 07:00 local time).
+# Aravind Balaji ran `claude` in his terminal and typed the lines that start with the prompt mark. Everything else is that session's output.
+# He pasted the transcript into the session with the repository's AI coding assistant, which saved it here.
+# The session header showed Claude Code v2.1.353 with the model Opus 5.5. Which model answered `claude -p` was not recorded by the script.
+# Left out: the session banner, and Homebrew's list of unrelated new packages printed during `brew install ollama` (marked below). Nothing else was edited.
+# ------------------------------------------------------------------------------------------------------------------------
+
+❯ cd ~/Downloads/CodeSentinel-v3-main
+  ollama pull qwen2.5-coder:1.5b && codesentinel triage examples/demo
+  export CODESENTINEL_MODEL_BACKEND=claude-cli && python scripts/model_review.py --limit 5
+
+  Ran 3 shell commands · 1 failed
+
+The first command failed and the second one worked.
+
+1. ollama pull … && codesentinel triage examples/demo: failed (exit 127)
+ollama isn't installed on this Mac, so zsh: command not found: ollama. The && meant codesentinel triage never ran. To fix it, install Ollama (brew install ollama, or the app from ollama.com), start it with ollama serve or by opening the app, and run the line again. I can install it with Homebrew if you want.
+
+2. CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5: finished (exit 0, 409s)
+- It ran 5 held-out cases on the claude-cli backend.
+- single_prompt: 5 scored, 0 errors, 5 model calls. TP 3, FP 0, FN 0, TN 2.
+- full: 5 scored, 0 errors, 21 model calls. TP 3, FP 0, FN 0, TN 2.
+- In the first case, BenchmarkTest00141, the expected CWE-328 (MD5 used for password hashing) was found correctly, with evidence at lines 57–62 and a sensible fix (argon2id, bcrypt, scrypt or PBKDF2).
+- Results were written to reports/model/latest.json. The script asks for every answer in it to be read before you run more cases.
+
+Two warnings in your Python environment. The run worked anyway, but the script carried on without both components below, so these scores were produced without them:
+- ChromaDB didn't load. Your installed opentelemetry-sdk doesn't match the version chromadb expects.
+- sklearn TF-IDF didn't load. The error ("numpy.dtype size changed") means numpy doesn't match the scikit-learn build installed under /opt/anaconda3.
+
+Setting up a clean venv with the project's pinned requirements should fix both.
+
+Brewed for 7m 6s · done 5:31 AM
+
+❯ do it and run again
+
+⏺ Bash(cd '/Users/aravindbalaji/Downloads/CodeSentinel-v3-main' && which brew python3 python3.12 python3.11; ls; ls requirements* pyproject.toml setup.* 2>/dev/null; which codesentinel)
+/opt/homebrew/bin/brew
+/opt/anaconda3/bin/python3
+/opt/anaconda3/bin/python3.12
+python3.11 not found
+action.yml
+AGENTS.md
+app
+ATTESTATION.md
+cases
+CHANGELOG.md
+CLAUDE.md
+codesentinel
+codesentinel.egg-info
+CONTRIBUTING.md
+CONTRIBUTIONS.md
+deploy
+docker-compose.yml
+Dockerfile
+docs
+eval
+evidence
+examples
+frictional-run.json
+FRICTIONAL.md
+index.html
+LICENSE
+LICENSE-COMMERCIAL.md
+LICENSING.md
+Makefile
+NOTICE
+output
+packet
+PREDICTIONS.md
+pyproject.toml
+README.md
+recipes
+reports
+requirements.txt
+RUN_LOG.md
+scripts
+SECURITY.md
+site
+SOURCES.md
+STRANGER-RUN.md
+study
+submission
+SUBMISSION.md
+tests
+VERIFICATION.md
+(eval):1: no matches found: setup.*
+/opt/anaconda3/bin/codesentinel
+
+⏺ Bash(cd '/Users/aravindbalaji/Downloads/CodeSentinel-v3-main' && cat pyproject.toml 2>/dev/null | head -80; cat requirements*.txt 2>/dev/null | head -60)
+[build-system]
+requires = ["setuptools>=84.2.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codesentinel"
+version = "3.6.0"
+description = "Multi-agent, retrieval-augmented AI code security review with adversarial validation and provenance for every finding."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Aravind Balaji", email = "37304853+AravindB98@users.noreply.github.com" }]
+keywords = ["sast", "security", "code-review", "llm", "rag", "sarif", "vulnerability", "owasp", "cwe", "ai-security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+
+# Core stays lean so it installs (and runs offline / air-gapped) anywhere.
+# Heavy or optional capabilities live behind extras below.
+dependencies = [
+    "pydantic>=2.6.0,<3.0.0",
+    "pyyaml>=6.0,<7.0",
+    "numpy>=1.26.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+llm = []  # kept so existing install lines work; models are reached through `claude -p` or Ollama, with no SDK and no key
+rag = ["chromadb>=0.5.0,<1.0.0", "sentence-transformers>=2.7.0,<4.0.0", "scikit-learn>=1.4.0,<2.0.0"]
+graph = ["langgraph>=1.1.0,<2.0.0", "langchain-core>=1.7.7,<2.0.0"]
+api = ["fastapi>=0.110.0,<1.0.0", "uvicorn[standard]>=0.54.0,<1.0.0", "python-multipart>=0.0.32"]
+ui = ["streamlit>=1.38.0,<2.0.0"]
+ml = ["scikit-learn>=1.4.0,<2.0.0"]
+router-lab = ["torch>=2.0.0", "matplotlib>=3.7.0", "seaborn>=0.12.0", "pandas>=2.0.0", "scikit-learn>=1.4.0,<2.0.0", "tqdm>=4.65.0"]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.5.0",
+    "mypy>=2.4.1",
+    "jsonschema>=4.20.0",
+    "httpx>=0.27.0",
+    "types-PyYAML",
+    "cryptography>=42.0.0",   # the licence tests need it; listed here so the test count is the same on every machine
+]
+all = [
+    "codesentinel[llm,rag,graph,api,ui]",
+]
+
+[project.scripts]
+codesentinel = "codesentinel.cli:main"
+cs = "codesentinel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AravindB98/CodeSentinel-v3"
+Documentation = "https://github.com/AravindB98/CodeSentinel-v3/tree/main/docs"
+Repository = "https://github.com/AravindB98/CodeSentinel-v3"
+Issues = "https://github.com/AravindB98/CodeSentinel-v3/issues"
+
+[tool.setuptools.packages.find]
+include = ["codesentinel*"]
+exclude = ["tests*", "eval*", "app*"]
+
+[tool.setuptools.package-data]
+"codesentinel.graph" = ["prompts/*.md"]
+"codesentinel.rag" = ["data/*", "data/**/*"]
+
+[tool.ruff]
+# The router lab is research code kept as written.
+extend-exclude = ["codesentinel/router/lab", "site", "study/film"]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# CodeSentinel - Pinned Dependencies
+# Tested against Python 3.11+
+
+# --- Agent orchestration ---
+langgraph>=1.1.0,<2.0.0
+langchain-core>=1.7.7,<2.0.0
+
+# --- LLM ---
+# none: models are reached through `claude -p` or a local Ollama server; no SDK, no API key
+
+# --- Schemas ---
+pydantic>=2.6.0,<3.0.0
+
+# --- RAG ---
+chromadb>=0.5.0,<1.0.0
+sentence-transformers>=2.7.0,<4.0.0
+
+# --- Fallback retrieval path (also used for RL components) ---
+scikit-learn>=1.4.0,<2.0.0
+numpy>=1.26.0,<3.0.0
+
+# --- UI ---
+streamlit>=1.38.0,<2.0.0
+
+# --- Optional RL (lightweight policy network) ---
+# torch is optional. If absent, rl/policy.py degrades to a NumPy-only
+# tabular policy. Uncomment to pin:
+# torch>=2.3.0,<3.0.0
+
+# --- Dev ---
+pytest>=8.0.0,<9.0.0
+python-dotenv>=1.0.0,<2.0.0
+
+⏺ Bash(brew install ollama)
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:832729e175b3c0864c8417ebc2bdcf1509e3856a08bd866c8bb0de806da6964e
+#=#=#                                                                      
+##O#-#                                                                     
+##                                                                         3.6%
+#####################                                                     30.4%
+############################################                              62.4%
+######################################################################## 100.0%
+==> Pouring portable-ruby-4.0.10.arm64_big_sur.bottle.tar.gz
+==> Auto-updated Homebrew!
+Updated 3 taps (mongodb/brew, homebrew/core and homebrew/cask).
+[Homebrew's list of new formulae and casks, about 500 lines unrelated to this project, left out here]
+
+⏺ Bash(cd '/Users/aravindbalaji/Downloads/CodeSentinel-v3-main' && /opt/anaconda3/bin/python3.12 -m venv .venv && .venv/bin/pip install -q --upgrade pip && .venv/bin/pip install -q -e ".[rag,graph]")
+  /private/var/folders/ng/vngtmwsx1xn57d33pqq_wt9m0000gn/T/pip-build-env-5jyw52zo/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    corresp(dist, value, root_dir)
+  /private/var/folders/ng/vngtmwsx1xn57d33pqq_wt9m0000gn/T/pip-build-env-5jyw52zo/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    corresp(dist, value, root_dir)
+  /private/var/folders/ng/vngtmwsx1xn57d33pqq_wt9m0000gn/T/pip-build-env-5jyw52zo/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    corresp(dist, value, root_dir)
+  /private/var/folders/ng/vngtmwsx1xn57d33pqq_wt9m0000gn/T/pip-build-env-5jyw52zo/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+
+Both installed. Next I'll start the Ollama server, check the venv imports, and run the two commands again.
+
+  Ran 5 shell commands
+
+I installed Ollama and set up a clean venv, and both commands now run without errors or warnings.
+
+Setup
+- I installed Ollama with brew install ollama (version 0.40.24). I started ollama serve in the background, so it stops when this session ends. Run brew services start ollama if you want it to start at login.
+- I created .venv in the project with Python 3.12 and installed the project with pip install -e ".[rag,graph]". ChromaDB 0.6.3, scikit-learn 1.10.0 and numpy 2.5.5 now import cleanly, and neither warning from the first run appeared.
+
+1. codesentinel triage examples/demo: worked
+The scanner found 9 issues. Qwen2.5-coder 1.5B judged 7 real and 2 false alarms.
+- Judged real: SQL injection (app.py:16), pickle deserialization (app.py:31), insecure cookie (app.py:25), and in flow.py: path traversal (line 17), XSS (30), open redirect (40) and trust boundary (45).
+- Called false alarms: the weak hash at app.py:22 and the weak random number at app.py:23. Those two calls look wrong. Its own reasons ("safe as it uses a weak hash and predictable session token") describe the bugs. A 1.5B model just isn't reliable for this triage.
+
+2. model_review.py --limit 5 (claude-cli): worked, but probably wasn't a fresh run
+The scores match the first run exactly. single_prompt and full both got TP 3, FP 0, FN 0, TN 2, with no errors. But it reported 0s this time against 409s before. That almost certainly means the answers were replayed from a cache rather than requested from Claude again. So the scores weren't regenerated in the new environment. The script has no --no-cache option. Asking it for a different --seed should make it call the model again.
+
+When you run more cases, use .venv/bin/codesentinel and .venv/bin/python, or source .venv/bin/activate first. Otherwise you'll get the old Anaconda install again.
+
+Cogitated for 2m 45s · done 6:35 AM
+
+❯ run model_review again with a different seed
+
+❯ when this will be completed ?
+
+The run has been going about 4 minutes, and the last fresh run took around 7, so I expect roughly 3 more. I'll post the results when it finishes. · summary
+
+❯ completed?
+
+Not yet. It's been running for 9 minutes, longer than my estimate. I'm checking whether it's still making model calls or has stalled.
+
+  Ran 1 shell command
+
+The process is still running: a new claude -p call started 10 seconds ago, so it isn't stuck, and these cases are just slower than the cached ones. I'll keep waiting. · summary
+
+  Ran 3 shell commands · 1 failed
+
+The scoring step crashed because the resumable output folder kept the old seed's rows alongside the new ones, so a stale case no longer in the sample broke the scorer. I'm making a one-line fix so it only scores the cases it picked, then rerunning, since the new answers are already saved. · summary
+
+⏺ Update(scripts/model_review.py)
+Added 1 line
+    rows = [json.loads(x) for x in res.read_text().splitlines()
+]
+    store = {r["key"]: r for r in (json.loads(x) for x in (work
+ / "records_all.jsonl").read_text().splitlines())}
+    by = {c["name"]: c for c in chosen}
+    rows = [r for r in rows if r["sample_id"] in by]  # the wor
+k dir is resumable: drop rows left by an earlier sample
+    rep = {"label": a.label, "utc": time.strftime("%Y-%m-%dT%H:
+%M:%SZ", time.gmtime()), "backend": backend, "code_commit": run
+log.commit(),
+           "benchmark": {"name": b.BENCH["name"], "commit": b.B
+ENCH["commit"]}, "sample": {"seed": a.seed, "limit": a.limit, "
+split": "held_out"},
+           "kind": "model-inference", "arms": {}, "cases": [],
+"claims": {}}
+
+  Read 1 file, ran 1 shell command
+Loaded CLAUDE.md
+
+The project's CLAUDE.md says to read AGENTS.md and the recipe before changing anything, and I've already edited a script. I'll check it doesn't break their rules.
+
+  Read 2 files
+
+I ran it again with --seed 7 and it finished. The first attempt crashed on a bug in the script, so I fixed that and ran it a second time.
+
+What went wrong and what I changed: All the model calls finished (about 9.5 minutes), but scoring crashed with KeyError: 'BenchmarkTest00141'. The script reuses output/model_review/latest/ and only adds to it, so it was scoring the old seed's cases along with the new ones. That's also why the run before took 0s. I added one line to scripts/model_review.py (after by = …) so it only scores the cases it picked this time, then ran it again. The answers were already saved, so the second run made no new model calls. I checked AGENTS.md and the recipe afterwards: they don't restrict a scoring fix like this. I haven't committed anything.
+
+Results: 5 new held-out cases (3 XPath, 1 hash, 1 weak random)
+
+┌─────────────┬──────────────────┬───────────────────────┬───────────────┐
+│    Case     │      Truth       │     single_prompt     │   full (3     │
+│             │                  │                       │    agents)    │
+├─────────────┼──────────────────┼───────────────────────┼───────────────┤
+│ 00466       │ vulnerable,      │ ✅ 643 (plus 79, 209, │ ✅ 643        │
+│ xpathi      │ CWE-643          │  775)                 │               │
+├─────────────┼──────────────────┼───────────────────────┼───────────────┤
+│ 00757       │ safe             │ ✅ none               │ ✅ none       │
+│ xpathi      │                  │                       │               │
+├─────────────┼──────────────────┼───────────────────────┼───────────────┤
+│ 00212       │ vulnerable,      │ ✅ 643 (plus 79, 775) │ ❌ missed     │
+│ xpathi      │ CWE-643          │                       │               │
+├─────────────┼──────────────────┼───────────────────────┼───────────────┤
+│ 00486 hash  │ safe             │ ✅ none               │ ❌ flagged    │
+│             │                  │                       │ CWE-916       │
+├─────────────┼──────────────────┼───────────────────────┼───────────────┤
+│ 00556       │ vulnerable,      │ ✅ 330 (plus 208)     │ ✅ 330        │
+│ weakrand    │ CWE-330          │                       │               │
+└─────────────┴──────────────────┴───────────────────────┴───────────────┘
+
+- single_prompt: TP 3, FP 0, FN 0, TN 2. Five model calls, no errors. It did report extra CWEs alongside the right ones, but they didn't change the score.
+- full: TP 2, FP 1, FN 1, TN 1. Thirty model calls, no errors. Both of its mistakes came from the extra agents.
+
+With only 5 cases per seed, neither result says much either way.
+
+Two things to know:
+- The script writes outside reports/. It calls claims.write() and adds an entry to RUN_LOG.md itself. Expect a git diff in RUN_LOG.md, reports/claims.json and any document whose numbers it fills in.
+- Retrieval still isn't working fully in the new venv. The earlier import errors are gone, but this run printed Could not load ChromaDB: '_type'. That probably means the saved ChromaDB index was made by a newer chromadb than the 0.6.3 the project allows. The saved TF-IDF model was made with scikit-learn 1.9.1, and the venv has 1.10.0, which gives a version warning. Installing scikit-learn 1.9.1 should fix the second one. The ChromaDB index would need to be rebuilt, or the matching chromadb version installed.
+
+Crunched for 10m 9s · done 6:46 AM
+
+❯ fix the chromadb and sklearn versions and run again
+
+  Ran 1 shell command
+
+The two index files are built by codesentinel/rag/ingest.py, so I'll rebuild them with the venv's chromadb 0.6.3 and scikit-learn 1.10.0 and keep the old ones as backups. · summary
+
+  Ran 1 shell command
+
+Confirmed: the store was made by chromadb 1.x (it has schema migration 10), which 0.6.3 can't read. This folder isn't a git repo, so I'm saving backups to the scratchpad before rebuilding.
+
+  Ran 3 shell commands
+
+ChromaDB now loads. I'm rebuilding the TF-IDF fallback pickle and silencing ChromaDB's telemetry errors, then running a fresh model review under a new --label so it doesn't reuse cached answers made without retrieval. · summary
+
+  Ran 1 shell command
+
+❯ completed?
+
+Not yet. Both indexes are rebuilt, and the fresh model review has been running for about 9 minutes. The last fresh run took about 9.5 minutes, so it should finish within a few minutes.
+
+  Read 1 file, ran 2 shell commands
+
+Both retrieval indexes are fixed and the fresh model review has finished. It took about 9 minutes, with no errors.
+
+What I fixed
+- ChromaDB: the saved store had been made by chromadb 1.x, which the 0.6.3 in the venv can't read. I rebuilt it with 0.6.3 using the project's own python -m codesentinel.rag.ingest (91 passages), and the retriever now loads ChromaDB.
+- scikit-learn: I rebuilt the TF-IDF fallback (tfidf_index.pkl) with 1.10.0, so it now loads without the version warning.
+- The old files are backed up in /private/tmp/claude-501/s/876437406072/scratchpad/rag-backup. That folder can be cleared on reboot, so copy it somewhere permanent if you want to keep it.
+- On its first query, ChromaDB downloaded a 79 MB embedding model into ~/.cache/chroma/.
+
+Results: seed 7, label seed7-rag, retrieval working
+
+┌─────────────┬─────────────────┬───────────────┬─────────┬───────────────┐
+│    Case     │      Truth      │ single_prompt │  full   │ full before   │
+│             │                 │               │         │    the fix    │
+├─────────────┼─────────────────┼───────────────┼─────────┼───────────────┤
+│ 00466       │ vulnerable,     │ ✅            │ ✅      │ ✅            │
+│ xpathi      │ CWE-643         │               │         │               │
+├─────────────┼─────────────────┼───────────────┼─────────┼───────────────┤
+│ 00757       │ safe            │ ✅            │ ✅      │ ✅            │
+│ xpathi      │                 │               │         │               │
+├─────────────┼─────────────────┼───────────────┼─────────┼───────────────┤
+│ 00212       │ vulnerable,     │ ✅            │ ✅      │ ❌ missed     │
+│ xpathi      │ CWE-643         │               │         │               │
+├─────────────┼─────────────────┼───────────────┼─────────┼───────────────┤
+│ 00486 hash  │ safe            │ ✅            │ ✅      │ ❌ flagged    │
+│             │                 │               │         │ CWE-916       │
+├─────────────┼─────────────────┼───────────────┼─────────┼───────────────┤
+│ 00556       │ vulnerable,     │ ✅            │ ❌      │ ✅            │
+│ weakrand    │ CWE-330         │               │ missed  │               │
+└─────────────┴─────────────────┴───────────────┴─────────┴───────────────┘
+
+- single_prompt: TP 3, FP 0, FN 0, TN 2, the same as every run so far. On the safe case 00757 it reported an unrelated CWE-755, but that isn't counted as a false alarm.
+- full: TP 2, FP 0, FN 1, TN 2, against TP 2, FP 1, FN 1, TN 1 before the fix. The false alarm went away, but it now misses the weak-random case.
+- The answers now cite real passages from the knowledge base, such as the OWASP Injection Prevention Cheat Sheet.
+
+On the same 5 cases, the full pipeline's mistakes changed between runs. That looks like ordinary variation between model runs, so this sample can't tell you whether retrieval helped.
+
+Still there, but harmless: chromadb prints "Failed to send telemetry event…" lines. Setting ANONYMIZED_TELEMETRY=False didn't stop them. They come from a version mismatch with the posthog library inside chromadb and don't affect the results.
+
+The results are in reports/model/seed7-rag.json, and the earlier run is still in latest.json. The script also added an entry to RUN_LOG.md and updated reports/claims.json.
+
+Cooked for 10m 9s · done 6:58 AM
+
+❯ completed?
+
+Yes, it's finished. The run with retrieval working ended at exit 0 after about 9 minutes, with 0 errors in either arm:
+
+- single_prompt: TP 3, FP 0, FN 0, TN 2
+- full: TP 2, FP 0, FN 1, TN 2. Its one miss was the weak-random case.
+
+The results are in reports/model/seed7-rag.json. ChromaDB and TF-IDF now both load in the venv.
+
+ollama serve is still running in the background from earlier, and it stops when this session ends.
+
+Churned for 3s · done 6:59 AM · 1 shell still running

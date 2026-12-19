@@ -610,13 +610,22 @@ Recorded terminal output, unedited: `reports/transcripts/triage_replay.txt`.
 The three-agent model pipeline:
 
 <!-- claims:model -->
-**Not run.** No model-backed result is recorded in this checkout, so none is reported. To produce one: `CODESENTINEL_MODEL_BACKEND=claude-cli python scripts/model_review.py --limit 5`.
+Every completed run that `RUN_LOG.md` records, in order. These are **model-inference** results on a handful of held-out benchmark files: a model's answers, not script-verified facts, and far too few files to rank anything. The two scanner columns are script output on the same files.
+
+| Run (UTC) | Seed | Files | One prompt | Three agents | Line rules alone | Full scanner | Record |
+|---|---|---|---|---|---|---|---|
+| 2026-12-19 10:31 | 20261214 | 5 | 3 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 1 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | overwritten by a later run; the log line is what remains |
+| 2026-12-19 11:35 | 20261214 | 5 | 3 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 1 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | overwritten by a later run; the log line is what remains |
+| 2026-12-19 11:46 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 1 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7.json` |
+| 2026-12-19 11:57 | 7 | 5 | 3 of 3 caught, 0 of 2 flagged | 2 of 3 caught, 0 of 2 flagged | 1 of 3 caught, 0 of 2 flagged | 3 of 3 caught, 0 of 2 flagged | `reports/model/seed7-rag.json` |
+
+18 more attempts in the log stopped at the first gate, before any file was scored, because no model was available. Source: `reports/model/runs.json`, built from `RUN_LOG.md` by `scripts/model_runs.py`.
 <!-- /claims -->
 
 Tests:
 
 <!-- claims:tests -->
-249 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
+251 tests passed, 0 failed, 0 skipped (a skipped test needs an optional package that is not installed). No model and no network were used. Source: `reports/tests/latest.json`.
 <!-- /claims -->
 
 ## 5. Real code
@@ -806,6 +815,14 @@ Every model answer is in the record. Read them before trusting the table: the ge
 ## 5d. The owner's run on his own machine
 
 On 19 December the owner ran these commands on his own Mac, from a copy of `main` downloaded from GitHub as a ZIP (Python <!--c:owner.python-->3.12<!--/c-->, Semgrep <!--c:owner.semgrep_version-->1.160.0<!--/c-->). All <!--c:owner.steps_passed-->16<!--/c--> steps passed in <!--c:owner.seconds-->78<!--/c--> seconds, and <!--c:owner.cases_same-->186<!--/c--> of <!--c:owner.cases_answers-->186<!--/c--> case answers matched the published record. CodeSentinel's and Bandit's counts were the same as the published ones. Semgrep's were not: there it caught <!--c:owner.semgrep_tp-->36<!--/c--> of <!--c:owner.vulnerable-->221<!--/c--> vulnerable files and flagged <!--c:owner.semgrep_fp-->6<!--/c--> of <!--c:owner.safe-->419<!--/c--> safe ones, where the published record, made with Semgrep <!--c:owner.published_semgrep_version-->1.190.0<!--/c-->, has <!--c:current.held_out.semgrep.tp-->37<!--/c--> and <!--c:current.held_out.semgrep.fp-->7<!--/c-->. So Semgrep's row depends on which Semgrep is installed, and the published row names its version. The same run showed the privacy gate reporting <!--c:owner.privacy_files_scanned-->0<!--/c--> files scanned, because a downloaded folder has no git history: a gate that checked nothing and still passed. It now reads every file in such a folder, and its history check says NOT CHECKED there (`tests/test_validation.py`). Transcript, as he pasted it: [`reports/transcripts/owner-run-2026-12-19.txt`](./transcripts/owner-run-2026-12-19.txt). The numbers in this paragraph are read out of it by `scripts/owner_run.py` into `reports/owner/latest.json`.
+
+## 5e. Model runs on the owner's machine
+
+The table of runs is in README section 3.7, from `reports/model/runs.json`. These runs were made on the owner's Mac on 19 December through `claude -p`, by a Claude Code session he directed there. Its transcript is [`reports/transcripts/owner-model-runs-2026-12-19.txt`](./transcripts/owner-model-runs-2026-12-19.txt). Four cautions before reading anything into the table. First, the second row is not a new measurement: it replayed the first run's saved answers, which is why it is identical. Second, the record file of the first two rows was overwritten by the third run, because all three used the default label; the run log kept the counts. The script now keeps the old record aside instead of overwriting it. Third, the last two rows are the same files run twice. Between them the passage indexes were rebuilt, and the three agents made different mistakes each time, so the two rows differ by more than one thing. Fourth, each sample is five files, and which model answered `claude -p` was not recorded.
+
+What the table can bear: on these files one prompt made no mistake, the three agents were never better than one prompt and were worse on the second sample, and the offline scanner with its data-flow check also made no mistake, at no model cost. Line rules alone caught <!--c:modelruns.c1.line_rules.tp-->2<!--/c--> of <!--c:modelruns.c1.vulnerable-->3<!--/c--> and <!--c:modelruns.c3.line_rules.tp-->1<!--/c--> of <!--c:modelruns.c3.vulnerable-->3<!--/c-->. None of this ranks one approach above another.
+
+The runs also exposed a fault in the repository. The passage index shipped here was built with a newer ChromaDB than the versions this project allows, so a fresh install could not read it, and the retriever fell back to another index without the record saying so. After installing, rebuild the indexes with `python -m codesentinel.rag.ingest`. New records name the index that answered (`retrieval_backend`); the four above do not.
 
 ## 6. What the machine could not know
 

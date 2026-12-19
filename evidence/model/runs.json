@@ -1,0 +1,483 @@
+{
+ "kind": "model-inference",
+ "source": "RUN_LOG.md entries titled 'model review', joined to the record files that still exist",
+ "note": "Counts are a model's answers on a few files. The scanner columns are script output on the same files.",
+ "runs": [
+  {
+   "utc": "2026-12-14 19:56",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 19:57",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 20:08",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 21:05",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 23:06",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 23:15",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 23:16",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-14 23:28",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-18 07:48",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-18 07:50",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-18 08:16",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-18 09:42",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-18 09:51",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-19 06:55",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-19 07:12",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: no model backend selected; the offline mock is not a model and is never scored as one"
+  },
+  {
+   "utc": "2026-12-19 10:19",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: `claude -p` returned an error; check that you are signed in: Failed to authenticate: OAuth session expired and could not be refreshed"
+  },
+  {
+   "utc": "2026-12-19 10:19",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: `claude -p` returned an error; check that you are signed in: Failed to authenticate: OAuth session expired and could not be refreshed"
+  },
+  {
+   "utc": "2026-12-19 10:20",
+   "label": null,
+   "completed": false,
+   "arms": {},
+   "stopped": "STOPPED at M0 model: `claude -p` returned an error; check that you are signed in: Failed to authenticate: OAuth session expired and could not be refreshed"
+  },
+  {
+   "utc": "2026-12-19 10:31",
+   "label": "latest",
+   "completed": true,
+   "arms": {
+    "single_prompt": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "errors": 0
+    },
+    "full": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "errors": 0
+    }
+   },
+   "cases": 5,
+   "seed": 20261214,
+   "backend": "claude-cli",
+   "sample": [
+    {
+     "case": "BenchmarkTest00141",
+     "category": "hash",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00540",
+     "category": "xxe",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00432",
+     "category": "cmdi",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00081",
+     "category": "deserialization",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00499",
+     "category": "trustbound",
+     "vulnerable": true
+    }
+   ],
+   "vulnerable": 3,
+   "safe": 2,
+   "scanner": {
+    "line_rules": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "tn": 1
+    },
+    "full_scanner": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2
+    }
+   },
+   "record": null
+  },
+  {
+   "utc": "2026-12-19 11:35",
+   "label": "latest",
+   "completed": true,
+   "arms": {
+    "single_prompt": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "errors": 0
+    },
+    "full": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "errors": 0
+    }
+   },
+   "cases": 5,
+   "seed": 20261214,
+   "backend": "claude-cli",
+   "sample": [
+    {
+     "case": "BenchmarkTest00141",
+     "category": "hash",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00540",
+     "category": "xxe",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00432",
+     "category": "cmdi",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00081",
+     "category": "deserialization",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00499",
+     "category": "trustbound",
+     "vulnerable": true
+    }
+   ],
+   "vulnerable": 3,
+   "safe": 2,
+   "scanner": {
+    "line_rules": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "tn": 1
+    },
+    "full_scanner": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2
+    }
+   },
+   "record": null
+  },
+  {
+   "utc": "2026-12-19 11:46",
+   "label": "latest",
+   "completed": true,
+   "arms": {
+    "single_prompt": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "errors": 0
+    },
+    "full": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "tn": 1,
+     "errors": 0
+    }
+   },
+   "cases": 5,
+   "seed": 7,
+   "backend": "claude-cli",
+   "sample": [
+    {
+     "case": "BenchmarkTest00466",
+     "category": "xpathi",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00757",
+     "category": "xpathi",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00212",
+     "category": "xpathi",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00486",
+     "category": "hash",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00556",
+     "category": "weakrand",
+     "vulnerable": true
+    }
+   ],
+   "vulnerable": 3,
+   "safe": 2,
+   "scanner": {
+    "line_rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "tn": 2
+    },
+    "full_scanner": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2
+    }
+   },
+   "record": "reports/model/seed7.json",
+   "model_calls": {
+    "single_prompt": 5,
+    "full": 30
+   },
+   "retrieval_backend": "not recorded"
+  },
+  {
+   "utc": "2026-12-19 11:57",
+   "label": "seed7-rag",
+   "completed": true,
+   "arms": {
+    "single_prompt": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "errors": 0
+    },
+    "full": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "tn": 2,
+     "errors": 0
+    }
+   },
+   "cases": 5,
+   "seed": 7,
+   "backend": "claude-cli",
+   "sample": [
+    {
+     "case": "BenchmarkTest00466",
+     "category": "xpathi",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00757",
+     "category": "xpathi",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00212",
+     "category": "xpathi",
+     "vulnerable": true
+    },
+    {
+     "case": "BenchmarkTest00486",
+     "category": "hash",
+     "vulnerable": false
+    },
+    {
+     "case": "BenchmarkTest00556",
+     "category": "weakrand",
+     "vulnerable": true
+    }
+   ],
+   "vulnerable": 3,
+   "safe": 2,
+   "scanner": {
+    "line_rules": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "tn": 2
+    },
+    "full_scanner": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2
+    }
+   },
+   "record": "reports/model/seed7-rag.json",
+   "model_calls": {
+    "single_prompt": 5,
+    "full": 33
+   },
+   "retrieval_backend": "not recorded"
+  }
+ ],
+ "claims": {
+  "completed": 4,
+  "stopped": 18,
+  "c1.single_prompt.tp": 3,
+  "c1.single_prompt.fp": 0,
+  "c1.single_prompt.fn": 0,
+  "c1.single_prompt.tn": 2,
+  "c1.full.tp": 3,
+  "c1.full.fp": 0,
+  "c1.full.fn": 0,
+  "c1.full.tn": 2,
+  "c1.line_rules.tp": 2,
+  "c1.line_rules.fp": 1,
+  "c1.full_scanner.tp": 3,
+  "c1.full_scanner.fp": 0,
+  "c1.cases": 5,
+  "c1.seed": 20261214,
+  "c1.vulnerable": 3,
+  "c1.safe": 2,
+  "c2.single_prompt.tp": 3,
+  "c2.single_prompt.fp": 0,
+  "c2.single_prompt.fn": 0,
+  "c2.single_prompt.tn": 2,
+  "c2.full.tp": 3,
+  "c2.full.fp": 0,
+  "c2.full.fn": 0,
+  "c2.full.tn": 2,
+  "c2.line_rules.tp": 2,
+  "c2.line_rules.fp": 1,
+  "c2.full_scanner.tp": 3,
+  "c2.full_scanner.fp": 0,
+  "c2.cases": 5,
+  "c2.seed": 20261214,
+  "c2.vulnerable": 3,
+  "c2.safe": 2,
+  "c3.single_prompt.tp": 3,
+  "c3.single_prompt.fp": 0,
+  "c3.single_prompt.fn": 0,
+  "c3.single_prompt.tn": 2,
+  "c3.full.tp": 2,
+  "c3.full.fp": 1,
+  "c3.full.fn": 1,
+  "c3.full.tn": 1,
+  "c3.line_rules.tp": 1,
+  "c3.line_rules.fp": 0,
+  "c3.full_scanner.tp": 3,
+  "c3.full_scanner.fp": 0,
+  "c3.cases": 5,
+  "c3.seed": 7,
+  "c3.vulnerable": 3,
+  "c3.safe": 2,
+  "c4.single_prompt.tp": 3,
+  "c4.single_prompt.fp": 0,
+  "c4.single_prompt.fn": 0,
+  "c4.single_prompt.tn": 2,
+  "c4.full.tp": 2,
+  "c4.full.fp": 0,
+  "c4.full.fn": 1,
+  "c4.full.tn": 2,
+  "c4.line_rules.tp": 1,
+  "c4.line_rules.fp": 0,
+  "c4.full_scanner.tp": 3,
+  "c4.full_scanner.fp": 0,
+  "c4.cases": 5,
+  "c4.seed": 7,
+  "c4.vulnerable": 3,
+  "c4.safe": 2
+ }
+}

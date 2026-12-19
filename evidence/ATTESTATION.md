@@ -55,7 +55,7 @@ It is written so that a reader can open the named record and find the same value
 | Break-attempt results, test counts, fix-agent results | script-output | The fix agent's approver is a script, not a person |
 | The split seed; the CWE families accepted as a match | your-input | Committed with the baseline (`851f002`), before any rule was tuned |
 | The 0.2 bar for shipping a rule | your-input | A rule of thumb, stated in a comment beside the rules |
-| Accuracy of the three-agent model pipeline | **missing** | `reports/model/` is empty until someone runs `scripts/model_review.py` with a model available |
+| Accuracy of the three-agent model pipeline | **missing** | No accuracy is claimed. `reports/model/runs.json` lists <!--c:modelruns.completed-->4<!--/c--> completed runs of five held-out files each, made on the owner's machine through `claude -p` on 19 December; one of them is a replay of saved answers. That is a model's answers on a handful of files (model-inference), too few to state a rate |
 | Counts for every combination of the three tools on the held-out files (`reports/combine/`) | script-output | The same answer key; the per-file results recorded by `scripts/validate.py` |
 | Counts on the labelled case suite (`reports/cases/`) | script-output | model-inference: the `expect` line in each case file was written by an AI assistant before any tool was run. It is a judgment until the owner has read it, and the suite's author knew how the scanner works |
 | Counts on the outside suite (`reports/outside/`) | script-output | external-source: the `ruleid` and `ok` labels written by Semgrep's rule authors, pinned by commit; trusted, not checked. The scoring rule (any finding on a line inside the statement) is this project's choice and is generous to every tool |
@@ -97,7 +97,7 @@ It is written so that a reader can open the named record and find the same value
 | Break attempts | 15 | `reports/breaks/latest.json` | `claims.attempts` | script-output |
 | Break attempts that held | 12 | `reports/breaks/latest.json` | `claims.held` | script-output |
 | Break attempts that broke it | 3 | `reports/breaks/latest.json` | `claims.broke` | script-output |
-| Tests passed | 249 | `reports/tests/latest.json` | `claims.passed` | script-output |
+| Tests passed | 251 | `reports/tests/latest.json` | `claims.passed` | script-output |
 | Fix agent, held-out cases fixed | 5 | `reports/agent/latest.json` | `claims.held_out.checked.fixed` | script-output |
 | Fix agent, held-out cases left for a person | 2 | `reports/agent/latest.json` | `claims.held_out.checked.left_for_a_person` | script-output |
 | Lines of real library source scanned | 60891 | `reports/realcode/latest.json` | `claims.lines` | script-output |
@@ -126,7 +126,7 @@ It is written so that a reader can open the named record and find the same value
 | Outside suite, must-not-match statements flagged by CodeSentinel | 89 | `reports/outside/latest.json` | `claims.covered_codesentinel_mustnot_flagged` | script-output |
 | Real findings the data-flow check wrongly dismissed | 0 | `reports/triage/latest.json` | `claims.flow_real_wrongly_dismissed` | script-output |
 
-All 1308 published numbers are listed in `reports/claims.json` with the same four fields.
+All 1374 published numbers are listed in `reports/claims.json` with the same four fields.
 <!-- /claims -->
 
 `python scripts/claims.py --check` recomputes every one of them from the records and fails if a document disagrees.
