@@ -1,7 +1,7 @@
 {
  "label": "rules-only",
- "utc": "2026-12-19T08:07:42Z",
- "code_commit": "ae0e9cd+uncommitted",
+ "utc": "2026-12-19T12:31:18Z",
+ "code_commit": "51e0d0f+uncommitted",
  "benchmark": {
   "name": "OWASP Benchmark for Python",
   "version": "0.1",
@@ -100,7 +100,7 @@
   {
    "gate": "G4 report",
    "status": "pass",
-   "detail": "1308 published numbers match their records"
+   "detail": "1374 published numbers match their records"
   }
  ],
  "splits": {
